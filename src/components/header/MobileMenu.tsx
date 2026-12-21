@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
+import { useState } from "react";
+import { otherQualificationMenus } from "@/lib/otherQualificationMenu";
 import { ThemePicker } from "@/components/layout/ThemePicker";
 import { levelNav, otherDropdown, secondaryMenu, studyMenu } from "@/lib/navigation";
 import { AuthControls } from "./AuthControls";
@@ -14,6 +17,7 @@ export function MobileMenu({
   authEnabled: boolean;
   onClose: () => void;
 }) {
+  const [openQualification, setOpenQualification] = useState<string | null>(null);
   return (
     <div
       id="mobile-menu"
@@ -67,11 +71,40 @@ export function MobileMenu({
           Other
         </p>
         <ul className="grid grid-cols-2 gap-1">
-          {otherDropdown.map((item) => (
-            <li key={item.href}>
-              <LockedLink item={item} className="min-h-11" onNavigate={onClose} />
-            </li>
-          ))}
+          {otherDropdown.map((item) => {
+            const courses = otherQualificationMenus[item.href];
+            if (!courses) return (
+              <li key={item.href}>
+                <LockedLink item={item} className="min-h-11" onNavigate={onClose} />
+              </li>
+            );
+            const expanded = openQualification === item.href;
+            const panelId = `mobile-other-${item.href.slice(1)}`;
+            return (
+              <li key={item.href} className="col-span-2">
+                <button
+                  type="button"
+                  aria-expanded={expanded}
+                  aria-controls={panelId}
+                  className="flex min-h-11 w-full items-center justify-between rounded-md px-2 text-left text-sm text-secondary hover:bg-white/5 hover:text-foreground"
+                  onClick={() => setOpenQualification(expanded ? null : item.href)}
+                >
+                  {item.label}
+                  <ChevronDown aria-hidden="true" className={`size-4 ${expanded ? "rotate-180 text-accent" : ""}`} />
+                </button>
+                <ul id={panelId} hidden={!expanded} className="ml-2 border-l border-white/10 pl-2">
+                  <li><Link href={item.href} onClick={onClose} className="flex min-h-11 items-center rounded-md px-2 text-sm font-semibold text-foreground hover:bg-white/5">Browse all qualifications</Link></li>
+                  {courses.map(course => (
+                    <li key={course.href}>
+                      <Link href={course.href} onClick={onClose} className="flex min-h-11 items-center rounded-md px-2 text-sm text-secondary hover:bg-white/5 hover:text-foreground">
+                        {course.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
         </ul>
       </nav>
 

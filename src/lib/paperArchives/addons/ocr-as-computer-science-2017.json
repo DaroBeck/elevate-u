@@ -1,0 +1,92 @@
+{
+  "as-level/computer-science/ocr": {
+    "source": {
+      "label": "OCR AS and A Level Computer Science assessment archive",
+      "url": "https://www.ocr.org.uk/qualifications/as-and-alevel/computer-science-h046-h446-from-2015/assessment/"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2017,
+        "session": "June 2017",
+        "group": "Paper 1",
+        "title": "Computing principles",
+        "code": "H046/01",
+        "maxMarks": 70,
+        "durationMinutes": 75,
+        "questionPaper": "https://www.ocr.org.uk/Images/482860-question-paper-computing-principles.pdf",
+        "markScheme": "https://www.ocr.org.uk/Images/498298-mark-scheme-computing-principles.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "kind": "past",
+        "year": 2017,
+        "session": "June 2017",
+        "group": "Paper 2",
+        "title": "Algorithms and problem solving",
+        "code": "H046/02",
+        "maxMarks": 70,
+        "durationMinutes": 75,
+        "questionPaper": "https://www.ocr.org.uk/Images/482861-question-paper-algorithms-and-problem-solving.pdf",
+        "markScheme": "https://www.ocr.org.uk/Images/498300-mark-scheme-algorithms-and-problem-solving.pdf",
+        "questionPaperOutboundOnly": true
+      }
+    ]
+  },
+  "a-level/computer-science/ocr": {
+    "source": {
+      "label": "OCR AS and A Level Computer Science assessment archive",
+      "url": "https://www.ocr.org.uk/qualifications/as-and-alevel/computer-science-h046-h446-from-2015/assessment/"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2017,
+        "session": "June 2017",
+        "group": "Component 1",
+        "title": "Computer systems",
+        "code": "H446/01",
+        "maxMarks": 140,
+        "durationMinutes": 150,
+        "questionPaper": "https://www.ocr.org.uk/Images/471506-h446-01-computer-systems.pdf",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.ocr.org.uk/Images/472539-mark-scheme-computing-principles.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2017,
+        "session": "June 2017",
+        "group": "Component 2",
+        "title": "Algorithms and programming",
+        "code": "H446/02",
+        "maxMarks": 140,
+        "durationMinutes": 150,
+        "questionPaper": "https://www.ocr.org.uk/Images/471507-h446-02-question-paper-algorithms-and-programming.pdf",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.ocr.org.uk/Images/472541-algorithms-and-problem-solving.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2018,
+        "session": "June 2018",
+        "group": "Component 1",
+        "title": "Computer systems",
+        "code": "H446/01",
+        "maxMarks": 140,
+        "durationMinutes": 150,
+        "markScheme": "https://www.ocr.org.uk/Images/515784-h446-01-markscheme.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2018,
+        "session": "June 2018",
+        "group": "Component 2",
+        "title": "Algorithms and programming",
+        "code": "H446/02",
+        "maxMarks": 140,
+        "durationMinutes": 150,
+        "markScheme": "https://www.ocr.org.uk/Images/515785-h446-02-markscheme.pdf"
+      }
+    ]
+  }
+}

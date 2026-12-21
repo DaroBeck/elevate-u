@@ -4,6 +4,10 @@
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/biology/",
     "resources": [
       {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-biology-alevel-questionpaper.pdf",
+        "label": "OCR · June 2010 question paper · H021 / H421 · F211, F212, F214, F215 (collected units)"
+      },
+      {
         "href": "https://www.cambridgeassessment.org.uk/Images/2010-biology-alevel-syllabus.pdf",
         "label": "OCR · 2010 syllabus · H021-H421"
       },
@@ -168,6 +172,10 @@
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/chemistry/",
     "resources": [
       {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-chemistry-alevel-questionpaper.pdf",
+        "label": "OCR · June 2010 question paper · H034 / H434 · F321, F322, F324, F325 (collected units)"
+      },
+      {
         "href": "https://www.cambridgeassessment.org.uk/Images/2010-chemistry-alevel-syllabus.pdf",
         "label": "OCR · 2010 syllabus · H034-H434"
       },
@@ -252,6 +260,10 @@
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/english/",
     "resources": [
       {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-englishliterature-alevel-questionpaper.pdf",
+        "label": "OCR · June 2010 question paper · H071 / H471 · F661, F663 (collected units)"
+      },
+      {
         "href": "https://www.cambridgeassessment.org.uk/Images/2010-englishliterature-alevel-syllabus.pdf",
         "label": "OCR · 2010 syllabus · H071-H471"
       },
@@ -285,6 +297,10 @@
     "title": "French",
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/french/",
     "resources": [
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-french-alevel-questionpaper.pdf",
+        "label": "OCR · June 2010 question paper · H075 / H475 · F701–F704 (collected units)"
+      },
       {
         "href": "https://www.cambridgeassessment.org.uk/Images/2010-french-alevel-syllabus.pdf",
         "label": "OCR · 2010 syllabus · H075-H475"
@@ -450,6 +466,14 @@
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/history/",
     "resources": [
       {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-historya-alevel-questionpaper-f964.pdf",
+        "label": "OCR · June 2010 question paper · H106 / H506 · F964"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-historya-alevel-questionpaper-f963.pdf",
+        "label": "OCR · June 2010 question paper · H106 / H506 · F963"
+      },
+      {
         "href": "https://www.cambridgeassessment.org.uk/Images/2010-historya-alevel-syllabus.pdf",
         "label": "OCR · 2010 syllabus · H106-H506"
       },
@@ -479,6 +503,18 @@
     "title": "Mathematics",
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/maths/",
     "resources": [
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-mathematics-alevel-markscheme.pdf",
+        "label": "OCR · June 2010 mark scheme · 3890 / 7890 and 3892 / 7892 (collected units)"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-mathematics-alevel-questionpaper-4732-4735.pdf",
+        "label": "OCR · June 2010 question paper · 4732–4735 · Probability and Statistics 1–4 (collected units)"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-mathematics-alevel-questionpaper-4728-4731.pdf",
+        "label": "OCR · June 2010 question paper · 4728–4731 · Mechanics 1–4 (collected units)"
+      },
       {
         "href": "https://www.cambridgeassessment.org.uk/Images/2010-mathematics-alevel-syllabus.pdf",
         "label": "OCR · 2010 syllabus · 3890-7890; 3892-7892"
@@ -692,6 +728,10 @@
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/biology/",
     "resources": [
       {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-biologya-gcse-questionpaper.pdf",
+        "label": "OCR · June 2010 question paper · J633 · A221–A223 (collected units)"
+      },
+      {
         "href": "https://www.cambridgeassessment.org.uk/Images/2010-biologya-gcse-syllabus.pdf",
         "label": "OCR · 2010 syllabus · J633"
       },
@@ -750,6 +790,10 @@
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/english/",
     "resources": [
       {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-english-gcse-questionpaper.pdf",
+        "label": "OCR · June 2010 question paper · 1900 · 2431–2433 (collected units)"
+      },
+      {
         "href": "https://www.cambridgeassessment.org.uk/Images/2010-english-gcse-syllabus.pdf",
         "label": "OCR · 2010 syllabus · 1900"
       },
@@ -799,6 +843,10 @@
     "title": "English Literature",
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/english/",
     "resources": [
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-englishliterature-gcse-questionpaper.pdf",
+        "label": "OCR · June 2010 question paper · 1901 · 2441, 2442, 2444, 2445, 2446, 2448 (collected units)"
+      },
       {
         "href": "https://www.cambridgeassessment.org.uk/Images/2010-englishliterature-gcse-syllabus.pdf",
         "label": "OCR · 2010 syllabus · 1901"
@@ -930,6 +978,14 @@
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/history/",
     "resources": [
       {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-historya-gcse-questionpaper-a951.pdf#page=2",
+        "label": "OCR · June 2010 question papers · J415 · A951/11–A951/14 (collected options)"
+      },
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-historya-gcse-questionpaper.pdf",
+        "label": "OCR · June 2010 question paper · J415 · A952"
+      },
+      {
         "href": "https://www.cambridgeassessment.org.uk/Images/2010-historya-gcse-syllabus.pdf",
         "label": "OCR · 2010 syllabus · J415"
       },
@@ -1029,6 +1085,10 @@
     "title": "Physics A",
     "source": "https://www.cambridgeassessment.org.uk/our-research/archives-and-heritage/sample-exam-material/physics/",
     "resources": [
+      {
+        "href": "https://www.cambridgeassessment.org.uk/Images/2010j-physicsa-gcse-questionpaper.pdf",
+        "label": "OCR · June 2010 question paper · J635 · A331–A333 (collected units)"
+      },
       {
         "href": "https://www.cambridgeassessment.org.uk/Images/2010-physicsa-gcse-syllabus.pdf",
         "label": "OCR · 2010 syllabus · J635"

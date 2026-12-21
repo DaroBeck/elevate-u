@@ -1,0 +1,3572 @@
+{
+  "level-3/btec-applied-science-national-2016/edexcel": {
+    "source": {
+      "label": "Official Pearson assessment materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/applied-science-2016.coursematerials.html"
+    },
+    "papers": [
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 1 · Biology",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1B",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1b-unit1-rms-20240320.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p77253-btec-l3-applied-science-31617h-unit-1b-jan-2024.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 1 · Chemistry",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1C",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1c-unit1-rms-20240320.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p77255-btec-l3-applied-science-31617h-unit-1c-jan-2024.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 1 · Physics",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1P",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1p-unit1-rms-20240320.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p77257-btec-l3-applied-science-31617h-unit-1p-jan-2024.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 1 · Shared resources",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h-unit1-pef-20240320.pdf"
+      },
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31619H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31619h-unit3-pef-20240320.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31619h-unit3-rms-20240320.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/applied-science-unit-3-january-2024-combined.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 5 · Biology",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1B",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p77290a-btec-applied-science-31627h-1b.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 5 · Chemistry",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1C",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p7729-btec-l3-applied-science-31627h-unit-5-1c-jan-2024.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 5 · Physics",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1P",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p77294a-btec-l3-applied-science-31627h-unit-5-1p.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 5 · Shared resources",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h-unit5-pef-20240320.pdf",
+        "extras": [
+          {
+            "label": "Mark Scheme - Unit 5 - January 2024 · Unit 5: Principles and Applications of Science II",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1b-unit5-rms-20240320.pdf"
+          },
+          {
+            "label": "Mark Scheme - Unit 5 - January 2024 · Unit 5: Principles and Applications of Science II",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1c-unit5-rms-20240320.pdf"
+          },
+          {
+            "label": "Mark Scheme - Unit 5 - January 2024 · Unit 5: Principles and Applications of Science II",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1p-unit5-rms-20240320.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 7",
+        "group": "Unit 7",
+        "kind": "past",
+        "code": "31629H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit7-pef-20240320.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit7-rms-20240320.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/applied-science-unit-7-january-2024-combined.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 1 · Biology",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1B",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1b-unit-1-rms-20240814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p77254-btec-l3-applied-science-31617h-unit-1b.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 1 · Chemistry",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1C",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1c-unit-1-rms-20240814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p77256-btec-l3-applied-science-31617h-unit-1c.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 1 · Physics",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1P",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1p-unit-1-rms-20240814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p77258-btec-l3-applied-science-31617h-unit-1p.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 1 · Shared resources",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h-unit-1-pef-20240814.pdf"
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31619H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31619h-unit-3-pef-20240814.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31619h-unit-3-rms-20240814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2017/External-assessments/applied-science-unit-3-june-2024-combined.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 5 · Biology",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1B",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1b-unit-5-rms-20240814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p77291a-btec-applied-science-31627h.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 5 · Chemistry",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1C",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1c-unit-5-rms-20240814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p77293-btec-l3-applied-science-31627h-unit-5-1c.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 5 · Physics",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1P",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1p-unit-5-rms-20240814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p77295ra-btec-applied-science-31627h-1p.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 5 · Shared resources",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h-unit-5-pef-20240814.pdf"
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 7",
+        "group": "Unit 7",
+        "kind": "past",
+        "code": "31629H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit-7-pef-20240814.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit-7-rms-20240814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/applied-science-unit-7-june-2024-combined.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 1 · Biology",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1B",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1b-unit1-rms-20230322.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/applied-science-unit-1b-january-2023.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 1 · Chemistry",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1C",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1c-unit1-rms-20230322.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/applied-science-unit-1c-january-2023.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 1 · Physics",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1P",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1p-unit1-rms-20230322.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/applied-science-unit-1p-january-2023.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 1 · Shared resources",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h-unit1-pef-20230322.pdf"
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31619H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31619h-unit3-pef-20230322.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31619h-unit3-rms-20230322.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2017/External-assessments/applied-science-unit-7-january-2023-combined.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 5 · Biology",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1B",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1b-unit5-rms-20230322.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/applied-science-unit-5b-january-2023.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 5 · Chemistry",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1C",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1c-unit5-rms-20230322.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/applied-science-unit-5c-january-2023.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 5 · Physics",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1P",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1p-unit5-rms-20230322.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/applied-science-unit-5p-january-2023.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 5 · Shared resources",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h-unit5-pef-20230322.pdf"
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 7",
+        "group": "Unit 7",
+        "kind": "past",
+        "code": "31629H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit7-pef-20230322.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit7-rms-20230322.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/applied-science-unit-7-january-2023-combined.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 1 · Biology",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1B",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1b-unit1-rms-20230816.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p74501-btec-l3-applied-science-31617h-unit-1b-june-2023.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 1 · Chemistry",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1C",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1c-unit1-rms-20230816.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p74499-btec-l3-applied-science-31617h-unit-1c-june-2023.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 1 · Physics",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1P",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1p-unit1-rms-20230816.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p74496-btec-l3-applied-science-31617h-unit-1p-june-2023.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 1 · Shared resources",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h-unit1-pef-20230816.pdf"
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31619H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31619h-unit3-pef-20230816.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31619h-unit3-rms-20230816.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2017/External-assessments/applied-science-unit-3-june-2023-combined.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 5 · Biology",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1B",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1b-unit5-rms-20230816.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p74557ra-btec-app-sci-31627h-1b-june-2023.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 5 · Chemistry",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1C",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1c-unit5-rms-20230816.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p74556ra-btec-l3-appsci-31627h-1c-june-2023.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 5 · Physics",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1P",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1p-unit5-rms-20230816.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p74555ra-btec-appl-sci-31627h-1p-june-2023.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 5 · Shared resources",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h-unit5-pef-20230816.pdf"
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 7",
+        "group": "Unit 7",
+        "kind": "past",
+        "code": "31629H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit7-pef-20230816.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit7-rms-20230816.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/applied-science-unit-7-june-2023-combined.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 1 · Biology",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1B",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1b-unit1-rms-20220323.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p64268ra-btec-appl-sci-31617h-1b.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 1 · Chemistry",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1C",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1c-unit1-que-chemistry-2201.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1c-unit1-rms-20220323.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 1 · Physics",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1P",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1p-unit1-que-physics-2201.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1p-unit1-rms-20220323.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 1 · Shared resources",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h-unit1-pef-20220323.pdf"
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31619H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31619h-unit3-rms-20220323.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2017/External-assessments/31619h-question-paper-2201.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 5 · Biology",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1B",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1b-unit5-rms-20220323.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p64270ra-btec-appl-sci-31627h-2201.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 5 · Chemistry",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1C",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1c-unit5-rms-20220323.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p64271ra-applied-science-31627h-1c.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 5 · Physics",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1P",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1p-unit5-que-physics-2201.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1p-unit5-rms-20220323.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 5 · Shared resources",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h-unit5-pef-20220323.pdf"
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 7",
+        "group": "Unit 7",
+        "kind": "past",
+        "code": "31629H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit7-rms-20220323.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/unit7-qp-2201.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 1 · Biology",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1B",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h-1b-unit1-que-20220524.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1b-unit1-rms-20220817.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 1 · Chemistry",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1C",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1c-unit1-rms-20220817.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p67522-btec-l3-applied-science-31617h-unit-1c.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 1 · Physics",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1P",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h1p-unit1-rms-20220817.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p67523a-btec-applied-science-31617h-1p-unit-1.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 1 · Shared resources",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617h-unit1-pef-20220817-v2.pdf"
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31619H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31619h-2206-qp.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31619h-unit3-pef-20220817.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31619h-unit3-rms-20220817.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 5 · Biology",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1B",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1b-unit5-rms-20220817.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p67527-btec-l3-applied-science-31627h-unit-5b.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 5 · Chemistry",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1C",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1c-unit5-rms-20220817.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p67528a-btec-applied-science-31627h-1c-unit-5.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 5 · Physics",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1P",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h1p-unit5-rms-20220817.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/p67529a-btec-applied-science-31627h-1p.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 5 · Shared resources",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627H_unit5_pef_20220817.pdf"
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 7",
+        "group": "Unit 7",
+        "kind": "past",
+        "code": "31629H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit7-pef-20220817-v2.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit7-que-20220517.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit7-rms-20220817.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 1 · Biology",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1B",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617h1b-unit1-rms-20210317.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/question-paper-btec-applied-science-31617h-1b-unit-1-jan-2021.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 1 · Chemistry",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1C",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617h1c-unit1-rms-20210317.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/question-paper-btec-applied-science-31617h-1c-unit-1-jan-2021.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 1 · Physics",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1P",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617h1p-unit1-rms-20210317.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/question-paper-btec-applied-science-31617h-1p-unit-1-section-c-jan-2021.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 1 · Shared resources",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617h-unit1-pef-20210317.pdf"
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31619H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31619h-unit3-pef-20210317.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31619h-unit3-rms-20210317.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/question-paper-unit3-jan2021.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 5 · Biology",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1B",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627H1B_unit5_rms_20210317.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/BTEC%20Applied%20Science%2031627H_1B%20January%202021.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 5 · Chemistry",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1C",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627H1C_unit5_rms_20210317.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/BTEC%20Applied%20Science%2031627H_1C%20Unit%205%20Section%20B%20Jan%202021.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 5 · Physics",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1P",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627H1P_unit5_rms_20210317.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/BTEC%20Applied%20Science%2031627H_1P%20Unit%205%20Section%20C%20Jan%202021.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 5 · Shared resources",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h-unit5-pef-20210317.pdf"
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 7",
+        "group": "Unit 7",
+        "kind": "past",
+        "code": "31629H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit7-pef-20210317.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit7-rms-20210317.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/Question_paper_unit7_Jan2021.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 1 · Biology",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1B",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617HB_unit1Biology_que_20200114.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617HB_unit1_rms_20200318.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 1 · Chemistry",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1C",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617HB_unit1Chemistry_que_20200115.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617HC_unit1_rms_20200318.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 1 · Physics",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1P",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617HB_unit1Physics_que_20200115.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617HP_unit1_rms_20200318.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 1 · Shared resources",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617h-unit1-pef-20200318.pdf"
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31619H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31619H_unit3_rms_20200318.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31619h-unit3-pef-20200318.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/question-paper-unit3-jan2020.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 5 · Biology",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1B",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627H1B_unit5_Biology_que_20200121.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627HB_unit5_rms_20200318.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 5 · Chemistry",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1C",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627H1C_unit5Chemistry_que_20200120.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627HC_unit5_rms_20200318.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 5 · Physics",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1P",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627H1P_unit5_Physics_que_20200121.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627HP_unit5_rms_20200318.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 5 · Shared resources",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h-unit5-pef-20200318.pdf"
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 7",
+        "group": "Unit 7",
+        "kind": "past",
+        "code": "31629H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit7-pef-20200318.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit7-rms-20200318.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/Question_paper_unit7_Jan2020.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 1 · Biology",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1B",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617H1B_Unit1_que_Biology_20190130.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617HB_unit1_rms_20190313.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 1 · Chemistry",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1C",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617H1C_Unit1_que_Chemistry_20190130.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617HC_unit1_rms_20190313.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 1 · Physics",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1P",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617H1P_Unit1_que_Physics_20190130.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617HP_unit1_rms_20190313.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 1 · Shared resources",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Forensics-and-Criminology/2017/external-assessments/31617h-unit1-pef-20190313-v2.pdf"
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31619H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31619h-unit3-rms-20190301.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Forensics-and-Criminology/2017/external-assessments/31619h-unit3-pef-20190313.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Forensics-and-Criminology/2017/external-assessments/question-paper-unit3-jan2019.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 5 · Biology",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1B",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627H1B_Unit5_que_Biology_20190130.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627HB_unit5_rms_20190313.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 5 · Chemistry",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1C",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627H1C_Unit5_que_Chemistry_20190130.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627HC_unit5_rms_20190313.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 5 · Physics",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1P",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627H1P_Unit5_que_Physics_20190130.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627HP_unit5_rms_20190313.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 5 · Shared resources",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h-unit5-pef-20190313.pdf"
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 7",
+        "group": "Unit 7",
+        "kind": "past",
+        "code": "31629H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit7-pef-20190313.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit7-rms-20190313.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/Question_paper_unit7_Jan2019.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 1 · Biology",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1B",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617HB_unit1_rms_20190814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617hb-unit1biology-que-20190814.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 1 · Chemistry",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1C",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617HC_unit1_rms20190814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617hc-unit1chemistry-que-20190814.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 1 · Physics",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1P",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31617HP_unit1_rms20190814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617hp-unit1physics-que-20190814.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 1 · Shared resources",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617h-unit1-pef-20190814.pdf"
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31619H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/1906-btec-l3-applied-science-u3-ms.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31619h-unit3-pef-20190814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/question-paper-unit3-june2019.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 5 · Biology",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1B",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31619HB_unit5Biology_que_20190814.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627hb-unit5-rms-20190814.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 5 · Chemistry",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1C",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31619HC_unit5Chemistry_que_20190814.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627HC_unit5_rms_20190814.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 5 · Physics",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1P",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31619HP_unit5Physics_que_20190814.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627HP_unit5_rms_20190814.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 5 · Shared resources",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31627h-unit5-pef-20190814.pdf"
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 7",
+        "group": "Unit 7",
+        "kind": "past",
+        "code": "31629H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629H_unit7_rms_20190814_v2.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/31629h-unit7-pef-20190814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/External-assessments/Question_paper_unit7_June2019.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "January 2018",
+        "title": "Unit 1 · Unit resources",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617h-unit1-pef-20180314.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/BTECNG31617_MS_1801.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/btec-l3-applied-science-31617h.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "January 2018",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31619H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31619H_unit3_pef_20180314.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31619h-unit3-rms-20180314.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/question-paper-unit3-jan2018.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "January 2018",
+        "title": "Unit 5 · Unit resources",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31627h-unit5-pef-20180314.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/BTECNG_U5_MS_1801_Final.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/btec-l3-appliedscience-31627h-unit5.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 1 · Biology",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1B",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617H1B_unit1_Que_201806141.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617H1B_unit1_rms_20180815.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 1 · Chemistry",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1C",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617H1C_unit1_Que_201806141.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617h1c-unit1-rms-20180815.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 1 · Physics",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H/1P",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617H1P_unit1_Que_201806141.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617H1P_unit1_rms_20180815.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 1 · Shared resources",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617h-unit1-pef-20180815.pdf"
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31619H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31619H_unit3_pef_20180815.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31619h-unit3-rms-20180815.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/science-31619-l3-u3-jun18.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 5 · Biology",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1B",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31627h1b-unit5-que-20180614.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31627h1b-unit5-rms-20180815.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 5 · Chemistry",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1C",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31627h1c-unit5-que-20180614.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31627h1c-unit5-rms-20180815.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 5 · Physics",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H/1P",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31627h1p-unit5-que-20180614.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31627h1p-unit5-rms-20180815.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 5 · Shared resources",
+        "group": "Unit 5",
+        "kind": "past",
+        "code": "31627H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31627h-unit5-pef-20180815.pdf"
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 7",
+        "group": "Unit 7",
+        "kind": "past",
+        "code": "31629H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31629H_unit7_pef_20180815.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31629h-unit7-rms-20180815.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/Question_paper_unit7_June2018.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2017,
+        "session": "June 2017",
+        "title": "Unit 1 · Unit resources",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31617H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617-unit-1-pef-20170817.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31617h-unit1-rms-20170817.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/P51722A_BTEC_Applied_Science_L3_Unit1_31617H_Jun17%204th%20proof.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2017,
+        "session": "June 2017",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31619H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31619_Unit%203_pef_20170817.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/31619h-unit3-rms-20170817.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/external-assessment/question-paper-unit3-june2017.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Additional Sample Assessment Materials - BTEC National in Applied Science - Mark Scheme",
+        "group": "Unit 1",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Additional Sample Assessment Materials - BTEC National in Applied Science - Mark Scheme",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/specification-and-sample-assessments/additional-sample-assessment-material-unit-1-principles-and-applications-of-science-i-mark-scheme.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Sample assessment material - Unit 3 Science Investigation Skills",
+        "group": "Unit 3",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample assessment material - Unit 3 Science Investigation Skills",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/specification-and-sample-assessments/BTEC-L3-Applied-Science-U3-2018.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Additional Sample Assessment Materials - BTEC National in Applied Science - Mark Scheme",
+        "group": "Unit 7",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Additional Sample Assessment Materials - BTEC National in Applied Science - Mark Scheme",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/specification-and-sample-assessments/additional-sample-assessment-material-applied-science-unit-7-ms.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Sample Assessment Materials - BTEC National in Applied Science",
+        "group": "Unit 7",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample Assessment Materials - BTEC National in Applied Science",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Applied-Science/2016/specification-and-sample-assessments/Sample-assessment-material-Unit-7-Contemporary-Issues-In-Science.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "level-3/btec-engineering-national-2016/edexcel": {
+    "source": {
+      "label": "Official Pearson assessment materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/engineering-2016.coursematerials.html"
+    },
+    "papers": [
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31706H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-pef-20240320.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-rms-20240320.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/engineering-unit-1-january-2024-combined.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31708H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708h-unit3-pef-20240320.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/engineering-unit-3-january-2024.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 6",
+        "group": "Unit 6",
+        "kind": "past",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/engineering-unit-6-january-2024-combined.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31706H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit-1-pef-20240814.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit-1-rms-20240814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/engineering-l3-u1-june-2024-combined.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31708H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708h-unit-3-pef-20240814.pdf",
+        "assessmentType": "coursework",
+        "extras": [
+          {
+            "label": "Question Paper - Unit 3 - June 2024 - combined · Unit 3: Engineering Product Design and Manufacture",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/engineering-l3-u3-june-2024-combined.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 6",
+        "group": "Unit 6",
+        "kind": "past",
+        "code": "31725H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31725h-unit-6-rms-20240814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/engineering-u6-june-2024-combined.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31706H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit-1-jan-2023.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-pef-20230322.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-rms-20230322.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31708H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708h-unit3-pef-20230322.pdf"
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 6",
+        "group": "Unit 6",
+        "kind": "past",
+        "code": "31725H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31725h-unit-6-january-2023.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31706H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit-1-june-2023.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-pef-20230816.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-rms-20230816.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31708H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708h-unit3-pef-20230816.pdf",
+        "assessmentType": "coursework",
+        "extras": [
+          {
+            "label": "Question Paper - Unit 3 - June 2023 · Unit 3: Engineering Product Design and Manufacture",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708h-part-a-b-combined-2306.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 6",
+        "group": "Unit 6",
+        "kind": "past",
+        "code": "31725H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31725h-unit-6-june-2023.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31706H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-pef-20220323.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-que-20220323.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-rms-20220323.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31708H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708H_unit3_pef_20220323.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/w64686ra-btec-l3-engineering-31708h-unit-3-task-part-a-jan-2022.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 6",
+        "group": "Unit 6",
+        "kind": "past",
+        "code": "31725H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/w64319ra-qp-btec-l3-engineering-31725h-unit-6-jan-2022.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31706H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-rms-20220817.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/qp-btec-engineering-l3-31706h-unit-1-june-2022.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31708H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708h-unit3-pef-20220817.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/w67561a-btec-engineering-part-a31708h-june-2022.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 6",
+        "group": "Unit 6",
+        "kind": "past",
+        "code": "31725H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/w67565a-ib-btec-engineering-31725h-unit-6-part-s-jun-2022-1-combined.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31706H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-pef-20210317.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-que-20210317.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-rms-20210317.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31708H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708h-unit1-pef-20210317.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708h-unit3-marking-grid-blank.pdf",
+        "assessmentType": "coursework",
+        "extras": [
+          {
+            "label": "BTEC Nationals L3 Engineering - January 2021 - Part A and B · Unit 3: Engineering Product Design and Manufacture",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708h-unit-3-que-20210317.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 6",
+        "group": "Unit 6",
+        "kind": "past",
+        "code": "31725H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31725h-unit-6-que-20200317.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31706H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit-1-jan-2020.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-rms-20200318.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/v2-31706h-unit1-pef-20200318.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31708H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708h-unit3-pef-20200318.pdf",
+        "assessmentType": "coursework",
+        "extras": [
+          {
+            "label": "Question Paper - Unit 3 - January 2020 · Unit 3: Engineering Product Design and Manufacture",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708h-unit3-que-20200318.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 6",
+        "group": "Unit 6",
+        "kind": "past",
+        "code": "31725H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31725h-unit6-que-20200318.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31706H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706H_unit1_rms_20190313.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-pef-20190313.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/QP-BTEC-L3-Engineering-31706H-Unit-1-Jan-2019.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31708H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708h-unit3-parta-20190313.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708h-unit3-pef-20190313.pdf",
+        "questionPaperOutboundOnly": true,
+        "extras": [
+          {
+            "label": "BTEC L3 Nationals Engineering - January 2019 · Unit 3: Engineering Product Design and Manufacture - Part B",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/btec-l3-engineering-31708h-unit-3-task-part-b-jan-2019.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31706H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-rms-20190814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/btec-l3-engineering-31706h-unit-1-june-2019.pdf",
+        "questionPaperOutboundOnly": true,
+        "extras": [
+          {
+            "label": "Examiner Report - Unit 1 - June 2019 · Unit 1: Engineering Principles",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-pef-20190814.pdf"
+          },
+          {
+            "label": "Examiner Report - Unit 1 - June 2019 · Unit 1 - Engineering Principles",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-pef-20200318.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31708H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708h-unit3-pef-20190814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/qp-31708h-unit-3-task-part-b-jun-2019.pdf",
+        "questionPaperOutboundOnly": true,
+        "extras": [
+          {
+            "label": "Question paper - Unit 3 - June 2019 · Unit 3: Engineering Product Design and Manufacture",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/june-2019-31708h.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2018,
+        "session": "January 2018",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31706H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706H_unit1_rms_20180314.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/BTEC_L3_QP_Engineering_31706H_1801.pdf",
+        "questionPaperOutboundOnly": true,
+        "extras": [
+          {
+            "label": "Examiner Report - Unit 1 - January 2018 · Unit 1 - Engineering Principles",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706H_unit1_pef_20180314.pdf"
+          },
+          {
+            "label": "Examiner Report - Unit 1 - January 2018 · Unit 1 - Engineering Principles",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-pef-20180314-1.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2018,
+        "session": "January 2018",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31708H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708H_unit3_pef_20180314.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/58679_BTEC_L3_QP_Engineering_31708H_U3_Part_B_Jun_2018.pdf",
+        "questionPaperOutboundOnly": true,
+        "extras": [
+          {
+            "label": "BTEC L3 Nationals Engineering - Unit 3: Engineering Product Design and Manufacture - Part B Information Booklet - Jan 2018 · 31708H",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/58679-btec-l3-sb-engineering-31708h-u3-part-b-jun-2018.pdf"
+          },
+          {
+            "label": "BTEC L3 Nationals Engineering - Unit 3: Engineering Product Design and Manufacture - Part A - Jan 2018",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/btec-nationals-l3-engineering-u3-engineering-product-design-and-manufacture-pta-2018.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31706H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706H_unit1_rms_20180815.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706h-unit1-pef-20180815.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/BTEC_L3_Engineering_31706H_Unit_1_Jun_2018.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31708H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708h-unit3-pef-20180815.pdf",
+        "assessmentType": "coursework",
+        "extras": [
+          {
+            "label": "BTEC L3 Nationals Engineering - Unit 3: Engineering Product Design and Manufacture - Part A - June 2018",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/btec-nationals-l3-engineering-u3-production-design-and-manufacture-pta-2018.pdf"
+          },
+          {
+            "label": "Question Paper - Unit 3 - June 2018 · Unit 3: Engineering Product Design and Manufacture",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/june-2018-31708h.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 6",
+        "group": "Unit 6",
+        "kind": "past",
+        "code": "31725H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31725h-unit6-rms-20180815.pdf"
+      },
+      {
+        "year": 2017,
+        "session": "June 2017",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31706H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706H-Unit1-que-20170817.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706H_unit1_pef_20170817.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31706H_unit1_rms_20170817.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2017,
+        "session": "June 2017",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31708H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708H_unit3_pef_20170817.pdf"
+      },
+      {
+        "year": 2017,
+        "session": "June 2017",
+        "title": "Other resources",
+        "group": "Other resources",
+        "kind": "past",
+        "code": "31708H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708H_unit3_rms_20170817.pdf"
+      },
+      {
+        "year": 2017,
+        "session": "May 2017",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31708H",
+        "assessmentType": "coursework",
+        "extras": [
+          {
+            "label": "BTEC L3 Nationals Engineering - Unit 3: Engineering Product Design and Manufacture - Part B - May 2017 · 31708H",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708H-Unit3-PartB-que-20170817.pdf"
+          },
+          {
+            "label": "BTEC L3 Nationals Engineering - Unit 3: Engineering Product Design and Manufacture - Part B Information Booklet - May 2017 · 31708H",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/31708H-Unit3-PartBIB-que-20170817.pdf"
+          },
+          {
+            "label": "BTEC L3 Nationals Engineering - Unit 3: Engineering Product Design and Manufacture - Part A - May 2017",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/External-assessments/BTEC-Nationals-L3-Engineering-U3-Engineering-Product-Design-and-Manufacture-PtA-2017.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Additional Sample Assessment Materials - BTEC National in Engineering",
+        "group": "Unit 1",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Additional Sample Assessment Materials - BTEC National in Engineering",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/specification-and-sample-assessments/additional-sample-assessment-material-unit-1-engineering-principles.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Sample Assessment Materials - BTEC National in Engineering",
+        "group": "Unit 1",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample Assessment Materials - BTEC National in Engineering",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/specification-and-sample-assessments/sample-assessment-material-unit-1-engineering-principles.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Additional Sample Assessment Materials - BTEC National in Engineering (Part A)",
+        "group": "Unit 3",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Additional Sample Assessment Materials - BTEC National in Engineering (Part A)",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/specification-and-sample-assessments/Additional-sample-assessment-material-Unit-3-Engineering-Product-Design-and-Manufacture-Part-A.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Additional Sample Assessment Materials - BTEC National in Engineering (Part B)",
+        "group": "Unit 3",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Additional Sample Assessment Materials - BTEC National in Engineering (Part B)",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/specification-and-sample-assessments/Additional-sample-assessment-material-Unit-3-Engineering-Product-Design-and-Manufacture-Part-B.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Additional sample assessment material - Unit 3 Engineering Product design and Manufacture - Part B Information Booklet",
+        "group": "Unit 3",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Additional sample assessment material - Unit 3 Engineering Product design and Manufacture - Part B Information Booklet",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/specification-and-sample-assessments/Additional-sample-assessment-material-Unit-3-Engineering-Product-Design-and-Manufacture-Part-B-Information-Booklet.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Sample Assessment Materials - BTEC National in Engineering",
+        "group": "Unit 3",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample Assessment Materials - BTEC National in Engineering",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/specification-and-sample-assessments/sample-assessment-material-unit-3-product-design-and-manufacture.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Sample Assessment Materials - BTEC National in Engineering",
+        "group": "Unit 6",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample Assessment Materials - BTEC National in Engineering",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Engineering/2016/specification-and-sample-assessments/sample-assessment-material-unit-6-microcontroller-systems-for-engineers.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "level-3/btec-health-and-social-care-national-2016/edexcel": {
+    "source": {
+      "label": "Official Pearson assessment materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/health-and-social-care-2016.coursematerials.html"
+    },
+    "papers": [
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31490H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31490h-unit1-pef-20240320.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31490h-unit1-rms-20240320.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/btec-l3-health-social-care-31490h-unit-1-jan-2024.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31491H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31491h-unit2-rms-20240320.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/p77607-btec-l3-health-social-care-31491h-unit-2-jan-2024.pdf",
+        "questionPaperOutboundOnly": true,
+        "extras": [
+          {
+            "label": "Examiner Report - Unit 2 - January 2024 · Unit 2: Working In Health And Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31491h-unit2-pef-20240320-1.pdf"
+          },
+          {
+            "label": "Examiner Report - Unit 2 - January 2024 · Unit 2: Working In Health And Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31491h-unit2-pef-20240320.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31493H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31493h-unit3-pef-20240320.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31493h-unit3-rms-20240320.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/btec-l3-health-social-care-31493h-u3-jan-2024.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 4",
+        "group": "Unit 4",
+        "kind": "past",
+        "code": "31494H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31494-2401-past-paper-combined.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31494h-unit4-pef-20240320.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31494h-unit4-rms-20240320.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31490H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31490h-unit-1-pef-20240814.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31490h-unit-1-rms-20240814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/btec-l3-health-social-care-31490h-u1.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31491H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31491h-unit-2-pef-20240814.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31491h-unit-2-rms-20240814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/p77980-btec-l3-health-social-care-31491h-u2.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31493H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31493h-unit-3-pef-20240814.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31493h-unit-3-rms-20240814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/p77981-btec-l3-health-social-care-31493h-u3.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 4",
+        "group": "Unit 4",
+        "kind": "past",
+        "code": "31494H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31494h-unit-4-pef-20240814.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31494h-unit-4-rms-20240814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/btec-l3-health-and-social-care-unit-4-31494h.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31490H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31490h-unit1-pef-20230322.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31490h-unit1-rms-20230322.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/btec-l3-health-social-care-31490h-unit-1.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31491H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31491h-unit2-pef-20230322.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31491h-unit2-rms-20230322.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/btec-l3-health-social-care-31491h-unit-2.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31493H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31493h-unit3-pef-20230322.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31493h-unit3-rms-20230322.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/p71526-btec-l3-health-social-care-31493h-unit-3.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 4",
+        "group": "Unit 4",
+        "kind": "past",
+        "code": "31494H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31494h-unit4-pef-20230322.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/h-sc-31494h-2301-part-a-b.pdf",
+        "questionPaperOutboundOnly": true,
+        "extras": [
+          {
+            "label": "Mark Scheme - Unit 4 - January 2023 · This is the set Mark Grid for Unit 4: Enquiries into Current Research in Health and Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31494h-unit4-rms-2301.pdf"
+          },
+          {
+            "label": "Mark Scheme - Unit 4 - January 2023 · This is the set Mark Grid for Unit 4: Enquiries into Current Research in Health and Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/mark-grid-updated-2301-onwards-31494h.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31490H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31490h-unit1-pef-20230816.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31490h-unit1-rms-20230816.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/p74528ra-btec-l3-health-social-care-31490h-unit-1.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31491H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31491h-unit2-pef-20230816.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31491h-unit2-rms-20230816.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/p74527-btec-l3-health-social-care-31491h-unit-2-june-2023.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31493H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31493h-unit3-pef-20230816.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31493h-unit3-rms-20230816.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/p74526-btec-l3-health-social-care-31493h-unit-3.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 4",
+        "group": "Unit 4",
+        "kind": "past",
+        "code": "31494H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31494h-unit4-pef-20230816.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31494h-unit4-rms-2306.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/btec-l3-health-social-care-31494h-u4-part-a-and-b.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31490H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31490h-unit1-pef-20220323.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31490h-unit1-que-2022.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31490h-unit1-rms-20220323.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31491H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31491h-unit2-pef-20220323.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31491h-unit2-que-202201.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31491h-unit2-rms-20220323.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31493H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31493h-unit3-pef-20220323.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31493h-unit3-que-202201.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31493h-unit3-rms-20220323.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31490H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31490h-unit1-que-20220516.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31490h-unit1-rms-20220817.pdf",
+        "questionPaperOutboundOnly": true,
+        "extras": [
+          {
+            "label": "Examiner Report - Unit 1 - June 2022 · Unit 1: Human Lifespan Development",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31490h-unit1-pef-20220817.pdf"
+          },
+          {
+            "label": "Examiner Report - Unit 1 - June 2022 · Unit 1: Human Lifespan Development",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31490h-unit1-pef-22060817.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31491H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31491h-unit2-pef-20220817.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31491h-unit2-rms-20220817.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/P71520%20BTEC%20L3%20Health%20%26%20Social%20Care%2031491H%20Unit%202%20Jun-2022.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31493H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31493h-unit3-rms-20220817.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/p71521-btec-l3-health-social-care-31493h-unit-3-jun-2022.pdf",
+        "questionPaperOutboundOnly": true,
+        "extras": [
+          {
+            "label": "Examiner Report - Unit 3 - June 2022 · Unit 3: Anatomy and Physiology for Health and Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31493h-unit3-pef-20220817.pdf"
+          },
+          {
+            "label": "Examiner Report - Unit 3 - June 2022 · Unit 3: Anatomy and Physiology for Health and Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31493h-unit3-pef-22060817.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 4",
+        "group": "Unit 4",
+        "kind": "past",
+        "code": "31494H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31494h-combined.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31494h-unit4-pef-20220817.pdf",
+        "questionPaperOutboundOnly": true,
+        "extras": [
+          {
+            "label": "Mark Scheme - Unit 4 - June 2022 · Unit 4: Enquiries into Current Research in Health and Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31494h-unit4-rms-20220817.pdf"
+          },
+          {
+            "label": "Mark Scheme - Unit 4 - June 2022 · Unit 4: Enquiries into Current Research in Health and Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/External-assessments/31494h-unit4-rms-2206.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31490H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31490h-unit1-pef-20210317.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31490h-unit1-que-20210317.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31490h-unit1-rms-20210317.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31491H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31491H_unit2_que_20210317.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31491h-unit2-pef-20210317.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31491h-unit2-rms-20210317.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31493H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31493h-unit3-pef-20210317.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31493h-unit3-que-20210317.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31493h-unit3-rms-20210317.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 4",
+        "group": "Unit 4",
+        "kind": "past",
+        "code": "31494H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31494H_unit4_pef_20210317.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31494h-unit4-que-20200317.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31494h-unit4-rms-2101.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31490H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31490H_unit1_pef_20200318.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31490h-unit1-que-20200318.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31490h-unit1-rms-20200318.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31491H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31491h-unit2-pef-20200318.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31491h-unit2-que-20200318.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31491h-unit2-rms-20200318.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31493H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31493h-unit3-pef-20200318.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31493h-unit3-que-20200318.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31493h-unit3-rms-20200318.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 4",
+        "group": "Unit 4",
+        "kind": "past",
+        "code": "31494H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31494h-unit4-pef-20200318.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31494h-unit4-que-20200318.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31494h-unit4-rms-2001.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31490H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31490h-unit1-pef-20190313.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31490h-unit1-rms-20190313.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/qp-u1-jan-2019.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31491H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31491H_unit2_rms_20190313.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31491h-unit2-pef-20190313.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/qp-u2-jan-2019.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31493H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31493h-unit3-pef-20190313.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31493h-unit3-rms-20190313.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/qp-u3-jan-2019.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 4",
+        "group": "Unit 4",
+        "kind": "past",
+        "code": "31494H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31494h-unit4-pef-20190313.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31494h-unit4-rms-1901.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/question-paper-unit4-jan2019.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31490H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31490h-unit1-pef-20190814.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31490h-unit1-rms-19060814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/qp-31490h-unit1-jun-2019.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31491H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31491h-unit2-pef-20190814.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31491h-unit2-rms-19060814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/qp-31491h-unit2-jun-2019.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31493H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31493h-unit3-pef-20190814.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31493h-unit3-rms-19060814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/qp-31493h-unit3-jun-2019.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 4",
+        "group": "Unit 4",
+        "kind": "past",
+        "code": "31494H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31494h-unit4-pef-20190814.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31494h-unit4-rms-1906.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/question-paper-unit4-june2019.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "January 2018",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31490H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/6-51754-BTEC-L3-Health-Social-Care-31490H-U1-Jan-2018.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/NQF-L3-HSC-LE-Report-Jan-2018-31490H.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/Unit1_BTECL3HSC_PostSTPMarkScheme.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "January 2018",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31491H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31491H_unit2_pef_20180427.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/7-BTEC-L3-HSC-Unit2-1801-exam.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/Unit2_BTECL3_HSC_PostSTPMarkScheme.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "January 2018",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31493H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/6-51756-BTEC-L3-HealthSocialCare-31493H-Unit3-Jan-2018.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/L3-LE-Report-31493.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/Unit3_BTEC_L3_HSC_Post_STP_MarkScheme.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31490H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31490H_unit1_pef_20180815.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31490H_unit1_rms_20180815.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/BTEC-L3-Health-and-Social-Care-31490H-Unit-1-June-2018.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31491H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31491H_unit2_pef_20180815.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31491H_unit2_rms_20180815.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/BTEC-L3-Health-and-Social-Care-31491H-Unit-2-June-2018.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 3",
+        "group": "Unit 3",
+        "kind": "past",
+        "code": "31493H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31493H_unit3_pef_20180815.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31493H_unit3_rms_20180815.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/BTEC-L3-Health-and-Social-Care-31493H-Unit-3-June-2018.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 4",
+        "group": "Unit 4",
+        "kind": "past",
+        "code": "31494H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31494H_unit4_pef_20180815.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/31494h-unit4-rms-1806.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/external-assessments/Question_Paper_unit4_June2018.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Additional Sample Assessment Materials - Mark Scheme - BTEC National in Health and Social Care",
+        "group": "Unit 1",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Additional Sample Assessment Materials - Mark Scheme - BTEC National in Health and Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/specification-and-sample-assessments/additional-sample-assessment-material-unit1-human-lifespan-development-mark-scheme.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Additional Sample Assessment Materials - Question Paper - BTEC National in Health and Social Care",
+        "group": "Unit 1",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Additional Sample Assessment Materials - Question Paper - BTEC National in Health and Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/specification-and-sample-assessments/additional-sample-assessment-material-unit1-human-lifespan-development.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Sample Assessment Materials - BTEC National in Health and Social Care",
+        "group": "Unit 1",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample Assessment Materials - BTEC National in Health and Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/specification-and-sample-assessments/sample-assessment-material-unit-1-human-lifespan-development.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Additional Sample Assessment Materials - Mark Scheme - BTEC National in Health and Social Care",
+        "group": "Unit 2",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Additional Sample Assessment Materials - Mark Scheme - BTEC National in Health and Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/specification-and-sample-assessments/additional-sample-assessment-material-unit2-working-in-health-and-social-care-mark-scheme.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Additional Sample Assessment Materials - Question Paper - BTEC National in Health and Social Care",
+        "group": "Unit 2",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Additional Sample Assessment Materials - Question Paper - BTEC National in Health and Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/specification-and-sample-assessments/Additional-sample-assessment-material-Unit2-Working-in-Health-and-Social-Care.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Sample Assessment Materials - BTEC National in Health and Social Care",
+        "group": "Unit 2",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample Assessment Materials - BTEC National in Health and Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/specification-and-sample-assessments/sample-assessment-material-unit-2-working-in-health-and-social-care.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Additional Sample Assessment Materials - Mark Scheme - BTEC National in Health and Social Care",
+        "group": "Unit 3",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Additional Sample Assessment Materials - Mark Scheme - BTEC National in Health and Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/specification-and-sample-assessments/additional-sample-assessment-material-unit-3-anatomy-and-physiology-for-health-and-social-care-mark-scheme.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Additional Sample Assessment Materials - Question Paper - BTEC National in Health and Social Care",
+        "group": "Unit 3",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Additional Sample Assessment Materials - Question Paper - BTEC National in Health and Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/specification-and-sample-assessments/additional-sample-assessment-material-unit-3-anatomy-and-physiology-for-health-and-social-care.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Sample Assessment Materials - BTEC National in Health and Social Care",
+        "group": "Unit 3",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample Assessment Materials - BTEC National in Health and Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/specification-and-sample-assessments/sample-assessment-material-unit-3-anatomy-and-physiology-for-health-and-social-care.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Additional Sample Assessment Materials - Part A - BTEC National in Health and Social Care",
+        "group": "Unit 4",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Additional Sample Assessment Materials - Part A - BTEC National in Health and Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/specification-and-sample-assessments/additional-sample-assessment-material-unit-4-enquiries-in-current-research-into-health-and-social-care-part-a.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Additional Sample Assessment Materials - Part B - BTEC National in Health and Social Care",
+        "group": "Unit 4",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Additional Sample Assessment Materials - Part B - BTEC National in Health and Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/specification-and-sample-assessments/additional-sample-assessment-material-unit-4-enquiries-in-current-research-into-health-and-social-care-part-b.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Sample Assessment Materials - BTEC National in Health and Social Care",
+        "group": "Unit 4",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample Assessment Materials - BTEC National in Health and Social Care",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Health-and-Social-Care/2016/specification-and-sample-assessments/sample-assessment-material-unit-4-enquiries-into-current-research-into-health-and-social-care.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "level-3/btec-sport-national-2016/edexcel": {
+    "source": {
+      "label": "Official Pearson assessment materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/sport-2016.coursematerials.html"
+    },
+    "papers": [
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31524H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31524h-unit1-pef-20240320.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31524h-unit1-rms-20240320.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/p77676-btec-l3-sport-31524h-unit-1-jan-2024.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31525H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31525h-unit2-pef-20240320.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/btec-l3-sport-31525h-u2-jan-2024-past-paper.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 19",
+        "group": "Unit 19",
+        "kind": "past",
+        "code": "31542H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31542h-unit19-pef-20240320.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/btec-l3-sport-31542h-u19-jan-2024.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Unit 22",
+        "group": "Unit 22",
+        "kind": "past",
+        "code": "21405J",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/21405j-unit22-pef-20240320.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/btec-l3-sport-21405j-unit-22-jan-2024.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31524H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31524h-unit-1-pef-20240814.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31524h-unit-1-rms-20240814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/p77677-btec-l3-sport-31524h-unit-1.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31525H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31525h-unit-2-pef-20240814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/btec-l3-sport-31525h-u2-jun-2024.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 19",
+        "group": "Unit 19",
+        "kind": "past",
+        "code": "31542H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31542h-unit-19-pef-20240814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/btec-l3-sport-31542h-u19-jun-2024-combined.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Unit 22",
+        "group": "Unit 22",
+        "kind": "past",
+        "code": "21405J",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/21405j-unit-22-pef-20240814.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/sport-unit-22-21405j-june-2024-combined.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31524H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31524h-unit1-pef-20230322.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31524h-unit1-rms-20230322.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/p71530-jan-2023-btec-l3-sport-31524h-unit-1.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31525H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31525-sport-u2-jan-2023.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31525h-unit2-pef-20230322.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 19",
+        "group": "Unit 19",
+        "kind": "past",
+        "code": "31542H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31542-sport-u19-jan-2023.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31542h-unit19-pef-20230322.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "January 2023",
+        "title": "Unit 22",
+        "group": "Unit 22",
+        "kind": "past",
+        "code": "21405J",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/21405j-btec-sport-u22-jan2023.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/21405j-unit22-pef-20230322.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31524H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31524h-unit1-pef-20230816.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31524h-unit1-rms-20230816.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/p74867-btec-l3-sport-31524h-unit-1-june-2023.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31525H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31525h-u2-sport-june-2023.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31525h-unit2-pef-20230816.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 19",
+        "group": "Unit 19",
+        "kind": "past",
+        "code": "31542H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31542h-u19-sport-june-2023.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31542h-unit19-pef-20230816.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2023,
+        "session": "June 2023",
+        "title": "Unit 22",
+        "group": "Unit 22",
+        "kind": "past",
+        "code": "21405J",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/21405j-u22-sport-june-2023.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/21405j-unit22-pef-20230816.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31524H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31524h-unit1-pef-20220323.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31524h-unit1-rms-20220323.pdf"
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31525H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31525h-part-a-b-jan-2022.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31525h-unit2-pef-20220323.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 19",
+        "group": "Unit 19",
+        "kind": "past",
+        "code": "31542H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31542h-jan-2022-part-a-b.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31542h-unit19-pef-20220323.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "January 2022",
+        "title": "Unit 22",
+        "group": "Unit 22",
+        "kind": "past",
+        "code": "21405J",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/21405j-2201-part-a-b.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/21405j-unit22-pef-20220323.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31524H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31524-2206-unit1-qp.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31524h-unit1-pef-20220817.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31524h-unit1-rms-20220817.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31525H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31525h-2206-part-a-b.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31525h-unit2-pef-20220817.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 19",
+        "group": "Unit 19",
+        "kind": "past",
+        "code": "31542H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31542h-part-a-b-2206.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/31542h-unit19-pef-20220817.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "June 2022",
+        "title": "Unit 22",
+        "group": "Unit 22",
+        "kind": "past",
+        "code": "21405J",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/21405-2206-qpaandb.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/2016/External-assessments/21405j-unit22-pef-20220817.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31524H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31524h-unit1-pef-20210317.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31524h-unit1-rms-20210317.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/p67475a-btec-sport-level-3-31524h-jan-2021-p4.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31525H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31525h-jan-2021.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31525h-unit2-pef-20210317.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 19",
+        "group": "Unit 19",
+        "kind": "past",
+        "code": "31542H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31542h-jan-2021.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31542h-unit19-pef-20210317.pdf"
+      },
+      {
+        "year": 2021,
+        "session": "January 2021",
+        "title": "Unit 22",
+        "group": "Unit 22",
+        "kind": "past",
+        "code": "21405J",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/21405j-unit22-pef-20210317.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/unit-22-january-2021.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31524H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31524h-unit1-pef-202003181.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31524h-unit1-rms-202003181.pdf"
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31525H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31525h-jan-2020.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31525h-unit2-pef-20003181.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 19",
+        "group": "Unit 19",
+        "kind": "past",
+        "code": "31542H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31542h-unit19-que-20200318-1.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2020,
+        "session": "January 2020",
+        "title": "Unit 22",
+        "group": "Unit 22",
+        "kind": "past",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/unit-22-january-2020.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31524H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31524h-unit1-pef-20190313.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31524h-unit1-rms-20190313.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/btec-l3-sport-31524h-unit-1-jan-2019.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31525H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31525h-jan-2019.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 19",
+        "group": "Unit 19",
+        "kind": "past",
+        "code": "31542H",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31542h-jan-2019.pdf"
+      },
+      {
+        "year": 2019,
+        "session": "January 2019",
+        "title": "Unit 22",
+        "group": "Unit 22",
+        "kind": "past",
+        "code": "21405J",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/21405j-unit22-pef-20190313-v2.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/unit-22-january-2019.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31524H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31524h-unit1-pef-2019008141.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31524h-unit1-que-20190814.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31524h-unit1-rms-201918141.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31525H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31525h-june-2019.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31525h-unit2-pef-20190814.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 19",
+        "group": "Unit 19",
+        "kind": "past",
+        "code": "31542H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31542h-unit19-pef-20190814.pdf"
+      },
+      {
+        "year": 2019,
+        "session": "June 2019",
+        "title": "Unit 22",
+        "group": "Unit 22",
+        "kind": "past",
+        "code": "21405J",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/21405j-unit22-pef-20190814.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/unit-22-june-2019.pdf"
+      },
+      {
+        "year": 2018,
+        "session": "January 2018",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31524H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31524H_unit1_pef_20180314_1.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31524H_unit1_rms_20180314.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/Unit-1-Anatomy-and-Physiology.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "January 2018",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31525H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31525H%20-%20Jan%202018.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31525H_unit2_pef_20180314_1.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "January 2018",
+        "title": "Unit 19",
+        "group": "Unit 19",
+        "kind": "past",
+        "code": "31542H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31542H%20-%20Jan%202018.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31542_unit19_pef_20180314.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "January 2018",
+        "title": "Unit 22",
+        "group": "Unit 22",
+        "kind": "past",
+        "code": "21405J",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/21405j-unit22-pef-20180314-1.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/Unit%2022-%20January%202018.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31524H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31524H_unit1_pef_20180815.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31524H_unit1_rms_201808151.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/BTEC_L3_Sport_31524H_Unit_1_Task_Part_B_Jun_2018.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31525H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31525H%20-%20June%202018.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31525H_unit2_pef_20180815.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 19",
+        "group": "Unit 19",
+        "kind": "past",
+        "code": "31542H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31542H%20-%20June%202018.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31542H_unit19_pef_20180815.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2018,
+        "session": "June 2018",
+        "title": "Unit 22",
+        "group": "Unit 22",
+        "kind": "past",
+        "code": "21405J",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/21405J_unit22_pef_20180815.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/Unit%2022%20-%20June%202018.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2017,
+        "session": "June 2017",
+        "title": "Unit 1",
+        "group": "Unit 1",
+        "kind": "past",
+        "code": "31524H",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31524H_unit1_pef_20170817_1.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31524H_unit1_que_20170817.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31524_unit1_rms_20170817.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2017,
+        "session": "June 2017",
+        "title": "Unit 2",
+        "group": "Unit 2",
+        "kind": "past",
+        "code": "31525H",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31525H%20-%20June%202017.pdf",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/external-assessments/31525H_unit2_pef_20170817_1.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Sample Assessment Materials – BTEC National in Sport",
+        "group": "Unit 1",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample Assessment Materials – BTEC National in Sport",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/specification-and-sample-assessments/sample-assessment-material-unit-1-anatomy-and-physiology.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Sample Assessment Materials – BTEC National in Sport",
+        "group": "Unit 2",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample Assessment Materials – BTEC National in Sport",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/specification-and-sample-assessments/sample-assessment-material-unit-2-fitness-training-and-programming-for-health-sport-and-well-being.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2016,
+        "session": "Specimen",
+        "title": "Sample Assessment Materials – BTEC National in Sport",
+        "group": "Unit 19",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample Assessment Materials – BTEC National in Sport",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Sport/20161/specification-and-sample-assessments/sample-assessment-material-unit-19-development-and-provision-of-sport-and-physical-activity.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "level-3/btec-applied-science-national-aaq/edexcel": {
+    "source": {
+      "label": "Official Pearson assessment materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/applied-science-aaq.coursematerials.html"
+    },
+    "papers": [
+      {
+        "year": 2025,
+        "session": "Specimen",
+        "title": "Sample assessment material (SAMs) - Unit 1: Principles and Applications of Biology",
+        "group": "Unit 1",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample assessment material (SAMs) - Unit 1: Principles and Applications of Biology",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/btec-aaqs/applied-science/2025/specification-and-sample-assessments/btec-l3-ex-cert-in-applied-science-u1-biology-sam.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "session": "Specimen",
+        "title": "Sample assessment material (SAMs) - Unit 2: Principles and Applications of Chemistry",
+        "group": "Unit 2",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample assessment material (SAMs) - Unit 2: Principles and Applications of Chemistry",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/btec-aaqs/applied-science/2025/specification-and-sample-assessments/btec-l3-ex-cert-in-applied-science-u2-chemistry-sam.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "session": "Specimen",
+        "title": "Sample assessment material (SAMs) - Unit 3: Principles and Applications of Physics",
+        "group": "Unit 3",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample assessment material (SAMs) - Unit 3: Principles and Applications of Physics",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/btec-aaqs/applied-science/2025/specification-and-sample-assessments/btec-l3-ex-cert-in-applied-science-u3-physics-sam.pdf"
+          }
+        ]
+      }
+    ],
+    "archiveNote": "Official specimen material. Only public exam sittings are listed when available."
+  },
+  "level-3/btec-health-and-social-care-national-aaq/edexcel": {
+    "source": {
+      "label": "Official Pearson assessment materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/health-and-social-care-aaq.coursematerials.html"
+    },
+    "papers": [
+      {
+        "year": 2025,
+        "session": "Specimen",
+        "title": "Sample assessment material (SAMs) - Unit 1: Human Lifespan and Development",
+        "group": "Unit 1",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample assessment material (SAMs) - Unit 1: Human Lifespan and Development",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/btec-aaqs/health-and-social-care/2025/specification-and-sample-assessments/btec-l3-nat-ext-cert-in-hsc-aaq-u1.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "session": "Specimen",
+        "title": "Sample assessment material (SAMs) - Unit 2: Human Biology and Health",
+        "group": "Unit 2",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample assessment material (SAMs) - Unit 2: Human Biology and Health",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/btec-aaqs/health-and-social-care/2025/specification-and-sample-assessments/btec-l3-nat-ext-cert-in-hsc-aaq-u2.pdf"
+          }
+        ]
+      }
+    ],
+    "archiveNote": "Official specimen material. Only public exam sittings are listed when available."
+  },
+  "level-2/btec-health-and-social-care-tech-award/edexcel": {
+    "source": {
+      "label": "Official Pearson assessment materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/health-and-social-care-2022.coursematerials.html"
+    },
+    "papers": [
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Component 3",
+        "group": "Component 3",
+        "kind": "past",
+        "code": "BHS03",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Health-and-Social-Care/2022/External-assessments/bhs03-comp3-pef-20240320.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Health-and-Social-Care/2022/External-assessments/bhs03-comp3-rms-20240320.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Health-and-Social-Care/2022/External-assessments/btec-l1l2-tech-award-health-social-care-bhs03-unit-3-jan-24-past-paper.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Component 3",
+        "group": "Component 3",
+        "kind": "past",
+        "code": "BHS03",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Health-and-Social-Care/2022/External-assessments/bhs03-comp-3-pef-20240821.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Health-and-Social-Care/2022/External-assessments/bhs03-comp-3-rms-20240821.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Health-and-Social-Care/2022/External-assessments/p80168ra-btec-l1l2-tech-award-health-social-care-bhs03-unit-3.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "Specimen",
+        "title": "Pearson-set Assignment sample - Component 1: Human lifespan development",
+        "group": "Component 1",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Pearson-set Assignment sample - Component 1: Human lifespan development",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/health-and-social-care/2022/specification-and-sample-assessments/btec-tech-award-health-and-social-care-psa1.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2022,
+        "session": "Specimen",
+        "title": "Pearson-set Assignment sample - Component 2: Health and social care services and values",
+        "group": "Component 2",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Pearson-set Assignment sample - Component 2: Health and social care services and values",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/health-and-social-care/2022/specification-and-sample-assessments/btec-tech-award-health-and-social-care-psa2.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2022,
+        "session": "Specimen",
+        "title": "Additional Sample Assessment Material - Component 3",
+        "group": "Component 3",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Additional Sample Assessment Material - Component 3",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/health-and-social-care/2022/specification-and-sample-assessments/s76865-btec-l1l2-tech-award-health-social-care-bhs03-aug-2022.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2022,
+        "session": "Specimen",
+        "title": "Additional Sample Assessment Material - Component 3 - Mark Scheme",
+        "group": "Component 3",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Additional Sample Assessment Material - Component 3 - Mark Scheme",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/health-and-social-care/2022/specification-and-sample-assessments/btec-tech-award-hsc-comp-3-addsam-mark-scheme.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2022,
+        "session": "Specimen",
+        "title": "Sample assessment materials - Pearson BTEC Level 1/Level 2 Tech Award in Health and Social Care 2022 Issue 2",
+        "group": "Component 3",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample assessment materials - Pearson BTEC Level 1/Level 2 Tech Award in Health and Social Care 2022 Issue 2",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/health-and-social-care/2022/specification-and-sample-assessments/btec-tech-award-health-and-social-care-sams-comp-3.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "level-2/btec-sport-tech-award/edexcel": {
+    "source": {
+      "label": "Official Pearson assessment materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/btec-tech-awards/sport-2022.coursematerials.html"
+    },
+    "papers": [
+      {
+        "year": 2024,
+        "session": "January 2024",
+        "title": "Component 3",
+        "group": "Component 3",
+        "kind": "past",
+        "code": "BSP03",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Sport/2022/External-assessments/bsp03-comp3-pef-20240320.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Sport/2022/External-assessments/bsp03-comp3-rms-20240320.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Sport/2022/External-assessments/p77691ra-btec-l1l2-tech-award-sport-bsp03-component-3-jan-2024.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2024,
+        "session": "June 2024",
+        "title": "Component 3",
+        "group": "Component 3",
+        "kind": "past",
+        "code": "BSP03",
+        "examinerReport": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Sport/2022/External-assessments/bsp03-comp-3-pef-20240821.pdf",
+        "markScheme": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Sport/2022/External-assessments/bsp03-comp-3-rms-20240821.pdf",
+        "questionPaper": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Tech-Awards/Sport/2022/External-assessments/p77693-btec-l1l2-tech-award-sport-bsp03-comp-3.pdf",
+        "questionPaperOutboundOnly": true
+      },
+      {
+        "year": 2022,
+        "session": "Specimen",
+        "title": "Pearson-set Assignment sample - Component 1: Preparing participants to take part in sport and physical activity",
+        "group": "Component 1",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Pearson-set Assignment sample - Component 1: Preparing participants to take part in sport and physical activity",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/sport/2022/specification-and-sample-assessments/btec-tech-award-sport-psa1.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2022,
+        "session": "Specimen",
+        "title": "Pearson-set Assignment sample - Component 2: Taking part and improving other participants sporting performance",
+        "group": "Component 2",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Pearson-set Assignment sample - Component 2: Taking part and improving other participants sporting performance",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/sport/2022/specification-and-sample-assessments/btec-tech-award-sport-psa2.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2022,
+        "session": "Specimen",
+        "title": "Additional Sample Assessment Material - Component 3",
+        "group": "Component 3",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Additional Sample Assessment Material - Component 3",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/sport/2022/specification-and-sample-assessments/s75968-btec-l1l2-tech-award-sport-bsp03-unit-3-jun-2022.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2022,
+        "session": "Specimen",
+        "title": "Additional Sample Assessment Material - Component 3 - Mark Scheme",
+        "group": "Component 3",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Additional Sample Assessment Material - Component 3 - Mark Scheme",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/sport/2022/specification-and-sample-assessments/s75968-btec-l1l2-tech-award-sport-bsp03-unit-3-jun-2022-ms-new.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2022,
+        "session": "Specimen",
+        "title": "Sample assessment materials - Pearson BTEC Level 1/Level 2 Tech Award in Sport 2022 Issue 1",
+        "group": "Component 3",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample assessment materials - Pearson BTEC Level 1/Level 2 Tech Award in Sport 2022 Issue 1",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/btec-tec-awards/sport/2022/specification-and-sample-assessments/60370683-BTEC-Tech-Award-Sport-2022-SAMs-Component-3-PP1.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "level-3/btec-engineering-national-aaq/edexcel": {
+    "source": {
+      "label": "Official Pearson assessment materials",
+      "url": "https://qualifications.pearson.com/en/qualifications/btec-nationals/engineering-aaq.html"
+    },
+    "papers": [
+      {
+        "year": 2025,
+        "session": "Specimen",
+        "title": "Sample assessment material (SAMs) - Unit 1: Engineering Principles",
+        "group": "Unit 1",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample assessment material (SAMs) - Unit 1: Engineering Principles",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/btec-aaqs/engineering/2025/specification-and-sample-assessments/btec-national-level-3-ext-cert-engineering-aaq-sam-unit-1.pdf"
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "session": "Specimen",
+        "title": "Sample assessment material (SAMs) - Unit 2: Engineering Applications",
+        "group": "Unit 2",
+        "kind": "specimen",
+        "extras": [
+          {
+            "label": "Sample assessment material (SAMs) - Unit 2: Engineering Applications",
+            "url": "https://qualifications.pearson.com/content/dam/pdf/btec-aaqs/engineering/2025/specification-and-sample-assessments/btec-national-level-3-ext-cert-engineering-aaq-sam-unit-2.pdf"
+          }
+        ]
+      }
+    ],
+    "archiveNote": "Official specimen material. Only public exam sittings are listed when available."
+  }
+}

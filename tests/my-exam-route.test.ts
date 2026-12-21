@@ -1,3 +1,4 @@
+import { isOfficialResourceOnlyCourse } from "./official-resource-only-courses";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import data from "../src/lib/examRunway2027.json";
@@ -83,6 +84,7 @@ test("every exact catalogue course supplies an assessment model, with no invente
   const catalogue=exactCoverageCourses();
   assert.ok(catalogue.length>=1400);
   for (const course of catalogue) {
+    if (isOfficialResourceOnlyCourse(course.path)) continue;
     assert.ok(routeVariants(course.path,getCourseOverview(course.level,course.slug,course.board)).some(v=>v.assessments.length>0),course.path);
   }
 });

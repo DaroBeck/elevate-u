@@ -3,35 +3,22 @@
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { otherQualificationMenus } from "@/lib/otherQualificationMenu";
 import { otherDropdown } from "@/lib/navigation";
-import {
-  level2MenuSubjects,
-  level3MenuSubjects,
-  slugify,
-  type BoardBakedSubject,
-} from "@/lib/subjects";
 import { LockedLink } from "./LockedLink";
 import { useNavDropdownClose } from "./NavDropdown";
-
-// Level 2 and Level 3 don't go through the usual subject-then-board picker
-// — each is just a couple of fixed board-baked entries — so they expand
-// into a small side flyout instead of navigating directly.
-const expandableItems: Record<string, BoardBakedSubject[]> = {
-  "/level-2": level2MenuSubjects,
-  "/level-3": level3MenuSubjects,
-};
 
 export function OtherDropdownContent() {
   const [activeHref, setActiveHref] = useState<string | null>(null);
   const nested = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const activeItems = activeHref ? expandableItems[activeHref] : undefined;
+  const activeItems = activeHref ? otherQualificationMenus[activeHref] : undefined;
   const closeMenu = useNavDropdownClose();
 
   return (
     <div className="relative flex w-56 flex-col">
       {otherDropdown.map((item) => {
-        const items = expandableItems[item.href];
+        const items = otherQualificationMenus[item.href];
         if (!items) {
           return <LockedLink key={item.href} item={item} onNavigate={closeMenu} />;
         }
@@ -53,6 +40,7 @@ export function OtherDropdownContent() {
               setActiveHref(null);
             }}
             aria-expanded={isActive}
+            aria-controls={isActive ? "other-qualification-courses" : undefined}
             className={`flex items-center justify-between rounded-md px-2 py-1.5 text-left text-sm transition-colors ${
               isActive
                 ? "bg-white/10 text-foreground"
@@ -69,7 +57,7 @@ export function OtherDropdownContent() {
       })}
 
       {activeHref && activeItems && (
-        <div ref={nested} onKeyDown={event => {
+        <div id="other-qualification-courses" ref={nested} onKeyDown={event => {
           if (event.key !== "Escape" && !(event.key === "Tab" && event.shiftKey && event.target === nested.current?.querySelector("a"))) return;
           event.preventDefault();
           event.stopPropagation();
@@ -85,8 +73,8 @@ export function OtherDropdownContent() {
           </Link>
           {activeItems.map((sub) => (
             <Link
-              key={sub.label}
-              href={`${activeHref}/${slugify(sub.subject)}/${sub.boardCode}`}
+              key={sub.href}
+              href={sub.href}
               onClick={closeMenu}
               className="block rounded-md px-2 py-1.5 text-sm text-secondary hover:bg-white/5 hover:text-foreground transition-colors"
             >

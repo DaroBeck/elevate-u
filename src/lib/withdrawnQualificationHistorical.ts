@@ -1,3 +1,6 @@
+import legacySpecificationsPass2 from "./paperArchives/addons/legacy-ocr-wjec-specification-pass2.json";
+import pearsonLegacyGceDec20 from "./paperArchives/addons/legacy-publisher-1220-1.json";
+import publisherLegacyAdditionalDec20 from "./paperArchives/addons/legacy-publisher-1220-2.json";
 import cambridgeDomesticLegacy from "./paperArchives/addons/verified-cambridge-domestic-historical-20261220.json";
 import type { WithdrawalCollection, WithdrawalRecord } from "./withdrawnQualificationCatalogue";
 
@@ -32,6 +35,12 @@ const cambridgeDomesticSamples = [
 
 export const historicalArchiveSubjects: readonly WithdrawalCollection[] = [
   ...cambridgeDomesticSamples,
+  ...(pearsonLegacyGceDec20 as readonly WithdrawalCollection[]),
+  ...(publisherLegacyAdditionalDec20 as readonly WithdrawalCollection[]).map(group => ({
+    ...group,
+    records: [...group.records, ...((legacySpecificationsPass2.appendRecords as Readonly<Record<string, readonly WithdrawalRecord[]>>)[group.id] ?? [])],
+  })),
+  ...(legacySpecificationsPass2.newCollections as readonly WithdrawalCollection[]),
   {
     id:"domestic-o-level", title:"UK domestic GCE O Level", scope:"UK · GCE Ordinary Level",
     summary:"Historical domestic exams replaced by GCSEs. These are not Cambridge International O Levels.",

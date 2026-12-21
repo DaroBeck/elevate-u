@@ -3455,9 +3455,17 @@
      {
       "label": "Information and Instructions",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Accounting_Assignment-Information-and-Instructions_2026.pdf"
+     },
+     {
+      "label": "Marking spreadsheet (XLSX)",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Accounting_Spreadsheet_2026.xlsx"
+     },
+     {
+      "label": "Marking spreadsheet (XLSX)",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Accounting_Assignment-Excel-Spreadsheet_2026.xlsx"
      }
     ],
-    "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Accounting_Assignment-Excel-Spreadsheet_2026.xlsx",
+    "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Accounting_Assignment_2026.pdf",
     "examinerReport": "https://www.sqa.org.uk/sqa/files_ccc/2026-h-course-report-accounting.pdf"
    },
    {
@@ -3485,9 +3493,17 @@
      {
       "label": "Electronic Files (ZIP)",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Accounting_Assignment-Electronic-Files_2025.zip"
+     },
+     {
+      "label": "Marking spreadsheet (XLSX)",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Accounting_spreadsheet_2025.xlsx"
+     },
+     {
+      "label": "Marking spreadsheet (XLSX)",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Accounting_Assignment-Excel-Spreadsheet_2025.xlsx"
      }
     ],
-    "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Accounting_Assignment-Excel-Spreadsheet_2025.xlsx",
+    "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Accounting_Assignment_2025.pdf",
     "examinerReport": "https://www.sqa.org.uk/sqa/files_ccc/2025-h-course-report-accounting.pdf"
    },
    {
@@ -4625,6 +4641,10 @@
      {
       "label": "Assignment Electronic Files (ZIP)",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Computing-Science_Assignment-Electronic-Files_2026.zip"
+     },
+     {
+      "label": "Assignment marking instructions",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Computing-Science_Assignment_2026.pdf"
      }
     ],
     "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Computing-Science_mi_2026.pdf",
@@ -4651,6 +4671,10 @@
      {
       "label": "Assignment Electronic Files (ZIP)",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Computing-Science_Assignment-Electronic-Files_2025.zip"
+     },
+     {
+      "label": "Assignment marking instructions",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Computing-Science_Assignment_2025.pdf"
      }
     ],
     "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Computing-Science_mi_2025.pdf",
@@ -5447,7 +5471,8 @@
       "label": "Text booklet",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_English_Reading-for-Understanding-Analysis-and-Evaluation-Text_2022.pdf"
      }
-    ]
+    ],
+    "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_English_Reading-for-RUAE_2022.pdf"
    }
   ]
  },
@@ -5824,6 +5849,10 @@
      {
       "label": "Assignment Briefs",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NH_Fashion-and-Textile-Technology_Assignment-Briefs_2026.pdf"
+     },
+     {
+      "label": "Assignment marking instructions",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Fashion-and-Textile-Technology_assignment_2026.pdf"
      }
     ],
     "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_NH_Fashion-and-Textile-Technology_mi_2026.pdf",
@@ -5840,6 +5869,10 @@
      {
       "label": "Assignment Briefs",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/NH_Fashion-and-Textile-Technology_Assignment-Briefs_2025.pdf"
+     },
+     {
+      "label": "Assignment marking instructions",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Fashion-and-Textile-Technology_assignment_2025.pdf"
      }
     ],
     "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_NH_Fashion-and-Textile-Technology_mi_2025.pdf",
@@ -5856,6 +5889,10 @@
      {
       "label": "Assignment Briefs",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/NH_Fashion-and-Textile-Technology_Assignment-Briefs_2024.pdf"
+     },
+     {
+      "label": "Assignment marking instructions",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Fashion-and-Textile-Technology_assignment_2024.pdf"
      }
     ],
     "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_NH_Fashion-and-Textile-Technology_mi_2024.pdf",
@@ -7180,7 +7217,13 @@
     "group": "Assignment",
     "title": "Assignment",
     "questionPaper": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/NH_Health-and-Food-Technology_Assignment_2022.pdf",
-    "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Health-and-Food-Technology_Assignment-Marking-Key_2022.pdf"
+    "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Health-and-Food-Technology_Assignment-Marking-Key_2022.pdf",
+    "extras": [
+     {
+      "label": "Assignment marking instructions",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_NH_Health-and-Food-Technology_Assignment_2022.pdf"
+     }
+    ]
    },
    {
     "kind": "past",
@@ -9879,9 +9922,17 @@
      {
       "label": "Information and Instructions",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/N5_Accounting_Assignment-Information-and-Instructions_2026.pdf"
+     },
+     {
+      "label": "Marking spreadsheet (XLSX)",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_N5_Accounting_Spreadsheet_2026.xlsx"
+     },
+     {
+      "label": "Marking spreadsheet (XLSX)",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_N5_Accounting_Assignment-Excel-Spreadsheet_2026.xlsx"
      }
     ],
-    "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_N5_Accounting_Assignment-Excel-Spreadsheet_2026.xlsx",
+    "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_N5_Accounting_Assignment_2026.pdf",
     "examinerReport": "https://www.sqa.org.uk/sqa/files_ccc/2026-n5-course-report-accounting.pdf"
    },
    {
@@ -9919,9 +9970,17 @@
      {
       "label": "Electronic File (ZIP)",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/N5_Accounting_Assignment-Electronic-File_2025.zip"
+     },
+     {
+      "label": "Marking spreadsheet (XLSX)",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_N5_Accounting_Assignment-Excel-Spreadsheet_2025.xlsx"
+     },
+     {
+      "label": "Marking spreadsheet (XLSX)",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_N5_Accounting_Spreadsheet_2025.xlsx"
      }
     ],
-    "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_N5_Accounting_Assignment-Excel-Spreadsheet_2025.xlsx",
+    "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_N5_Accounting_Assignment_2025.pdf",
     "examinerReport": "https://www.sqa.org.uk/sqa/files_ccc/2025-n5-course-report-accounting.pdf"
    },
    {
@@ -10978,6 +11037,10 @@
      {
       "label": "Assignment Electronic Files (ZIP)",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/N5_Computing-Science_Assignment-Electronic-Files_2026.zip"
+     },
+     {
+      "label": "Assignment marking instructions",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_N5_Computing-Science_Assignment_2026.pdf"
      }
     ],
     "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_N5_Computing-Science_mi_2026.pdf",
@@ -11014,6 +11077,10 @@
      {
       "label": "Assignment Electronic Files (ZIP)",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/N5_Computing-Science_Assignment-Electronic-Files_2025.zip"
+     },
+     {
+      "label": "Assignment marking instructions",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_N5_Computing-Science_Assignment_2025.pdf"
      }
     ],
     "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_N5_Computing-Science_mi_2025.pdf",
@@ -11686,7 +11753,8 @@
     "group": "Reading for Understanding, Analysis and Evaluation",
     "title": "Reading for Understanding, Analysis and Evaluation",
     "questionPaper": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/N5_English_Reading-for-Understanding-Analysis-and-Evaluation_2024.pdf",
-    "examinerReport": "https://www.sqa.org.uk/sqa/files_ccc/2024-n5-course-report-english.pdf"
+    "examinerReport": "https://www.sqa.org.uk/sqa/files_ccc/2024-n5-course-report-english.pdf",
+    "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_N5_English_RUAE_2024.pdf"
    },
    {
     "kind": "past",
@@ -12071,6 +12139,10 @@
      {
       "label": "Assignment Briefs",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/N5_Fashion-and-Textile-Technology_Assignment-Briefs_2025.pdf"
+     },
+     {
+      "label": "Assignment marking instructions",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_N5_Fashion-and-Textile-Technology_assignment_2025.pdf"
      }
     ],
     "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_N5_Fashion-and-Textile-Technology_mi_2025.pdf",
@@ -12087,6 +12159,10 @@
      {
       "label": "Assignment Briefs",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/N5_Fashion-and-Textile-Technology_Assignment-Briefs_2024.pdf"
+     },
+     {
+      "label": "Assignment marking instructions",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_N5_Fashion-and-Textile-Technology_assignment_2024.pdf"
      }
     ],
     "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_N5_Fashion-and-Textile-Technology_mi_2024.pdf",
@@ -12118,6 +12194,14 @@
      {
       "label": "Assignment Briefs",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/N5_Fashion-and-Textile-Technology_Assignment-Briefs_2022.pdf"
+     },
+     {
+      "label": "Assignment marking instructions",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_N5_Fashion-and-Textile-Technology_Assignment_2022.pdf"
+     },
+     {
+      "label": "Marking grid",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_N5_Fashion-and-Textile-Technology_Assignment-Marking-Grid_2022.pdf"
      }
     ],
     "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_N5_Fashion-and-Textile-Technology_mi_2022.pdf"
@@ -13292,6 +13376,10 @@
      {
       "label": "Assignment Briefs",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/N5_Health-and-Food-Technology_Assignment-Briefs_2025.pdf"
+     },
+     {
+      "label": "Assignment marking instructions",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_N5_Health-and-Food-Technology_Assigment_2025.pdf"
      }
     ],
     "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_N5_Health-and-Food-Technology_mi_2025.pdf",
@@ -13308,6 +13396,10 @@
      {
       "label": "Assignment Briefs",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/N5_Health-and-Food-Technology_Assignment-Briefs_2024.pdf"
+     },
+     {
+      "label": "Assignment marking instructions",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_N5_Health-and-Food-Technology_Assigment_2024.pdf"
      }
     ],
     "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_N5_Health-and-Food-Technology_mi_2024.pdf",
@@ -13339,6 +13431,14 @@
      {
       "label": "Assignment Briefs",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2022/N5_Health-and-Food-Technology_Assignment-Briefs_2022.pdf"
+     },
+     {
+      "label": "Marking grid",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_N5_Health-and-Food-Technology_Assignment-Marking-Grid_2022.pdf"
+     },
+     {
+      "label": "Assignment marking instructions",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_N5_Health-and-Food-Technology_Assignment_2022.pdf"
      }
     ],
     "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2022/mi_N5_Health-and-Food-Technology_mi_2022.pdf"
@@ -14752,6 +14852,10 @@
      {
       "label": "Assignment Practical Activity Instructions For Candidates",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/N5_Practical-Cookery_Assignment-Practical-Activity-Instructions-For-Candidates_2026.pdf"
+     },
+     {
+      "label": "Instructions for centres",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_N5_Practical-Cookery_Assignment-Practical-Activity-Instructions-For-Centres_2026.pdf"
      }
     ],
     "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2026/mi_N5_Practical-Cookery_mi_2026.pdf",
@@ -14768,6 +14872,10 @@
      {
       "label": "Assignment Practical Activity Instructions For Candidates",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/N5_Practical-Cookery_Assignment-Practical-Activity-Instructions-For-Candidates_2025.pdf"
+     },
+     {
+      "label": "Instructions for centres",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_N5_Practical-Cookery_Assignment-Practical-Activity-Instructions-For-Centres_2025.pdf"
      }
     ],
     "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2025/mi_N5_Practical-Cookery_mi_2025.pdf",
@@ -14784,6 +14892,10 @@
      {
       "label": "Assignment Practical Activity Instructions For Candidates",
       "url": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/N5_Practical-Cookery_Assignment-Practical-Activity-Instructions-For-Candidates_2024.pdf"
+     },
+     {
+      "label": "Instructions for centres",
+      "url": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_N5_Practical-Cookery_Assignment-Practical-Activity-Instructions-For-Centres_2024.pdf"
      }
     ],
     "markScheme": "https://www.sqa.org.uk/pastpapers/papers/instructions/2024/mi_N5_Practical-Cookery_mi_2024.pdf",

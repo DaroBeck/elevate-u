@@ -9,7 +9,7 @@ export type WithdrawalRecord = {
 };
 export type WithdrawalCollection = {
   id: string; title: string; scope: string; summary: string;
-  classification?: "superseded-specification";
+  classification?: "superseded-specification" | "closed-to-new-enrolments";
   sources: readonly ArchiveResource[]; records: readonly WithdrawalRecord[];
 };
 

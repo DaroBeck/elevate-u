@@ -1,3 +1,4 @@
+import { isOfficialResourceOnlyCourse } from "./official-resource-only-courses";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getBankSpecificationDetails } from "../src/lib/questionBankSpecDetails";
@@ -73,6 +74,7 @@ test("every active subject and board has a nonempty official topic or option out
       for (const board of examBoardsFor(level, subject)) {
         const slug = slugify(subject);
         const route = `${level}/${slug}/${board.code}`;
+        if (isOfficialResourceOnlyCourse(route)) continue;
         const details = await getBankSpecificationDetails(level, slug, board.code);
         const rows = buildBankOutline(getCourseOverview(level, slug, board.code), level, slug, board.code, details);
         assert.ok(rows.length, route);

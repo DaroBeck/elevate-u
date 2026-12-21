@@ -1,0 +1,168 @@
+{
+  "higher/biology/sqa": [
+    {
+      "label": "Legacy course specification (April 2014)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpecification_Higher_Sciences_Biology.pdf"
+    }
+  ],
+  "higher/english/sqa": [
+    {
+      "label": "Legacy course specification (April 2014)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpecification_Higher_Languages_English.pdf"
+    }
+  ],
+  "higher/music-technology/sqa": [
+    {
+      "label": "Legacy course specification (April 2014)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpecification_Higher_ExpressiveArts_MusicTechnology.pdf"
+    }
+  ],
+  "higher/physics/sqa": [
+    {
+      "label": "Legacy course specification (April 2014)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpecification_Higher_Sciences_Physics.pdf"
+    }
+  ],
+  "national-5/administration-and-it/sqa": [
+    {
+      "label": "Legacy course specification (June 2013)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_SocialStudies_AdministrationandIT.pdf"
+    }
+  ],
+  "national-5/applications-of-mathematics/sqa": [
+    {
+      "label": "Legacy course specification (June 2013)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_Mathematics_LifeskillsMathematics.pdf"
+    }
+  ],
+  "national-5/biology/sqa": [
+    {
+      "label": "Legacy course specification (June 2013)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_Sciences_Biology.pdf"
+    }
+  ],
+  "national-5/care/sqa": [
+    {
+      "label": "Legacy course specification (August 2015)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_HealthWellbeing_Care.pdf"
+    }
+  ],
+  "national-5/chemistry/sqa": [
+    {
+      "label": "Legacy course specification (June 2013)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_Sciences_Chemistry.pdf"
+    }
+  ],
+  "national-5/classical-studies/sqa": [
+    {
+      "label": "Legacy course specification (April 2012)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_SocialStudies_ClassicalStudies.pdf"
+    }
+  ],
+  "national-5/computing-science/sqa": [
+    {
+      "label": "Legacy course specification (June 2015)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_Technologies_ComputingScience.pdf"
+    }
+  ],
+  "national-5/dance/sqa": [
+    {
+      "label": "Legacy course specification (September 2014)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_ExpressiveArts_Dance.pdf"
+    }
+  ],
+  "national-5/design-and-manufacture/sqa": [
+    {
+      "label": "Legacy course specification (April 2012)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_Technologies_DesignandManufacture.pdf"
+    }
+  ],
+  "national-5/drama/sqa": [
+    {
+      "label": "Legacy course specification (September 2014)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_ExpressiveArts_Drama.pdf"
+    }
+  ],
+  "national-5/engineering-science/sqa": [
+    {
+      "label": "Legacy course specification (April 2012)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_Technologies_EngineeringScience.pdf"
+    }
+  ],
+  "national-5/english/sqa": [
+    {
+      "label": "Legacy course specification (September 2014)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_Languages_English.pdf"
+    },
+    {
+      "label": "Legacy course specification (April 2015)",
+      "url": "https://www.sqa.org.uk/files/nq/CourseSpecN5English.pdf"
+    }
+  ],
+  "national-5/environmental-science/sqa": [
+    {
+      "label": "Legacy course specification (September 2014)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_Sciences_EnvironmentalScience.pdf"
+    }
+  ],
+  "national-5/esol/sqa": [
+    {
+      "label": "Legacy course specification (April 2012)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_Languages_ESOL.pdf"
+    }
+  ],
+  "national-5/graphic-communication/sqa": [
+    {
+      "label": "Legacy course specification (April 2012)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_Technologies_GraphicCommunication.pdf"
+    }
+  ],
+  "national-5/history/sqa": [
+    {
+      "label": "Legacy course specification (June 2013)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_SocialStudies_History.pdf"
+    }
+  ],
+  "national-5/latin/sqa": [
+    {
+      "label": "Legacy course specification (March 2014)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_Languages_Latin.pdf"
+    }
+  ],
+  "national-5/mathematics/sqa": [
+    {
+      "label": "Legacy course specification (June 2013)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_Mathematics_Mathematics.pdf"
+    }
+  ],
+  "national-5/modern-studies/sqa": [
+    {
+      "label": "Legacy course specification (September 2014)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_SocialStudies_ModernStudies.pdf"
+    }
+  ],
+  "national-5/music-technology/sqa": [
+    {
+      "label": "Legacy course specification (June 2014)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_ExpressiveArts_MusicTechnology.pdf"
+    }
+  ],
+  "national-5/music/sqa": [
+    {
+      "label": "Legacy course specification (August 2016)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_ExpressiveArts_Music.pdf"
+    }
+  ],
+  "national-5/philosophy/sqa": [
+    {
+      "label": "Legacy course specification (September 2014)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_HealthWellbeing_Philosophy.pdf"
+    }
+  ],
+  "national-5/physics/sqa": [
+    {
+      "label": "Legacy course specification (June 2013)",
+      "url": "https://www.sqa.org.uk/files/nq/CfE_CourseSpec_N5_Sciences_Physics.pdf"
+    }
+  ]
+}

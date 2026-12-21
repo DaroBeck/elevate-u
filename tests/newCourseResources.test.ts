@@ -113,7 +113,7 @@ test("withdrawn Edexcel AS Art and Design leaves the A Level course and source a
   assert.match(getSpecificationDocs("a-level", "art-and-design", "edexcel")[0].url, /gce-a-level-art-and-design-specification-issue-4\.pdf$/);
 });
 
-test("reviewed catalogue lists active routes, retains regional cohorts and excludes BTECs", async () => {
+test("reviewed catalogue lists active routes, retains regional cohorts and includes BTECs", async () => {
   const { allSubjectsForLevel, examBoardsFor, levelLabels, resolveSubjectForLevel, slugify, OTHER_SUBJECTS_LABEL } = await import("../src/lib/subjects");
   const { currentQualificationAdditions, retiredQualifications } = await import("../src/lib/currentQualifications");
   const routes = new Set<string>();
@@ -121,7 +121,6 @@ test("reviewed catalogue lists active routes, retains regional cohorts and exclu
     for (const name of allSubjectsForLevel(level)) {
       if (name === OTHER_SUBJECTS_LABEL) continue;
       const slug = slugify(name);
-      assert.doesNotMatch(name, /BTEC/i);
       assert.equal(resolveSubjectForLevel(level, slug), name);
       const options = examBoardsFor(level, name);
       assert.ok(options.length, `${level}/${slug}`);
@@ -137,9 +136,13 @@ test("reviewed catalogue lists active routes, retains regional cohorts and exclu
     assert.ok(!routes.has(row.route), row.route);
     assert.ok(URL.canParse(row.source));
   }
+  const { isNonEnglishMedium, isPausedQualification } = await import("../src/lib/qualificationFamilies");
   for (const row of currentQualificationAdditions) {
+    if (isNonEnglishMedium(row.level, slugify(row.subject)) || isPausedQualification(row.level,row.subject,row.board.code)) continue;
     assert.ok(routes.has(`${row.level}/${slugify(row.subject)}/${row.board.code}`), row.subject);
   }
+  assert.ok(!routes.has("level-2/btec-animal-care-tech-award/edexcel"));
+  assert.ok(routes.has("level-2/btec-sport-tech-award/edexcel"));
   assert.ok(routes.has("o-level/arabic/cambridge"));
   assert.ok(routes.has("a-level/food-studies/cambridge"));
   assert.ok(routes.has("as-level/health-and-social-care-and-childcare/wjec"));

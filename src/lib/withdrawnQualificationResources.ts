@@ -1,3 +1,5 @@
+import cambridgeOfficialLegacyDec21 from "./paperArchives/addons/cambridge-official-legacy-dec21.json";
+import tLevelLegacyArchive from "./paperArchives/addons/t-levels-legacy-archive-20261220.json";
 import cambridgeArchiveDec20 from "./paperArchives/addons/verified-cambridge-withdrawn-0610-20261220.json";
 import cambridgeDomesticLegacy from "./paperArchives/addons/verified-cambridge-domestic-historical-20261220.json";
 import wjecArchiveDec20 from "./paperArchives/addons/verified-wjec-legacy-0410-20261220.json";
@@ -25,6 +27,8 @@ import { ocrFoundationsSpecification } from "./paperArchives/ocrFsmqRoutes";
 import { withdrawalCollections, type ArchiveResource, type WithdrawalCollection, type WithdrawalRecord } from "./withdrawnQualificationCatalogue";
 import { scottishHistoricalExamPapers } from "./scottishHistoricalExamPapers";
 import { scottishLegacyHigherPapers } from "./scottishLegacyHigherPapers";
+import btecQcfUnitSpecifications from "./paperArchives/addons/btec-qcf-2010-retired-unit-specs-dec20.json";
+import btecLegacyCollections from "./paperArchives/addons/btec-legacy-collections-dec20.json";
 import { historicalArchiveSubjects, historicalPlaceholderTitles } from "./withdrawnQualificationHistorical";
 import { recoveredWithdrawnDocuments, withdrawnDiscoveryFolders } from "./paperArchives/freeExamPapersArchive";
 import { additionalArchiveResources, archivedExamCodes } from "./withdrawnQualificationDocuments";
@@ -56,8 +60,10 @@ export const archiveResourceCollections: readonly WithdrawalCollection[] = [
     ...section, records: section.records.filter(record => !historicalPlaceholderTitles.has(record.title)),
   } : section),
   ...historicalArchiveSubjects,
+  ...(btecLegacyCollections as readonly WithdrawalCollection[]),
   ...scottishHistoricalExamPapers,
   ...scottishLegacyHigherPapers,
+  ...(tLevelLegacyArchive as readonly WithdrawalCollection[]),
 ];
 
 const index = new Map(archiveResourceCollections.map(group => [
@@ -91,9 +97,11 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...(batch[key] ?? []), ...(code ? batch[`${category}/${code}`] ?? [] : []),
     ...((verifiedPaperCompanions as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...(newlyVerifiedPublisherResources[key] ?? []),
+    ...((btecQcfUnitSpecifications as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((cambridgeArchiveDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((cambridgeDomesticLegacy as Readonly<Record<string, {resources: readonly ArchiveResource[]}>>)[key]?.resources ?? []),
     ...((preUJune2012 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((cambridgeOfficialLegacyDec21 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((withdrawnPearsonBusiness as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...(scottishStandardGradeAdditions[key] ?? []),
     ...(scottishModernAdditions[key] ?? []),

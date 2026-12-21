@@ -1,0 +1,412 @@
+{
+  "appendRecords": {
+    "legacy-ocr-gcse-pre-reform": [
+      {
+        "title": "Design and Technology: Graphics",
+        "code": "J303",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/update-reformed-qualifications-250116/",
+        "resources": [
+          {
+            "label": "OCR · J303 specification (2012 edition, version 1)",
+            "href": "https://www.ocr.org.uk/Images/82553-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Design and Technology: Product Design",
+        "code": "J305 / J045",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/update-reformed-qualifications-250116/",
+        "resources": [
+          {
+            "label": "OCR · J305 / J045 specification (2012 edition, version 1)",
+            "href": "https://www.ocr.org.uk/Images/82446-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Design and Technology: Resistant Materials",
+        "code": "J306",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/update-reformed-qualifications-250116/",
+        "resources": [
+          {
+            "label": "OCR · J306 specification (2012 edition, version 1)",
+            "href": "https://www.ocr.org.uk/Images/82555-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "History A (Schools History Project)",
+        "code": "J415",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/update-reformed-qualifications-250116/",
+        "resources": [
+          {
+            "label": "OCR · J415 specification (2013 edition, version 1)",
+            "href": "https://www.ocr.org.uk/Images/140118-specification-for-september-2013.pdf"
+          }
+        ]
+      },
+      {
+        "title": "History B (Modern World)",
+        "code": "J418",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/update-reformed-qualifications-250116/",
+        "resources": [
+          {
+            "label": "OCR · J418 specification (2013 edition, version 1)",
+            "href": "https://www.ocr.org.uk/Images/140128-specification-for-september-2013.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Music",
+        "code": "J535",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/update-reformed-qualifications-250116/",
+        "resources": [
+          {
+            "label": "OCR · J535 specification (2012 edition, version 1)",
+            "href": "https://www.ocr.org.uk/Images/71427-specification.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "newCollections": [
+    {
+      "id": "legacy-ocr-gce-other-specifications",
+      "title": "OCR pre-reform AS and A Level specifications",
+      "scope": "UK · AS and A Level",
+      "classification": "superseded-specification",
+      "summary": "Original OCR specifications for superseded modular courses. The subject's present-day AS and A Level materials remain separate.",
+      "sources": [
+        {
+          "label": "OCR reformed qualification codes and dates",
+          "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/update-reformed-qualifications-250116/"
+        }
+      ],
+      "records": [
+        {
+          "title": "Business Studies",
+          "code": "H030 / H430",
+          "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/update-reformed-qualifications-250116/",
+          "resources": [
+            {
+              "label": "OCR · H030 / H430 specification (2013 edition, version 3)",
+              "href": "https://www.ocr.org.uk/Images/71636-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Design and Technology: Product Design",
+          "code": "H053 / H453",
+          "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/update-reformed-qualifications-250116/",
+          "resources": [
+            {
+              "label": "OCR · H053 / H453 specification (2013 edition, version 5)",
+              "href": "https://www.ocr.org.uk/Images/139566-specification-from-2013.pdf"
+            }
+          ]
+        },
+        {
+          "title": "English Language",
+          "code": "H069 / H469",
+          "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/update-reformed-qualifications-250116/",
+          "resources": [
+            {
+              "label": "OCR · H069 / H469 specification (2013 edition, version 3)",
+              "href": "https://www.ocr.org.uk/Images/74602-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "English Literature",
+          "code": "H071 / H471",
+          "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/update-reformed-qualifications-250116/",
+          "resources": [
+            {
+              "label": "OCR · H071 / H471 specification (2013 edition, version 4)",
+              "href": "https://www.ocr.org.uk/Images/75115-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Geography",
+          "code": "H083 / H483",
+          "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/update-reformed-qualifications-250116/",
+          "resources": [
+            {
+              "label": "OCR · H083 / H483 specification (2013 edition, version 4)",
+              "href": "https://www.ocr.org.uk/Images/69036-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "History A",
+          "code": "H106 / H506",
+          "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/update-reformed-qualifications-250116/",
+          "resources": [
+            {
+              "label": "OCR · H106 / H506 specification (2013 edition, version 3)",
+              "href": "https://www.ocr.org.uk/Images/82074-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "MEI Structured Mathematics",
+          "code": "3895 / 3896 / 3897 / 3898 / 7895 / 7896 / 7897 / 7898",
+          "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/update-reformed-qualifications-250116/",
+          "resources": [
+            {
+              "label": "OCR · 3895 / 3896 / 3897 / 3898 / 7895 / 7896 / 7897 / 7898 specification (2013 edition)",
+              "href": "https://www.ocr.org.uk/Images/75811-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Music",
+          "code": "H142 / H542",
+          "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/update-reformed-qualifications-250116/",
+          "resources": [
+            {
+              "label": "OCR · H142 / H542 specification (2014 edition, version 4)",
+              "href": "https://www.ocr.org.uk/Images/73368-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Psychology",
+          "code": "H168 / H568",
+          "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/update-reformed-qualifications-250116/",
+          "resources": [
+            {
+              "label": "OCR · H168 / H568 specification (2013 edition)",
+              "href": "https://www.ocr.org.uk/Images/70740-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Religious Studies",
+          "code": "H172 / H572",
+          "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/update-reformed-qualifications-250116/",
+          "resources": [
+            {
+              "label": "OCR · H172 / H572 specification (2013 edition, version 4)",
+              "href": "https://www.ocr.org.uk/Images/81960-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Sociology",
+          "code": "H181 / H581",
+          "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/update-reformed-qualifications-250116/",
+          "resources": [
+            {
+              "label": "OCR · H181 / H581 specification (2013 edition, version 3)",
+              "href": "https://www.ocr.org.uk/Images/67183-specification.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legacy-wjec-gcse-2015-2021-specifications",
+      "title": "Earlier WJEC GCSE specifications",
+      "scope": "Wales · GCSE",
+      "classification": "superseded-specification",
+      "summary": "Official specifications for the earlier WJEC courses, with their original teaching year and entry codes. Refer to the publisher for final sittings and any resit opportunities.",
+      "sources": [
+        {
+          "label": "WJEC official qualification catalogue",
+          "href": "https://www.wjec.co.uk/qualifications/?level=gcse"
+        }
+      ],
+      "records": [
+        {
+          "title": "Art and Design",
+          "code": "3650QS–3656QS",
+          "source": "https://www.wjec.co.uk/qualifications/art-and-design-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3650QS–3656QS specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/a1vldbjn/0-gcse-art-and-design-specification-for-teaching-from-2016-wales-only-e.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Business",
+          "code": "3510QS",
+          "source": "https://www.wjec.co.uk/qualifications/business-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3510QS specification (teaching from 2017)",
+              "href": "https://www.wjec.co.uk/media/o21oxdqx/wjec-gcse-business-spec-from-2017-22-06-16.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Computer Science",
+          "code": "3500QS",
+          "source": "https://www.wjec.co.uk/qualifications/computer-science-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3500QS specification (teaching from 2017)",
+              "href": "https://www.wjec.co.uk/media/jymdzl0a/wjec-gcse-comp-science-spec-2017-e-04-05-2020.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Design and Technology",
+          "code": "3601QS / 3602QS / 3603QS",
+          "source": "https://www.wjec.co.uk/qualifications/design-and-technology-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3601QS / 3602QS / 3603QS specification (teaching from 2017)",
+              "href": "https://www.wjec.co.uk/media/qhamvsua/wjec-gcse-d-t-spec-from-2017-e.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Digital Technology",
+          "code": "3540QS",
+          "source": "https://www.wjec.co.uk/qualifications/digital-technology-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3540QS specification (teaching from 2021)",
+              "href": "https://www.wjec.co.uk/media/y14f1jvq/wjec-gcse-digital-technology-specification-e-20-08-2020.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Drama",
+          "code": "3690QS",
+          "source": "https://www.wjec.co.uk/qualifications/drama-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3690QS specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/n0bae522/wjec-gcse-drama-spec-from-2016-e-051126.pdf"
+            }
+          ]
+        },
+        {
+          "title": "English Language",
+          "code": "3700QS",
+          "source": "https://www.wjec.co.uk/qualifications/english-language-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3700QS specification (teaching from 2015)",
+              "href": "https://www.wjec.co.uk/media/krviytuc/wjec-gcse-english-language-specification-2015-24-10-14-branded.pdf"
+            }
+          ]
+        },
+        {
+          "title": "English Literature",
+          "code": "3720QS",
+          "source": "https://www.wjec.co.uk/qualifications/english-literature-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3720QS specification (teaching from 2015)",
+              "href": "https://www.wjec.co.uk/media/ivcp2wsr/wjec_gcse_english_literature_-_specification_-for_teaching_from_2015_-_wales_only.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Food and Nutrition",
+          "code": "3560P1 / 3560P2",
+          "source": "https://www.wjec.co.uk/qualifications/food-and-nutrition-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3560P1 / 3560P2 specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/frjcwjfo/wjec-gcse-food-and-nutrition-spec-from-2016-e.pdf"
+            }
+          ]
+        },
+        {
+          "title": "French",
+          "code": "3800QS",
+          "source": "https://www.wjec.co.uk/qualifications/french-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3800QS specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/k33fpjev/wjec-gcse-french-spec-from-2016-e-19-11-21.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Geography",
+          "code": "3110QS",
+          "source": "https://www.wjec.co.uk/qualifications/geography-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3110QS specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/mlyil2jr/wjec-gcse-geography-spec-from-2016-e.pdf"
+            }
+          ]
+        },
+        {
+          "title": "History",
+          "code": "3100QS",
+          "source": "https://www.wjec.co.uk/qualifications/history-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3100QS specification (teaching from 2017)",
+              "href": "https://www.wjec.co.uk/media/11ub1lg3/wjec-gcse-history-spec-from-2017-e-160725.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Mathematics",
+          "code": "3300PF / 3300PN / 3300PH",
+          "source": "https://www.wjec.co.uk/qualifications/mathematics-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3300PF / 3300PN / 3300PH specification (teaching from 2015)",
+              "href": "https://www.wjec.co.uk/media/u3rbzz1p/wjec-gcse-maths-spec-from-2015-r-e.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Mathematics – Numeracy",
+          "code": "3310PF / 3310PN / 3310PH",
+          "source": "https://www.wjec.co.uk/qualifications/mathematics-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3310PF / 3310PN / 3310PH specification (teaching from 2015)",
+              "href": "https://www.wjec.co.uk/media/4wjg3krk/wjec-gcse-maths-numeracy-spec-from-2015-r-e.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Music",
+          "code": "3660QS",
+          "source": "https://www.wjec.co.uk/qualifications/music-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3660QS specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/mrvjqftj/wjec-gcse-music-spec-from-2016-e-290125.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Religious Studies",
+          "code": "3120QS / 3125QT",
+          "source": "https://www.wjec.co.uk/qualifications/religious-studies-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3120QS / 3125QT specification (teaching from 2017)",
+              "href": "https://www.wjec.co.uk/media/u3ilysed/wjec-gcse-religious-studies-spec-from-2017-e-120319.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Spanish",
+          "code": "3810QS",
+          "source": "https://www.wjec.co.uk/qualifications/spanish-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3810QS specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/b53fzubj/wjec-gcse-spanish-spec-from-2016-e-19-11-21.pdf"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

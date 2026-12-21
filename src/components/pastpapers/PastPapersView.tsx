@@ -471,17 +471,47 @@ export function PastPapersView({
   const availableTiers = [...new Set(selectionScope.map((p) => archiveTier(p, familyProfile)).filter(Boolean))].sort(compareTiers);
   const tierLabel = availableTiers.every((option) => ["Foundation", "Intermediate", "Higher", "Core", "Extended"].includes(option)) ? "Tier" : "Variant";
 
-  const officialCollections = data?.collections?.length ? (
-    <ul aria-label="Official assessment collections" className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-      {data.collections.map(link => (
-        <li key={link.url}>
-          <DocumentLink href={link.url}
-            className="inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-accent hover:underline">
-            {link.label}<ArrowUpRight className="size-4" aria-hidden="true" />
-          </DocumentLink>
-        </li>
-      ))}
-    </ul>
+  const scottishCourse = /^(?:national-5|higher|advanced-higher)\/.+\/sqa$/.test(storageKey);
+  const supportKinds = ["Marked exemplars and commentary", "Course report", "Other assessment support"] as const;
+  const collections = data?.collections ?? [];
+  const isScottishSupport = (label: string) => scottishCourse && supportKinds.some(kind => label.startsWith(kind + " · "));
+  const standardCollections = collections.filter(link => !isScottishSupport(link.label));
+  const studySupport = collections.filter(link => isScottishSupport(link.label));
+  const officialLink = (link: {label: string; url: string}, label = link.label) => (
+    <DocumentLink href={link.url}
+      className="inline-flex min-h-10 items-center gap-1.5 rounded-md text-sm font-medium text-accent hover:underline">
+      {label}<ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+    </DocumentLink>
+  );
+  const officialCollections = collections.length ? (
+    <>
+      {standardCollections.length > 0 && (
+        <ul aria-label="Official assessment collections" className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+          {standardCollections.map(link => <li key={link.url}>{officialLink(link)}</li>)}
+        </ul>
+      )}
+      {studySupport.length > 0 && (
+        <details className="mt-4 rounded-xl border border-[var(--surface-border)] px-3 text-left">
+          <summary className="min-h-11 cursor-pointer rounded-md py-3 text-sm font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-accent">
+            Official study support ({studySupport.length})
+          </summary>
+          <p className="mb-2 text-xs text-secondary">Awarding-body examples, reports and guidance. These aren’t past papers.</p>
+          <div className="mb-3 max-h-80 space-y-3 overflow-y-auto">
+            {supportKinds.map(kind => {
+              const links = studySupport.filter(link => link.label.startsWith(kind + " · "));
+              return links.length ? (
+                <section key={kind} aria-label={kind}>
+                  <h3 className="text-sm font-semibold text-foreground">{kind === "Course report" ? "Course reports" : kind}</h3>
+                  <ul className="grid gap-x-4 sm:grid-cols-2">
+                    {links.map(link => <li key={link.url} className="min-w-0 break-words">{officialLink(link, link.label.slice(kind.length + 3))}</li>)}
+                  </ul>
+                </section>
+              ) : null;
+            })}
+          </div>
+        </details>
+      )}
+    </>
   ) : null;
   const isAp = storageKey.startsWith("ap/");
   if (!data || data.papers.length === 0) {
@@ -871,6 +901,7 @@ export function PastPapersView({
         </div>
       )}
       </>}
+      {!sharedPaper && scottishCourse && officialCollections}
     </div>
   );
 }

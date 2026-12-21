@@ -64,6 +64,10 @@ export function verifiedLegacySupport(courseKey: string): readonly ArchiveResour
     return [{ label: "OCR legacy Physics A specification (H158 / H558)", href: "https://www.ocr.org.uk/Images/81024-specification.pdf" }];
   }
 
+  if (/^(?:as|a)-level\/physics\/ocr-b$/.test(courseKey)) {
+    return [{ label: "OCR legacy Physics B (Advancing Physics) specification (H159 / H559, September 2013)", href: "https://www.ocr.org.uk/images/74952-specification.pdf" }];
+  }
+
   if (/^(?:as|a)-level\/(?:further-)?mathematics\/ocr-[ab]$/.test(courseKey)) {
     return [courseKey.endsWith("ocr-a") ? ocrLegacySpecifications.ocr : ocrLegacySpecifications.mei];
   }

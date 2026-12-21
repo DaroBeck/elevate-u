@@ -1,0 +1,1343 @@
+{
+ "advanced-higher/accounting/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Accounting specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-sqp-accounting.pdf"
+   }
+  ]
+ },
+ "advanced-higher/biology/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Biology specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-sqp-biology.pdf"
+   }
+  ]
+ },
+ "advanced-higher/business-management/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Business Management Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/AHSQPBusinessManagement.pdf"
+   }
+  ]
+ },
+ "advanced-higher/cantonese/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Cantonese Listening and Discursive Writing Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPCantoneseListening.pdf"
+   },
+   {
+    "label": "Advanced Higher Cantonese Reading and Translation Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/AHSQPCantoneseReading.pdf"
+   }
+  ]
+ },
+ "advanced-higher/chemistry/sqa": {
+  "papers": [
+   {
+    "kind": "specimen",
+    "year": 2026,
+    "session": "Specimen (2027 exam format)",
+    "group": "Question paper",
+    "title": "Official specimen question paper",
+    "questionPaper": "https://www.sqa.org.uk/sqa/files_ccc/ah-sqp-chemistry.pdf",
+    "questionPaperOutboundOnly": true,
+    "durationMinutes": 150,
+    "markScheme": "https://www.sqa.org.uk/sqa/files_ccc/ah-sqp-chemistry.pdf#page=38",
+    "markSchemeLabel": "Marking instructions"
+   }
+  ]
+ },
+ "advanced-higher/classical-studies/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Classical Studies Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-sqp-classical-studies-2025.pdf"
+   }
+  ]
+ },
+ "advanced-higher/computing-science/sqa": {
+  "papers": [
+   {
+    "kind": "past",
+    "year": 2026,
+    "session": "2026 exam diet",
+    "group": "Question paper",
+    "title": "Question paper",
+    "questionPaper": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/NAH_Computing-Science_QP_2026.pdf",
+    "examinerReport": "https://www.sqa.org.uk/sqa/files_ccc/2026-ah-course-report-computing-science.pdf"
+   }
+  ],
+  "collections": [
+   {
+    "label": "Advanced Higher Computing Science Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/ah-sqp-computing-science.pdf"
+   }
+  ]
+ },
+ "advanced-higher/design-and-manufacture/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Design and Manufacture Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPDesignandManufacture.pdf"
+   }
+  ]
+ },
+ "advanced-higher/economics/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Economics Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPEconomics.pdf"
+   }
+  ]
+ },
+ "advanced-higher/engineering-science/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Engineering Science Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPEngineeringScience.pdf"
+   }
+  ]
+ },
+ "advanced-higher/french/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher French Listening and Discursive Writing Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPFrenchListening.pdf"
+   },
+   {
+    "label": "Advanced Higher French Reading and Translation Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/AHSQPFrenchReading.pdf"
+   }
+  ]
+ },
+ "advanced-higher/gaelic-learners/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Gaelic (Learners) Listening and Discursive Writing Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPGaelic(Learners)Listening.pdf"
+   },
+   {
+    "label": "Advanced Higher Gaelic (Learners) Reading and Translation Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/AHSQPGaelic(Learners)Reading.pdf"
+   }
+  ]
+ },
+ "advanced-higher/german/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher German Listening and Discursive Writing Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPGermanListening.pdf"
+   },
+   {
+    "label": "Advanced Higher German Reading and Translation Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPGermanReading.pdf"
+   }
+  ]
+ },
+ "advanced-higher/italian/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Italian Listening and Discursive Writing Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPItalianListening.pdf"
+   },
+   {
+    "label": "Advanced Higher Italian Reading and Translation Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/AHSQPItalianReading.pdf"
+   }
+  ]
+ },
+ "advanced-higher/latin/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Latin Translating Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPLatinTranslation.pdf"
+   },
+   {
+    "label": "Advanced Higher Latin Literary Appreciation Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPLatinLiteraryAppreciation.pdf"
+   }
+  ]
+ },
+ "advanced-higher/mandarin-simplified/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Mandarin (Simplified) Listening and Discursive Writing Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPMandarin(Simplified)Listening.pdf"
+   },
+   {
+    "label": "Advanced Higher Mandarin (Simplified) Reading and Translation Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/AHSQPMandarin(Simplified)Reading.pdf"
+   }
+  ]
+ },
+ "advanced-higher/mandarin-traditional/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Mandarin (Traditional) Listening and Discursive Writing Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPMandarin(Traditional)Listening.pdf"
+   },
+   {
+    "label": "Advanced Higher Mandarin (Traditional) Reading and Translation Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/AHSQPMandarin(Traditional)Reading.pdf"
+   }
+  ]
+ },
+ "advanced-higher/mathematics-of-mechanics/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Mathematics of Mechanics Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPMathematicsofMechanics.pdf"
+   }
+  ]
+ },
+ "advanced-higher/mathematics/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Mathematics Specimen Question Paper 2",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPMathematicsPaper2.pdf"
+   },
+   {
+    "label": "Advanced Higher Mathematics Specimen Question Paper 1",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPMathematicsPaper1.pdf"
+   }
+  ]
+ },
+ "advanced-higher/modern-studies/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Modern Studies Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPModernStudies.pdf"
+   }
+  ]
+ },
+ "advanced-higher/music/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Music Specimen Question Paper August 2019",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/MusicSQPAH.pdf"
+   }
+  ]
+ },
+ "advanced-higher/physics/sqa": {
+  "papers": [
+   {
+    "kind": "specimen",
+    "year": 2026,
+    "session": "Specimen (2027 exam format)",
+    "group": "Question paper",
+    "title": "Official specimen question paper",
+    "questionPaper": "https://www.sqa.org.uk/sqa/files_ccc/ah-sqp-physics.pdf",
+    "questionPaperOutboundOnly": true,
+    "durationMinutes": 150,
+    "markScheme": "https://www.sqa.org.uk/sqa/files_ccc/ah-sqp-physics.pdf#page=49",
+    "markSchemeLabel": "Marking instructions"
+   }
+  ]
+ },
+ "advanced-higher/religious-moral-and-philosophical-studies/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Religious, Moral and Philosophical Studies Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPRMPS.pdf"
+   }
+  ]
+ },
+ "advanced-higher/spanish/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Spanish Listening and Discursive Writing Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPSpanishListening.pdf"
+   },
+   {
+    "label": "Advanced Higher Spanish Reading and Translation Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/AHSQPSpanishReading.pdf"
+   }
+  ]
+ },
+ "advanced-higher/statistics/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Advanced Higher Statistics Specimen Question Paper 1",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPStatisticsPaper1.pdf"
+   },
+   {
+    "label": "Advanced Higher Statistics Specimen Question Paper 2",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPStatisticsPaper2.pdf"
+   },
+   {
+    "label": "Advanced Higher Statistics Additional Specimen Question Paper 1",
+    "url": "https://www.sqa.org.uk/files_ccc/AHSQPStatisticsPaper1Additional.pdf"
+   }
+  ]
+ },
+ "higher/accounting/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Accounting Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPAccounting.pdf"
+   }
+  ]
+ },
+ "higher/administration-and-it/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Administration and IT Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPAdministrationandIT.pdf"
+   }
+  ]
+ },
+ "higher/applications-of-mathematics/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Applications of Mathematics Additional Specimen Question Paper B",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-b-applications-of-mathematics.pdf"
+   },
+   {
+    "label": "Higher Applications of Mathematics Additional Specimen Question Paper A",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-a-applications-of-mathematics.pdf"
+   },
+   {
+    "label": "Higher Applications of Mathematics Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-applications-of-mathematics.pdf"
+   }
+  ]
+ },
+ "higher/art-and-design/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Art and Design Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPArtDesign.pdf"
+   }
+  ]
+ },
+ "higher/biology/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Biology specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-biology.pdf"
+   }
+  ]
+ },
+ "higher/business-management/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Business Management specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-business-management.pdf"
+   }
+  ]
+ },
+ "higher/cantonese/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Cantonese Reading Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPCantoneseReading.pdf"
+   },
+   {
+    "label": "Higher Cantonese Listening Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPCantoneseListening.pdf"
+   },
+   {
+    "label": "Higher Cantonese Directed Writing Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPCantoneseDirectedWriting.pdf"
+   }
+  ]
+ },
+ "higher/care/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Care Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPCare.pdf"
+   }
+  ]
+ },
+ "higher/chemistry/sqa": {
+  "papers": [
+   {
+    "kind": "specimen",
+    "year": 2026,
+    "session": "Specimen (2027 exam format)",
+    "group": "Question paper",
+    "title": "Official specimen question paper",
+    "questionPaper": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-chemistry.pdf",
+    "questionPaperOutboundOnly": true,
+    "durationMinutes": 150,
+    "markScheme": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-chemistry.pdf#page=53",
+    "markSchemeLabel": "Marking instructions"
+   }
+  ]
+ },
+ "higher/childcare-and-development/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Childcare and Development Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPChildcareandDevelopment.pdf"
+   }
+  ]
+ },
+ "higher/classical-studies/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Classical Studies: classical literature specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-classical-studies-literature.pdf"
+   }
+  ]
+ },
+ "higher/computing-science/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Computing Science Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPComputingScience.pdf"
+   }
+  ]
+ },
+ "higher/dance/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Dance Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPDance.pdf"
+   }
+  ]
+ },
+ "higher/design-and-manufacture/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Design and Manufacture Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPDesignandManufacture.pdf"
+   }
+  ]
+ },
+ "higher/drama/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Drama specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-drama-2026.pdf"
+   }
+  ]
+ },
+ "higher/economics/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Economics specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-economics.pdf"
+   }
+  ]
+ },
+ "higher/engineering-science/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Engineering Science Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPEngineeringScience.pdf"
+   }
+  ]
+ },
+ "higher/english/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher English: Reading for Understanding, Analysis and Evaluation specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-english-reading-understanding-analysis-evaluation.pdf"
+   },
+   {
+    "label": "Higher English: Critical Reading specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/EnglishCriticalReadingSQPRH.pdf"
+   }
+  ]
+ },
+ "higher/environmental-science/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Environmental science specimen question paper 2",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-environmental-science-paper-2.pdf"
+   },
+   {
+    "label": "Higher Environmental science specimen question paper 1",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-environmental-science-paper-1.pdf"
+   }
+  ]
+ },
+ "higher/esol/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher ESOL Listening Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPESOLListening.pdf"
+   },
+   {
+    "label": "Higher ESOL Writing Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPESOLWriting.pdf"
+   },
+   {
+    "label": "Higher ESOL Reading Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPESOLReading.pdf"
+   }
+  ]
+ },
+ "higher/fashion-and-textile-technology/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Fashion and Textile Technology Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPFashionTextTech.pdf"
+   }
+  ]
+ },
+ "higher/french/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher French Listening Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPFrenchListening.pdf"
+   },
+   {
+    "label": "Higher French Directed Writing Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPFrenchDirectedWriting.pdf"
+   },
+   {
+    "label": "Higher French Reading Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPFrenchReading.pdf"
+   }
+  ]
+ },
+ "higher/gaelic-learners/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Gaelic (Learners) Listening Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPGaelic(Learners)Listening.pdf"
+   },
+   {
+    "label": "Higher Gaelic (Learners) Reading Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPGaelic(Learners)Reading.pdf"
+   }
+  ]
+ },
+ "higher/geography/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Geography specimen question paper 2",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/GeographySQPHQP2.pdf"
+   },
+   {
+    "label": "Higher Geography specimen question paper 1",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/GeographySQPHQP1.pdf"
+   }
+  ]
+ },
+ "higher/german/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher German Listening Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPGermanListening.pdf"
+   },
+   {
+    "label": "Higher German Reading Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPGermanReading.pdf"
+   }
+  ]
+ },
+ "higher/graphic-communication/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Graphic Communication specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-graphic-communication.pdf"
+   }
+  ]
+ },
+ "higher/health-and-food-technology/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Health and Food Technology Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPHealthandFoodTechnology.pdf"
+   }
+  ]
+ },
+ "higher/history/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Scottish History specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-history-scottish-history.pdf"
+   },
+   {
+    "label": "Higher British, European and World History specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-history-british-european-world.pdf"
+   }
+  ]
+ },
+ "higher/human-biology/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Human biology specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-human-biology.pdf"
+   }
+  ]
+ },
+ "higher/italian/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Italian Reading Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPItalianReading.pdf"
+   },
+   {
+    "label": "Higher Italian Listening Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPItalianListening.pdf"
+   },
+   {
+    "label": "Higher Italian Directed Writing Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPItalianDirectedWriting.pdf"
+   }
+  ]
+ },
+ "higher/latin/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Latin Translating specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/HigherSQPLatinTranslating.pdf"
+   },
+   {
+    "label": "Higher Latin Literary Appreciation specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/HigherSQPLatinLiteraryAppreciation.pdf"
+   }
+  ]
+ },
+ "higher/mandarin-simplified/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Mandarin (Simplified) Reading Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPMandarin(Simplified)Reading.pdf"
+   },
+   {
+    "label": "Higher Mandarin (Simplified) Listening Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPMandarin(Simplified)Listening.pdf"
+   },
+   {
+    "label": "Higher Mandarin (Simplified) Directed Writing Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPMandarin(Simplified)DirectedWriting.pdf"
+   }
+  ]
+ },
+ "higher/mandarin-traditional/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Mandarin (Traditional) Reading Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPMandarin(Traditional)Reading.pdf"
+   },
+   {
+    "label": "Higher Mandarin (Traditional) Listening Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPMandarin(Traditional)Listening.pdf"
+   },
+   {
+    "label": "Higher Mandarin (Traditional) Directed Writing Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPMandarin(Traditional)DirectedWriting.pdf"
+   }
+  ]
+ },
+ "higher/mathematics/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Mathematics Specimen Question Paper 2",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPMathematicsPaper2.pdf"
+   },
+   {
+    "label": "Higher Mathematics Specimen Question Paper 1",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPMathematicsPaper1.pdf"
+   }
+  ]
+ },
+ "higher/media/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Media: the role of media specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/HSQPMedia-role-of.pdf"
+   },
+   {
+    "label": "Higher Media: analysis of media content specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/HSQPMediaContent.pdf"
+   }
+  ]
+ },
+ "higher/modern-studies/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Modern Studies Specimen Question Paper 2",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/h-modern-studies-sqp-paper-2.pdf"
+   },
+   {
+    "label": "Higher Modern Studies Specimen Question Paper 1",
+    "url": "https://www.sqa.org.uk/files_ccc/ModernStudiesSQPHQPPaper1.pdf"
+   }
+  ]
+ },
+ "higher/music-technology/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Music Technology Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPMusicTechnology.pdf"
+   }
+  ]
+ },
+ "higher/music/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Music Specimen Question Paper June 2018",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/HigherSQPMusicRedacted.pdf"
+   }
+  ]
+ },
+ "higher/philosophy/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Philosophy Specimen Question Paper 2",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPPhilosophyP2.pdf"
+   },
+   {
+    "label": "Higher Philosophy Specimen Question Paper 1",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPPhilosophyP1.pdf"
+   }
+  ]
+ },
+ "higher/photography/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Photography Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPPhotography.pdf"
+   }
+  ]
+ },
+ "higher/physics/sqa": {
+  "papers": [
+   {
+    "kind": "specimen",
+    "year": 2026,
+    "session": "Specimen (2027 exam format)",
+    "group": "Question paper",
+    "title": "Official specimen question paper",
+    "questionPaper": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-physics.pdf",
+    "questionPaperOutboundOnly": true,
+    "durationMinutes": 150,
+    "markScheme": "https://www.sqa.org.uk/sqa/files_ccc/h-sqp-physics.pdf#page=64",
+    "markSchemeLabel": "Marking instructions"
+   }
+  ]
+ },
+ "higher/politics/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Politics Specimen Question Paper 1",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPPoliticsPaper1.pdf"
+   }
+  ]
+ },
+ "higher/psychology/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Psychology Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPPsychology.pdf"
+   }
+  ]
+ },
+ "higher/religious-moral-and-philosophical-studies/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Religious, Moral and Philosophical Studies Specimen Question Paper 2",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/RMPSHQPSQP2.pdf"
+   },
+   {
+    "label": "Higher Religious, Moral and Philosophical Studies Specimen Question Paper 1",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPRMPSP1.pdf"
+   }
+  ]
+ },
+ "higher/sociology/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Sociology Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPSociology.pdf"
+   }
+  ]
+ },
+ "higher/spanish/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Spanish Listening Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPSpanishListening.pdf"
+   },
+   {
+    "label": "Higher Spanish Directed Writing Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPSpanishDirectedWriting.pdf"
+   },
+   {
+    "label": "Higher Spanish Reading Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPSpanishReading.pdf"
+   }
+  ]
+ },
+ "higher/urdu/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Higher Urdu Reading Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPUrduReading.pdf"
+   },
+   {
+    "label": "Higher Urdu Listening Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPUrduListening.pdf"
+   },
+   {
+    "label": "Higher Urdu Directed Writing Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/HigherSQPUrduDirectedWriting.pdf"
+   }
+  ]
+ },
+ "national-5/accounting/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Accounting Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/AccountingSQPRN5.pdf"
+   }
+  ]
+ },
+ "national-5/administration-and-it/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "National 5 Administration and IT Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/AdministrationandITSQPN5.pdf"
+   }
+  ]
+ },
+ "national-5/applications-of-mathematics/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "National 5 Applications of Mathematics Paper 1 (Non-Calculator) Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/files_ccc/ApplicationsOfMathsPaper1SQPRN5.pdf"
+   }
+  ]
+ },
+ "national-5/art-and-design/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "National 5 Art and Design specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-sqp-art-and-design.pdf"
+   }
+  ]
+ },
+ "national-5/biology/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "National 5 Biology specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-sqp-biology.pdf"
+   }
+  ]
+ },
+ "national-5/business-management/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "National 5 Business Management specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-sqp-business-management.pdf"
+   }
+  ]
+ },
+ "national-5/cantonese/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Cantonese: Listening Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/CantoneseListeningSQPN5.pdf"
+   },
+   {
+    "label": "Cantonese: Writing Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/CantoneseWritingSQPN5.pdf"
+   }
+  ]
+ },
+ "national-5/care/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Care Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/CareSQPRN5.pdf"
+   }
+  ]
+ },
+ "national-5/chemistry/sqa": {
+  "papers": [
+   {
+    "kind": "specimen",
+    "year": 2026,
+    "session": "Specimen (2027 exam format)",
+    "group": "Question paper",
+    "title": "Official specimen question paper",
+    "questionPaper": "https://www.sqa.org.uk/sqa/files_ccc/n5-sqp-chemistry.pdf",
+    "questionPaperOutboundOnly": true,
+    "durationMinutes": 120,
+    "markScheme": "https://www.sqa.org.uk/sqa/files_ccc/n5-sqp-chemistry.pdf#page=37",
+    "markSchemeLabel": "Marking instructions"
+   }
+  ]
+ },
+ "national-5/classical-studies/sqa": {
+  "papers": [
+   {
+    "kind": "past",
+    "year": 2025,
+    "session": "2025 exam diet",
+    "group": "Question paper",
+    "title": "Question paper",
+    "questionPaper": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/N5_Classical-Studies_QP_2025.pdf",
+    "examinerReport": "https://www.sqa.org.uk/sqa/files_ccc/2025-n5-course-report-classical-studies.pdf"
+   }
+  ],
+  "collections": [
+   {
+    "label": "Classical Studies Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/ClassicalStudiesSQPN5.pdf"
+   }
+  ]
+ },
+ "national-5/computing-science/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Computing Science Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/ComputingScienceSQPRN5.pdf"
+   }
+  ]
+ },
+ "national-5/dance/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Dance Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/DanceSQPN5.pdf"
+   }
+  ]
+ },
+ "national-5/design-and-manufacture/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Design and Manufacture Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/DesignandManufactureSQPN5.pdf"
+   }
+  ]
+ },
+ "national-5/drama/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Drama Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/DramaSQPN5.pdf"
+   }
+  ]
+ },
+ "national-5/economics/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "National 5 Economics specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-sqp-economics.pdf"
+   }
+  ]
+ },
+ "national-5/electronics/sqa": {
+  "papers": [
+   {
+    "kind": "past",
+    "year": 2024,
+    "session": "2024 exam diet",
+    "group": "Question paper",
+    "title": "Question paper",
+    "questionPaper": "https://www.sqa.org.uk/pastpapers/papers/papers/2024/N5_Practical-Electronics_QP_2024.pdf",
+    "examinerReport": "https://www.sqa.org.uk/sqa/files_ccc/2024-n5-course-report-practical-electronics.pdf"
+   },
+   {
+    "kind": "past",
+    "year": 2025,
+    "session": "2025 exam diet",
+    "group": "Question paper",
+    "title": "Question paper",
+    "questionPaper": "https://www.sqa.org.uk/pastpapers/papers/papers/2025/N5_Practical-Electronics_QP_2025.pdf",
+    "examinerReport": "https://www.sqa.org.uk/sqa/files_ccc/2025-n5-course-report-practical-electronics.pdf"
+   },
+   {
+    "kind": "past",
+    "year": 2026,
+    "session": "2026 exam diet",
+    "group": "Question paper",
+    "title": "Question paper",
+    "questionPaper": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/N5_Practical-Electronics_QP_2026.pdf",
+    "examinerReport": "https://www.sqa.org.uk/sqa/files_ccc/2026-n5-course-report-practical-electronics.pdf"
+   }
+  ],
+  "collections": [
+   {
+    "label": "National 5 Electronics specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-sqp-electronics.pdf"
+   }
+  ]
+ },
+ "national-5/engineering-science/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Engineering Science Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/EngineeringScienceSQPRN5.pdf"
+   }
+  ]
+ },
+ "national-5/english/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "National 5 English: Reading for Understanding, Analysis and Evaluation specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-sqp-english-reading-understanding-analysis-evaluation.pdf"
+   },
+   {
+    "label": "National 5 English: Critical Reading specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-sqp-english-critical-reading.pdf"
+   }
+  ]
+ },
+ "national-5/environmental-science/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "National 5 Environmental science specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-sqp-environmental-science.pdf"
+   }
+  ]
+ },
+ "national-5/esol/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "ESOL: Writing Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/ESOLWritingSQPRN5.pdf"
+   },
+   {
+    "label": "ESOL: Listening Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/ESOLListeningSQPRN5.pdf"
+   },
+   {
+    "label": "ESOL: Reading Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/ESOLReadingSQPRN5.pdf"
+   }
+  ]
+ },
+ "national-5/fashion-and-textile-technology/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Fashion and Textile Technology Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/FashionandTextileTechnologySQPRN5.pdf"
+   }
+  ]
+ },
+ "national-5/french/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "French: Listening Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/FrenchListeningSQPN5.pdf"
+   },
+   {
+    "label": "French: Writing Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/FrenchWritingSQPN5.pdf"
+   }
+  ]
+ },
+ "national-5/gaelic-learners/sqa": {
+  "papers": [
+   {
+    "kind": "past",
+    "year": 2026,
+    "session": "2026 exam diet",
+    "group": "Listening",
+    "title": "Listening",
+    "questionPaper": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/N5_Gaelic-(Learners)_Listening_2026.pdf",
+    "examinerReport": "https://www.sqa.org.uk/sqa/files_ccc/2026-n5-course-report-gaelic-learners.pdf"
+   }
+  ],
+  "collections": [
+   {
+    "label": "Gaelic (Learners): Listening Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/Gaelic(Learners)ListeningSQPRN5.pdf"
+   },
+   {
+    "label": "Gaelic (Learners): Writing Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/Gaelic(Learners)WritingSQPRN5.pdf"
+   },
+   {
+    "label": "Gaelic (Learners): Reading Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/Gaelic(Learners)ReadingSQPRN5.pdf"
+   }
+  ]
+ },
+ "national-5/geography/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Geography Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/GeographySQPRN5.pdf"
+   }
+  ]
+ },
+ "national-5/german/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "German: Writing Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/GermanWritingSQPN5.pdf"
+   }
+  ]
+ },
+ "national-5/mandarin-simplified/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Mandarin (Simplified): Listening Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/Mandarin(Simplified)ListeningSQPN5.pdf"
+   },
+   {
+    "label": "Mandarin (Simplified): Writing Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/Mandarin(Simplified)WritingSQPN5.pdf"
+   }
+  ]
+ },
+ "national-5/mandarin-traditional/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Mandarin (Traditional): Listening Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/Mandarin(Traditional)ListeningSQPN5.pdf"
+   },
+   {
+    "label": "Mandarin (Traditional): Writing Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/Mandarin(Traditional)WritingSQPN5.pdf"
+   }
+  ]
+ },
+ "national-5/mathematics/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "National 5 Mathematics Paper 2 Specimen Question paper",
+    "url": "https://www.sqa.org.uk/files_ccc/MathematicsPaper2SQPRN5.pdf"
+   },
+   {
+    "label": "National 5 Mathematics Paper 1 (Non-Calculator) Specimen Question paper",
+    "url": "https://www.sqa.org.uk/files_ccc/MathematicsPaper1SQPRN5.pdf"
+   }
+  ]
+ },
+ "national-5/media/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "National 5 Media specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-sqp-media.pdf"
+   }
+  ]
+ },
+ "national-5/modern-studies/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "National 5 Modern Studies specimen question paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/n5-sqp-modern-studies.pdf"
+   }
+  ]
+ },
+ "national-5/music-technology/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "National 5 Music Technology Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/MusicTechSQPN5.pdf"
+   }
+  ]
+ },
+ "national-5/music/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "National 5 Music Specimen Question Paper",
+    "url": "https://www.sqa.org.uk/sqa/files_ccc/MusicSQPN5.pdf"
+   }
+  ]
+ },
+ "national-5/philosophy/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Philosophy Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/Philosophy_SQPRN5.pdf"
+   }
+  ]
+ },
+ "national-5/physics/sqa": {
+  "papers": [
+   {
+    "kind": "specimen",
+    "year": 2026,
+    "session": "Specimen (2027 exam format)",
+    "group": "Question paper",
+    "title": "Official specimen question paper",
+    "questionPaper": "https://www.sqa.org.uk/sqa/files_ccc/n5-sqp-physics.pdf",
+    "questionPaperOutboundOnly": true,
+    "durationMinutes": 120,
+    "markScheme": "https://www.sqa.org.uk/sqa/files_ccc/n5-sqp-physics.pdf#page=51",
+    "markSchemeLabel": "Marking instructions"
+   }
+  ]
+ },
+ "national-5/practical-cookery/sqa": {
+  "papers": [
+   {
+    "kind": "specimen",
+    "year": 2026,
+    "session": "Specimen (2027 exam format)",
+    "group": "Question paper",
+    "title": "Official specimen question paper",
+    "questionPaper": "https://www.sqa.org.uk/sqa/files_ccc/n5-sqp-practical-cookery.pdf",
+    "questionPaperOutboundOnly": true,
+    "durationMinutes": 60,
+    "markScheme": "https://www.sqa.org.uk/sqa/files_ccc/n5-sqp-practical-cookery.pdf#page=13",
+    "markSchemeLabel": "Marking instructions"
+   }
+  ]
+ },
+ "national-5/psychology/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Psychology Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/PsychologySQPRN5.pdf"
+   }
+  ]
+ },
+ "national-5/religious-moral-and-philosophical-studies/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Religious, Moral and Philosophical Studies Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/RMPSSQPRN5.pdf"
+   }
+  ]
+ },
+ "national-5/sociology/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Sociology Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/SociologySQPRN5.pdf"
+   }
+  ]
+ },
+ "national-5/spanish/sqa": {
+  "papers": [],
+  "collections": [
+   {
+    "label": "Spanish: Listening Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/SpanishListeningSQPRN5.pdf"
+   },
+   {
+    "label": "Spanish: Writing Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/SpanishWritingSQPN5.pdf"
+   }
+  ]
+ },
+ "national-5/urdu/sqa": {
+  "papers": [
+   {
+    "kind": "past",
+    "year": 2026,
+    "session": "2026 exam diet",
+    "group": "Listening",
+    "title": "Listening",
+    "questionPaper": "https://www.sqa.org.uk/pastpapers/papers/papers/2026/N5_Urdu_Listening_2026.pdf",
+    "examinerReport": "https://www.sqa.org.uk/sqa/files_ccc/2026-n5-course-report-urdu.pdf"
+   }
+  ],
+  "collections": [
+   {
+    "label": "Urdu: Listening Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/UrduListeningSQPN5.pdf"
+   },
+   {
+    "label": "Urdu: Writing Specimen Question Paper National 5",
+    "url": "https://www.sqa.org.uk/files_ccc/UrduWritingSQPN5.pdf"
+   }
+  ]
+ }
+}

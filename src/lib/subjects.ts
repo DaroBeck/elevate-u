@@ -1,3 +1,4 @@
+import { isNonEnglishMedium, level3SubjectPriority } from "./qualificationFamilies";
 import { isRetiredQualification } from "./currentQualifications";
 import { addedQualifications } from "./qualificationAdditions";
 import { findIbNamedLanguage, ibNamedLanguageGroups } from "./ibLanguageRoutes";
@@ -820,6 +821,7 @@ const curatedBoardSubjects: Partial<Record<string, Set<string>>> = {
 export function examBoardsFor(level: Level, subjectName: string): ExamBoard[] {
   // IB uses SL/HL (or "core") in the board slot, chosen per subject.
   const slug = slugify(subjectName);
+  if (isNonEnglishMedium(level, slug)) return [];
   const active = (board: ExamBoard) => !isRetiredQualification(level, slug, board.code);
   if (level === "ib") return ibLevelsFor(subjectName).filter(active);
 
@@ -954,7 +956,8 @@ export const asALevelSubjects: string[] = [
 ];
 
 export const level2Subjects: string[] = [...new Set(["Further Maths", "Additional Maths", ...addedQualifications.filter(r => r.level === "level-2").map(r => r.subject)])];
-export const level3Subjects: string[] = [...new Set(["Additional Maths", ...addedQualifications.filter(r => r.level === "level-3").map(r => r.subject)])];
+export const level3Subjects: string[] = [...new Set(["Additional Maths", ...addedQualifications.filter(r => r.level === "level-3").map(r => r.subject)])]
+  .sort((a, b) => level3SubjectPriority(a) - level3SubjectPriority(b));
 
 // Fixed board-baked entries shown in the Level 2 / Level 3 flyout under the
 // header's OTHER menu — each is a specific subject+board combo, not a full
@@ -978,7 +981,8 @@ export const level3MenuSubjects: BoardBakedSubject[] = [
   ...addedQualifications.filter(row => row.level === "level-3").map(row => ({
     label: `${row.board.name} ${row.subject}`, subject: row.subject, boardCode: row.board.code,
   })),
-].filter(row => !isRetiredQualification("level-3", slugify(row.subject), row.boardCode));
+].filter(row => !isRetiredQualification("level-3", slugify(row.subject), row.boardCode))
+  .sort((a, b) => level3SubjectPriority(a.subject) - level3SubjectPriority(b.subject));
 
 // ---------------------------------------------------------------------------
 // Complete lists — every subject offered at each level, shown on that
@@ -1624,6 +1628,7 @@ export function resolveSubjectForLevel(
   level: Level,
   slug: string,
 ): string | undefined {
+  if (isNonEnglishMedium(level, slug)) return undefined;
   if (slug === slugify(OTHER_SUBJECTS_LABEL)) return OTHER_SUBJECTS_LABEL;
   if (level === "ib") {
     const language = findIbNamedLanguage(slug);

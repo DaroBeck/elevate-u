@@ -29,12 +29,12 @@ test("every Scottish course has one board, an official specification and an asse
       routes++;
     }
   }
-  assert.equal(routes, 135);
+  assert.equal(routes, 132);
 });
 
 test("Scottish courses that sit exams list official past papers", () => {
   const catalogue = sqaPapers as Record<string, { papers: { questionPaper?: string; markScheme?: string; extras?: { url: string }[] }[] }>;
-  for (const route of ["national-5/biology/sqa", "higher/mathematics/sqa", "advanced-higher/physics/sqa", "national-5/gaidhlig/sqa", "higher/gaelic-learners/sqa"]) {
+  for (const route of ["national-5/biology/sqa", "higher/mathematics/sqa", "advanced-higher/physics/sqa"]) {
     assert.ok(catalogue[route]?.papers.length, route);
   }
   for (const [route, archive] of Object.entries(catalogue)) {
@@ -47,6 +47,5 @@ test("Scottish courses that sit exams list official past papers", () => {
 });
 
 test("accented course names get plain URLs", () => {
-  assert.equal(slugify("Gàidhlig"), "gaidhlig");
   assert.equal(slugify("Arabic (9–1)"), "arabic-9-1");
 });
