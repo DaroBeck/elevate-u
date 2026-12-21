@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { Check, ChevronDown, History, Plus, RotateCcw, Trash2 } from "lucide-react";
+import { Check, ChevronDown, Flag, History, Plus, RotateCcw, Trash2 } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ReportResource } from "@/components/subjects/ReportResource";
 import type { BankAnswerBox, BankImage, BankQuestionRef } from "@/lib/questionBankIndex";
 import { checkBankChoices, type BankQuestionScore } from "@/lib/questionBankMarks";
 import { writeQuestionScore } from "./questionScores";
@@ -209,6 +211,10 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
   const answerId = (id: string) => answerScope ? `${answerScope}:${id}` : id;
   const answers = usePaperAnswers(answerId(q.id));
   const [showAttempts, setShowAttempts] = useState(false);
+  const [boxReport, setBoxReport] = useState<string>();
+  const [, level, subject, board, section] = usePathname().split("/");
+  const reportPart = parts.find(part => part.id === boxReport);
+  const reportTarget = level && subject && board && section === "question-bank" ? { level, subject, board, section } : undefined;
   const [status, setStatus] = useState("");
   const scoreOf = (p: BankQuestionRef) => scores[p.id]?.max === p.marks ? scores[p.id] : undefined;
   const placed = new Map<string, PlacedBox[]>();
@@ -221,7 +227,7 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
   const marked = parts.every(p => scoreOf(p));
   const awarded = marked ? parts.reduce((t, p) => t + (scoreOf(p)?.awarded ?? 0), 0) : undefined;
   // Multiple choice answered on the paper: checked from the sheet, then locked until the student starts again.
-  const onPaper = fresh ? [] : parts.filter(p => objectiveBoxMode(p) && p.objective);
+  const onPaper = fresh && !onAttemptScore ? [] : parts.filter(p => objectiveBoxMode(p) && p.objective);
   const locked = (p: BankQuestionRef) => Boolean(objectiveBoxMode(p) && scoreOf(p)?.method === "checked");
   const ready = onPaper.filter(p => !scoreOf(p) && paperChoices(p, answers[answerId(p.id)]).length === p.marks);
   const waiting = onPaper.filter(p => !scoreOf(p));
@@ -264,13 +270,35 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
           : <AnswerBox key={`${item.part.id}-${item.index}`} placed={item} answerId={answerId(item.part.id)} answer={answers[answerId(item.part.id)]} verdict={verdict(item)} locked={locked(item.part)} />)}
       </div>)}
     </div>
+    {onPaper.length > 0 && <div className="my-3 grid gap-3">
+      {onPaper.map(part => {
+        const id = answerId(part.id);
+        const chosen = paperChoices(part, answers[id]);
+        const fixed = locked(part);
+        return <fieldset key={part.id} className="min-w-0 rounded-lg border border-slate-300 px-3 pb-3">
+          <legend className="px-1.5 text-sm font-semibold">{`Q${part.ref}: choose below or on the paper`}</legend>
+          <div className="flex flex-wrap gap-2">
+            {Array.from({length:part.objective!.optionCount}, (_, i) => i + 1).map(n => {
+              const selected = chosen.includes(n);
+              return <button key={n} type="button" aria-label={`Choose ${LETTERS[n - 1]} below the paper for Q${part.ref}`}
+                aria-pressed={selected} disabled={fixed || (!selected && part.marks > 1 && chosen.length >= part.marks)}
+                className="min-h-11 min-w-11 rounded-lg border border-slate-400 font-semibold text-slate-950 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-blue-700 aria-pressed:border-blue-800 aria-pressed:bg-blue-100 disabled:opacity-60"
+                onClick={() => {
+                  const next = selected ? chosen.filter(x => x !== n) : part.marks === 1 ? [n] : [...chosen, n];
+                  writePaperAnswer(id, { boxes: boxesForChoices(part, next) });
+                }}>{LETTERS[n - 1]}</button>;
+            })}
+          </div>
+        </fieldset>;
+      })}
+    </div>}
     <div className={styles.footer}>
       {lines ? <AnswerLines key={answerId(q.id)} id={answerId(q.id)} answer={answers[answerId(q.id)]} base={baseLines} label={`Your answer to ${label}`} />
         : <div className={styles.checkRow}>
           {waiting.length > 0 && <button type="button" className={styles.checkButton} disabled={ready.length !== waiting.length} onClick={check}>
             Check answer</button>}
           {waiting.length > 0 && ready.length !== waiting.length && <span className={styles.muted}>
-            {onPaper.length === 1 && onPaper[0].marks > 1 ? `Choose ${onPaper[0].marks} answers` : "Choose your answer on the paper"}</span>}
+            {onPaper.length === 1 && onPaper[0].marks > 1 ? `Choose ${onPaper[0].marks} answers` : "Choose an answer above or on the paper"}</span>}
         </div>}
       <div className={styles.markBox} aria-label={awarded === undefined ? `${marks} marks available` : `${awarded} out of ${marks} marks`} role="img">
         <span className={styles.awarded}>{awarded ?? ""}</span>
@@ -279,6 +307,17 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
     </div>
     {lines && waiting.length > 0 && <div className={styles.checkRow}>
       <button type="button" className={styles.checkButton} disabled={ready.length !== waiting.length} onClick={check}>Check multiple choice</button>
+    </div>}
+    {reportTarget && parts.some(part => part.boxes?.length) && <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+      {parts.filter(part => part.boxes?.length).map(part => <button key={part.id} type="button" aria-expanded={boxReport === part.id}
+        onClick={() => setBoxReport(boxReport === part.id ? undefined : part.id)}
+        className="inline-flex min-h-11 items-center gap-1.5 rounded px-1 text-xs font-semibold text-slate-700 underline decoration-slate-400 underline-offset-2 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-blue-700">
+        <Flag aria-hidden="true" className="size-3.5" /> Report a misplaced box {parts.length > 1 && `in Q${part.ref}`}
+      </button>)}
+      {reportPart && <div className="min-w-0 basis-full rounded-lg bg-primary p-3 text-foreground">
+        <ReportResource key={reportPart.id} target={reportTarget} initialKind="broken"
+          initialItem={`Misplaced answer box · ${reportPart.sitting} · ${reportPart.paperCode} · Q${reportPart.ref}`.slice(0, 120)} inline />
+      </div>}
     </div>}
     {!answerScope && (hasWork || attemptCount > 0) && <div className={styles.attemptBar}>
       {attemptCount > 0 && <button type="button" aria-expanded={showAttempts} onClick={() => setShowAttempts(!showAttempts)}>
