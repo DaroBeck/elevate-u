@@ -93,9 +93,9 @@ export function useQuestionViewport(
     function capture(e: Event) {
       const target = e.target instanceof Element ? e.target : null;
       if (!root || !target) return;
-      if (e.type === "input" && !(target instanceof HTMLInputElement && target.type === "search")) return;
+      if (e.type === "click" && target.closest("a[href]")) remember();
+      if (!target.closest(`[aria-label="Question Bank filters"], [data-qbank-filter], ${controls}`)) return;
       before.current = snapshot(root, target);
-      if (target.closest("a[href]")) remember();
       if (frame !== undefined) cancelAnimationFrame(frame);
       // Discard snapshots from interactions that didn't re-render or move results.
       frame = requestAnimationFrame(() => { before.current = []; });
@@ -127,4 +127,4 @@ export function useQuestionViewport(
     };
   }, [path, rootRef]);
 }
-export function hasQuestionViewport(path: string) { return Boolean(entry(path)); }
+export function hasQuestionViewport(path: string, id: string) { return entry(path)?.id === id; }

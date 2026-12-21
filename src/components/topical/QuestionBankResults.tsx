@@ -187,10 +187,15 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const viewportRoot = useRef<HTMLElement>(null);
   const revealViewportQuestion = useCallback((id: string) => {
     const index = cards.findIndex(parts => parts.some(part => part.id === id));
+    if (index < 0) {
+      if (focusedId === id || !rows.some(row => row.id === id)) return false;
+      setFocusedId(id);
+      return true;
+    }
     if (index < limit) return false;
     setLimit(index + 1);
     return true;
-  }, [cards, limit]);
+  }, [cards, focusedId, limit, rows]);
   useQuestionViewport(viewportRoot, subjectPath, cards.slice(0, limit).map(parts => parts.map(p => p.id).join(" ")).join("|") + "/" + answerFor.join("|"), revealViewportQuestion);
   const timedRows = display.slice(0, size);
   const left = practice?.ends ? Math.max(0, practice.ends - now) : undefined;
@@ -218,7 +223,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   }, [storeKey, historyKey]);
 
   useEffect(() => {
-    if (focusedId && !hasQuestionViewport(subjectPath)) document.getElementById(questionId(focusedId))?.scrollIntoView({ block: "start" });
+    if (focusedId && !hasQuestionViewport(subjectPath, focusedId)) document.getElementById(questionId(focusedId))?.scrollIntoView({ block: "start" });
   }, [focusedId, subjectPath]);
 
   const focusedQuestion = focused?.id;
@@ -396,13 +401,13 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         <summary className={control+" min-h-11 cursor-pointer list-none"}>More options <ChevronDown className="size-3.5" aria-hidden="true" /></summary>
         <div className="absolute right-0 z-20 mt-2 grid min-w-64 gap-1 rounded-xl border border-[var(--surface-border)] bg-primary p-2 shadow-lg">
           <label className="grid gap-1 px-1 py-1 text-sm">Marking status
-            <select className={control+" bg-primary"} value={progressFilter} onChange={e=>{setProgressFilter(e.target.value);setPractice(undefined);}}>
+            <select className={control+" bg-primary"} data-qbank-filter value={progressFilter} onChange={e=>{setProgressFilter(e.target.value);setPractice(undefined);}}>
               <option value="all">All questions</option><option value="unmarked">Not marked yet</option>
               <option value="marked">Marked</option><option value="retry">Needs another try</option>
             </select>
           </label>
           <button type="button" className={control+" justify-start aria-pressed:bg-accent/15"} aria-pressed={savedOnly}
-            onClick={() => { setSavedOnly(!savedOnly); setPractice(undefined); }}><Bookmark className="size-4" aria-hidden="true" /> Saved only ({savedHere.length})</button>
+            data-qbank-filter onClick={() => { setSavedOnly(!savedOnly); setPractice(undefined); }}><Bookmark className="size-4" aria-hidden="true" /> Saved only ({savedHere.length})</button>
           <button type="button" className={control+" justify-start"} aria-expanded={setOpen} onClick={() => setSetOpen(!setOpen)}>Practice set ({setRows.length})</button>
           {!pictured && <button type="button" className={control} onClick={() => setShowPreview(!showPreview)}>Question previews: {showPreview ? "On" : "Off"}</button>}
           <button type="button" className={control+" justify-start"} onClick={shuffle} disabled={!display.length}><Shuffle className="size-4" aria-hidden="true" /> Shuffle questions</button>
@@ -428,10 +433,10 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       </span>
       <span className="tabular-nums"><strong>{listShare}%</strong> <span className="text-secondary">of marks ({listAwarded}/{listMax})</span></span>
       {listRetry > 0 && <button type="button" className="font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent"
-        aria-pressed={progressFilter === "retry"} onClick={() => { setProgressFilter(progressFilter === "retry" ? "all" : "retry"); setPractice(undefined); }}>
+        data-qbank-filter aria-pressed={progressFilter === "retry"} onClick={() => { setProgressFilter(progressFilter === "retry" ? "all" : "retry"); setPractice(undefined); }}>
         {progressFilter === "retry" ? "Show every question" : `${plural(listRetry, "question")} to try again`}</button>}
       {listScores.length < matches.length && <button type="button" className="font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent"
-        aria-pressed={progressFilter === "unmarked"} onClick={() => { setProgressFilter(progressFilter === "unmarked" ? "all" : "unmarked"); setPractice(undefined); }}>
+        data-qbank-filter aria-pressed={progressFilter === "unmarked"} onClick={() => { setProgressFilter(progressFilter === "unmarked" ? "all" : "unmarked"); setPractice(undefined); }}>
         {progressFilter === "unmarked" ? "Show every question" : "Only ones I haven’t done"}</button>}
     </div>}
     {history.length > 0 && !practice && !freshRetry && <label className="block text-sm text-secondary">Saved scorecards
@@ -539,7 +544,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
             {details.map(tag => <div key={tag.code} className="min-w-0">
               <p className={styles.topicPath}>{tag.parent}</p>
               <button type="button" className="min-h-9 text-left text-sm font-medium text-accent underline-offset-4 hover:underline aria-pressed:underline"
-                aria-pressed={tag.ids.every(id => picked.has(id))} onClick={() => {selectTag(tag);setPractice(undefined);}}>
+                data-qbank-filter aria-pressed={tag.ids.every(id => picked.has(id))} onClick={() => {selectTag(tag);setPractice(undefined);}}>
                 {tag.number && <span className="mr-1 text-xs text-secondary">{tag.number}</span>}{tag.title}
               </button>
             </div>)}
