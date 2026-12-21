@@ -292,7 +292,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
       const busyBlocks=[...existing.filter(e=>e.status!=="skipped"),...usualConflicts([moveDay(valid.date,-1),...days]),...external];
       if(calendarClash(valid,busyBlocks)){
         const found=findOpenStudySlots({from:valid.date,duration:valid.duration,now:Math.max(now,start-1),
-          availability:readPlanPreferences(userId).availability,busy:busyBlocks,free:[],examDays});
+          availability:readPlanPreferences(userId).availability,busy:busyBlocks,free:[],examDays:examDates});
         setSlots(found.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,1));
         setError("That time overlaps your plan, usual week, or a read-only calendar event. Choose the available time below or edit the time.");
         return;
