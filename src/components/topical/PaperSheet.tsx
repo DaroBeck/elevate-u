@@ -40,8 +40,8 @@ export function CropImage({ src, width, height, widthShare, alt }: { src: string
 type PlacedBox = { part: BankQuestionRef; index: number; box: BankAnswerBox; single: boolean };
 
 /** One printed answer box: a tick on a click, or a letter or number typed into it. */
-function AnswerBox({ placed, answer, cross, verdict }: {
-  placed: PlacedBox; answer?: PaperAnswer; cross: boolean; verdict?: "right" | "wrong" | "missed";
+function AnswerBox({ placed, answer, cross, verdict, answerId }: {
+  placed: PlacedBox; answerId: string; answer?: PaperAnswer; cross: boolean; verdict?: "right" | "wrong" | "missed";
 }) {
   const { part, index, box, single } = placed;
   const mark = answer?.boxes?.[index] ?? "";
@@ -52,7 +52,7 @@ function AnswerBox({ placed, answer, cross, verdict }: {
     // A one-answer question takes one tick: a new tick moves it.
     if (value && mode === "options" && part.marks === 1) boxes = {};
     if (value) boxes[index] = value; else delete boxes[index];
-    writePaperAnswer(part.id, { boxes: Object.keys(boxes).length ? boxes : undefined });
+    writePaperAnswer(answerId, { boxes: Object.keys(boxes).length ? boxes : undefined });
   }
   const style = { left: `${box.left * 100}%`, top: `${box.top * 100}%`, width: `${box.width * 100}%`, height: `${box.height * 100}%` };
   const className = `${styles.box} ${verdict ? styles[verdict] : ""}`;
@@ -105,7 +105,7 @@ function AnswerLines({ id, answer, base, label }: { id: string; answer?: PaperAn
  * The question as printed, on white: its crops with the paper's own answer boxes made
  * clickable, a bookmark ribbon on the top edge, ruled answer lines and the marks box.
  */
-export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark, scores, lines = true, revealed }: {
+export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark, scores, lines = true, revealed, answerScope }: {
   parts: BankQuestionRef[]; base: string; images: BankImage[]; label: string;
   bookmarked: boolean; onBookmark: () => void;
   scores: Record<string, BankQuestionScore | undefined>;
@@ -113,8 +113,10 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
   lines?: boolean;
   /** Parts whose answer has been checked, so their boxes show right and wrong. */
   revealed?: ReadonlySet<string>;
+  answerScope?: string;
 }) {
   const answers = usePaperAnswers();
+  const answerId = (id: string) => answerScope ? `${answerScope}:${id}` : id;
   const q = parts[0];
   const cross = /edexcel|pearson/i.test(q.boardName ?? "");
   const placed = new Map<string, PlacedBox[]>();
@@ -128,7 +130,7 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
     const { part, index } = placedBox;
     const mode = objectiveBoxMode(part);
     if (!revealed?.has(part.id) || mode !== "options" || !part.objective) return;
-    const chosen = Boolean(answers[part.id]?.boxes?.[index]);
+    const chosen = Boolean(answers[answerId(part.id)]?.boxes?.[index]);
     const right = [...part.objective.answers, ...(part.marks === 1 ? part.objective.alsoAccepted ?? [] : [])].includes(index + 1);
     return chosen ? (right ? "right" : "wrong") : right ? "missed" : undefined;
   }
@@ -142,11 +144,11 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
       {images.map(([key, w, h], i) => <div key={key} className={styles.crop} style={{ width: `${Math.min(100, (w / QUESTION_WIDTH) * 100)}%` }}>
         <CropImage src={`${base}${key}.webp`} width={w} height={h} widthShare={100} alt={i === 0 ? label : ""} />
         {placed.get(key)?.map(item => <AnswerBox key={`${item.part.id}-${item.index}`} placed={item}
-          answer={answers[item.part.id]} cross={cross} verdict={verdict(item)} />)}
+          answerId={answerId(item.part.id)} answer={answers[answerId(item.part.id)]} cross={cross} verdict={verdict(item)} />)}
       </div>)}
     </div>
     <div className={styles.footer}>
-      {lines ? <AnswerLines id={q.id} answer={answers[q.id]} base={baseLines} label={`Your answer to ${label}`} /> : <span className="flex-1" />}
+      {lines ? <AnswerLines key={answerId(q.id)} id={answerId(q.id)} answer={answers[answerId(q.id)]} base={baseLines} label={`Your answer to ${label}`} /> : <span className="flex-1" />}
       <div className={styles.markBox} aria-label={awarded === undefined ? `${marks} marks available` : `${awarded} out of ${marks} marks`} role="img">
         <span className={styles.awarded}>{awarded ?? ""}</span>
         <span className={styles.available}>{marks}</span>

@@ -18,8 +18,9 @@ function tone(score: BankQuestionScore) {
   return "border-amber-400/50 bg-amber-500/10";
 }
 
-export function QuestionBankMarking({ question, current, answerOpen, freshRetry = false }: {
+export function QuestionBankMarking({ question, current, answerOpen, freshRetry = false, answerScope, onAttemptScore, onRetry }: {
   question: BankQuestionRef; current?: BankQuestionScore; answerOpen: boolean; freshRetry?: boolean;
+  answerScope?: string; onRetry?: () => void; onAttemptScore?: (score: BankQuestionScore | undefined) => void;
 }) {
   const answers = usePaperAnswers();
   const [localChoices,setLocalChoices] = useState<number[]>([]);
@@ -27,20 +28,24 @@ export function QuestionBankMarking({ question, current, answerOpen, freshRetry 
   const [feedback,setFeedback] = useState("");
   const [retryScore,setRetryScore] = useState<BankQuestionScore>();
   const key = question.objective;
+  const answerId = answerScope ? `${answerScope}:${question.id}` : question.id;
   const onPaper = Boolean(objectiveBoxMode(question));
   // With the paper's boxes clickable, the paper holds the choice; the buttons below follow it.
-  const choices = onPaper ? paperChoices(question, answers[question.id]) : localChoices;
-  const setChoices = (next: number[]) => onPaper ? writePaperAnswer(question.id, { boxes: boxesForChoices(question, next) }) : setLocalChoices(next);
-  const score = freshRetry ? retryScore : current?.max === question.marks ? current : undefined;
+  const choices = onPaper ? paperChoices(question, answers[answerId]) : localChoices;
+  const setChoices = (next: number[]) => onPaper ? writePaperAnswer(answerId, { boxes: boxesForChoices(question, next) }) : setLocalChoices(next);
+  const score = freshRetry && !onAttemptScore ? retryScore : current?.max === question.marks ? current : undefined;
   function save(value: BankQuestionScore | undefined) {
     if (!value) { setFeedback(`Enter a whole number from 0 to ${question.marks}.`); return; }
+    if (onAttemptScore) { onAttemptScore(value); setFeedback(""); return; }
     if (freshRetry) { setRetryScore(value); setFeedback(""); return; }
     setFeedback(writeQuestionScore(question.id,value) ? "" : "This browser could not save the score.");
   }
   function again() {
-    if (onPaper) writePaperAnswer(question.id, { boxes: undefined });
+    if (onRetry) { onRetry(); return; }
+    if (onPaper) writePaperAnswer(answerId, { boxes: undefined });
     setLocalChoices([]); setInput("");
-    if (freshRetry) { setRetryScore(undefined); setFeedback(""); }
+    if (onAttemptScore) { onAttemptScore(undefined); setFeedback(""); }
+    else if (freshRetry) { setRetryScore(undefined); setFeedback(""); }
     else if (writeQuestionScore(question.id,undefined)) setFeedback("Score cleared. You can try again.");
     else setFeedback("This browser could not clear the score.");
   }
