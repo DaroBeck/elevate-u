@@ -212,9 +212,9 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
   const answerId = (id: string) => answerScope ? `${answerScope}:${id}` : id;
   const answers = usePaperAnswers(answerId(q.id));
   const [showAttempts, setShowAttempts] = useState(false);
-  const [boxReport, setBoxReport] = useState<string>();
+  const [resourceReport, setResourceReport] = useState<{ id: string; kind: "box" | "crop" | "tier" }>();
   const [, level, subject, board, section] = usePathname().split("/");
-  const reportPart = parts.find(part => part.id === boxReport);
+  const reportPart = parts.find(part => part.id === resourceReport?.id);
   const reportTarget = level && subject && board && section === "question-bank" ? { level, subject, board, section } : undefined;
   const [status, setStatus] = useState("");
   const scoreOf = (p: BankQuestionRef) => scores[p.id]?.max === p.marks ? scores[p.id] : undefined;
@@ -333,17 +333,23 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
     {lines && waiting.length > 0 && <div className={styles.checkRow}>
       <button type="button" className={styles.checkButton} disabled={ready.length !== waiting.length} onClick={check}>Check multiple choice</button>
     </div>}
-    {reportTarget && parts.some(part => part.boxes?.length) && <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-      {parts.filter(part => part.boxes?.length).map(part => <button key={part.id} type="button" aria-expanded={boxReport === part.id}
-        onClick={() => setBoxReport(boxReport === part.id ? undefined : part.id)}
-        className="inline-flex min-h-11 items-center gap-1.5 rounded px-1 text-xs font-semibold text-slate-700 underline decoration-slate-400 underline-offset-2 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-blue-700">
-        <Flag aria-hidden="true" className="size-3.5" /> Report a misplaced box {parts.length > 1 && `in Q${part.ref}`}
-      </button>)}
-      {reportPart && <div className="min-w-0 basis-full rounded-lg bg-primary p-3 text-foreground">
-        <ReportResource key={reportPart.id} target={reportTarget} initialKind="broken"
-          initialItem={`Misplaced answer box · ${reportPart.sitting} · ${reportPart.paperCode} · Q${reportPart.ref}`.slice(0, 120)} inline />
-      </div>}
-    </div>}
+    {reportTarget && <details className="mt-2 text-sm text-slate-800">
+      <summary className="min-h-11 cursor-pointer rounded py-3 font-semibold underline decoration-slate-400 underline-offset-2 focus-visible:outline-2 focus-visible:outline-blue-700">
+        Report an issue with this question
+      </summary>
+      <div className="flex flex-wrap gap-x-3 gap-y-1">
+        {parts.flatMap(part => (["crop", ...(part.boxes?.length ? ["box"] : []), ...(part.twin ? ["tier"] : [])] as ("box" | "crop" | "tier")[]).map(kind =>
+          <button key={part.id + kind} type="button" aria-expanded={resourceReport?.id === part.id && resourceReport.kind === kind}
+            onClick={() => setResourceReport(resourceReport?.id === part.id && resourceReport.kind === kind ? undefined : {id: part.id, kind})}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded px-1 text-xs font-semibold text-slate-700 underline decoration-slate-400 underline-offset-2 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-blue-700">
+            <Flag aria-hidden="true" className="size-3.5" />{kind === "box" ? "Report a misplaced box" : kind === "tier" ? "Report a suspect tier match" : "Report a broken crop"} {parts.length > 1 && `in Q${part.ref}`}
+          </button>))}
+        {reportPart && resourceReport && <div className="min-w-0 basis-full rounded-lg bg-primary p-3 text-foreground">
+          <ReportResource key={reportPart.id + resourceReport.kind} target={{ ...reportTarget, questionId: reportPart.id }} initialKind="broken"
+            initialItem={`${resourceReport.kind === "box" ? "Misplaced answer box" : resourceReport.kind === "tier" ? "Suspect tier match" : "Broken crop"} · ${reportPart.sitting} · ${reportPart.paperCode} · Q${reportPart.ref}`.slice(0, 120)} inline />
+        </div>}
+      </div>
+    </details>}
     {!answerScope && (hasWork || attemptCount > 0) && <div className={styles.attemptBar}>
       {attemptCount > 0 && <button type="button" aria-expanded={showAttempts} onClick={() => setShowAttempts(!showAttempts)}>
         <History aria-hidden="true" className="size-3.5" /> Previous attempts ({attemptCount})

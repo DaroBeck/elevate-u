@@ -15,6 +15,7 @@ import { paperBookmarks, type PaperBookmark } from "@/lib/paperQuestionMarks";
 import { removePaperBookmark, usePaperQuestions } from "@/components/pastpapers/paperQuestionStore";
 import { mistakeReviewHref, paperQuestionTarget } from "@/lib/paperQuestionRetry";
 import { PaperQuestionRetry } from "./PaperQuestionRetry";
+import { WeakSpotsSession } from "./WeakSpotsSession";
 import { useQuestionScores } from "@/components/topical/questionScores";
 import { updateSavedQuestionRefs, useSavedQuestionRefs } from "@/components/topical/savedQuestionRefs";
 
@@ -135,6 +136,8 @@ export function MistakeBank({initialReview, mode="mistakes"}:{initialReview?:str
           <div className="border-t border-[var(--surface-border)] p-4"><MistakeForm onSaved={() => { setNow(Date.now()); setReview(undefined); setFilter("retry"); }} /></div>
         </details>
       </div>}
+
+      {!isBookmarks && !review && <WeakSpotsSession mistakes={mistakes} scores={scores} now={now} />}
 
       <section aria-labelledby="mistake-list" className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">

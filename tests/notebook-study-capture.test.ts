@@ -63,3 +63,24 @@ test("capture source rejects redirects, mismatched course and unexpected private
   }
   assert.equal(buildNotebookStudyCapture({...question,subjectPath:"https://outside.test/gcse/biology/aqa"}),null);
 });
+
+test("a correction keeps three editable columns and an exact question link without copying exam material",()=>{
+  const correction={...question,kind:"correction" as const,original:"x = 3\nThen substituted <script>",reason:"I used the wrong units.",corrected:"x = 3 mol.",awarded:1,max:2};
+  const {storage}=fixture();
+  const saved=stageNotebookStudyCapture({...correction,...{questionPdf:"https://example.test/protected.pdf",images:["PRIVATE CROP"],scheme:"MODEL ANSWER"}},"student",storage);
+  assert.equal(saved.ok,true);
+  const result=readNotebookStudyCapture("student",storage)!;
+  assert.equal(result.kind,"correction");
+  assert.match(result.title,/^Correction · Q01.1/);
+  assert.equal(result.resource.href,subjectPath+"/question-bank?item=aqa-8461-2022-F-01.1");
+  const table=result.content.content?.find(n=>n.type==="table");
+  assert.equal(table?.content?.[0].content?.length,3);
+  assert.deepEqual(table?.content?.[0].content?.map(n=>n.content?.[0].content?.[0].text),["My original answer","Why I lost marks","My corrected answer"]);
+  assert.deepEqual(table?.content?.[1].content?.map(n=>n.content?.[0].content?.[0].text),["x = 3","I used the wrong units.","x = 3 mol."]);
+  assert.match(JSON.stringify(table),/hardBreak/);
+  assert.doesNotMatch(JSON.stringify(result),/PRIVATE CROP|MODEL ANSWER|example\.test/);
+  assert.equal(readNotebookStudyCapture("another-student",storage),null);
+  assert.equal(buildNotebookStudyCapture({...correction,awarded:2}),null);
+  assert.equal(buildNotebookStudyCapture({...correction,corrected:" "}),null);
+  assert.equal(buildNotebookStudyCapture({...correction,reason:" "}),null);
+});

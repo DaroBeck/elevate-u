@@ -6,7 +6,7 @@ export const docFields = [["questionPaper","Question paper"],["markScheme","Mark
 const segment = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export type CourseRoute = {level:string; subject:string; board:string; section?:string};
 export type ParsedReport = {
-  kind:string; course:string; section:string; item:string; details:string; route?:CourseRoute; paperHash?:string; document?:string;
+  kind:string; course:string; section:string; item:string; details:string; route?:CourseRoute; paperHash?:string; document?:string; questionId?:string;
 };
 export type PaperLink = {paperHash:string; field:string; url:string; originalUrl:string|null};
 export function coursePath(route:CourseRoute) {
@@ -17,6 +17,7 @@ export function parseReport(message:string):ParsedReport {
   const get = (name:string) => header?.split("\n").find(line=>line.startsWith(name+": "))?.slice(name.length+2) ?? "";
   const path = get("Page").split("/");
   const hash = get("Archive reference");
+  const questionId = get("Question reference");
   return {
     kind:get("Resource report"), course:get("Course"), section:get("Section"), item:get("Document or sitting"),
     details:details.join("\n\n") || (header.startsWith("Resource report: ") ? "" : message),
@@ -24,6 +25,7 @@ export function parseReport(message:string):ParsedReport {
       ? {level:path[1],subject:path[2],board:path[3],section:path[4]} : undefined,
     paperHash:/^[a-f0-9]{64}$/.test(hash) ? hash : undefined,
     document:get("File"),
+    ...(/^[a-z0-9-]{1,240}$/.test(questionId) ? { questionId } : {}),
   };
 }
 export function paperReportLabel(paper:PastPaper) {
