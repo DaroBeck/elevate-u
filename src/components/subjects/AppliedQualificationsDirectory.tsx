@@ -1,3 +1,5 @@
+import { DocumentLink } from "@/components/shared/DocumentLink";
+import { tLevelSupplementalResources } from "@/lib/tLevelSupplementalResources";
 import Link from "next/link";
 import { appliedFamily } from "@/lib/qualificationFamilies";
 import { addedQualifications } from "@/lib/qualificationAdditions";
@@ -57,6 +59,25 @@ export function AppliedQualificationsDirectory({family}: {family: keyof typeof c
           </section>
         ))}
       </div>
+      {family === "t-levels" && tLevelSupplementalResources.length > 0 && (
+        <section className="mt-10" aria-labelledby="additional-t-level-resources">
+          <h2 id="additional-t-level-resources" className="text-lg font-bold">More official T Level resources</h2>
+          <p className="mt-1 text-sm text-secondary">Specifications and public assessment support for other pathways. Check the edition against your teaching cohort.</p>
+          <div className="mt-3 space-y-2">
+            {tLevelSupplementalResources.map(course => (
+              <details key={course.slug} className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-4">
+                <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent">{course.title}{course.code ? " · " + course.code : ""}</summary>
+                <a href={course.source} className="text-sm text-accent underline">Official {course.board} course page</a>
+                <ul className="my-2 divide-y divide-[var(--surface-border)]">
+                  {course.docs.map(doc => <li key={doc.url}>
+                    <DocumentLink href={doc.url} className="inline-flex min-h-11 items-center text-sm text-accent underline">{doc.label}</DocumentLink>
+                  </li>)}
+                </ul>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

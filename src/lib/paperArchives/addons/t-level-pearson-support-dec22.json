@@ -1,0 +1,176 @@
+{
+  "accounting": [
+    {
+      "label": "Specification: T level Technical Qualification in Accounting (2024 edition)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/accounting/2022/specification-and-sample-assessment-materials/t-level-tq-in-accounting-spec-2024.pdf"
+    },
+    {
+      "label": "Specification: T level Technical Qualification in Accounting (publisher version)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/accounting/2022/specification-and-sample-assessment-materials/t-level-tq-in-accounting-spec.pdf"
+    },
+    {
+      "label": "Additional materials to support the Core component",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/accounting/2022/teaching-and-learning-materials/lfa-additional-materials-to-support-the-core-component-v01-1.pdf"
+    },
+    {
+      "label": "Core Exams Grade Descriptors",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/accounting/2022/specification-and-sample-assessment-materials/t-level-in-accounting-core-exams-grade-descriptors.pdf"
+    },
+    {
+      "label": "Occupational Specialism: Grade Descriptors",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/accounting/2022/specification-and-sample-assessment-materials/tlevel-accounting-os-gd.pdf"
+    },
+    {
+      "label": "Accounting Taxonomy",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/accounting/2022/teaching-and-learning-materials/accounting-taxonomy.pdf"
+    },
+    {
+      "label": "Assistant Accountant: Pass exemplar · t level in accounting os gsems pass",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/accounting/2022/exemplification-materials/t-level-in-accounting-os-gsems-pass.pdf"
+    },
+    {
+      "label": "Assistant Accountant: Distinction exemplar · t level in accounting os gsems distiction",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/accounting/2022/exemplification-materials/t-level-in-accounting-os-gsems-distiction.pdf"
+    },
+    {
+      "label": "Assistant Accountant: Pass exemplar · t level assistant accountant pass gsem",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/accounting/2022/exemplification-materials/t-level-assistant-accountant-pass-gsem.pdf"
+    },
+    {
+      "label": "Assistant Accountant: Distinction exemplar · t level assistant accountant distinction gsem",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/accounting/2022/exemplification-materials/t-level-assistant-accountant-distinction-gsem.pdf"
+    }
+  ],
+  "digital-data-analytics": [
+    {
+      "label": "3.5 Data Format worksheet",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-data-analytics/2025/teaching-and-learning-materials/3-5-data-format-worksheet.pdf"
+    },
+    {
+      "label": "3.8 Data Wrangling help sheet",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-data-analytics/2025/teaching-and-learning-materials/3-8-data-wrangling-helpsheet.pdf"
+    },
+    {
+      "label": "3.7  Big Data answers",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-data-analytics/2025/teaching-and-learning-materials/3-7-big-data-answers.pdf"
+    },
+    {
+      "label": "3.11 Access Control Worksheet",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-data-analytics/2025/teaching-and-learning-materials/3-11-access-control-worksheet.pdf"
+    },
+    {
+      "label": "3.10 Data Models Worksheet",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-data-analytics/2025/teaching-and-learning-materials/3-10-data-models-worksheet.pdf"
+    },
+    {
+      "label": "Digital Data Analytics - Content Depth Guide",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-data-analytics/2025/teaching-and-learning-materials/digital-data-analytics-content-depth-guide.pdf"
+    }
+  ],
+  "digital-support-and-security": [
+    {
+      "label": "3.7  Big Data answers",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-support-and-security/2025/teaching-and-learning-materials/3-7-big-data-answers.pdf"
+    },
+    {
+      "label": "3.11 Access Control Worksheet",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-support-and-security/2025/teaching-and-learning-materials/3-11-access-control-worksheet.pdf"
+    },
+    {
+      "label": "3.5 Data Format worksheet",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-support-and-security/2025/teaching-and-learning-materials/3-5-data-format-worksheet.pdf"
+    },
+    {
+      "label": "3.10 Data Models Worksheet",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-support-and-security/2025/teaching-and-learning-materials/3-10-data-models-worksheet.pdf"
+    },
+    {
+      "label": "3.7  Big Data worksheet",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-support-and-security/2025/teaching-and-learning-materials/3-7-big-data-worksheet.pdf"
+    },
+    {
+      "label": "3.8 Data Wrangling help sheet",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-support-and-security/2025/teaching-and-learning-materials/3-8-data-wrangling-help-sheet.pdf"
+    },
+    {
+      "label": "Digital Support and Security - Content Depth Guide",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/digital-support-and-security/2025/teaching-and-learning-materials/digital-support-and-security-content-depth-guide.pdf"
+    }
+  ],
+  "finance": [
+    {
+      "label": "Specification v1.3 (April 2026), first teaching September 2026 (2026 edition)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/specification-and-sample-assessment-materials/finance-specification-2026.pdf"
+    },
+    {
+      "label": "Specification: T level Technical Qualification in Finance (2024 edition)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/specification-and-sample-assessment-materials/t-level-tq-in-finance-spec-2024.pdf"
+    },
+    {
+      "label": "Specification: T level Technical Qualification in Finance (publisher version)",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/specification-and-sample-assessment-materials/t-level-tq-in-finance-spec.pdf"
+    },
+    {
+      "label": "Investment Banking and Asset and Wealth Management Analyst: Distinction exemplar",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/exemplification-materials/t-level-awm-distinction-gsem.pdf"
+    },
+    {
+      "label": "Financial Compliance/Risk Analyst: Distinction exemplar",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/exemplification-materials/t-level-fra-distinction-gsem.pdf"
+    },
+    {
+      "label": "Financial Compliance/Risk Analyst: Pass exemplar",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/exemplification-materials/t-level-fra-pass-gsem.pdf"
+    },
+    {
+      "label": "Investment Banking and Asset and Wealth Management Analyst :Pass exemplar",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/exemplification-materials/t-level-awm-pass-gsem.pdf"
+    },
+    {
+      "label": "Insurance Practitioner: Distinction exemplar",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/exemplification-materials/t-level-ip-distinction-gsem.pdf"
+    },
+    {
+      "label": "Insurance Practitioner: Pass exemplar",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/exemplification-materials/t-level-ip-pass-gsem.pdf"
+    },
+    {
+      "label": "Retail and Commercial Banking Analyst: Distinction exemplar",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/exemplification-materials/t-level-rcb-distinction-gsem.pdf"
+    },
+    {
+      "label": "Retail and Commercial Banking Analyst: Pass exemplar",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/exemplification-materials/t-level-rcb-pass-gsem.pdf"
+    },
+    {
+      "label": "Additional materials to support the Core component",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/teaching-and-learning-materials/lfa-additional-materials-to-support-the-core-component-v01-1.pdf"
+    },
+    {
+      "label": "Occupational Specialism Grade Descriptors",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/specification-and-sample-assessment-materials/tlevel-finance-os-gd.pdf"
+    },
+    {
+      "label": "Core exams Grade Descriptors",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/specification-and-sample-assessment-materials/t-level-tq-in-finance-core-exam-grade-descriptors.pdf"
+    },
+    {
+      "label": "Finance Taxonomy",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/finance/2022/teaching-and-learning-materials/finance-taxonomy.pdf"
+    }
+  ],
+  "legal-services": [
+    {
+      "label": "Legacy specification v1 issue 3 (April 2024), first teaching September 2023",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/legal-services/2023/specification-and-sample-assessment-materials/t-level-tq-in-legal-services-spec.pdf"
+    },
+    {
+      "label": "Legal Services Assistant Occupational Specialism: Grade Descriptors exemplar",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/legal-services/2023/exemplification-materials/t-level-legal-services-os-gd.pdf"
+    },
+    {
+      "label": "Employer Set Project - Provider Guidance",
+      "url": "https://qualifications.pearson.com/content/dam/pdf/TLevels/legal-services/2023/specification-and-sample-assessment-materials/employer-set-project-provider-guidance.pdf"
+    }
+  ]
+}

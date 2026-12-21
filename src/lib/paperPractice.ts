@@ -330,5 +330,5 @@ export function hasRecordedScore(value: string | undefined): boolean {
 
 /** Supplemental answer documents are not part of a spoiler-free sitting. */
 export function isSpoilerDocument(label: string) {
-  return /\b(?:mark(?:ing)?[ -]*scheme|answer(?:ed|s)?(?![ -]+(?:book(?:let)?|sheet))|solutions?|examiner.?s?[ -]+reports?|scoring[ -]+guid(?:e|elines))\b/i.test(label);
+  return /\b(?:mark(?:ing)?[ -]*scheme|answer(?:ed|s)?(?![ -]+(?:book(?:let)?|sheet))|solutions?|(?:listening[ -]+)?transcripts?|examiner.?s?[ -]+reports?|scoring[ -]+guid(?:e|elines))\b/i.test(label);
 }

@@ -1,0 +1,610 @@
+{
+  "level-3/t-level-design-and-development-for-engineering-and-manufacturing/city-and-guilds": {
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2026,
+        "session": "Summer 2026",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-032-paper-2/8730-032-paper-2-summer-2026-past-paper-v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-032-paper-2/8730-032-paper-2-summer-2026-mark-scheme-v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2026,
+        "session": "Summer 2026",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-031-paper-1/8730-031-paper-1-summer-2026-mark-scheme-v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-031-paper-1/8730-031-paper-1-summer-2026-past-paper-v1-0-pdf.pdf",
+        "extras": [
+          {
+            "label": "Official formula sheet",
+            "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-031-paper-1/8730-031-june26-formula-sheet-pdf.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Summer 2025",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-031_paper_1/8730-031_paper_1_summer_2025_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-031_paper_1/8730-031_paper_1_summer_2025_past_paper_v1-0-pdf.pdf",
+        "extras": [
+          {
+            "label": "Official formula sheet",
+            "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-031_paper_1/8730-031_june25_formula_sheet-pdf.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Autumn 2025",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2025_past_paper_v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2025_mark_scheme_v1-0-pdf.pdf",
+        "extras": [
+          {
+            "label": "Official formula sheet",
+            "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-031_paper_1/8730-031_november25_formula_sheet-pdf.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Summer 2024",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-031-paper-1/8730-031-paper-1-summer-2024-mark-scheme-v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-031-paper-1/8730-031-paper-1-summer-2024-past-paper-v1-0-pdf.pdf",
+        "extras": [
+          {
+            "label": "Official formula sheet",
+            "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-031-paper-1/8730-031-jun24-formula-sheet-pdf.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Autumn 2024",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2024_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2024_past_paper_v1-0-pdf.pdf",
+        "extras": [
+          {
+            "label": "Official formula sheet",
+            "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-031_paper_1/8730-031_nov24_formula_sheet-pdf.pdf"
+          }
+        ]
+      }
+    ]
+  },
+  "level-3/t-level-maintenance-installation-and-repair-for-engineering-and-manufacturing/city-and-guilds": {
+    "source": {
+      "label": "City & Guilds official qualification and assessment materials",
+      "url": "https://www.cityandguilds.com/qualifications-and-apprenticeships/engineering/mechanical/8712-t-level-technical-qualification-in-maintenance-installation-and-repair-for-engineering-and-manufacturing"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2026,
+        "session": "Summer 2026",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-032-paper-2/8730-032-paper-2-summer-2026-past-paper-v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-032-paper-2/8730-032-paper-2-summer-2026-mark-scheme-v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2026,
+        "session": "Summer 2026",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-031-paper-1/8730-031-paper-1-summer-2026-mark-scheme-v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-031-paper-1/8730-031-paper-1-summer-2026-past-paper-v1-0-pdf.pdf",
+        "extras": [
+          {
+            "label": "Official formula sheet",
+            "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-031-paper-1/8730-031-june26-formula-sheet-pdf.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Summer 2025",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-032_paper_2/8730-032_paper_2_summer_2025_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-032_paper_2/8730-032_paper_2_summer_2025_past_paper_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Summer 2025",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-031_paper_1/8730-031_paper_1_summer_2025_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-031_paper_1/8730-031_paper_1_summer_2025_past_paper_v1-0-pdf.pdf",
+        "extras": [
+          {
+            "label": "Official formula sheet",
+            "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-031_paper_1/8730-031_june25_formula_sheet-pdf.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Autumn 2025",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-032_paper_2/8730-032_paper_2_autumn_2025_past_paper_v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-032_paper_2/8730-032_paper_2_autumn_2025_mark_scheme_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Autumn 2025",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2025_past_paper_v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2025_mark_scheme_v1-0-pdf.pdf",
+        "extras": [
+          {
+            "label": "Official formula sheet",
+            "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-031_paper_1/8730-031_november25_formula_sheet-pdf.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Summer 2024",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-032-paper-2/8730-032_paper_2_summer_2024_past_paper_v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-032-paper-2/8730-032_paper_2_summer_2024_mark_scheme_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Summer 2024",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-031-paper-1/8730-031-paper-1-summer-2024-mark-scheme-v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-031-paper-1/8730-031-paper-1-summer-2024-past-paper-v1-0-pdf.pdf",
+        "extras": [
+          {
+            "label": "Official formula sheet",
+            "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-031-paper-1/8730-031-jun24-formula-sheet-pdf.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Autumn 2024",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-032_paper_2/8730-032_paper_2_autumn_2024_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-032_paper_2/8730-032_paper_2_autumn_2024_past_paper_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Autumn 2024",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2024_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2024_past_paper_v1-0-pdf.pdf",
+        "extras": [
+          {
+            "label": "Official formula sheet",
+            "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-031_paper_1/8730-031_nov24_formula_sheet-pdf.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Summer 2023",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-032-paper-2/8730-032_paper_2_summer_2023_past_paper_v1,-d-,pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-032-paper-2/8730-032-paper-2-summer-2023-mark-scheme-v1,-d-,pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Summer 2023",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-031-paper-1/8730-031-paper-1-summer-2023-past-paper-v1-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-031-paper-1/8730-031_paper_1_summer_2023_mark_scheme_v1,-d-,pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Autumn 2023",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730-032_paper_2/8730-032_paper_2_autumn_2023_past_paper_v1-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730-032_paper_2/8730-032_paper_2_autumn_2023_mark_scheme_v1-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Autumn 2023",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2023_past_paper_v1-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2023_mark_scheme_v1-pdf.pdf"
+      }
+    ],
+    "collections": [
+      {
+        "label": "8730-12 Maintenance Installation and Repair Core Report Summer 2023",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-core-reports/8730-12-maintenance-installation-and-repair-core-report-summer-2023-v1-pdf.pdf"
+      },
+      {
+        "label": "8730-033 MIR ESP Summer 2023 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-033-maintenance-installation-and-repair-esp/8730-033_mir_esp_summer_2023_marking_grid_v1-pdf.pdf"
+      },
+      {
+        "label": "8730-12 Maintenance Installation and Repair Core Report Autumn 2023",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730_core_reports/8730-12_maintenance_installation_and_repair_core_report_autumn_2023_v1-pdf.pdf"
+      },
+      {
+        "label": "8730-033 MIR ESP Autumn 2023 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730-033_maintenance_installation_and_repair_esp/8730-033_mir_esp_autumn_2023_marking_grid_v1-pdf.pdf"
+      },
+      {
+        "label": "8730-12 Core Report - Summer 2024",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-core-reports/8730-12_core_report_-_summer_2024_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-033 MIR ESP Summer 2024 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-033-maintenance-installation-and-repair-esp/8730-033-mir-esp-summer-2024-marking-grid-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-12 Core Report - Autumn 2024",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730_core_reports/8730-12_core_report_-_autumn_2024_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-033 MIR ESP Autumn 2024 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-033_maintenance_installation_and_repair_esp/8730-033_mir_esp_autumn_2024_marking_grid_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-12 Core Report - Summer 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730_core_reports/8730-12_core_report_-_summer_2025_v1-2-pdf.pdf"
+      },
+      {
+        "label": "8730-033 MIR ESP Summer 2025 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-033_maintenance_installation_and_repair_esp/8730-033_mir_esp_summer_2025_marking_grid_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-12 Core Report - Autumn 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730_core_reports/8730-12_core_report_-_autumn_2025_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-033 MIR ESP Autumn 2025 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-033_maintenance_installation_and_repair_esp/8730-033_mir_esp_autumn_2025_marking_grid_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-12 Core Report - Summer 2026",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-core-reports/8730-12-core-report---summer-2026-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-033 MIR ESP Summer 2026 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-033-maintenance-installation-and-repair-esp/8730-033-mir-esp-summer-2026-marking-grid-v1-0-pdf.pdf"
+      },
+      {
+        "label": "MIR Practical Assignment Control and Instrumentation Engineering Candidate Pack sample",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8712/assessment-materials/8712-34-control-and-instrumentation/sample-assessments/mir_practical-assignment_control-and-instrumentation-engineering-candidate-pack-sample-v2-0-pdf.pdf"
+      },
+      {
+        "label": "MIR Practical Assignment Control and Instrumentation Engineering Assessor Pack sample",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8712/assessment-materials/8712-34-control-and-instrumentation/sample-assessments/mir_practical-assignment_control-and-instrumentation-engineering-assessor-pack-sample-v3-0-pdf.pdf"
+      }
+    ]
+  },
+  "level-3/t-level-engineering-manufacturing-processing-and-control/city-and-guilds": {
+    "source": {
+      "label": "City & Guilds official qualification and assessment materials",
+      "url": "https://www.cityandguilds.com/qualifications-and-apprenticeships/engineering/mechanical/8713-t-level-technical-qualification-in-engineering-manufacturing-processing-and-control"
+    },
+    "papers": [
+      {
+        "kind": "past",
+        "year": 2026,
+        "session": "Summer 2026",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-032-paper-2/8730-032-paper-2-summer-2026-past-paper-v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-032-paper-2/8730-032-paper-2-summer-2026-mark-scheme-v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2026,
+        "session": "Summer 2026",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-031-paper-1/8730-031-paper-1-summer-2026-mark-scheme-v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-031-paper-1/8730-031-paper-1-summer-2026-past-paper-v1-0-pdf.pdf",
+        "extras": [
+          {
+            "label": "Official formula sheet",
+            "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-031-paper-1/8730-031-june26-formula-sheet-pdf.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Summer 2025",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-032_paper_2/8730-032_paper_2_summer_2025_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-032_paper_2/8730-032_paper_2_summer_2025_past_paper_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Summer 2025",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-031_paper_1/8730-031_paper_1_summer_2025_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-031_paper_1/8730-031_paper_1_summer_2025_past_paper_v1-0-pdf.pdf",
+        "extras": [
+          {
+            "label": "Official formula sheet",
+            "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-031_paper_1/8730-031_june25_formula_sheet-pdf.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Autumn 2025",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-032_paper_2/8730-032_paper_2_autumn_2025_past_paper_v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-032_paper_2/8730-032_paper_2_autumn_2025_mark_scheme_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2025,
+        "session": "Autumn 2025",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2025_past_paper_v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2025_mark_scheme_v1-0-pdf.pdf",
+        "extras": [
+          {
+            "label": "Official formula sheet",
+            "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-031_paper_1/8730-031_november25_formula_sheet-pdf.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Summer 2024",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-032-paper-2/8730-032_paper_2_summer_2024_past_paper_v1-0-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-032-paper-2/8730-032_paper_2_summer_2024_mark_scheme_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Summer 2024",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-031-paper-1/8730-031-paper-1-summer-2024-mark-scheme-v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-031-paper-1/8730-031-paper-1-summer-2024-past-paper-v1-0-pdf.pdf",
+        "extras": [
+          {
+            "label": "Official formula sheet",
+            "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-031-paper-1/8730-031-jun24-formula-sheet-pdf.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Autumn 2024",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-032_paper_2/8730-032_paper_2_autumn_2024_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-032_paper_2/8730-032_paper_2_autumn_2024_past_paper_v1-0-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2024,
+        "session": "Autumn 2024",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2024_mark_scheme_v1-0-pdf.pdf",
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2024_past_paper_v1-0-pdf.pdf",
+        "extras": [
+          {
+            "label": "Official formula sheet",
+            "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-031_paper_1/8730-031_nov24_formula_sheet-pdf.pdf"
+          }
+        ]
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Summer 2023",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-032-paper-2/8730-032_paper_2_summer_2023_past_paper_v1,-d-,pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-032-paper-2/8730-032-paper-2-summer-2023-mark-scheme-v1,-d-,pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Summer 2023",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-031-paper-1/8730-031-paper-1-summer-2023-past-paper-v1-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-031-paper-1/8730-031_paper_1_summer_2023_mark_scheme_v1,-d-,pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Autumn 2023",
+        "group": "Core Paper 2",
+        "title": "Core Paper 2",
+        "code": "8730-032",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730-032_paper_2/8730-032_paper_2_autumn_2023_past_paper_v1-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730-032_paper_2/8730-032_paper_2_autumn_2023_mark_scheme_v1-pdf.pdf"
+      },
+      {
+        "kind": "past",
+        "year": 2023,
+        "session": "Autumn 2023",
+        "group": "Core Paper 1",
+        "title": "Core Paper 1",
+        "code": "8730-031",
+        "questionPaperOutboundOnly": true,
+        "questionPaper": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2023_past_paper_v1-pdf.pdf",
+        "markScheme": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730-031_paper_1/8730-031_paper_1_autumn_2023_mark_scheme_v1-pdf.pdf"
+      }
+    ],
+    "collections": [
+      {
+        "label": "8730-13 Core Report Summer 2023",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-core-reports/8730-13-core-report-summer-2023-v1-pdf.pdf"
+      },
+      {
+        "label": "8730-034 EMPC ESP Summer 2023 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023-summer/8730-034-engineering-manufacturing-processing-and-control-esp/8730-034_empc_esp_summer_2023_marking_grid_v1-pdf.pdf"
+      },
+      {
+        "label": "8730-13 Engineering Manufacturing Processing and Control Core Report Autumn 2023",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730_core_reports/8730-13_engineering_manufacturing_processing_and_control_core_report_autumn_2023_v1-pdf.pdf"
+      },
+      {
+        "label": "8730-034 EMPC ESP Autumn 2023 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2023_autumn/8730-034_engineering_manufacturing_processing_and_control_esp/8730-034_empc_esp_autumn_2023_marking_grid_v1-pdf.pdf"
+      },
+      {
+        "label": "8730-13 Core Report - Summer 2024",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-core-reports/8730-13_core_report_-_summer_2024_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-034 EMPC ESP Summer 2024 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024-summer/8730-034-engineering-manufacturing-processing-and-control-esp/8730-034-empc-esp-summer-2024-marking-grid-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-13 Core Report - Autumn 2024",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730_core_reports/8730-13_core_report_-_autumn_2024_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-034 EMPC ESP Autumn 2024 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2024_autumn/8730-034_engineering_manufacturing_processing_and_control_esp/8730-034_empc_esp_autumn_2024_marking_grid_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-13 Core Report - Summer 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730_core_reports/8730-13_core_report_-_summer_2025_v1-2-pdf.pdf"
+      },
+      {
+        "label": "8730-034 EMPC ESP Summer 2025 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_summer/8730-034_engineering_manufacturing_processing_and_control_esp/8730-034_empc_esp_summer_2025_marking_grid-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-13 Core Report - Autumn 2025",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730_core_reports/8730-13_core_report_-_autumn_2025_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-034 EMPC ESP Autumn 2025 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2025_autumn/8730-034_engineering_manufacturing_processing_and_control_esp/8730-034_empc_esp_autumn_2025_marking_grid_v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-13 Core Report - Summer 2026",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-core-reports/8730-13-core-report---summer-2026-v1-0-pdf.pdf"
+      },
+      {
+        "label": "8730-034 EMPC ESP Summer 2026 marking grid",
+        "url": "https://www.cityandguilds.com/-/media/productdocuments/engineering/mechanical/8730/assessment-materials/2026_summer/8730-034-engineering-manufacturing-processing-and-control-esp/8730-034-empc-esp-summer-2026-marking-grid-v1-0-pdf.pdf"
+      }
+    ]
+  }
+}

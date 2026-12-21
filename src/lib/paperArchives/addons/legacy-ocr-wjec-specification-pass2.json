@@ -216,6 +216,10 @@
         {
           "label": "WJEC official qualification catalogue",
           "href": "https://www.wjec.co.uk/qualifications/?level=gcse"
+        },
+        {
+          "label": "WJEC Circular 028: final assessments and resit eligibility",
+          "href": "https://www.wjec.co.uk/media/2pkph2sf/028-wjec-gcse-resit-opportunities.pdf"
         }
       ],
       "records": [
@@ -228,7 +232,9 @@
               "label": "WJEC · 3650QS–3656QS specification (teaching from 2016)",
               "href": "https://www.wjec.co.uk/media/a1vldbjn/0-gcse-art-and-design-specification-for-teaching-from-2016-wales-only-e.pdf"
             }
-          ]
+          ],
+          "date": "Summer 2026 final full assessment",
+          "detail": "An eligible Unit 2 resit may be offered in January 2027, subject to demand."
         },
         {
           "title": "Business",
@@ -250,7 +256,9 @@
               "label": "WJEC · 3500QS specification (teaching from 2017)",
               "href": "https://www.wjec.co.uk/media/jymdzl0a/wjec-gcse-comp-science-spec-2017-e-04-05-2020.pdf"
             }
-          ]
+          ],
+          "date": "Summer 2026 final full assessment",
+          "detail": "An eligible examination resit may be offered in January 2027, subject to demand."
         },
         {
           "title": "Design and Technology",
@@ -260,8 +268,14 @@
             {
               "label": "WJEC · 3601QS / 3602QS / 3603QS specification (teaching from 2017)",
               "href": "https://www.wjec.co.uk/media/qhamvsua/wjec-gcse-d-t-spec-from-2017-e.pdf"
+            },
+            {
+              "label": "Official resource guide for the 2017 specification",
+              "href": "https://www.wjec.co.uk/media/4atn5wyy/wjec-gcse-d_t-resources-guide.pdf"
             }
-          ]
+          ],
+          "date": "Summer 2027 final full assessment",
+          "detail": "An eligible examination resit may be offered in January 2028, subject to demand."
         },
         {
           "title": "Digital Technology",
@@ -271,8 +285,18 @@
             {
               "label": "WJEC · 3540QS specification (teaching from 2021)",
               "href": "https://www.wjec.co.uk/media/y14f1jvq/wjec-gcse-digital-technology-specification-e-20-08-2020.pdf"
+            },
+            {
+              "label": "Official delivery guide for the 2021 specification",
+              "href": "https://www.wjec.co.uk/media/lftggrku/wjec-gcse-digital-technology-delivery-guide-e-23-02-21.pdf"
+            },
+            {
+              "label": "Official qualification FAQs",
+              "href": "https://www.wjec.co.uk/media/1nfb13q2/wjec-gcse-digital-technology-faqs.pdf"
             }
-          ]
+          ],
+          "date": "Summer 2027 final full assessment",
+          "detail": "An eligible examination resit may be offered in January 2028, subject to demand."
         },
         {
           "title": "Drama",

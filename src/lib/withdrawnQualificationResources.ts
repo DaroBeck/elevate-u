@@ -1,3 +1,5 @@
+import scottishOfficialLegacyDec21 from "./paperArchives/addons/scottish-official-legacy-dec21.json";
+import scottishOrdinaryGradeDec21 from "./paperArchives/addons/scottish-ordinary-grade-dec21.json";
 import cambridgeOfficialLegacyDec21 from "./paperArchives/addons/cambridge-official-legacy-dec21.json";
 import tLevelLegacyArchive from "./paperArchives/addons/t-levels-legacy-archive-20261220.json";
 import cambridgeArchiveDec20 from "./paperArchives/addons/verified-cambridge-withdrawn-0610-20261220.json";
@@ -62,6 +64,7 @@ export const archiveResourceCollections: readonly WithdrawalCollection[] = [
   ...historicalArchiveSubjects,
   ...(btecLegacyCollections as readonly WithdrawalCollection[]),
   ...scottishHistoricalExamPapers,
+  ...(scottishOrdinaryGradeDec21 as readonly WithdrawalCollection[]),
   ...scottishLegacyHigherPapers,
   ...(tLevelLegacyArchive as readonly WithdrawalCollection[]),
 ];
@@ -105,6 +108,7 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...((withdrawnPearsonBusiness as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...(scottishStandardGradeAdditions[key] ?? []),
     ...(scottishModernAdditions[key] ?? []),
+    ...((scottishOfficialLegacyDec21 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ocrWithdrawnDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ocrEarlyGceDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((wjecArchiveDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),

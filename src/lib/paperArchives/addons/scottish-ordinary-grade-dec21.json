@@ -1,0 +1,40 @@
+[
+  {
+    "id": "scottish-sce-ordinary-grade",
+    "title": "Scottish Ordinary Grade",
+    "scope": "Scotland · Scottish Certificate of Education",
+    "summary": "Original papers from the withdrawn Ordinary Grade qualification. The much earlier 1962–63 Scottish Certificate of Education scans are listed separately.",
+    "sources": [
+      {
+        "label": "Historylinks Museum · Chemistry examination booklet",
+        "href": "https://www.historylinksarchive.org.uk/picture/number17219/"
+      },
+      {
+        "label": "Historylinks Museum · French examination booklet",
+        "href": "https://www.historylinksarchive.org.uk/picture/number17218/"
+      }
+    ],
+    "records": [
+      {
+        "title": "Chemistry",
+        "detail": "Original 1979 Ordinary Grade examination scan in the Historylinks Museum collection.",
+        "resources": [
+          {
+            "label": "1979 question paper · Ordinary Grade Paper II",
+            "href": "https://www.historylinksarchive.org.uk/pictures/document/17219.pdf?r=3788401"
+          }
+        ]
+      },
+      {
+        "title": "French",
+        "detail": "Original 1979 Traditional Ordinary Grade examination scan in the Historylinks Museum collection.",
+        "resources": [
+          {
+            "label": "1979 question paper · Traditional Ordinary Grade Paper I(b)",
+            "href": "https://www.historylinksarchive.org.uk/pictures/document/17218.pdf?r=1524752"
+          }
+        ]
+      }
+    ]
+  }
+]

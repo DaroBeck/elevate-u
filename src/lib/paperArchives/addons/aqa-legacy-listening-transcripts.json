@@ -1,0 +1,170 @@
+{
+  "gcse/french/aqa": {
+    "papers": [
+      {
+        "title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+        "group": "Paper 1",
+        "session": "June 2023",
+        "year": 2023,
+        "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8658LF-QP-JUN23.pdf",
+        "extras": [
+          {
+            "label": "Listening transcript",
+            "url": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8658LF-TR-JUN23.PDF"
+          }
+        ]
+      },
+      {
+        "title": "Paper 1 Listening Higher: 2018 to 2025 format",
+        "group": "Paper 1",
+        "session": "June 2023",
+        "year": 2023,
+        "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8658LH-QP-JUN23.pdf",
+        "extras": [
+          {
+            "label": "Listening transcript",
+            "url": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8658LH-TR-JUN23.PDF"
+          }
+        ]
+      },
+      {
+        "title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+        "group": "Paper 1",
+        "session": "June 2022",
+        "year": 2022,
+        "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8658LF-QP-JUN22.pdf",
+        "extras": [
+          {
+            "label": "Listening transcript",
+            "url": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8658LF-TR-JUN22.PDF"
+          }
+        ]
+      },
+      {
+        "title": "Paper 1 Listening Higher: 2018 to 2025 format",
+        "group": "Paper 1",
+        "session": "June 2022",
+        "year": 2022,
+        "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8658LH-QP-JUN22.pdf",
+        "extras": [
+          {
+            "label": "Listening transcript",
+            "url": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8658LH-TR-JUN22.PDF"
+          }
+        ]
+      }
+    ]
+  },
+  "gcse/german/aqa": {
+    "papers": [
+      {
+        "title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+        "group": "Paper 1",
+        "session": "June 2023",
+        "year": 2023,
+        "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8668LF-QP-JUN23.pdf",
+        "extras": [
+          {
+            "label": "Listening transcript",
+            "url": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8668LF-TR-JUN23.PDF"
+          }
+        ]
+      },
+      {
+        "title": "Paper 1 Listening Higher: 2018 to 2025 format",
+        "group": "Paper 1",
+        "session": "June 2023",
+        "year": 2023,
+        "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8668LH-QP-JUN23.pdf",
+        "extras": [
+          {
+            "label": "Listening transcript",
+            "url": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8668LH-TR-JUN23.PDF"
+          }
+        ]
+      },
+      {
+        "title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+        "group": "Paper 1",
+        "session": "June 2022",
+        "year": 2022,
+        "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8668LF-QP-JUN22.pdf",
+        "extras": [
+          {
+            "label": "Listening transcript",
+            "url": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8668LF-TR-JUN22.PDF"
+          }
+        ]
+      },
+      {
+        "title": "Paper 1 Listening Higher: 2018 to 2025 format",
+        "group": "Paper 1",
+        "session": "June 2022",
+        "year": 2022,
+        "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8668LH-QP-JUN22.pdf",
+        "extras": [
+          {
+            "label": "Listening transcript",
+            "url": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8668LH-TR-JUN22.PDF"
+          }
+        ]
+      }
+    ]
+  },
+  "gcse/spanish/aqa": {
+    "papers": [
+      {
+        "title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+        "group": "Paper 1",
+        "session": "June 2023",
+        "year": 2023,
+        "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8698LF-QP-JUN23.pdf",
+        "extras": [
+          {
+            "label": "Listening transcript",
+            "url": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8698LF-TR-JUN23.PDF"
+          }
+        ]
+      },
+      {
+        "title": "Paper 1 Listening Higher: 2018 to 2025 format",
+        "group": "Paper 1",
+        "session": "June 2023",
+        "year": 2023,
+        "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8698LH-QP-JUN23.pdf",
+        "extras": [
+          {
+            "label": "Listening transcript",
+            "url": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-8698LH-TR-JUN23.PDF"
+          }
+        ]
+      },
+      {
+        "title": "Paper 1 Listening Foundation: 2018 to 2025 format",
+        "group": "Paper 1",
+        "session": "June 2022",
+        "year": 2022,
+        "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8698LF-QP-JUN22.pdf",
+        "extras": [
+          {
+            "label": "Listening transcript",
+            "url": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8698LF-TR-JUN22.PDF"
+          }
+        ]
+      },
+      {
+        "title": "Paper 1 Listening Higher: 2018 to 2025 format",
+        "group": "Paper 1",
+        "session": "June 2022",
+        "year": 2022,
+        "questionPaper": "https://papers.tryplumi.app/aqa/AQA-8698LH-QP-JUN22.pdf",
+        "extras": [
+          {
+            "label": "Listening transcript",
+            "url": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-8698LH-TR-JUN22.PDF"
+          }
+        ]
+      }
+    ]
+  }
+}
