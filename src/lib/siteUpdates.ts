@@ -22,6 +22,10 @@ export const updateCategories: Record<UpdateCategory, { label: string; plural: s
 };
 
 export const siteUpdates: SiteUpdate[] = [
+  { id: "answer-on-the-paper", date: "2026-12-22", category: "feature",
+    title: "Answer Question Bank questions on the paper itself",
+    body: "Every question now sits on its own sheet. Type your answer on the ruled lines (tap More space for extra lines), tick the paper's own boxes, or cross Edexcel's and fill in OCR's answer box: multiple choice is marked as soon as you check it. Self-marking is one tap, dropped marks go to your Mistake Bank with the reason, and a practice ends with a scorecard. New filters: question styles side by side (calculations, practicals, extended writing and more), and questions printed on both the Foundation and Higher paper show once.",
+    tags: ["Question Bank"], link: { href: "/gcse/chemistry/aqa/question-bank", label: "Try it on AQA Chemistry" } },
   { id: "chemistry-banks", date: "2026-12-21", category: "resources",
     title: "GCSE Chemistry question banks for Edexcel, OCR and WJEC",
     body: "Chemistry joins Biology: past paper questions sorted by topic for Edexcel, OCR Gateway (A), OCR Twenty First Century (B) and WJEC, as well as AQA. Each question has its mark scheme, and examiner comments where the board publishes them.",

@@ -11,7 +11,7 @@ import {
   type BankOutline, type BankFilterOption, type BankTopic, type buildBankQuestionStyles,
 } from "@/lib/questionBank";
 import {
-  bankQuestionType, bankQuestionTypes, filterBankQuestionRefs, getBankResultTags, indexedMarkBands, type BankQuestionFilter, type BankQuestionRef,
+  bankQuestionStyles, bankQuestionType, bankQuestionTypes, filterBankQuestionRefs, getBankResultTags, indexedMarkBands, type BankQuestionFilter, type BankQuestionRef,
 } from "@/lib/questionBankIndex";
 import { QuestionBankResults } from "./QuestionBankResults";
 import styles from "./QuestionBankFoundation.module.css";
@@ -28,8 +28,12 @@ const control = `min-h-10 rounded-xl border ${line} bg-primary-light px-2.5 py-1
 const fieldLabel = `shrink-0 ${styles.fieldLabel}`;
 const skillNames: Record<string, string> = {
   calculation: "Calculations", practical: "Practicals", "data-interpretation": "Data and graphs", "source-analysis": "Source analysis",
-  proof: "Proof", modelling: "Modelling", comprehension: "Comprehension",
+  proof: "Proof", modelling: "Modelling", comprehension: "Comprehension", translation: "Translation", extended: "Extended writing",
 };
+// The order styles appear in, when a course has them.
+const styleOrder = ["calculation", "practical", "data-interpretation", "source-analysis", "comprehension", "translation", "proof", "modelling", "extended"];
+
+const plural = (n: number, word: string) => `${n.toLocaleString("en-GB")} ${word}${n === 1 ? "" : "s"}`;
 
 /** A sitting's exam year ("June 2024"); undated sets (sample, practice papers) sort after every dated one. */
 const sittingYear = (sitting: string) => Number(sitting.match(/\b(\d{4})$/)?.[1] ?? 0);
@@ -183,7 +187,7 @@ function FilterChips({ label, items, selected, change, counts }: {
 
 function SkillRule({ label, value, change, count }: { label: string; value?: "only" | "exclude"; change: (v?: "only" | "exclude") => void; count?: number }) {
   return <div role="group" aria-label={label} className="flex flex-wrap items-center gap-2">
-    <span className={fieldLabel}>{label}</span>
+    <span className={`shrink-0 text-sm font-semibold ${value ? styles.action : ""}`}>{label}</span>
     <div className={`inline-flex overflow-hidden rounded-xl border ${line} bg-primary-light`}>
       {([["only", "Only these"], ["exclude", "Leave out"]] as const).map(([id, text]) =>
         <button key={id} type="button" aria-pressed={value === id} onClick={() => change(value === id ? undefined : id)}
@@ -251,6 +255,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   const [skillRules, setSkillRules] = useState<Record<string, "only" | "exclude">>({});
   const [search, setSearch] = useState("");
   const [show, setShow] = useState("parts");
+  const [hideRepeats, setHideRepeats] = useState(true);
   const [sort, setSort] = useState("newest");
   const [hidden, setHidden] = useState(false);
   const [panelOut, setPanelOut] = useState<number>();
@@ -285,7 +290,9 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
     "multiple-choice":"Multiple choice", "short-answer":"Short answer", structured:"Structured question", "extended-response":"Extended response",
   };
   const knownFormats = indexed ? [...new Set(questionRefs.map(q=>q.format))].map(id=>({id,label:labelsForFormat[id] ?? id})) : questionStyles.formats;
-  const knownSkills = indexed ? [...new Set(questionRefs.flatMap(q=>q.skills))].map(id=>({id,label:skillNames[id] ?? id})) : questionStyles.skills;
+  const knownSkills = indexed ? [...new Set(questionRefs.flatMap(bankQuestionStyles))]
+    .sort((a, b) => (styleOrder.indexOf(a) + 1 || 99) - (styleOrder.indexOf(b) + 1 || 99))
+    .map(id=>({id,label:skillNames[id] ?? id})) : questionStyles.skills;
   const indexedAtLevel = questionRefs.filter(q => examLevel === "all" || q.qualLevel === examLevel);
   const relevant = indexedAtLevel.filter(q => tier === "all" || q.tier === tier);
   const paperOptions = indexed ? [...new Map(relevant.map(q => [q.paperId, {
@@ -301,7 +308,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
 
   const filters: BankQuestionFilter = {
     topicIds: chosen, tier, paper, sitting, era: specEra, formats, skills: [], skillMode: "include", skillRules, bands, search, sort,
-    difficulties: difficultyChoice, examLevel, questionTypes: types, schoolYear, yearOf,
+    difficulties: difficultyChoice, examLevel, questionTypes: types, schoolYear, yearOf, hideRepeats,
   };
   const run = (change: Partial<BankQuestionFilter>) => filterBankQuestionRefs(questionRefs, outline, { ...filters, ...change });
   const matches = indexed ? run({}) : [];
@@ -317,7 +324,10 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   })() : undefined;
   const difficultyCounts = pictured ? countBy(run({ difficulties: [] }), q => q.difficulty) : undefined;
   const typeCounts = pictured ? countBy(run({ questionTypes: [] }), bankQuestionType) : undefined;
-  const skillCounts = pictured ? countBy(run({ skillRules: {} }), q => q.skills) : undefined;
+  const skillCounts = pictured ? countBy(run({ skillRules: {} }), bankQuestionStyles) : undefined;
+  // Questions printed on both tiers' papers that are listed once (with both tiers shown).
+  const repeatCount = tier === "all" ? run({ hideRepeats: false }).length - matches.length : 0;
+  const hasTwins = questionRefs.some(q => q.twin);
   const first = questionRefs[0];
   const subjectTitle = [first?.boardName, first?.qualLevel === "as-level" ? "AS Level" : first?.qualLevel ? "A Level" : undefined, first?.subjectName]
     .filter(Boolean).join(" ") || "Practice paper";
@@ -328,7 +338,6 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
       if (value) next[skill.id] = value; else delete next[skill.id];
       return next;
     })} />;
-  const mainSkills = ["calculation", "practical", "comprehension"];
 
   const showLevel = aLevel || level === "as-level";
   const activeTiers = indexed ? tiers.filter(t => questionRefs.some(q => q.tier === t.id)) : tiers;
@@ -403,13 +412,11 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   const toggle = (items: string[], id: string) => items.includes(id) ? items.filter(item => item !== id) : [...items, id];
   const choose = (ids: string[]) => setChosen(previous => toggleBankSelection(ids, previous));
   const clearTopics = () => { setChosen(new Set()); setOpenGroups([]); setExpandedTopics({}); };
-  const moreSkills = knownSkills.filter(sk => !mainSkills.includes(sk.id));
-  const moreActive = [pictured ? 0 : types.length + bands.length + formats.length,
-    moreSkills.filter(sk => skillRules[sk.id]).length].reduce((a, b) => a + b, 0);
+  const moreActive = pictured ? 0 : types.length + bands.length + formats.length;
   function reset() {
     setExamLevel("all"); setSchoolYear("all"); setSpec(""); clearTopics(); setDifficulty([]); setTypes([]);
     setBands([]); setPaper("all"); setSitting("all"); setTier("all"); setSpecEra("current");
-    setFormats([]); setSkillRules({}); setSearch(""); setShow("parts"); setSort("newest");
+    setFormats([]); setSkillRules({}); setSearch(""); setShow("parts"); setSort("newest"); setHideRepeats(true);
   }
   const scrollToPanel = () => { setHidden(false); panel.current?.scrollIntoView({ behavior: "smooth", block: "start" }); };
   return <div className="mt-5">
@@ -450,8 +457,14 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
             {aLevel ? "A Level" : "AS Level (Year 12)"}
           </span>
         </div>}
-        {showTier && <Segments label="Tier" items={[{id:"all",label:"All tiers"}, ...activeTiers, ...extraTiers]} value={tier}
+        {showTier && <Segments label="Tier" items={[{id:"all",label:"Both tiers"}, ...activeTiers, ...extraTiers]} value={tier}
           change={id => { if (id !== tier) { setTier(id); updateCourseFilter("tier", id); setPaper("all"); clearTopics(); } }} />}
+        {showTier && hasTwins && tier === "all" && <p className="min-w-0 text-sm text-secondary">
+          {hideRepeats ? <>{plural(repeatCount, "question")} {repeatCount === 1 ? "is" : "are"} on both the Foundation and the Higher paper, so each shows once.{" "}
+            <button type="button" onClick={() => setHideRepeats(false)} className={`rounded font-semibold ${styles.action} hover:underline ${focus}`}>Show both copies</button></>
+            : <>Questions on both papers show twice.{" "}
+            <button type="button" onClick={() => setHideRepeats(true)} className={`rounded font-semibold ${styles.action} hover:underline ${focus}`}>Show each once</button></>}
+        </p>}
         {displayOutlines.length > 1 && <SelectFilter label="Course specification" value={outline?.id ?? ""}
           options={displayOutlines.map(o => ({id:o.id,label:o.label}))} onChange={id => { setSpec(id); updateCourseFilter("format", id === "linear" || id === "modular" ? id : ""); clearTopics(); }} />}
       </div>}
@@ -505,7 +518,6 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
           <SelectFilter label="Paper" value={paper} options={[{id:"all",label:"All papers"},...paperOptions]} onChange={setPaper} />
           <SelectFilter label="Year" value={sitting} options={[{id:"all",label:"All years"},...availableSittings]} onChange={setSitting} />
           <SelectFilter label="Sort" value={sort} options={[{id:"newest",label:"Newest first"},{id:"oldest",label:"Oldest first"},{id:"marks-low",label:"Fewest marks first"},{id:"marks-high",label:"Most marks first"}]} onChange={setSort} />
-          {knownSkills.filter(sk => sk.id === "calculation").map(skillRule)}
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <Segments label="Specification" items={[{id:"current",label:"Current specification"},...legacyEras]} value={specEra} change={setSpecEra} />
@@ -532,8 +544,19 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
             : <FilterChips label="Marks" items={indexed ? indexedMarkBands : markBands} selected={bands} change={id => setBands(previous => toggle(previous, id))} />}
           <Segments label="Show" items={[{id:"parts",label:"Each part"},{id:"whole",label:"Whole questions"}]} value={show} change={setShow} />
         </div>
-        {knownSkills.filter(sk => sk.id === "practical" || sk.id === "comprehension").map(skillRule)}
-        {(moreSkills.length > 0 || !pictured) && <details className="group">
+        {knownSkills.length > 0 && <div role="group" aria-label="Question style" className="flex flex-wrap items-start gap-x-3 gap-y-2">
+          <span className={`${fieldLabel} pt-2.5`}>Question style</span>
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-6 gap-y-2.5">{knownSkills.map(skillRule)}</div>
+        </div>}
+        {showTier && hasTwins && <label className="flex w-fit cursor-pointer flex-wrap items-center gap-2 text-sm">
+          <span className={fieldLabel}>Repeats</span>
+          <input type="checkbox" checked={hideRepeats} disabled={tier !== "all"} onChange={e => setHideRepeats(e.target.checked)}
+            className={`size-4 cursor-pointer scheme-dark [[data-theme=light]_&]:scheme-light [[data-theme=cozy]_&]:scheme-light ${styles.checkbox} ${focus}`} />
+          <span className={tier !== "all" ? "text-secondary" : ""}>{tier === "all"
+            ? <>Hide the {repeatCount.toLocaleString("en-GB")} that are on both the Foundation and Higher papers</>
+            : "Questions on both papers only repeat when both tiers are shown"}</span>
+        </label>}
+        {!pictured && <details className="group">
           <summary className={`inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded px-1 text-sm font-semibold ${styles.action} ${focus}`}>
             More filters {moreActive > 0 && <span className="rounded-full bg-accent/20 px-1.5 text-xs">{moreActive}</span>}
             <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -541,7 +564,6 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
           <div className="space-y-3.5 pb-1 pt-3">
             {!pictured && knownFormats.length > 0 && <FilterChips label="Question format" items={knownFormats}
               selected={formats} change={id => setFormats(previous => toggle(previous, id))} />}
-            {moreSkills.map(skillRule)}
           </div>
         </details>}
       </div>

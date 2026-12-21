@@ -1,0 +1,258 @@
+/* A question as printed: past-paper crops stay on white, with the student's
+   writing in a pen-blue hand on top. */
+.sheet {
+  --ink: #1d3a8f;
+  --rule: #c9cfe0;
+  --hand: var(--font-hand), "Segoe Print", "Bradley Hand", cursive;
+  background-color: #fff;
+  border-radius: .9rem;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 18%), 0 8px 24px -12px rgb(0 0 0 / 35%);
+  color: #111;
+  padding: 1.6rem .75rem .75rem;
+  position: relative;
+}
+
+.crop {
+  position: relative;
+}
+
+.crop img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+/* A bookmark ribbon tucked over the top edge of the page. */
+.ribbon {
+  background: linear-gradient(180deg, #b8bdcc, #9aa1b6);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+  cursor: pointer;
+  filter: drop-shadow(0 2px 1px rgb(0 0 0 / 25%));
+  height: 2.6rem;
+  opacity: .55;
+  position: absolute;
+  right: 1.5rem;
+  top: -.35rem;
+  transition: height .18s ease, opacity .18s ease, background .18s ease;
+  width: 1.55rem;
+  z-index: 2;
+}
+
+.ribbon:hover {
+  height: 2.95rem;
+  opacity: .9;
+}
+
+.ribbon:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  opacity: 1;
+}
+
+.ribbonOn,
+.ribbonOn:hover {
+  background: linear-gradient(180deg, #c2416b, #8e2149);
+  height: 3.3rem;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon { transition: none; }
+}
+
+/* The paper's own answer boxes, made clickable over the crop. */
+.box {
+  align-items: center;
+  background: transparent;
+  border-radius: 2px;
+  color: var(--ink);
+  container-type: size;
+  cursor: pointer;
+  display: flex;
+  font-family: var(--hand);
+  font-weight: 700;
+  justify-content: center;
+  line-height: 1;
+  position: absolute;
+}
+
+.box span {
+  font-size: 80cqh;
+}
+
+.box .typed {
+  font-size: 62cqh;
+}
+
+.box:hover:not(:disabled) {
+  background: rgb(84 103 181 / 12%);
+}
+
+.box:focus-visible {
+  outline: 2px solid #5467b5;
+  outline-offset: 1px;
+}
+
+.boxInput {
+  border: 0;
+  cursor: text;
+  font-size: 1.6rem;
+  padding: 0;
+  text-align: center;
+}
+
+.boxInput::placeholder {
+  color: transparent;
+}
+
+.right {
+  box-shadow: 0 0 0 3px #1f9d55;
+}
+
+.wrong {
+  box-shadow: 0 0 0 3px #d64545;
+}
+
+.missed {
+  box-shadow: 0 0 0 3px #1f9d55;
+  background: rgb(31 157 85 / 12%);
+}
+
+.footer {
+  align-items: flex-end;
+  display: flex;
+  gap: .9rem;
+  margin-top: .5rem;
+  padding-left: clamp(0rem, 6%, 3.75rem);
+}
+
+.lines {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Typed answers sit on ruled lines, like the answer space in a paper. */
+.writing {
+  background-attachment: local;
+  background-image: linear-gradient(transparent calc(2.1rem - 1px), var(--rule) calc(2.1rem - 1px), var(--rule) 2.1rem);
+  background-size: 100% 2.1rem;
+  border: 0;
+  color: var(--ink);
+  display: block;
+  font-family: var(--hand);
+  font-size: 1.45rem;
+  line-height: 2.1rem;
+  min-height: 4.2rem;
+  outline: none;
+  overflow: hidden;
+  padding: 0 .25rem;
+  resize: none;
+  width: 100%;
+}
+
+.writing::placeholder {
+  color: #9aa1b6;
+}
+
+.writing:focus {
+  background-color: #f6f8ff;
+}
+
+.lineTools {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: .15rem;
+}
+
+.lineTools button {
+  align-items: center;
+  border-radius: .25rem;
+  color: #3b4fa0;
+  display: inline-flex;
+  font-size: .85rem;
+  font-weight: 600;
+  gap: .2rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lineTools button:hover {
+  color: #22337a;
+}
+
+.lineTools button:focus-visible {
+  outline: 2px solid #5467b5;
+  outline-offset: 2px;
+}
+
+/* The marks box in the margin: blank until marked, then the score in red. */
+.markBox {
+  border: 1.5px solid #222;
+  display: grid;
+  flex-shrink: 0;
+  font-size: .85rem;
+  grid-template-rows: 1.75rem 1.35rem;
+  text-align: center;
+  width: 3.1rem;
+}
+
+.awarded {
+  border-bottom: 1.5px solid #222;
+  color: #c62828;
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+}
+
+.available {
+  line-height: 1.35rem;
+}
+
+.cropLoading {
+  animation: cropPulse 1.4s ease-in-out infinite;
+  background: #eef0f6;
+}
+
+@keyframes cropPulse {
+  50% { background: #e1e5f0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cropLoading { animation: none; }
+}
+
+.cropFailed {
+  align-items: center;
+  background: #f6f7fb;
+  border: 1px dashed #b8bfd6;
+  border-radius: .5rem;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  font-size: .85rem;
+  gap: .5rem;
+  justify-content: center;
+  max-height: 14rem;
+  min-height: 5rem;
+  padding: 1rem;
+}
+
+.cropFailed button {
+  align-items: center;
+  border: 1px solid #8a93b3;
+  border-radius: 999px;
+  display: inline-flex;
+  font-weight: 600;
+  gap: .35rem;
+  padding: .25rem .8rem;
+}
+
+/* Small printed boxes (Edexcel's) get a bigger target than they look. */
+.box::after {
+  content: "";
+  inset: -.45rem;
+  position: absolute;
+}

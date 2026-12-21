@@ -42,7 +42,13 @@ export type BankQuestionRef = {
   images?: BankQuestionImages;
   // A listening question's recording (MFL), played on the card.
   audio?: string;
+  // The same question printed on the other tier's paper in the same sitting.
+  twin?: { id: string; ref: string; tier: string };
+  // Answer boxes printed in the question crop (tick boxes, option boxes): which crop, then its edges as a share of the crop.
+  boxes?: BankAnswerBox[];
 };
+
+export type BankAnswerBox = { image: string; left: number; top: number; width: number; height: number };
 
 export const bankQuestionTypes = [
   { id: "multiple-choice", label: "Multiple choice" },
@@ -55,6 +61,11 @@ export const bankQuestionTypes = [
 export function bankQuestionType(q: Pick<BankQuestionRef, "format" | "marks">) {
   if (q.format === "multiple-choice") return "multiple-choice";
   return bankQuestionTypes.find(t => "min" in t && q.marks >= t.min && q.marks <= t.max)?.id ?? "10+";
+}
+
+/** A question's styles for the style filters: its skills, plus "extended" for a long written answer. */
+export function bankQuestionStyles(q: Pick<BankQuestionRef, "skills" | "format">): readonly string[] {
+  return q.format === "extended-response" ? [...q.skills, "extended"] : q.skills;
 }
 
 export function questionPdfPage(url: string, page: number) {
@@ -83,6 +94,8 @@ export type BankQuestionFilter = {
   schoolYear?: string;
   yearOf?: (q: BankQuestionRef) => string | undefined;
   ignoreTopics?: boolean;
+  // With both tiers shown, list a question printed on both papers once (its Higher copy).
+  hideRepeats?: boolean;
 };
 
 /** Search words; a "quoted phrase" stays together. */
@@ -115,14 +128,16 @@ export function filterBankQuestionRefs(rows: BankQuestionRef[], outline: BankOut
     if (filters.era && filters.era !== "current") return false;
     if (filters.examLevel && filters.examLevel !== "all" && q.qualLevel !== filters.examLevel) return false;
     if (filters.tier !== "all" && q.tier !== filters.tier) return false;
+    if (filters.tier === "all" && filters.hideRepeats && q.twin && q.tier === "foundation") return false;
     if (filters.paper !== "all" && q.paperId !== filters.paper) return false;
     if (filters.sitting !== "all" && q.sitting !== filters.sitting) return false;
     if (!filters.ignoreTopics && filters.topicIds.size && !q.codes.some(code => codes.has(code))) return false;
     if (filters.schoolYear && filters.schoolYear !== "all" && filters.yearOf && filters.yearOf(q) !== filters.schoolYear) return false;
     if (filters.questionTypes?.length && !filters.questionTypes.includes(bankQuestionType(q))) return false;
     for (const [skill, rule] of Object.entries(filters.skillRules ?? {})) {
-      if (rule === "only" && !q.skills.includes(skill)) return false;
-      if (rule === "exclude" && q.skills.includes(skill)) return false;
+      const has = bankQuestionStyles(q).includes(skill);
+      if (rule === "only" && !has) return false;
+      if (rule === "exclude" && has) return false;
     }
     if (filters.bands.length && !indexedMarkBands.some(band =>
       filters.bands.includes(band.id) && q.marks >= band.min && q.marks <= band.max)) return false;
