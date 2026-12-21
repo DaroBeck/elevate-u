@@ -13,8 +13,13 @@ import math
 import re
 import sys
 
+import importlib
+import os
+
 import wjec_split
-import wjec_gcse_biology_topics as spec
+
+# The topics module: GCSE Biology by default; TOPICS=wjec_a_level_biology_topics (with BOARD=wjec or eduqas) for A level.
+spec = importlib.import_module(os.environ.get("TOPICS", "wjec_gcse_biology_topics"))
 from build_ocr_biology import classify_skills, combine, difficulty, pick, title_for
 
 COMPILED = {
@@ -25,10 +30,10 @@ COMPILED = {
 
 # Parts whose wording names no topic keyword, filed by reading the question:
 # (paper, session, part) -> codes.
-TOPIC_OVERRIDES = {}
+TOPIC_OVERRIDES = getattr(spec, "TOPIC_OVERRIDES", {})
 
 # Marks tokens the print does not give as text: (paper, session) -> [(page, y, marks)].
-EXTRA_MARKS = {}
+EXTRA_MARKS = getattr(spec, "EXTRA_MARKS", {})
 
 
 def topic_scores(text, allowed):
@@ -52,10 +57,18 @@ def build(papers):
         for x in parts:
             by_q[int(x["q"])] = by_q.get(int(x["q"]), 0) + x["marks"]
         bad = {q: (by_q.get(q), m) for q, m in maxima.items() if by_q.get(q) != m}
-        if not parts or bad or (total and sum(by_q.values()) != total) or any(x["unmarked"] for x in parts):
+        # a paper ending in a choice of options (A, B, C): the last questions, of which a candidate answers one
+        options = {}
+        if p["code"] in getattr(spec, "OPTION_PAPERS", ()) and sum(by_q.values()) != total:     # 2022's papers had no options
+            last = sorted(by_q)[-len(spec.OPTION_CODES):]
+            options = dict(zip((str(q) for q in last), spec.OPTION_CODES))
+        counted = sum(m for q, m in by_q.items() if str(q) not in options) + max((by_q[int(q)] for q in options), default=0)
+        if options and len({by_q[int(q)] for q in options}) != 1:
+            bad["options"] = [by_q[int(q)] for q in options]
+        if not parts or bad or (total and counted != total) or any(x["unmarked"] for x in parts):
             print("skipped:", p["code"], p["session"], "question marks (got, cover):", bad, file=sys.stderr)
             continue
-        md, ms = wjec_split.split_scheme(p["ms_file"], p["variant"])
+        md, ms = wjec_split.split_scheme(p["ms_file"], p.get("variant"))
         allowed = spec.PAPER_TOPICS[p["code"]]
         qtexts, q_ms = {}, {}
         for q in dict.fromkeys(x["q"] for x in parts):
@@ -78,11 +91,11 @@ def build(papers):
             ts = lambda t: topic_scores(t, allowed)
             scores = combine((ts(own_text), 1.6), (ts(stem_text), 0.5), (ts(ms_text), 0.8),
                              (ts(qtexts[x["q"]]), 0.25), (ts(q_ms[x["q"]]), 0.1))
-            codes = TOPIC_OVERRIDES.get((p["code"], p["session"], x["ref"])) or pick(scores)
+            codes = TOPIC_OVERRIDES.get((p["code"], p["session"], x["ref"])) or ([options[x["q"]]] if x["q"] in options else pick(scores))
             if not codes:            # nothing named: the question's own topic
                 codes = pick(combine((ts(qtexts[x["q"]]), 1), (ts(q_ms[x["q"]]), 0.5)))
             skills = classify_skills(stem_text + " " + own_text, own_text, ms_text)
-            if "practical" in skills and spec.PRACTICAL not in codes:
+            if "practical" in skills and spec.PRACTICAL and spec.PRACTICAL not in codes:
                 codes = codes + [spec.PRACTICAL]
             out.append({
                 "paperCode": p["code"], "session": p["session"], "year": p["year"], "route": p["route"],

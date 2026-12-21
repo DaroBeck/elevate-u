@@ -35,7 +35,7 @@ import { supportsExamRouteArchive } from "@/lib/myExamRoute";
 import { isClerkConfigured } from "@/lib/clerk";
 import { findContentType } from "@/lib/subjectContent";
 import { getPastPapers } from "@/lib/paperCatalog";
-import { legacyErasFor } from "@/lib/pastPapers";
+import { legacyErasFor, type PastPaper } from "@/lib/pastPapers";
 import { getDisplayPastPapers } from "@/lib/pastPapersStore";
 import { getGradeBoundaryDocs } from "@/lib/gradeBoundariesStore";
 import { getGradeBoundarySeries } from "@/lib/gradeBoundarySeries";
@@ -180,7 +180,7 @@ export default async function SubjectContentPage({
     ? hasIndexedQuestions(level, subject, board) ? getIndexedQuestionRefs(level, subject, board)
       : [...getQuestionBankPilot(level, subject, board), ...getRolloutQuestionRefs(level, subject, board)]
     : [];
-  const bankRefs = bankAs ? [...currentRefs, ...(hasIndexedQuestions(level, subject, board)
+  const allBankRefs = bankAs ? [...currentRefs, ...(hasIndexedQuestions(level, subject, board)
     ? getIndexedQuestionRefs("as-level", subject, board) : getRolloutQuestionRefs("as-level", subject, board))] : currentRefs;
   const bankAlternateOutlines = bankAs ? buildBankOutline(getCourseOverview("as-level", subject, board),
     "as-level", subject, board, await getBankSpecificationDetails("as-level", subject, board)) : [];
@@ -191,9 +191,16 @@ export default async function SubjectContentPage({
   const bankCourses = isQuestionBank ? getCourseOverview(level, subject, board) : undefined;
   const bankFullArchive = isQuestionBank ? getPastPapers(level, subject, board) : undefined;
   const bankArchive = bankFullArchive?.papers ?? [];
+  const archiveEras = !bankFullArchive || usesFsmqLegacyPeriods(`${level}/${subject}/${board}`) ? []
+    : legacyErasFor(bankFullArchive.legacySpecs ?? [], bankArchive.filter(paper => paper.legacy));
+  // Legacy-specification questions go under the archive's era for their specification.
+  const eraOf = (spec: string) => archiveEras.find(era => era.matches({ legacySpec: spec } as PastPaper))?.id ?? "legacy";
+  const bankRefs = allBankRefs.map(q => q.legacySpec ? { ...q, era: eraOf(q.legacySpec) } : q);
+  const currentBankRefs = allBankRefs.filter(q => !q.legacySpec);
   const bankLegacyEras = !bankFullArchive ? [] : usesFsmqLegacyPeriods(`${level}/${subject}/${board}`)
     ? fsmqLegacyPeriods.map(({ id, label }) => ({ id, label }))
-    : legacyErasFor(bankFullArchive.legacySpecs ?? [], bankArchive.filter(paper => paper.legacy)).map(({ id, label }) => ({ id, label }));
+    : archiveEras.length ? archiveEras.map(({ id, label }) => ({ id, label }))
+    : bankRefs.some(q => q.era === "legacy") ? [{ id: "legacy", label: "Legacy" }] : [];
 
   const mastery = isSubjectMastery
     ? await getDisplayMastery(level, subject, board)
@@ -282,7 +289,7 @@ export default async function SubjectContentPage({
           <BlurtMode subjectPath={studySubject.path} topics={blurtTopics(revisionNotes ?? {topics:[]}, [...new Set(checklistOutlines.flatMap(outline=>
             outline.groups.flatMap(group=> group.topics.map(topic=>topic.title))))], studySubject.path)} />
         ) : isFrequency ? (
-          <TopicFrequency scopes={buildTopicFrequency(checklistOutlines, bankRefs, frequencyArchive, {asOutlines:bankAlternateOutlines})} coursePath={studySubject.path} />
+          <TopicFrequency scopes={buildTopicFrequency(checklistOutlines, currentBankRefs, frequencyArchive, {asOutlines:bankAlternateOutlines})} coursePath={studySubject.path} />
         ) : isQuestionBank ? (
           <QuestionBankFoundation
             legacyEras={bankLegacyEras}

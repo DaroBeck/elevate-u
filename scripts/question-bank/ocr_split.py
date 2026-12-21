@@ -9,7 +9,7 @@ import re
 import pymupdf
 
 ROMAN = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"}
-LABEL = re.compile(r"(\d{1,2})?\s*(?:\(([a-h])\)\*?)?\s*(?:\(([ivx]+)\))?\*?")
+LABEL = re.compile(r"(\d{1,2})?\s*(?:\(([a-hj-n])\)\*?)?\s*(?:\(([ivx]+)\))?\*?")   # (j) to (n): late parts, never numerals
 SKIP_PAGE = re.compile(r"BLANK PAGE|ADDITIONAL ANSWER SPACE|END OF QUESTION PAPER|Copyright Information", re.I)
 
 
@@ -46,6 +46,10 @@ def split_paper(path, extra=()):
     last_a = ""                     # the current question's last part letter
     last_i = 0                      # ...and the current part's last numeral, by its place in NUMERALS
     q_x = None                      # where the question numbers sit in the margin
+    # Some papers (Cambridge's from late 2024) set everything in one font with no bold: there a
+    # label is a number, letter or numeral that opens a line near the left margin.
+    totals = []                     # (page, y, n) for each "[Total: n]"
+    no_bold = not any(bold for pno in range(1, min(doc.page_count, 4)) for _, _, bold in _spans(doc[pno]))
     for pno in range(doc.page_count):
         page = doc[pno]
         text = page.get_text()
@@ -58,11 +62,15 @@ def split_paper(path, extra=()):
                 continue
         H, W = page.rect.height, page.rect.width
         spans = _glued_marks(list(_spans(page)))
+        if no_bold:
+            spans = [(t, b, bold or (b[0] < 0.2 * W and bool(re.match(r"\d{1,2}(?:\s|$)|\([a-h]\)|\([ivx]+\)", t))))
+                     for t, b, bold in spans]
         numbers = [(b[0], b[1]) for t, b, bold in spans if bold and re.fullmatch(r"\d{1,2}", t.strip())]
         for t, (x0, y0, x1, y1), bold in spans:
             if y0 < 0.06 * H or y0 > 0.95 * H:
                 continue
-            if y0 > 0.915 * H and not (re.fullmatch(r"[.…\s]*\[\d{1,2}\]", t) or (bold and re.fullmatch(r"\([a-h]\)\*?", t))):
+            if y0 > 0.915 * H and not (re.fullmatch(r"[.…\s]*\[\d{1,2}\]", t) or (bold and re.fullmatch(r"\([a-h]\)\*?", t))
+                                       or (x1 > 0.8 * W and re.search(r"[.…]{4}.*\[\d{1,2}\]$", t))):
                 continue                     # footer; a marks token or a part's letter can sit just above it
             if bold and not LABEL.fullmatch(t):
                 head = (re.match(r"((?:\d{1,2}\s*)?\([a-h]\)\*?(?:\s*\([ivx]+\))?)\s+\S", t)
@@ -78,8 +86,9 @@ def split_paper(path, extra=()):
                 if qn and x0 >= 0.11 * W and int(qn) != last_q + 1:
                     continue                 # a numbered list just inside the margin, not a question
                 if (qn and not (al or rn) and q_x is not None and x0 > q_x + 0.025 * W
-                        and any(abs(nx - x0) < 4 and 0 < y0 - ny < 40 for nx, ny in numbers)):
-                    continue                 # ...or a list indented from the margin's question numbers
+                        and (any(abs(nx - x0) < 4 and 0 < y0 - ny < 40 for nx, ny in numbers)
+                             or sum(abs(nx - x0) < 4 for nx, ny in numbers) >= 3)):
+                    continue                 # ...or a list (or a table's numbered rows) indented from the margin's question numbers
                 if qn and int(qn) <= last_q:
                     if not (al or rn):
                         continue             # questions only count up: a bold number in a figure
@@ -112,7 +121,54 @@ def split_paper(path, extra=()):
                                                                                      or x1 - x0 < 0.75 * W):
                 # the marks token, on its own or at the end of an answer line's dots
                 events.append((pno, y0, y1, "m", int(mk.group(1))))
-    return doc, assemble(with_marks(events, extra)), total
+            elif x0 > 0.8 * W and (mk := re.fullmatch(r"(?:%|[A-Za-zµ°][\wµ°³²⁻/-]{0,6})\s*\[(\d{1,2})\]", t.strip())):
+                # the marks token after the answer's unit, in the margin: "% [2]"
+                events.append((pno, y0, y1, "m", int(mk.group(1))))
+            elif (tm := re.fullmatch(r"\[Total:\s*(\d{1,3})\]", t.strip())):
+                totals.append((pno, y0, int(tm.group(1))))
+            elif x1 > 0.88 * W and len(t) > 12 and (mk := re.search(r"[a-z.;:)]\s+\[(\d{1,2})\]$", t.strip())):
+                # a sentence that ends in its marks token: "... geographical separation. [8]"
+                events.append((pno, y0, y1, "m", int(mk.group(1))))
+            elif x1 > 0.8 * W and (mk := re.fullmatch(r".*?[.…]{4,}\s*(?:%|[A-Za-zµμ°][\wµμ°³²⁻/-]{0,8}(?:\s[\wµμ°³²⁻/-]{1,8}){0,2})?\s*\[(\d{1,2})\]", t.strip())):
+                # ...or after the answer line's dots and its unit: "rate = .......... % [1]"
+                events.append((pno, y0, y1, "m", int(mk.group(1))))
+    events = with_marks(events, extra)
+    return doc, fill_from_totals(assemble(events), events, totals), total
+
+
+def fill_from_totals(parts, events, totals):
+    """A question's last part whose marks token is not in the text, from the question's printed
+    "[Total: n]" (Cambridge): the part runs from its label to the total, worth what is left."""
+    for pno, y, n in totals:
+        before = [e for e in events if (e[0], e[1]) < (pno, y)]
+        qs = [e for e in before if e[3] == "q"]
+        if not qs:
+            continue
+        q, q_start = qs[-1][4], (qs[-1][0], qs[-1][1])
+        own = [x for x in parts if x["q"] == q]
+        left = n - sum(x["marks"] for x in own)
+        if left <= 0:
+            continue
+        after = own[-1]["end"] if own else (q_start[0], q_start[1] - 1)
+        labels = [e for e in before if (e[0], e[1]) > after and e[3] in "qai"]
+        if own and not labels:
+            continue
+        a = i = None
+        for e in [e for e in before if (e[0], e[1]) >= q_start and e[3] in "ai"]:
+            if e[3] == "a":
+                a, i = e[4], None
+            else:
+                i = e[4]
+        start = (labels[0][0], labels[0][1]) if labels else q_start
+        ref = q + (f"({a})" if a else "") + (f"({i})" if i else "")
+        if any(x["ref"] == ref for x in parts):
+            continue
+        stems = [(q_start, start)] if (a or i) and q_start < start and not own else []
+        parts.append({"q": q, "a": a, "i": i, "ref": ref, "marks": left, "start": start, "end": (pno, y - 8),
+                      "stems": stems, "qStart": q_start})
+    order = {x["ref"]: k for k, x in enumerate(parts)}
+    parts.sort(key=lambda x: (x["start"], order[x["ref"]]))
+    return parts
 
 
 def _ink_blobs(page, x0, x1, zoom=3):
@@ -154,6 +210,16 @@ def _read_marks(page, x0, y0, x1, y1):
     return int(m.group(1)) if m else None
 
 
+def _printed_marks(page, x0, y0, x1, y1):
+    """A marks token the page prints as real text (a paper with only some pages scanned):
+    read from the text, not the ink. An OCR layer's text (GlyphLessFont) is not trusted."""
+    clip = pymupdf.Rect(x0 - 2, y0 - 2, x1 + 2, y1 + 2)
+    spans = [s for b in page.get_text("dict", clip=clip)["blocks"] for l in b.get("lines", []) for s in l["spans"]
+             if "GlyphLess" not in s["font"] and s["text"].strip()]
+    m = re.fullmatch(r"\[(\d{1,2})\]", "".join(s["text"] for s in spans).strip())
+    return int(m.group(1)) if m else None
+
+
 def split_scanned(path, extra=()):
     """Split a scanned paper that has been given an OCR text layer.
 
@@ -168,8 +234,9 @@ def split_scanned(path, extra=()):
     for pno in range(1, doc.page_count):
         page = doc[pno]
         text = page.get_text()
-        if re.search(r"BLANK PAGE|END OF QUESTION PAPER", text) and pno > 1 and len(text) < 400:
-            continue
+        if (re.search(r"BLANK PAGE|END OF QUESTION PAPER", text) and pno > 1 and len(text) < 400
+                and not re.search(r"\[\d{1,2}\]", text)):
+            continue                                      # (a last part can share its page with END OF QUESTION PAPER)
         W = page.rect.width
         H = page.rect.height
         for y0, y1 in _ink_blobs(page, 0.075 * W, 0.112 * W):
@@ -182,7 +249,7 @@ def split_scanned(path, extra=()):
             q += 1
             events.append((pno, y0, y1, "q", str(q)))
         for y0, y1 in _ink_blobs(page, 0.89 * W, 0.93 * W):
-            marks = _read_marks(page, 0.89 * W, y0, 0.93 * W, y1)
+            marks = _printed_marks(page, 0.89 * W, y0, 0.93 * W, y1) or _read_marks(page, 0.89 * W, y0, 0.93 * W, y1)
             if marks:
                 events.append((pno, y0, y1, "m", marks))
         for b in page.get_text("dict")["blocks"]:
@@ -346,8 +413,10 @@ def split_scheme(path, centred_labels=False):
     rows = []                         # (page, y0, ref)
     table_pages = []
     def is_table(p):
-        return re.search(r"^\s*Questio(?:n)?\s*$", doc[p].get_text(), re.M)   # Pearson sometimes wraps it: "Questio" / "n"
+        # Pearson sometimes wraps it: "Questio" / "n"; Cambridge 2020 has "Question Answer" in one span
+        return re.search(r"^\s*Questio(?:n)?(?:\s+Answer)?\s*$", doc[p].get_text(), re.M)
     first = next((p for p in range(doc.page_count) if is_table(p)), doc.page_count)
+    last_qcol = None
     for pno in range(doc.page_count):
         if pno < first or (pno > first and not is_table(pno) and is_instructions(doc[pno])):
             continue
@@ -358,9 +427,14 @@ def split_scheme(path, centred_labels=False):
         line_items = []
         M = page.rotation_matrix
         qcol = 0.12 * W
-        for t, bbox, bold in _spans(page):
-            if t in ("Question", "Questio"):
-                qcol = max(qcol, (pymupdf.Rect(bbox) * M).x0 + 30)
+        carried = False
+        heads = [(pymupdf.Rect(bbox) * M).x0 + 30 for t, bbox, bold in _spans(page) if t in ("Question", "Questio", "Question Answer")]
+        if heads:
+            qcol = max([qcol] + heads)
+        elif last_qcol and last_qcol[1] == W:
+            qcol = last_qcol[0]       # a page the table runs on to without its header row keeps the column
+            carried = True
+        last_qcol = (qcol, W)
         for t, bbox, bold in _spans(page):
             r = pymupdf.Rect(bbox) * M
             x0, y0 = r.x0, r.y0
@@ -369,6 +443,26 @@ def split_scheme(path, centred_labels=False):
                     continue          # a variable (v, x) in the answer column, not a part's numeral
                 line_items.append((round(y0), x0, t))
         line_items.sort()
+        # a label printed in pieces on one line, often in two fonts: "7(b" ")(" "i)", "*8(c)(" "ii)"
+        joined_any = True
+        while joined_any:
+            joined_any = False
+            for k, (y0, x0, t) in enumerate(line_items):
+                bare = re.fullmatch(r"\*?\d{1,2}", t)   # "4" then "(a)(i)"
+                if x0 >= qcol:
+                    continue          # the answer column: "5(" "i" is working, not a label
+                if not bare and not re.fullmatch(r"\*?\d{1,2}(?:\([a-hivx]+\))*\((?:[a-hivx]+)?", t):
+                    continue
+                near = [(x, j) for j, (y, x, u) in enumerate(line_items)
+                        if j != k and abs(y - y0) <= 2 and 0 < x - x0 < (16 if bare else 45)
+                        and (re.fullmatch(r"\([a-h]\)(?:\([ivx]+\))?\(?", u) if bare
+                             else re.fullmatch(r"[a-hivx]+|[a-hivx]*\)(?:\([a-hivx]*\)?)*", u))]
+                tail = min(near)[1] if near else None   # "6(b)(ii" "i" ")": the nearest piece first
+                if tail is not None:
+                    line_items[k] = (y0, x0, t + line_items[tail][2])
+                    del line_items[tail]
+                    joined_any = True
+                    break
         # a label printed in two pieces on one line: "2(d)(" then "i)", or "(" then "i)"
         heads = [k for k, (y0, x0, t) in enumerate(line_items) if re.fullmatch(r"(?:\d{1,2})?(?:\([a-h]\))?\(", t)]
         for k in heads:
@@ -378,14 +472,15 @@ def split_scheme(path, centred_labels=False):
             if tail is not None:
                 line_items[k] = (y0, x0, t + line_items[tail][2])
                 line_items[tail] = (line_items[tail][0], line_items[tail][1], "")
-        # ...or "(iii" then ")"
+        # ...or "(iii" then ")", or "5(a" then ")(i)" in another font
         for k, (y0, x0, t) in enumerate(line_items):
             if re.fullmatch(r"(?:\d{1,2})?(?:\([a-h]\))?\([a-hivx]+", t):
-                tail = next((j for j, (y, x, u) in enumerate(line_items) if abs(y - y0) <= 2 and 0 < x - x0 < 30 and u == ")"), None)
+                tail = next((j for j, (y, x, u) in enumerate(line_items)
+                             if abs(y - y0) <= 2 and 0 < x - x0 < 30 and re.fullmatch(r"\)(?:\([a-hivx]+\))?", u)), None)
                 if tail is None:      # "10(a)(iii" wrapped in a narrow cell, ")" on the line below
                     tail = next((j for j, (y, x, u) in enumerate(line_items) if 0 < y - y0 <= 18 and abs(x - x0) < 4 and u == ")"), None)
                 if tail is not None:
-                    line_items[k] = (y0, x0, t + ")")
+                    line_items[k] = (y0, x0, t + line_items[tail][2])
                     line_items[tail] = (line_items[tail][0], line_items[tail][1], "")
         line_items = [it for it in line_items if it[2]]
         # "Clip with (d)(i)": a note to markers under the row's real label, not a row of its own
@@ -399,7 +494,9 @@ def split_scheme(path, centred_labels=False):
                          if abs(joined[k][1] - x0) < 3 and 0 < y0 - joined[k][0] < 16), None)
             if (re.fullmatch(r"\d", t) and x0 < qcol and prev is not None
                     and re.fullmatch(r"\d", joined[prev][2])
-                    and any(abs(y - joined[prev][0]) < 3 and re.fullmatch(r"\([a-h]\)", u) for y, _, u in line_items)):
+                    and any(abs(y - joined[prev][0]) < 3 and re.fullmatch(r"\([a-h]\)", u) for y, _, u in line_items)
+                    and not any(abs(y - y0) < 3 and re.fullmatch(r"\([a-h]\)|\([ivx]+\)", u) for y, _, u in line_items)):
+                # (not "4" over "4" when each has its own "(a)(i)", "(a)(ii)": two rows of one question)
                 joined[prev] = (joined[prev][0], joined[prev][1], joined[prev][2] + t)
                 continue
             joined.append((y0, x0, t))
@@ -414,6 +511,7 @@ def split_scheme(path, centred_labels=False):
             t = re.sub(r"^(\d{1,2})([a-h])(?=\()", r"\1(\2)", t)              # "1b(iii)"
             t = re.sub(r"^(\d{1,2})\s*(\([a-h]\))\s*([ivx]+)$", r"\1\2(\3)", t)   # "2(c)ii", "3 (d) ii"
             t = re.sub(r"^Q?(\d{1,2})([a-h])$", r"\1(\2)", t)                     # "Q8c", "6c"
+            t = re.sub(r"^(\d{1,2})([a-h])(i{1,3}|iv|vi{0,3}|ix)$", r"\1(\2)(\3)", t)   # "1ai", "3biv" (Pearson IAL)
             t = re.sub(r"^(\d{1,2})\s*\(([a-h])([ivx]+)\)$", r"\1(\2)(\3)", t)    # "1(ci)", "10 (ai)"
             t = re.sub(r"^(\d{1,2})\s*\*\s*(\([a-h]\))", r"\1\2", t)               # "7 *(d)": extended-response marker
             t = re.sub(r"^(\d{1,2})\s+([a-h])$", r"\1 (\2)", t)          # "1 a" in some years
@@ -437,6 +535,8 @@ def split_scheme(path, centred_labels=False):
             qn, al, rn = lab.group(1), lab.group(2), lab.group(3)
             if rn and rn not in ROMAN:
                 continue
+            if al and al >= "j" and not any(r[2] == (qn or rows[-1][2]) and r[3] and r[3] >= "h" for r in rows):
+                continue                      # (j) to (n) only after a part (h): otherwise "(m)" is a unit
             same = rows and rows[-1][0] == pno and abs(rows[-1][1] - y0) < 4
             if bare and same and rows[-1][3]:
                 continue                      # a letter (g) beside a row's own "10(b)": maths, not a label
@@ -448,6 +548,8 @@ def split_scheme(path, centred_labels=False):
             if qn:
                 if x0 >= qcol:
                     continue
+                if carried and rows and not al and not rn and int(qn) <= int(rows[-1][2]):
+                    continue                  # "0" … "3" down a levels table run on from the last page: marks, not questions
                 if rows and not al and not rn and int(qn) > int(rows[-1][2]) + 3:
                     continue                  # "20" in a narrow answer cell after question 2: a value, not a label
                 if same and rows[-1][2] == qn and rows[-1][3] is None:
@@ -569,8 +671,11 @@ def split_scheme(path, centred_labels=False):
             if p in first_row:
                 out[ref].extend(run_on(p, row_top(p, first_row[p]) + 1 if centred_labels else first_row[p]))
                 break
-            if not nxt and not is_table(p) and (not re.search(r"^\s*[BMAE]\d\s*$", doc[p].get_text(), re.M)
-                                                or re.search(r"\bExemplar", doc[p].get_text()[:300])):
+            tx = doc[p].get_text()
+            if not nxt and not is_table(p) and (not (re.search(r"^\s*[BMAE]\d\s*$", tx, re.M)
+                                                     or (p == table_pages[-1] and re.search(r"^\s*Level\s*$", tx, re.M)
+                                                         and re.search(r"^\s*Marks\s*$", tx, re.M)))
+                                                or re.search(r"\bExemplar", tx[:300])):
                 break                 # the scheme's last row runs on only over pages of the same table
                                       # (one without its header row still has the Marks column's B1, M1…)
             out[ref].extend(run_on(p, bottom(p) + 3))

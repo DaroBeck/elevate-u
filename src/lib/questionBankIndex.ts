@@ -19,6 +19,10 @@ export type BankQuestionRef = {
   boardName?: string;
   subjectName?: string;
   indexingStage?: "verified-reference";
+  // A legacy specification's question: the specification's id, and the era the bank lists it under
+  // (an id of the past-paper archive's legacy eras); a current-specification question has neither.
+  legacySpec?: string;
+  era?: string;
   ref: string;
   marks: number;
   difficulty?: BankDifficulty;
@@ -119,13 +123,18 @@ export function bankTopicCodeIndex(outline: BankOutline | undefined) {
   return result;
 }
 
+/** The specification era a question is listed under: "current", or a legacy era's id. */
+export function bankQuestionEra(q: Pick<BankQuestionRef, "era" | "legacySpec">) {
+  return q.era ?? (q.legacySpec ? "legacy" : "current");
+}
+
 export function filterBankQuestionRefs(rows: BankQuestionRef[], outline: BankOutline | undefined, filters: BankQuestionFilter) {
   const index=bankTopicCodeIndex(outline);
   const codes = new Set([...index].filter(([,entry])=>[...entry.leaves].some(id=>filters.topicIds.has(id))).map(([code])=>code));
   const words = searchTerms(filters.search);
   return rows.filter(q => {
-    // Only current-specification questions are indexed so far.
-    if (filters.era && filters.era !== "current") return false;
+    // One specification at a time: the current one unless a legacy era is chosen.
+    if (bankQuestionEra(q) !== (filters.era || "current")) return false;
     if (filters.examLevel && filters.examLevel !== "all" && q.qualLevel !== filters.examLevel) return false;
     if (filters.tier !== "all" && q.tier !== filters.tier) return false;
     if (filters.tier === "all" && filters.hideRepeats && q.twin && q.tier === "foundation") return false;

@@ -37,6 +37,29 @@ def has_answer_lines(path, regions, docs={}):
     return False
 
 LABELS = {
+    "7401/1": ("Paper 1", "AS Paper 1"), "7401/2": ("Paper 2", "AS Paper 2"),
+    "7402/1": ("Paper 1", "Paper 1"), "7402/2": ("Paper 2", "Paper 2"), "7402/3": ("Paper 3", "Paper 3"),
+    "8BN0/1": ("Paper 1", "AS Paper 1: Core biology"), "8BN0/2": ("Paper 2", "AS Paper 2: Core biology and practical skills"),
+    "9BN0/1": ("Paper 1", "The natural environment and species survival"), "9BN0/2": ("Paper 2", "Energy, exercise and co-ordination"),
+    "9BN0/3": ("Paper 3", "General and practical applications in biology"),
+    "8BI0/1": ("Paper 1", "AS Paper 1: Core cellular biology and microbiology"), "8BI0/2": ("Paper 2", "AS Paper 2: Core physiology and ecology"),
+    "9BI0/1": ("Paper 1", "Advanced biochemistry, microbiology and genetics"), "9BI0/2": ("Paper 2", "Advanced physiology, evolution and ecology"),
+    "9BI0/3": ("Paper 3", "General and practical principles in biology"),
+    "H022/01": ("Component 1", "Foundations of biology"), "H022/02": ("Component 2", "Biology in depth"),
+    "H422/01": ("Component 1", "Fundamentals of biology"), "H422/02": ("Component 2", "Scientific literacy in biology"),
+    "H422/03": ("Component 3", "Practical skills in biology"),
+    "2400U10": ("Unit 1", "Basic biochemistry and cell organisation"), "2400U20": ("Unit 2", "Biodiversity and physiology of body systems"),
+    "1400U30": ("Unit 3", "Energy, homeostasis and the environment"), "1400U40": ("Unit 4", "Variation, inheritance and options"),
+    "B400U10": ("Component 1", "Basic biochemistry and cell organisation"), "B400U20": ("Component 2", "Biodiversity and physiology of body systems"),
+    "A400U10": ("Component 1", "Energy for life"), "A400U20": ("Component 2", "Continuity of life"),
+    "A400U30": ("Component 3", "Requirements for life"),
+    **{f"WBI1{n}/01": (f"Unit {n}", t) for n, t in enumerate(("Molecules, diet, transport and health", "Cells, development, biodiversity and conservation",
+                                                               "Practical skills in biology I", "Energy, environment, microbiology and immunity",
+                                                               "Respiration, internal environment, coordination and gene technology",
+                                                               "Practical skills in biology II"), 1)},
+    **{f"9700/{p}{v}": (f"Paper {p}", t) for p, t in ((1, "Multiple choice"), (2, "AS Level structured questions"),
+                                                       (4, "A Level structured questions"), (5, "Planning, analysis and evaluation"))
+       for v in (1, 2, 3)},
     "H420/01": ("Paper 1", "Biological processes"), "H420/02": ("Paper 2", "Biological diversity"),
     "H420/03": ("Paper 3", "Unified biology"), "H020/01": ("AS Paper 1", "Breadth in biology"),
     "H020/02": ("AS Paper 2", "Depth in biology"),
@@ -98,6 +121,8 @@ def main(parts_path, papers_path, prefix, out_path, examiner_dir=None):
             "code": p["code"], "sitting": p["session"], "year": p["year"], "label": label, "title": title,
             "qp": p["qp"], "ms": p["ms"], **({"er": p["er"]} if p.get("er") else {}),
             **({"tier": p["tier"]} if p.get("tier") else {}),
+            # a legacy specification's paper: the bank lists it under that specification, not the current one
+            **({"lg": p.get("legacySpec") or "legacy"} if p.get("legacy") else {}),
         }
         if examiner_dir and p.get("er_file"):
             found = comments(p["er_file"], pearson=p.get("board") == "pearson")

@@ -131,6 +131,8 @@ def paper_number(code):
 BANKS = {
     "maths": {"topics": "aqa_maths_topics", "skills": maths_skills},
     "biology": {"topics": "aqa_biology_topics", "skills": science_skills},
+    # Paper 3 ends with a choice of two essays (25 marks each): one counts towards the total
+    "a-level-biology": {"topics": "aqa_a_level_biology_topics", "skills": science_skills, "optional": "over"},
     "chemistry": {"topics": "aqa_chemistry_topics", "skills": science_skills},
     "physics": {"topics": "aqa_physics_topics", "skills": science_skills},
     "geography": {"topics": "aqa_geography_topics", "skills": geography_skills, "optional": True},
@@ -200,7 +202,37 @@ def scheme_of(cfg, path, science):
         return aqa_split.split_scheme_flow(path)
     if cfg.get("scheme") == "headed":
         return aqa_split.split_scheme_flow(path, aqa_split.HEADED_LABEL)
-    return aqa_split.split_scheme(path, science=science)
+    doc, ms = aqa_split.split_scheme(path, science=science)
+    for ref, rows in essay_rows(doc).items():
+        ms.setdefault(ref, rows)
+    return doc, ms
+
+
+ESSAY_HEAD = re.compile(r"Question\s+(\d{2})\.(\d)\s*:")
+
+
+def essay_rows(doc):
+    """A Level Biology's essay schemes (7402/3 specimen): no table row, but a page headed
+    "Question 06.1: The importance of movement…", running on to the next such heading."""
+    heads = []
+    for pno in range(doc.page_count):
+        page = doc[pno]
+        W, H = page.rect.width, page.rect.height
+        for t, (x0, y0, x1, y1), _ in aqa_split.spans(page, join=False):
+            m = ESSAY_HEAD.match(t.strip())
+            if m and x0 < 0.16 * W and 0.05 * H < y0 < 0.5 * H:
+                heads.append((pno, y0, f"{m.group(1)}.{m.group(2)}"))
+    out = {}
+    for n, (pno, y0, ref) in enumerate(heads):
+        last = heads[n + 1][0] - 1 if n + 1 < len(heads) else doc.page_count - 1
+        rows = []
+        for q in range(pno, last + 1):
+            page = doc[q]
+            if q != pno and re.search(r"END OF MARK SCHEME|Copyright", page.get_text(), re.I) and len(page.get_text().split()) < 40:
+                break
+            rows.append((q, y0 - 4 if q == pno else 0.05 * page.rect.height, aqa_split.content_bottom(page)))
+        out[ref] = rows
+    return out
 
 
 def build(subject, papers):
@@ -267,7 +299,8 @@ def build(subject, papers):
         if no_rows:
             print("  no scheme rows:", p["code"], p["session"], no_rows, file=sys.stderr)
         shared = {}                     # lead-ins inside a question are aqa_split's
-        limits = getattr(mod, "PAPER_TOPICS", {}).get(paper_number(p["code"]))
+        paper_topics = getattr(mod, "PAPER_TOPICS", {})      # by paper code ("7401/2"), else by paper number
+        limits = paper_topics.get(p["code"], paper_topics.get(paper_number(p["code"])))
         limits_for = getattr(mod, "topic_limits", None)   # a question's own option (History)
 
         def within(lims):

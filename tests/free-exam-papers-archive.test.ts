@@ -28,7 +28,7 @@ test("legacy AQA Biology keeps AS and A2 units, specimens and large-print papers
   const as = getExactPastPapers("as-level", "biology", "aqa")!.papers.filter(p => p.legacy);
   // The 2410 units only; the older Biology A/B (BYA/BYB) papers sit under their own legacy specs.
   const a = getExactPastPapers("a-level", "biology", "aqa")!.papers.filter(p => p.legacy && /^BIOL/.test(p.code ?? ""));
-  assert.ok(as.every(p => /BIOL[12]$/.test(p.code ?? "")));
+  assert.ok(as.every(p => /BIOL[12]$|^BIO3X$/.test(p.code ?? "")));   // BIO3X: the 2410 AS EMPA (unit 3)
   assert.ok(a.every(p => /BIOL[45]R?$/.test(p.code ?? "")));
   assert.equal(as.filter(p => p.kind === "specimen" && p.markScheme).length, 2);
   assert.equal(a.filter(p => p.kind === "specimen" && p.markScheme).length, 2);

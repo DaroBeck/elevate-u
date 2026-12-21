@@ -22,6 +22,10 @@ export const updateCategories: Record<UpdateCategory, { label: string; plural: s
 };
 
 export const siteUpdates: SiteUpdate[] = [
+  { id: "a-level-biology-banks", date: "2026-12-22", category: "resources",
+    title: "A Level Biology question banks for every major board",
+    body: "Over 26,000 A Level and AS Biology past paper questions, sorted by spec topic: AQA (with the older BIOL1-6 papers under Legacy), OCR A and B, Edexcel Biology A (Salters-Nuffield) and B, Edexcel International, WJEC, Eduqas and Cambridge International 9700. Questions come with their mark schemes, and the boards' sample assessment papers are in too.",
+    tags: ["Biology", "Question Bank", "A Level"], link: { href: "/a-level/biology/aqa/question-bank", label: "Practise A Level Biology" } },
   { id: "saved-answers", date: "2026-12-22", category: "feature",
     title: "Your Question Bank answers stay on the question",
     body: "Multiple choice options on the paper are now buttons: tap one, then Check answer. Whatever you write or pick stays on the question, so it's still there when you come back days or weeks later (with an account, on any device). Want another go? Start again clears the sheet and keeps your last answer, with its mark, under Previous attempts.",
