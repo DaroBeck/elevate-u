@@ -93,38 +93,38 @@ export function hasIndexedQuestions(level: string, subject: string, board: strin
   return Boolean(indexed[`${level}/${subject}/${board}`]);
 }
 
-const squash = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
-const total = (images: BankImage[] | undefined) => (images ?? []).reduce((sum, image) => sum + image[2], 0);
+const normalisePrompt = (text: string) => text.normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim();
+const contextual = /\b(?:figure|fig|diagram|graph|chart|table|map|image|picture|photograph|drawing|axis|axes|grid|step|column|equation|shown|above|below|opposite|passage|extract|source|insert|data|results|your answer to|this(?: investigation| experiment| reaction| student| apparatus))\b/i;
 
-/**
- * Questions printed on both the Foundation and the Higher paper of a sitting: the same
- * wording and marks, matched one to one, preferring the closest crop and mark-scheme sizes.
- * Short wording ("1 .") only counts when both crops are the same size.
- */
+function tierTwinKey(paper: Paper, part: Part) {
+  const text = normalisePrompt(part.t);
+  // Crops do not carry reliable visual descriptions. Only hide a repeat when
+  // the self-contained text has strong matching evidence. Leave short prompts,
+  // figures, sizeable/multi-page context and printed options visible on both tiers.
+  if (text.length < 40 || contextual.test(text) || part.q.length !== 1 ||
+      (part.st?.length && (part.st.length !== 1 || part.st[0][2] > 55)) || part.au || part.a || part.bx?.length || part.ms?.length !== 1) return;
+  const [, width, height] = part.q[0];
+  if (height > 280) return;
+  const [, schemeWidth, schemeHeight] = part.ms[0];
+  return JSON.stringify([paper.year, paper.sitting, paper.label, text, part.m, part.f, part.st?.[0].slice(1) ?? [], width, height, schemeWidth, schemeHeight]);
+}
+
+/** Match only an unambiguous, strong pairing between tiers of the same paper and sitting. */
 export function findTierTwins(papers: Paper[], parts: Part[]) {
-  const higher = new Map<string, number[]>();
+  const groups = new Map<string, { foundation: number[]; higher: number[] }>();
   parts.forEach((part, i) => {
     const paper = papers[part.p];
-    if (paper.tier !== "higher") return;
-    const key = `${paper.sitting}|${squash(part.t)}|${part.m}`;
-    higher.set(key, [...(higher.get(key) ?? []), i]);
+    if (!paper || (paper.tier !== "foundation" && paper.tier !== "higher")) return;
+    const key = tierTwinKey(paper, part);
+    if (!key) return;
+    const group = groups.get(key) ?? { foundation: [], higher: [] };
+    group[paper.tier].push(i);
+    groups.set(key, group);
   });
-  const used = new Set<number>();
   const pairs: [number, number][] = [];
-  parts.forEach((part, i) => {
-    const paper = papers[part.p];
-    if (paper.tier !== "foundation") return;
-    const text = squash(part.t);
-    if (text.length < 8) return;
-    let best: [number, number] | undefined;
-    for (const j of higher.get(`${paper.sitting}|${text}|${part.m}`) ?? []) {
-      if (used.has(j)) continue;
-      const crop = Math.abs(total(parts[j].q) - total(part.q)), scheme = Math.abs(total(parts[j].ms) - total(part.ms));
-      if (text.length < 20 && (crop > 4 || scheme > 4)) continue;
-      if (!best || crop + scheme < best[0]) best = [crop + scheme, j];
-    }
-    if (best) { used.add(best[1]); pairs.push([i, best[1]]); }
-  });
+  for (const { foundation, higher } of groups.values()) {
+    if (foundation.length === 1 && higher.length === 1) pairs.push([foundation[0], higher[0]]);
+  }
   return pairs;
 }
 
@@ -164,7 +164,7 @@ export function getIndexedQuestionRefs(level: string, subject: string, board: st
       ...(part.au ? { audio: `${base}/${data.prefix}/audio/${part.au}` } : {}),
       ...(twins.has(index) ? (() => {
         const other = data.parts[twins.get(index)!];
-        return { twin: { id: ids[twins.get(index)!], ref: other.ref, tier: data.papers[other.p].tier ?? "" } };
+        return { twin: { id: ids[twins.get(index)!], ref: other.ref, tier: data.papers[other.p].tier ?? "", questionPdf: data.papers[other.p].qp } };
       })() : {}),
       ...(part.bx?.length ? { boxes: part.bx.flatMap(([n, x0, y0, x1, y1]): BankAnswerBox[] => {
         const image = part.q[n];

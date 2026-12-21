@@ -495,9 +495,9 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
               {!isWhole && q.difficulty && <span title="Estimated difficulty" className="inline-flex items-center gap-1.5 text-sm text-secondary">
                 · {bars !== undefined && <Bars n={bars} />}{bankDifficultyLabels[q.difficulty]}</span>}
               {!isWhole && q.skills.map(s => <span key={s} className="rounded-full border border-[var(--surface-border)] px-2 py-0.5 text-xs text-secondary">{skills[s] ?? s}</span>)}
-              {!isWhole && q.twin && <span title={`The same question is ${q.twin.ref} on the ${q.twin.tier} paper`}
+              {!isWhole && q.twin?.questionPdf && <a href={q.twin.questionPdf} target="_blank" rel="noopener noreferrer" title={`Open the ${q.twin.tier} question paper`}
                 className="inline-flex items-center gap-1 rounded-full border border-[var(--surface-border)] px-2 py-0.5 text-xs text-secondary">
-                <Copy aria-hidden="true" className="size-3" /> Also Q{q.twin.ref} on {q.twin.tier === "higher" ? "Higher" : "Foundation"}</span>}
+                <Copy aria-hidden="true" className="size-3" /> Also Q{q.twin.ref} on {q.twin.tier === "higher" ? "Higher" : "Foundation"}</a>}
               {cardScore && <span className={`ml-auto rounded-full px-2.5 py-0.5 text-sm font-semibold tabular-nums ${cardScore.awarded === cardScore.max ? "bg-emerald-500/15 text-emerald-400" : cardScore.awarded === 0 ? "bg-red-500/15 text-red-300" : "bg-amber-500/15 text-amber-300"}`}
                 title="Your mark">{cardScore.awarded}/{cardScore.max}</span>}
             </header>

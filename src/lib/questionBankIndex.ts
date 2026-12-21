@@ -43,7 +43,7 @@ export type BankQuestionRef = {
   // A listening question's recording (MFL), played on the card.
   audio?: string;
   // The same question printed on the other tier's paper in the same sitting.
-  twin?: { id: string; ref: string; tier: string };
+  twin?: { id: string; ref: string; tier: string; questionPdf?: string };
   // Answer boxes printed in the question crop (tick boxes, option boxes): which crop, then its edges as a share of the crop.
   boxes?: BankAnswerBox[];
 };
@@ -123,12 +123,11 @@ export function filterBankQuestionRefs(rows: BankQuestionRef[], outline: BankOut
   const index=bankTopicCodeIndex(outline);
   const codes = new Set([...index].filter(([,entry])=>[...entry.leaves].some(id=>filters.topicIds.has(id))).map(([code])=>code));
   const words = searchTerms(filters.search);
-  return rows.filter(q => {
+  const matching = rows.filter(q => {
     // Only current-specification questions are indexed so far.
     if (filters.era && filters.era !== "current") return false;
     if (filters.examLevel && filters.examLevel !== "all" && q.qualLevel !== filters.examLevel) return false;
     if (filters.tier !== "all" && q.tier !== filters.tier) return false;
-    if (filters.tier === "all" && filters.hideRepeats && q.twin && q.tier === "foundation") return false;
     if (filters.paper !== "all" && q.paperId !== filters.paper) return false;
     if (filters.sitting !== "all" && q.sitting !== filters.sitting) return false;
     if (!filters.ignoreTopics && filters.topicIds.size && !q.codes.some(code => codes.has(code))) return false;
@@ -147,7 +146,11 @@ export function filterBankQuestionRefs(rows: BankQuestionRef[], outline: BankOut
     if (filters.skills.length && (filters.skillMode === "exclude" ? matchingSkills : !matchingSkills)) return false;
     const haystack = [q.title,q.paperTitle,q.ref,`Q${q.ref}`,q.paperCode,q.paperLabel,q.sitting,q.tier,...q.codes.map(code => index.get(code)?.title),...q.skills].join(" ").toLowerCase();
     return words.every(word => haystack.includes(word));
-  }).sort((a,b) => {
+  });
+  const visibleHigher = filters.tier === "all" && filters.hideRepeats
+    ? new Set(matching.filter(q => q.tier === "higher").map(q => q.id))
+    : undefined;
+  return matching.filter(q => q.tier !== "foundation" || !q.twin || !visibleHigher?.has(q.twin.id)).sort((a,b) => {
     const year = filters.sort === "oldest" ? a.year-b.year : b.year-a.year;
     const marks = filters.sort === "marks-low" ? a.marks-b.marks : filters.sort === "marks-high" ? b.marks-a.marks : 0;
     return marks || year || a.paperCode.localeCompare(b.paperCode) || a.ref.localeCompare(b.ref,"en",{numeric:true});

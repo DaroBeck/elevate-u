@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { getIndexedQuestionRefs } from "../src/lib/questionBankIndexed";
+import { findTierTwins, getIndexedQuestionRefs } from "../src/lib/questionBankIndexed";
 import { bankQuestionStyles, filterBankQuestionRefs } from "../src/lib/questionBankIndex";
 import { boxesForChoices, objectiveBoxMode, paperChoices } from "../src/components/topical/paperAnswers";
 
@@ -12,11 +12,13 @@ const filters = {
 
 test("questions on both tiers' papers are paired one to one, in the same sitting", () => {
   const twins = aqa.filter(q => q.twin);
-  assert.ok(twins.length > 100, `only ${twins.length} paired`);
+  assert.ok(twins.length > 0, `only ${twins.length} paired`);
   const byId = new Map(aqa.map(q => [q.id, q]));
   for (const q of twins) {
     const other = byId.get(q.twin!.id)!;
     assert.equal(other.twin?.id, q.id);
+    assert.equal(q.twin?.questionPdf, other.questionPdf);
+    assert.equal(other.paperLabel, q.paperLabel);
     assert.equal(other.sitting, q.sitting);
     assert.notEqual(other.tier, q.tier);
     assert.equal(other.marks, q.marks);
@@ -61,4 +63,32 @@ test("a multiple-choice key lines up with option boxes or a single answer box", 
   // Most auto-checked multiple-choice questions can be answered on the paper.
   const edexcel = getIndexedQuestionRefs("gcse", "chemistry", "edexcel").filter(q => q.objective);
   assert.ok(edexcel.filter(q => objectiveBoxMode(q)).length / edexcel.length > .8);
+});
+
+test("tier repeats keep context and ambiguous matches visible", () => {
+  const paper = { year: 2025, sitting: "June 2025", label: "Paper 1", code: "1F", qp: "f.pdf", ms: "f-ms.pdf", title: "Paper 1" };
+  const papers = [{ ...paper, tier: "foundation" }, { ...paper, tier: "higher", code: "1H" }];
+  const left: Parameters<typeof findTierTwins>[1][number] = {
+    p: 0, ref: "1", m: 1, f: "structured", d: "easy", c: [],
+    t: "Explain how the oxide coating protects aluminium from corrosion.",
+    q: [["f", 987, 127]], ms: [["scheme-f", 1096, 229]],
+  };
+  const right = { ...left, p: 1, ref: "5" };
+  assert.deepEqual(findTierTwins(papers, [left, right]), [[0, 1]]);
+  for (const patch of [
+    { t: "Compare the two elements shown in Figure 1 and explain the difference." },
+    { st: [["large-stem", 987, 360]] as typeof left.q },
+    { q: [["large-graph", 987, 430]] as typeof left.q },
+  ]) assert.deepEqual(findTierTwins(papers, [{ ...left, ...patch }, { ...right, ...patch }]), []);
+  assert.deepEqual(findTierTwins(papers, [left, right, { ...left, ref: "9" }]), []);
+  assert.deepEqual(findTierTwins([papers[0], { ...papers[1], label: "Paper 2" }], [left, right]), []);
+});
+
+test("a Foundation question stays visible if its Higher copy does not match a filter", () => {
+  const foundation = aqa.find(q => q.tier === "foundation" && q.twin)!;
+  const higher = aqa.find(q => q.id === foundation.twin!.id)!;
+  const rows = [{ ...foundation, skills: ["calculation"] }, { ...higher, skills: [] }];
+  assert.deepEqual(filterBankQuestionRefs(rows, undefined, {
+    ...filters, hideRepeats: true, skills: ["calculation"],
+  }).map(q => q.id), [foundation.id]);
 });
