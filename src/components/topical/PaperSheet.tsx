@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { Check, ChevronDown, Flag, History, Plus, RotateCcw, Trash2 } from "lucide-react";
+import { Check, ChevronDown, Flag, History, Plus, RotateCcw, Trash2, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { ReportResource } from "@/components/subjects/ReportResource";
 import type { BankAnswerBox, BankImage, BankQuestionRef } from "@/lib/questionBankIndex";
@@ -85,10 +85,11 @@ function AnswerBox({ placed, answer, verdict, locked, answerId }: { placed: Plac
     else if (e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); set(mark === "✓" ? "" : mark.slice(0, -1)); }
   }
   const option = mode === "options" ? LETTERS[index] : undefined;
+  const BoxMark = mode === "options" && /edexcel/i.test(part.boardName ?? "") ? X : Check;
   return <button type="button" aria-label={option ? `Option ${option} for Q${part.ref}` : label} aria-pressed={Boolean(mark)}
     title={locked ? undefined : mode ? "Choose this answer" : "Tick this box, or type into it"}
     className={`${className} ${styles.centred}`} style={centre(box, ratio)} disabled={locked} onClick={() => set(mark ? "" : "✓")} onKeyDown={key}>
-    {mark === "✓" ? <Check aria-hidden="true" strokeWidth={3} className={styles.tick} /> : mark && <span className={styles.typed}>{mark}</span>}
+    {mark === "✓" ? <BoxMark aria-hidden="true" strokeWidth={3} className={styles.tick} /> : mark && <span className={styles.typed}>{mark}</span>}
   </button>;
 }
 
