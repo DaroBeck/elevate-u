@@ -107,6 +107,22 @@
         "code": "H159 / H559",
         "resources": [
           {
+            "label": "OCR · H159 / H559 specification (September 2013, version 4)",
+            "href": "https://www.ocr.org.uk/images/74952-specification.pdf"
+          },
+          {
+            "label": "OCR · June 2017 · G494 mark scheme",
+            "href": "https://www.ocr.org.uk/Images/472817-mark-scheme-unit-g494-rise-and-fall-of-the-clockwork-universe.pdf"
+          },
+          {
+            "label": "OCR · June 2017 · G495 advance notice",
+            "href": "https://www.ocr.org.uk/Images/363644-unit-g495-field-and-particle-pictures-advance-notice-june-2017.pdf"
+          },
+          {
+            "label": "OCR · June 2016 · G494 mark scheme",
+            "href": "https://www.ocr.org.uk/Images/410721-mark-scheme-unit-g494-rise-and-fall-of-the-clockwork-universe-june.pdf"
+          },
+          {
             "label": "OCR · June 2017 · G492 mark scheme",
             "href": "https://www.ocr.org.uk/Images/498083-mark-scheme-unit-g492-understanding-processes-experimentation-and-data-handling.pdf"
           },
