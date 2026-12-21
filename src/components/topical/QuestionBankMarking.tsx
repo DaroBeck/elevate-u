@@ -5,7 +5,7 @@ import { Check, X } from "lucide-react";
 import type { BankQuestionRef } from "@/lib/questionBankIndex";
 import { checkBankChoices, recordableBankScore, type BankQuestionScore } from "@/lib/questionBankMarks";
 import { writeQuestionScore } from "./questionScores";
-import { boxesForChoices, objectiveBoxMode, paperChoices, usePaperAnswers, writePaperAnswer } from "./paperAnswers";
+import { boxesForChoices, objectiveBoxMode, paperChoices, startNewAttempt, usePaperAnswers, writePaperAnswer } from "./paperAnswers";
 
 const button = "inline-flex min-h-10 items-center rounded-lg border border-[var(--surface-border)] px-3 text-sm font-medium text-accent hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50";
 const chip = "grid min-h-10 min-w-10 place-items-center rounded-lg border border-[var(--surface-border)] px-2 text-sm font-semibold tabular-nums hover:border-accent hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-primary";
@@ -21,7 +21,7 @@ function tone(score: BankQuestionScore) {
 export function QuestionBankMarking({ question, current, answerOpen, freshRetry = false }: {
   question: BankQuestionRef; current?: BankQuestionScore; answerOpen: boolean; freshRetry?: boolean;
 }) {
-  const answers = usePaperAnswers();
+  const answers = usePaperAnswers(question.id);
   const [localChoices,setLocalChoices] = useState<number[]>([]);
   const [input,setInput] = useState("");
   const [feedback,setFeedback] = useState("");
@@ -38,15 +38,18 @@ export function QuestionBankMarking({ question, current, answerOpen, freshRetry 
     setFeedback(writeQuestionScore(question.id,value) ? "" : "This browser could not save the score.");
   }
   function again() {
-    if (onPaper) writePaperAnswer(question.id, { boxes: undefined });
     setLocalChoices([]); setInput("");
-    if (freshRetry) { setRetryScore(undefined); setFeedback(""); }
-    else if (writeQuestionScore(question.id,undefined)) setFeedback("Score cleared. You can try again.");
+    if (freshRetry) { if (onPaper) writePaperAnswer(question.id, { boxes: undefined }); setRetryScore(undefined); setFeedback(""); return; }
+    // The answer and its mark move to Previous attempts on the sheet.
+    const kept = startNewAttempt(question.id, score ? { awarded: score.awarded, max: score.max } : undefined);
+    if (kept && writeQuestionScore(question.id,undefined)) setFeedback("Fresh start. Your last answer is in Previous attempts.");
     else setFeedback("This browser could not clear the score.");
   }
   const letter = (n: number) => key?.letters ? "ABCD"[n-1] : String(n);
   const right = key ? [...key.answers, ...(question.marks === 1 ? key.alsoAccepted ?? [] : [])] : [];
   if (!key && !answerOpen && !score) return null;
+  // Multiple choice answered on the paper is chosen and checked on the sheet: only its mark shows here.
+  if (key && onPaper && !freshRetry && !score) return null;
   return <section aria-label={`Marks for Q${question.ref}`} className={`space-y-2.5 rounded-xl border p-3 ${score ? tone(score) : "border-[var(--surface-border)]"}`}>
     {score && <div className="flex flex-wrap items-center justify-between gap-2">
       <p role="status" className="flex items-center gap-2 text-sm font-semibold">
@@ -56,10 +59,8 @@ export function QuestionBankMarking({ question, current, answerOpen, freshRetry 
       </p>
       <button type="button" className={button} onClick={again}>Try again</button>
     </div>}
-    {!score && key && <div className="space-y-2">
-      <p className="text-sm text-secondary">{onPaper
-        ? question.marks === 1 ? "Mark your answer on the paper, or pick it here:" : `Mark ${question.marks} answers on the paper, or pick them here:`
-        : key.letters ? `Your answer${question.marks === 1 ? "" : `s (pick ${question.marks})`}:`
+    {!score && key && (!onPaper || freshRetry) && <div className="space-y-2">
+      <p className="text-sm text-secondary">{key.letters ? `Your answer${question.marks === 1 ? "" : `s (pick ${question.marks})`}:`
         : <>Use the choices in the original paper. Pick {question.marks === 1 ? "one option" : `${question.marks} options`} in the order shown there.</>}</p>
       <div role="group" aria-label="Answer options" className="flex flex-wrap items-center gap-2">
         {Array.from({length:key.optionCount},(_,i) => i+1).map(n =>

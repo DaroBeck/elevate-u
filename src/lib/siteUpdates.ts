@@ -22,6 +22,10 @@ export const updateCategories: Record<UpdateCategory, { label: string; plural: s
 };
 
 export const siteUpdates: SiteUpdate[] = [
+  { id: "saved-answers", date: "2026-12-22", category: "feature",
+    title: "Your Question Bank answers stay on the question",
+    body: "Multiple choice options on the paper are now buttons: tap one, then Check answer. Whatever you write or pick stays on the question, so it's still there when you come back days or weeks later (with an account, on any device). Want another go? Start again clears the sheet and keeps your last answer, with its mark, under Previous attempts.",
+    tags: ["Question Bank"], link: { href: "/gcse/chemistry/ocr-a/question-bank", label: "Try it on OCR Chemistry" } },
   { id: "answer-on-the-paper", date: "2026-12-22", category: "feature",
     title: "Answer Question Bank questions on the paper itself",
     body: "Every question now sits on its own sheet. Type your answer on the ruled lines (tap More space for extra lines), tick the paper's own boxes, or cross Edexcel's and fill in OCR's answer box: multiple choice is marked as soon as you check it. Self-marking is one tap, dropped marks go to your Mistake Bank with the reason, and a practice ends with a scorecard. New filters: question styles side by side (calculations, practicals, extended writing and more), and questions printed on both the Foundation and Higher paper show once.",

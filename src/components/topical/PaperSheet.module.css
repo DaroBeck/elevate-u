@@ -61,11 +61,13 @@
   .ribbon { transition: none; }
 }
 
-/* The paper's own answer boxes, made clickable over the crop. */
+/* The paper's own answer boxes, drawn as buttons over the printed ones. */
 .box {
   align-items: center;
-  background: transparent;
-  border-radius: 2px;
+  background: #fff;
+  border: 2px solid #7c87b4;
+  border-radius: 22%;
+  box-shadow: 0 1px 0 rgb(29 58 143 / 25%);
   color: var(--ink);
   container-type: size;
   cursor: pointer;
@@ -75,48 +77,218 @@
   justify-content: center;
   line-height: 1;
   position: absolute;
-}
-
-.box span {
-  font-size: 80cqh;
-}
-
-.box .typed {
-  font-size: 62cqh;
+  transition: background .12s ease, border-color .12s ease, transform .12s ease;
 }
 
 .box:hover:not(:disabled) {
-  background: rgb(84 103 181 / 12%);
+  background: #eef1ff;
+  border-color: #3f51a8;
+  transform: scale(1.06);
+}
+
+.box:active:not(:disabled) {
+  transform: scale(.96);
+}
+
+.box[aria-pressed="true"] {
+  background: #3f51a8;
+  border-color: #3f51a8;
+  color: #fff;
+}
+
+.centred {
+  translate: -50% -50%;
+}
+
+.box:disabled {
+  cursor: default;
 }
 
 .box:focus-visible {
-  outline: 2px solid #5467b5;
-  outline-offset: 1px;
+  outline: 2px solid #3f51a8;
+  outline-offset: 2px;
+}
+
+.tick {
+  height: 72cqh;
+  width: 72cqh;
+}
+
+.typed {
+  font-size: 62cqh;
+}
+
+.box[aria-pressed="true"] .typed {
+  color: #fff;
 }
 
 .boxInput {
-  border: 0;
   cursor: text;
   font-size: 1.6rem;
   padding: 0;
   text-align: center;
 }
 
-.boxInput::placeholder {
-  color: transparent;
+/* OCR's answer box becomes a row of option buttons. */
+.letterRow {
+  display: flex;
+  gap: .45rem;
+  position: absolute;
+  translate: 0 -50%;
 }
 
-.right {
-  box-shadow: 0 0 0 3px #1f9d55;
+.letter {
+  aspect-ratio: 1;
+  font-family: "ElevateU Poppins", var(--font-geist-sans), system-ui, sans-serif;
+  font-size: .95rem;
+  line-height: 1;
+  font-weight: 600;
+  height: 100%;
+  position: relative;
 }
 
-.wrong {
-  box-shadow: 0 0 0 3px #d64545;
+.right,
+.right[aria-pressed="true"] {
+  background: #1f9d55;
+  border-color: #1f9d55;
+  color: #fff;
+}
+
+.wrong,
+.wrong[aria-pressed="true"] {
+  background: #d64545;
+  border-color: #d64545;
+  color: #fff;
 }
 
 .missed {
-  box-shadow: 0 0 0 3px #1f9d55;
-  background: rgb(31 157 85 / 12%);
+  border-color: #1f9d55;
+  box-shadow: 0 0 0 3px rgb(31 157 85 / 35%);
+}
+
+/* Small printed boxes (Edexcel's) get a bigger target than they look. */
+.box::after {
+  content: "";
+  inset: -.45rem;
+  position: absolute;
+}
+
+.checkRow {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: .5rem;
+}
+
+.checkButton {
+  background: #3f51a8;
+  border-radius: .6rem;
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 600;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+}
+
+.checkButton:hover:not(:disabled) {
+  background: #2f3f8c;
+}
+
+.checkButton:disabled {
+  background: #b9bfd8;
+  cursor: not-allowed;
+}
+
+.checkButton:focus-visible {
+  outline: 2px solid #3f51a8;
+  outline-offset: 2px;
+}
+
+.muted {
+  color: #5d6584;
+  font-size: .85rem;
+}
+
+/* Start again, and the attempts kept each time. */
+.attemptBar {
+  align-items: center;
+  border-top: 1px dashed #d3d7e6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  margin-top: .75rem;
+  padding-top: .6rem;
+}
+
+.attemptBar button,
+.attemptHead button {
+  align-items: center;
+  border-radius: .25rem;
+  color: #3b4fa0;
+  display: inline-flex;
+  font-size: .85rem;
+  font-weight: 600;
+  gap: .3rem;
+}
+
+.attemptBar button:hover,
+.attemptHead button:hover {
+  color: #22337a;
+  text-decoration: underline;
+}
+
+.attemptBar button:focus-visible,
+.attemptHead button:focus-visible {
+  outline: 2px solid #5467b5;
+  outline-offset: 2px;
+}
+
+.attempts {
+  display: grid;
+  gap: .5rem;
+  margin-top: .6rem;
+}
+
+.attempts li {
+  background: #f6f7fb;
+  border: 1px solid #e1e4ef;
+  border-radius: .6rem;
+  padding: .55rem .75rem;
+}
+
+.attemptHead {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: .85rem;
+  gap: .25rem .75rem;
+}
+
+.attemptScore {
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 700;
+  padding: 0 .55rem;
+}
+
+.full { background: #d7f3e2; color: #11663a; }
+.some { background: #fbecc8; color: #7a5200; }
+.none { background: #fadada; color: #9b1c1c; }
+
+.attemptPicks {
+  font-size: .85rem;
+  margin-top: .3rem;
+}
+
+.attemptText {
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: 1.3rem;
+  line-height: 1.6rem;
+  margin-top: .3rem;
+  white-space: pre-wrap;
 }
 
 .footer {
@@ -248,11 +420,4 @@
   font-weight: 600;
   gap: .35rem;
   padding: .25rem .8rem;
-}
-
-/* Small printed boxes (Edexcel's) get a bigger target than they look. */
-.box::after {
-  content: "";
-  inset: -.45rem;
-  position: absolute;
 }
