@@ -220,6 +220,17 @@
       ],
       "records": [
         {
+          "title": "Art and Design",
+          "code": "3650QS–3656QS",
+          "source": "https://www.wjec.co.uk/qualifications/art-and-design-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3650QS–3656QS specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/a1vldbjn/0-gcse-art-and-design-specification-for-teaching-from-2016-wales-only-e.pdf"
+            }
+          ]
+        },
+        {
           "title": "Business",
           "code": "3510QS",
           "source": "https://www.wjec.co.uk/qualifications/business-gcse-legacy/",
@@ -264,6 +275,50 @@
           ]
         },
         {
+          "title": "Drama",
+          "code": "3690QS",
+          "source": "https://www.wjec.co.uk/qualifications/drama-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3690QS specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/n0bae522/wjec-gcse-drama-spec-from-2016-e-051126.pdf"
+            }
+          ]
+        },
+        {
+          "title": "English Language",
+          "code": "3700QS",
+          "source": "https://www.wjec.co.uk/qualifications/english-language-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3700QS specification (teaching from 2015)",
+              "href": "https://www.wjec.co.uk/media/krviytuc/wjec-gcse-english-language-specification-2015-24-10-14-branded.pdf"
+            }
+          ]
+        },
+        {
+          "title": "English Literature",
+          "code": "3720QS",
+          "source": "https://www.wjec.co.uk/qualifications/english-literature-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3720QS specification (teaching from 2015)",
+              "href": "https://www.wjec.co.uk/media/ivcp2wsr/wjec_gcse_english_literature_-_specification_-for_teaching_from_2015_-_wales_only.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Food and Nutrition",
+          "code": "3560P1 / 3560P2",
+          "source": "https://www.wjec.co.uk/qualifications/food-and-nutrition-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3560P1 / 3560P2 specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/frjcwjfo/wjec-gcse-food-and-nutrition-spec-from-2016-e.pdf"
+            }
+          ]
+        },
+        {
           "title": "French",
           "code": "3800QS",
           "source": "https://www.wjec.co.uk/qualifications/french-gcse-legacy/",
@@ -293,6 +348,39 @@
             {
               "label": "WJEC · 3100QS specification (teaching from 2017)",
               "href": "https://www.wjec.co.uk/media/11ub1lg3/wjec-gcse-history-spec-from-2017-e-160725.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Mathematics",
+          "code": "3300PF / 3300PN / 3300PH",
+          "source": "https://www.wjec.co.uk/qualifications/mathematics-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3300PF / 3300PN / 3300PH specification (teaching from 2015)",
+              "href": "https://www.wjec.co.uk/media/u3rbzz1p/wjec-gcse-maths-spec-from-2015-r-e.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Mathematics – Numeracy",
+          "code": "3310PF / 3310PN / 3310PH",
+          "source": "https://www.wjec.co.uk/qualifications/mathematics-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3310PF / 3310PN / 3310PH specification (teaching from 2015)",
+              "href": "https://www.wjec.co.uk/media/4wjg3krk/wjec-gcse-maths-numeracy-spec-from-2015-r-e.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Music",
+          "code": "3660QS",
+          "source": "https://www.wjec.co.uk/qualifications/music-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3660QS specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/mrvjqftj/wjec-gcse-music-spec-from-2016-e-290125.pdf"
             }
           ]
         },
