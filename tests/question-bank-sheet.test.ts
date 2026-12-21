@@ -51,14 +51,40 @@ test("a multiple-choice key lines up with option boxes or a single answer box", 
   const box = { image: "x", left: .1, top: .1, width: .05, height: .05 };
   const options = { objective: key, boxes: [box, box, box, box] };
   assert.equal(objectiveBoxMode(options), "options");
-  assert.deepEqual(paperChoices(options, { boxes: { "2": "✓" }, at: 0 }), [3]);
+  assert.deepEqual(paperChoices(options, { boxes: { "2": "✓" } }), [3]);
   assert.deepEqual(boxesForChoices(options, [2]), { "1": "✓" });
   const letter = { objective: key, boxes: [box] };
   assert.equal(objectiveBoxMode(letter), "letter");
-  assert.deepEqual(paperChoices(letter, { boxes: { "0": "c" }, at: 0 }), [3]);
+  assert.deepEqual(paperChoices(letter, { boxes: { "0": "c" } }), [3]);
   assert.equal(objectiveBoxMode({ objective: key, boxes: [box, box] }), undefined);
   assert.equal(objectiveBoxMode({ boxes: [box, box, box] }), undefined);
   // Most auto-checked multiple-choice questions can be answered on the paper.
   const edexcel = getIndexedQuestionRefs("gcse", "chemistry", "edexcel").filter(q => q.objective);
   assert.ok(edexcel.filter(q => objectiveBoxMode(q)).length / edexcel.length > .8);
+});
+
+test("starting again keeps the last answer, with its mark, as a previous attempt", async () => {
+  const store = new Map<string, string>();
+  Object.assign(globalThis, {
+    localStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) },
+    window: { dispatchEvent: () => true },
+  });
+  const { answerShard, removeAttempt, startNewAttempt, writePaperAnswer } = await import("../src/components/topical/paperAnswers");
+  const id = "gcse-chemistry-aqa-2025-june-2025-8462-1f-01-1";
+  assert.equal(answerShard(id), "gcse-chemistry-aqa");
+  // Answers saved before they were kept per course move to their course's key.
+  store.set("elevateu:qbank-answers:v1", JSON.stringify({ [id]: { text: "zinc bromide", at: 1 } }));
+  assert.ok(writePaperAnswer(id, { boxes: { "0": "✓" } }));
+  assert.equal(store.has("elevateu:qbank-answers:v1"), false);
+  assert.ok(startNewAttempt(id, { awarded: 1, max: 1 }, 1000));
+  let saved = JSON.parse(store.get("elevateu:qbank-answers:v2:gcse-chemistry-aqa")!)[id];
+  assert.equal(saved.text, undefined);
+  assert.deepEqual(saved.attempts, [{ at: 1000, text: "zinc bromide", boxes: { "0": "✓" }, score: { awarded: 1, max: 1 } }]);
+  writePaperAnswer(id, { text: "zinc chloride" });
+  startNewAttempt(id, { awarded: 0, max: 1 }, 2000);
+  saved = JSON.parse(store.get("elevateu:qbank-answers:v2:gcse-chemistry-aqa")!)[id];
+  assert.deepEqual(saved.attempts.map((a: { at: number }) => a.at), [2000, 1000]);
+  removeAttempt(id, 1000);
+  saved = JSON.parse(store.get("elevateu:qbank-answers:v2:gcse-chemistry-aqa")!)[id];
+  assert.deepEqual(saved.attempts.map((a: { at: number }) => a.at), [2000]);
 });

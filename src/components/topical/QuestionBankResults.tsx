@@ -507,8 +507,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
             </div>)}
             {images.length ? <PaperSheet parts={parts} base={q.images!.base} images={images} label={`Question ${number}`}
               bookmarked={bookmarked} onBookmark={() => bookmark(parts, !bookmarked)} scores={freshRetry ? {} : scores}
-              lines={!parts.every(part => objectiveBoxMode(part))}
-              revealed={new Set(parts.filter(part => (freshRetry ? undefined : scores[part.id])?.method === "checked").map(part => part.id))} />
+              lines={!parts.every(part => objectiveBoxMode(part) || (part.format === "multiple-choice" && (part.boxes?.length ?? 0) >= 2))} fresh={freshRetry} />
             : <div className="relative">
               <div className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3 sm:p-4">
                 <p className="text-xs font-semibold uppercase tracking-wide text-secondary">{isWhole ? "Question overview" : formats[q.format] ?? "Question preview"}</p>
