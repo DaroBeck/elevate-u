@@ -18,7 +18,12 @@ import pymupdf
 import ocr_split
 import pearson_split
 from build_ocr_biology import classify_skills, combine, difficulty, lead_ins, pick, title_for
-from edexcel_gcse_biology_topics import PAPER_TOPICS, TOPICS
+import importlib
+import os
+
+# The topics module: GCSE Biology by default; TOPICS=edexcel_a_level_biology_a_topics for A level Biology A, and so on.
+_topics = importlib.import_module(os.environ.get("TOPICS", "edexcel_gcse_biology_topics"))
+PAPER_TOPICS, TOPICS = _topics.PAPER_TOPICS, _topics.TOPICS
 
 
 def topic_of(key):
@@ -34,7 +39,7 @@ COMPILED = {
 
 # Parts whose wording names no topic keyword, filed by reading the question:
 # (paper, session, part) -> codes.
-TOPIC_OVERRIDES = {}
+TOPIC_OVERRIDES = getattr(_topics, "TOPIC_OVERRIDES", {})
 
 
 def topic_scores(text, allowed):
@@ -101,7 +106,7 @@ def mcq_answer(ms_text):
 
 
 # Scheme rows with no question label: (paper, session, part) -> (labelled row above, its region).
-UNLABELLED_ROWS = {}
+UNLABELLED_ROWS = getattr(_topics, "UNLABELLED_ROWS", {})
 
 # Rows whose table has no ruled lines, so the row found above the label starts
 # too high and swallows the row before: (paper, session, part) -> regions, read
@@ -110,6 +115,7 @@ SCHEME_REGIONS = {
     ("1BI0/2F", "June 2019", "3(a)(ii)"): [(9, 358.0, 470.0)],
     ("1BI0/2F", "June 2019", "3(b)"): [(9, 522.0, 620.3)],
     ("1BI0/1H", "June 2019", "5(b)(i)"): [(14, 235.0, 697.4)],
+    **getattr(_topics, "SCHEME_REGIONS", {}),
 }
 
 
@@ -119,8 +125,10 @@ def build(papers):
         if p.get("skip"):
             continue
         faint = pearson_split.FAINT_MARKS.get((p["code"], p["session"]), ())
-        doc, parts, total, totals = pearson_split.split_paper(p["qp_file"], faint)
+        # A scanned paper is split from its OCR text layer (ocr_scan.py), cut from the scan.
+        doc, parts, total, totals = pearson_split.split_paper(p.get("scan_file") or p["qp_file"], faint, ocr="scan_file" in p)
         got = sum(x["marks"] for x in parts)
+        total = total or p.get("total")            # a scan's total may not read: its list entry gives it
         if not parts or got != total:
             print("skipped:", p["code"], p["session"], "marks", got, "of", total, file=sys.stderr)
             continue
@@ -137,7 +145,7 @@ def build(papers):
             q, ref = x["q"], x["ref"]
             m = re.fullmatch(r"(\d+)\(([ivx]+)\)", ref)
             following = parts[k + 1]["ref"] if k + 1 < len(parts) else ""
-            if m and ref not in ms and f"{q}(a)({m.group(2)})" in ms:
+            if m and ref not in ms and f"{q}(a)({m.group(2)})" in ms and not any(y["ref"] == f"{q}(a)({m.group(2)})" for y in parts):
                 x["ref"] = f"{q}(a)({m.group(2)})"
             elif ref == q and ref not in ms and following == f"{q}(ii)" and f"{q}(a)(i)" in ms:
                 x["ref"] = f"{q}(a)(i)"

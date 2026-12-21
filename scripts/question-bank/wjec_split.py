@@ -61,6 +61,7 @@ def split_paper(path, extra=()):
     events = []
     last = {"q": 0, "a": "", "i": 0, "c": 0}
     parent_line = None              # the line of the last label a "(i)" or "I." would sit on
+    option_head = None              # (page, bottom) of the last "Option B:" heading
     for pno in range(1, doc.page_count):
         page = doc[pno]
         text = page.get_text()
@@ -75,6 +76,12 @@ def split_paper(path, extra=()):
             if x1 > 0.78 * W and (mk := MARKS.fullmatch(t)):
                 events.append((pno, y0, y1, "m", int(mk.group(1))))
                 continue
+            if re.match(r"Option [A-D]\s*:", t):
+                option_head = (pno, y1)
+            # an option's question number can sit indented just under its "Option B:" heading
+            under_option = option_head and option_head[0] == pno and 0 < y0 - option_head[1] < 40
+            if bold and x0 < (0.2 if under_option else 0.13) * W and re.fullmatch(r"\d{1,2}", t):
+                t += "."                     # a question number whose "." is a span of its own (2015 specimens)
             lab = LABEL.fullmatch(t)
             if not (lab and lab.group(0).strip()):
                 head = HEAD.match(t)
@@ -83,7 +90,7 @@ def split_paper(path, extra=()):
                     continue
             qn, al, rn, cp = lab.groups()
             if qn:
-                if x0 > 0.13 * W or int(qn) != last["q"] + 1:
+                if x0 > (0.2 if bold and under_option else 0.13) * W or int(qn) != last["q"] + 1:
                     continue
             elif al:
                 if not (0.1 * W < x0 < 0.22 * W):
@@ -231,13 +238,17 @@ TOTAL_LINE = re.compile(r"(?:Total mark for question|Question)\s*(\d{1,2})\s*(?:
                         r"Total (?:mark )?for question\s*(\d{1,2})\s*(?:/\s*(\d{1,2}))?", re.I)
 
 
+# a part label, then the start of its answer in the same span (not another label)
+LABEL_THEN_ANSWER = re.compile(r"\s*(\([a-h]\)|\([ivx]+\)|I{1,3}|IV|VI?)\s+(?!\(|(?:I{1,3}|IV|VI?)\b|\d)\S")
+
+
 def split_scheme(path, tier, combined=None):
     """{ref: [(page, top, bottom)]} for one tier of a WJEC scheme.
 
     tier: "Foundation" or "Higher". combined: whether the scheme covers both tiers
     (found from its "n/m" labels or its numbering starting again, when None)."""
     doc = pymupdf.open(path)
-    headed = [p for p in range(doc.page_count) if re.search(r"Marking details", doc[p].get_text())]
+    headed = [p for p in range(doc.page_count) if re.search(r"Marking details", doc[p].get_text(), re.I)]
     # the table runs on over pages without its header row; the summary grids after it are not table
     pages = [p for p in range(headed[0], headed[-1] + 1)
              if p in headed or not re.search(r"TIER|TOTAL MARK|Target", doc[p].get_text())] if headed else []
@@ -247,12 +258,16 @@ def split_scheme(path, tier, combined=None):
         page = doc[pno]
         W, H = page.rect.width, page.rect.height
         M = page.rotation_matrix
-        head_y = max([(pymupdf.Rect(b) * M).y1 for t, b, _ in _spans(page) if t in ("Question", "Marking details")]
-                     or [0.06 * H])
+        # a little above the header's lower edge: its box can reach down into a first row set close under it
+        head_y = max([(r := pymupdf.Rect(b) * M).y0 + 0.6 * r.height for t, b, _ in _spans(page)
+                      if t.strip().lower() in ("question", "marking details")] or [0.06 * H])
         # the details column: the leftmost text in the table that is not a label
         body = [(pymupdf.Rect(b) * M).x0 for t, b, _ in _spans(page)
                 if (pymupdf.Rect(b) * M).y0 > head_y + 2 and 0.12 * W < (pymupdf.Rect(b) * M).x0 < 0.35 * W
-                and not re.fullmatch(r"(?:\d{1,2}\s*(?:/\s*\d{1,2})?|/)?(?:\s*(?:\(\s*[a-h]\s*\)|\([ivx]+\)|I{1,3}|IV|VI?))*", t)]
+                and not re.fullmatch(r"(?:\d{1,2}\s*(?:/\s*\d{1,2})?|/)?(?:\s*(?:\(\s*[a-h]\s*\)|\([ivx]+\)|I{1,3}|IV|VI?))*", t)
+                and not re.fullmatch(r"\s*(?:\(|[a-h]\)|\([a-h]|\(?[ivx]+\)|[ivx]{1,4})\s*", t)
+                and not re.fullmatch(r"\s*(?:I{1,3}|IV|VI?)\.\s*", t)
+                and not LABEL_THEN_ANSWER.match(t)]   # "(" "b)", a bare "ii", "I.", "II repeat ...": labels
         col_end = min(body) - 2 if body else 0.18 * W
         for t, b, bold in _spans(page):
             r = pymupdf.Rect(b) * M
@@ -276,6 +291,15 @@ def split_scheme(path, tier, combined=None):
             it = (it[0], lined[-1][1], it[2], it[3])
         lined.append(it)
     items = sorted(lined)
+    # a part letter printed in pieces: "(" then "b)"
+    pieced = []
+    for it in items:
+        if pieced and pieced[-1][:2] == it[:2] and pieced[-1][3].strip() == "(" and 0 < it[2] - pieced[-1][2] < 15 \
+                and re.fullmatch(r"\s*(?:[a-h]|[ivx]+)\)\s*", it[3]):
+            pieced[-1] = (it[0], it[1], pieced[-1][2], "(" + it[3].strip())
+            continue
+        pieced.append(it)
+    items = pieced
     # join a shared label printed as pieces on one line: "9", "/", "1"
     side = []
     for it in items:
@@ -313,6 +337,12 @@ def split_scheme(path, tier, combined=None):
     cells = []
     for pno, y, x, t in items:
         t = re.sub(r"\(\s*([a-z]+)\s*\)", r"(\1)", t)        # "(c )"
+        t = re.sub(r"^\s*(\d{1,2})\.\s*$", r"\1", t)                  # "1." (2022's schemes)
+        t = re.sub(r"^\s*([ivx]{1,4})\s*$", r"(\1)", t)                # a bare numeral "ii" (A2 2019)
+        t = re.sub(r"^\s*([a-h])\s*$", r"(\1)", t)                     # a bare letter "b" (AS 2016's run-on row)
+        t = re.sub(r"^\s*(I{1,3}|IV|VI?)\.\s*$", r"\1", t)               # "II." (2025)
+        if (m := LABEL_THEN_ANSWER.match(t)):
+            t = m.group(1)                                              # "II GTP → GDP", "(ii)  C1 has": the label and its answer in one span
         m = CELL.fullmatch(t.strip())
         if m and (m.group(1) or m.group(2).strip()):
             cells.append((pno, y, x, m.group(1), m.group(2)))
@@ -392,7 +422,7 @@ def _strips(doc, pages, start, end):
         page = doc[pno]
         H = page.rect.height
         M = page.rotation_matrix
-        heads = [(pymupdf.Rect(b) * M).y1 for t, b, _ in _spans(page) if t in ("Question", "Marking details")]
+        heads = [(pymupdf.Rect(b) * M).y1 for t, b, _ in _spans(page) if t.strip().lower() in ("question", "marking details")]
         top = start[1] if pno == start[0] else (max(heads) + 6 if heads else 0.08 * H)
         foot = [(pymupdf.Rect(b) * M).y0 for t, b, _ in _spans(page) if "WJEC CBAC" in t]
         page_bottom = (min(foot) - 22) if foot else 0.9 * H

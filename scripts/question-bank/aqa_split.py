@@ -354,6 +354,10 @@ def split_scheme(path, science=None):
     if science is None:
         science = len(re.findall(r"(?m)^\s*0\d\s*\.\s*\d\s*$", "".join(pg.get_text() for pg in doc))) >= 3
     boxed = sum(len([l for l in box_labels(pg) if "." in l[3] or len(l) > 4]) for pg in doc) >= 3
+    # A Level schemes print their "02.1" labels plain, mid-row: taken as labels where hardly any label is bold
+    plain = science and not boxed and sum(
+        bool(bold and re.fullmatch(r"\d\d\s*\.\s*\d\s*", t.strip()) and bb[0] < 0.16 * pg.rect.width)
+        for pg in doc for t, bb, bold in spans(pg, join=False)) < 3
     for pno in range(doc.page_count):
         page = doc[pno]
         W, H = page.rect.width, page.rect.height
@@ -366,9 +370,11 @@ def split_scheme(path, science=None):
             if y0 < 0.05 * H or y0 > 0.93 * H or x0 > 0.16 * W:
                 continue
             s = t.strip()
-            if bold and (HEADER.fullmatch(s) or re.fullmatch(r"Question\s+\d{1,2}", s)):
+            if bold and re.fullmatch(r"Question\s+Marking\s+Guidance", s):
+                heads.append((y0, y1, x0))              # the header's first two cells as one span (7402/1 June 2017)
+            elif bold and (HEADER.fullmatch(s) or re.fullmatch(r"Question\s+\d{1,2}", s)):
                 heads.append((y0, y1, x0 if HEADER.fullmatch(s) else W))   # "Question 8" over a table is not in its column
-            elif bold and (ref := scheme_label(s, science)):
+            elif (bold or (plain and re.fullmatch(r"\d\d\s*\.\s*\d\s*", s))) and (ref := scheme_label(s, science)):
                 if science and not started and not heads and not re.fullmatch(r"\d\d\s*\.\s*\d\s*", s):
                     continue                      # front matter ("3.6" in the marking guidance)
                 if science and re.fullmatch(r"\d{1,2}", s) and int(s) != top_q + 1:

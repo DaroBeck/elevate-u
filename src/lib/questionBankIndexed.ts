@@ -20,6 +20,14 @@ import ocrGcseChemistryA from "./questionBankData/ocr-gcse-chemistry-a.json";
 import ocrGcseChemistryB from "./questionBankData/ocr-gcse-chemistry-b.json";
 import wjecGcseChemistry from "./questionBankData/wjec-gcse-chemistry.json";
 import edexcelMaths from "./questionBankData/edexcel-maths.json";
+import aqaALevelBiology from "./questionBankData/aqa-a-level-biology.json";
+import edexcelALevelBiologyA from "./questionBankData/edexcel-a-level-biology-a.json";
+import edexcelALevelBiologyB from "./questionBankData/edexcel-a-level-biology-b.json";
+import ocrALevelBiologyB from "./questionBankData/ocr-a-level-biology-b.json";
+import wjecALevelBiology from "./questionBankData/wjec-a-level-biology.json";
+import eduqasALevelBiology from "./questionBankData/eduqas-a-level-biology.json";
+import edexcelIalBiology from "./questionBankData/edexcel-ial-biology.json";
+import cambridgeALevelBiology from "./questionBankData/cambridge-a-level-biology.json";
 import ocrBiologyA from "./questionBankData/ocr-biology-a.json";
 import ocrMeiFurtherMaths from "./questionBankData/ocr-mei-further-maths.json";
 import ocrMeiMaths from "./questionBankData/ocr-mei-maths.json";
@@ -27,7 +35,8 @@ import ocrMeiMaths from "./questionBankData/ocr-mei-maths.json";
 // Past-paper questions split into parts, with crops of the question and its
 // mark-scheme rows (scripts/question-bank). Topic tags, difficulty and skills
 // are ElevateU's own classification, not the exam board's.
-type Paper = { code: string; sitting: string; year: number; label: string; title: string; qp: string; ms: string; er?: string; erc?: string; tier?: string };
+// lg: the legacy specification a paper was set for (its id in the past-paper archive); none for the current one.
+type Paper = { code: string; sitting: string; year: number; label: string; title: string; qp: string; ms: string; er?: string; erc?: string; tier?: string; lg?: string };
 type Part = {
   p: number; ref: string; m: number; f: string; d: string; c: string[]; t: string;
   q: BankImage[]; st?: BankImage[]; ms?: BankImage[]; s?: string[]; a?: string; e?: string[]; ln?: 1; au?: string;
@@ -38,6 +47,14 @@ type IndexedRoute = { prefix: string; papers: Paper[]; parts: Part[] };
 
 const indexed: Record<string, IndexedRoute> = {
   ...(ocrBiologyA as unknown as Record<string, IndexedRoute>),
+  ...(aqaALevelBiology as unknown as Record<string, IndexedRoute>),
+  ...(edexcelALevelBiologyA as unknown as Record<string, IndexedRoute>),
+  ...(edexcelALevelBiologyB as unknown as Record<string, IndexedRoute>),
+  ...(ocrALevelBiologyB as unknown as Record<string, IndexedRoute>),
+  ...(wjecALevelBiology as unknown as Record<string, IndexedRoute>),
+  ...(eduqasALevelBiology as unknown as Record<string, IndexedRoute>),
+  ...(edexcelIalBiology as unknown as Record<string, IndexedRoute>),
+  ...(cambridgeALevelBiology as unknown as Record<string, IndexedRoute>),
   ...(edexcelChemistry as unknown as Record<string, IndexedRoute>),
   ...(edexcelGcseBiology as unknown as Record<string, IndexedRoute>),
   ...(ocrGcseBiologyA as unknown as Record<string, IndexedRoute>),
@@ -76,6 +93,11 @@ const boards: Record<string, { board: string; subject: string }> = {
   "further-mathematics/ocr-b": { board: "OCR", subject: "Further Mathematics B (MEI)" },
   "mathematics/aqa": { board: "AQA", subject: "Mathematics" },
   "biology/aqa": { board: "AQA", subject: "Biology" },
+  "biology/edexcel-a": { board: "Pearson Edexcel", subject: "Biology A (Salters-Nuffield)" },
+  "biology/edexcel-b": { board: "Pearson Edexcel", subject: "Biology B" },
+  "biology/eduqas": { board: "Eduqas", subject: "Biology" },
+  "biology/edexcel-ial": { board: "Pearson Edexcel International", subject: "Biology" },
+  "biology/cambridge": { board: "Cambridge International", subject: "Biology" },
   "chemistry/aqa": { board: "AQA", subject: "Chemistry" },
   "physics/aqa": { board: "AQA", subject: "Physics" },
   "geography/aqa": { board: "AQA", subject: "Geography" },
@@ -151,6 +173,7 @@ export function getIndexedQuestionRefs(level: string, subject: string, board: st
       id: ids[index],
       paperId: `:${paper.label}`, paperCode: paper.code, year: paper.year, sitting: paper.sitting,
       qualLevel, paperLabel: paper.label, paperTitle: paper.title, ...(paper.tier ? { tier: paper.tier } : {}),
+      ...(paper.lg ? { legacySpec: paper.lg } : {}),
       boardName: names?.board, subjectName: names?.subject,
       ref: part.ref, marks: part.m, difficulty: part.d as BankDifficulty,
       objective: letters?.length === part.m

@@ -26,6 +26,10 @@ from build_ocr_biology import classify_skills, combine, difficulty, lead_ins, pi
 spec = importlib.import_module(sys.argv[3] if len(sys.argv) > 3 else "ocr_gcse_biology_topics")
 PAPER_TOPICS, PRACTICAL, TOPICS, topic_of = spec.PAPER_TOPICS, spec.PRACTICAL, spec.TOPICS, spec.topic_of
 PRIMARY = getattr(spec, "PRIMARY", {})
+MCQ_PAPERS = getattr(spec, "MCQ_PAPERS", set())
+# A topics module may bring its own splitter, for a layout ocr_split does not read (AQA's legacy papers)
+SPLIT_PAPER, SPLIT_SCHEME = getattr(spec, "split_paper", None), getattr(spec, "split_scheme", None)
+SCHEME_ALIASES = getattr(spec, "SCHEME_ALIASES", {})   # {(code, session): {scheme label: paper label}}
 
 COMPILED = {
     code: [(re.compile(r"(?<![\w-])(?:" + (m.group(1) if (m := re.fullmatch(r"(.*):(\d+)", t)) else t) + r")(?![\w-])", re.I),
@@ -43,7 +47,7 @@ TOPIC_OVERRIDES = {
 EXTRA_MARKS = {
     ("J257/04", "Specimen"): [(2, 312, 1)],         # 1(a)(ii): the table's "[1]" is not in the text
     ("J257/03", "June 2022"): [(20, 235, 1)],       # 11(d): the scan's last "[1]" is not read
-}
+} | getattr(spec, "EXTRA_MARKS", {})
 
 # Labels a scan's splitting gets wrong, as the scheme prints them: (paper, session) -> {ref: ref}.
 # J257/03 November 2020: 10(c) is read as a new question 11, so 11 and 12 come out as 12 and 13.
@@ -56,7 +60,7 @@ REF_FIX = {
 MS_ALIAS = {}
 
 ASSUMED_WEIGHT = 0.5
-PAPER_TOTAL = 90          # every J247 and J257 paper; a scan's cover may not give it
+PAPER_TOTAL = 90          # every J247 and J257 paper; a scan's cover may not give it (a topics module may give PAPER_TOTALS)
 
 
 def repair_refs(parts, ms):
@@ -90,14 +94,28 @@ def build(papers):
     for p in papers:
         if p.get("skip"):
             continue
-        split = ocr_split.split_scanned if p.get("scanned") else ocr_split.split_paper
-        doc, parts, total = split(p["qp_file"], EXTRA_MARKS.get((p["code"], p["session"]), ()))
-        total = total or PAPER_TOTAL
+        if p["code"] in MCQ_PAPERS:
+            import cambridge_split
+            doc, parts, total = cambridge_split.split_mcq(p["qp_file"])
+        elif SPLIT_PAPER:
+            doc, parts, total = SPLIT_PAPER(p["qp_file"], EXTRA_MARKS.get((p["code"], p["session"]), ()))
+        else:
+            split = ocr_split.split_scanned if p.get("scanned") else ocr_split.split_paper
+            doc, parts, total = split(p["qp_file"], EXTRA_MARKS.get((p["code"], p["session"]), ()))
+        total = total or getattr(spec, "PAPER_TOTALS", {}).get(p["code"], PAPER_TOTAL)
         got = sum(x["marks"] for x in parts)
+        if got > total and p["code"] in getattr(spec, "EITHER_OR", ()):
+            # "Answer one question": the last two questions are alternatives worth the same; both are kept
+            qs = list(dict.fromkeys(x["q"] for x in parts))
+            last = [sum(x["marks"] for x in parts if x["q"] == q) for q in qs[-2:]]
+            if len(last) == 2 and last[0] == last[1] and got - last[0] == total:
+                got = total
         if not parts or got != total:
             print("skipped:", p["code"], p["session"], "marks", got, "of", total, file=sys.stderr)
             continue
-        md, ms = ocr_split.split_scheme(p["ms_file"])
+        md, ms = (SPLIT_SCHEME or ocr_split.split_scheme)(p["ms_file"])
+        for old, new in SCHEME_ALIASES.get((p["code"], p["session"]), {}).items():
+            ms = {(new if k == old else k): v for k, v in ms.items()}   # a label the scheme misprints
         for x in parts:
             if (to := REF_FIX.get((p["code"], p["session"]), {}).get(x["ref"])):
                 x["ref"], x["q"] = to, to.split("(")[0]
@@ -125,7 +143,9 @@ def build(papers):
             stem_text = ocr_split.part_text(doc, stems)
             rows = ocr_split.scheme_rows_for(ms, x["ref"])
             ms_text = ocr_split.part_text(md, rows) if rows else ""
-            mcq = "Your answer" in own_text and x["marks"] == 1
+            if re.search(r"question discounted", ms_text, re.I):
+                continue                      # the board did not mark it, so neither can the bank
+            mcq = ("Your answer" in own_text or p["code"] in MCQ_PAPERS) and x["marks"] == 1
             answer = ocr_split.scheme_answer(md, rows) if (mcq and rows) else None
             levels = bool(re.search(r"Level 3|Level 2|level of response", ms_text, re.I)) or x["ref"].endswith("*")
             fmt = "multiple-choice" if mcq else ("extended-response" if levels or x["marks"] >= 6 else "structured")
@@ -134,7 +154,7 @@ def build(papers):
                              (ts(qtexts[x["q"]]), 0.25), (ts(q_ms[x["q"]]), 0.1))
             codes = TOPIC_OVERRIDES.get((p["code"], p["session"], x["ref"])) or pick(scores)
             skills = classify_skills(stem_text + " " + own_text, own_text, ms_text)
-            if "practical" in skills and PRACTICAL not in codes:
+            if PRACTICAL and "practical" in skills and PRACTICAL not in codes:
                 codes = codes + [PRACTICAL]
             out.append({
                 "paperCode": p["code"], "session": p["session"], "year": p["year"], "route": p["route"],

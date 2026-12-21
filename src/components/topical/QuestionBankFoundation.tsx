@@ -11,7 +11,7 @@ import {
   type BankOutline, type BankFilterOption, type BankTopic, type buildBankQuestionStyles,
 } from "@/lib/questionBank";
 import {
-  bankQuestionStyles, bankQuestionType, bankQuestionTypes, filterBankQuestionRefs, getBankResultTags, indexedMarkBands, type BankQuestionFilter, type BankQuestionRef,
+  bankQuestionEra, bankQuestionStyles, bankQuestionType, bankQuestionTypes, filterBankQuestionRefs, getBankResultTags, indexedMarkBands, type BankQuestionFilter, type BankQuestionRef,
 } from "@/lib/questionBankIndex";
 import { QuestionBankResults } from "./QuestionBankResults";
 import styles from "./QuestionBankFoundation.module.css";
@@ -293,7 +293,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   const knownSkills = indexed ? [...new Set(questionRefs.flatMap(bankQuestionStyles))]
     .sort((a, b) => (styleOrder.indexOf(a) + 1 || 99) - (styleOrder.indexOf(b) + 1 || 99))
     .map(id=>({id,label:skillNames[id] ?? id})) : questionStyles.skills;
-  const indexedAtLevel = questionRefs.filter(q => examLevel === "all" || q.qualLevel === examLevel);
+  const indexedAtLevel = questionRefs.filter(q => bankQuestionEra(q) === specEra && (examLevel === "all" || q.qualLevel === examLevel));
   const relevant = indexedAtLevel.filter(q => tier === "all" || q.tier === tier);
   const paperOptions = indexed ? [...new Map(relevant.map(q => [q.paperId, {
     id:q.paperId, label:[q.paperLabel ?? q.paperCode, q.paperTitle].filter(Boolean).join(" · "),
@@ -323,6 +323,9 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
     return new Map([["all", rows.length], ...countBy(rows, q => q.qualLevel)]);
   })() : undefined;
   const difficultyCounts = pictured ? countBy(run({ difficulties: [] }), q => q.difficulty) : undefined;
+  // Each specification's count: its questions, with every other filter that applies to it kept.
+  const eraCounts = pictured && legacyEras.length ? new Map(["current", ...legacyEras.map(era => era.id)]
+    .map(era => [era, run({ era, paper: era === specEra ? paper : "all", sitting: era === specEra ? sitting : "all" }).length] as const)) : undefined;
   const typeCounts = pictured ? countBy(run({ questionTypes: [] }), bankQuestionType) : undefined;
   const skillCounts = pictured ? countBy(run({ skillRules: {} }), bankQuestionStyles) : undefined;
   // Questions printed on both tiers' papers that are listed once (with both tiers shown).
@@ -520,7 +523,8 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
           <SelectFilter label="Sort" value={sort} options={[{id:"newest",label:"Newest first"},{id:"oldest",label:"Oldest first"},{id:"marks-low",label:"Fewest marks first"},{id:"marks-high",label:"Most marks first"}]} onChange={setSort} />
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          <Segments label="Specification" items={[{id:"current",label:"Current specification"},...legacyEras]} value={specEra} change={setSpecEra} />
+          <Segments label="Specification" items={[{id:"current",label:"Current specification"},...legacyEras]} value={specEra} counts={eraCounts}
+            change={era => { setSpecEra(era); setPaper("all"); setSitting("all"); }} />
           <div role="group" aria-label="Difficulty" className="flex flex-wrap items-center gap-2">
             <span className={fieldLabel} title={indexed ? "Estimated from marks, question type and skills" : undefined}>Difficulty</span>
             <div className="flex flex-wrap gap-1.5">
