@@ -4,6 +4,10 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import { formatStudyTime, type HubActivity } from "@/lib/hubActivity";
 
+import type { StudySubject } from "@/lib/studyWorkspace";
+import { weeklyPaperComparison } from "@/lib/weeklyPaperComparison";
+import { useSubjectPaperProgress } from "./paperProgressStorage";
+
 type Overview = { weekSeconds: number; streak: number; bestStreak: number; weekPapers: number; weekQuestions: number; studiedDays: number; weekDays: number };
 
 /** Seconds studied in the seven days before this Monday. */
@@ -30,7 +34,11 @@ export const progressSections = [
   ["weekly-review", "Weekly review"], ["progress-topics", "Topics"], ["year-activity", "Year"], ["progress-settings", "Settings"],
 ] as const;
 
-export function ProgressOverview({ stats, rows, now, hideStreak }: { stats: Overview; rows: readonly HubActivity[]; now: number; hideStreak?: boolean }) {
+export function ProgressOverview({ stats, rows, now, hideStreak, subjects }: { stats: Overview; rows: readonly HubActivity[]; now: number; hideStreak?: boolean; subjects: readonly StudySubject[] }) {
+  const history = useSubjectPaperProgress(subjects, "history");
+  const papers = weeklyPaperComparison(Object.entries(history).flatMap(([archive, result]) =>
+    result.scores.map(score => ({ ...score, archive }))), now);
+  const attemptText = (n: number) => `${n} ${n === 1 ? "attempt" : "attempts"}`;
   const soFar = lastWeekSoFar(rows, now), lastWeek = lastWeekSeconds(rows, now);
   const change = soFar > 0 ? Math.round((stats.weekSeconds - soFar) / soFar * 100) : undefined;
   const total = rows.reduce((sum, row) => sum + row.seconds, 0);
@@ -53,6 +61,21 @@ export function ProgressOverview({ stats, rows, now, hideStreak }: { stats: Over
             {label === "This week" && change !== undefined && (change >= 0 ? <ArrowUpRight size={13} className="text-emerald-500" aria-hidden /> : <ArrowDownRight size={13} className="text-rose-500" aria-hidden />)}{note}</dd>}
         </div>)}
       </dl>
+      <div className="mt-4 rounded-xl border border-[var(--surface-border)] p-3 text-sm">
+        <h3 className="font-semibold">Paper scores this week</h3>
+        {papers.current.attempts || papers.prior.attempts ? <>
+          <p className="mt-1 text-secondary">
+            This week: {attemptText(papers.current.attempts)}, {papers.current.timed} timed.
+            {" "}By this time last week: {attemptText(papers.prior.attempts)}, {papers.prior.timed} timed.
+          </p>
+          {papers.differentTiers && <p className="mt-1 text-secondary">
+            The tiers practised changed: {papers.prior.tiers.join(" / ")} last week, {papers.current.tiers.join(" / ")} this week.
+          </p>}
+          <p className="mt-1 text-secondary">{papers.change === undefined
+            ? "No like-for-like score change to show yet."
+            : `${papers.change === 0 ? "No change" : `${Math.abs(papers.change)} percentage ${Math.abs(papers.change) === 1 ? "point" : "points"} ${papers.change < 0 ? "lower" : "higher"}`} across ${papers.comparable} ${papers.comparable === 1 ? "matching paper and attempt mode" : "matching paper and attempt-mode pairs"}.`}</p>
+        </> : <p className="mt-1 text-secondary">Record a paper score to see your attempts here.</p>}
+      </div>
       <div className="mt-4 flex flex-wrap gap-2 text-sm">
         <Link className="hub-soft inline-flex min-h-10 items-center gap-1.5" href="/hub?view=plan">Plan next week <ArrowRight size={14} aria-hidden /></Link>
         <Link className="hub-soft inline-flex min-h-10 items-center gap-1.5" href="/hub?view=mistakes">Mistake Bank <ArrowRight size={14} aria-hidden /></Link>
