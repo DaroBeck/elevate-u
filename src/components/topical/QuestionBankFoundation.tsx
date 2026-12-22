@@ -14,6 +14,7 @@ import {
   bankQuestionEra, bankQuestionStyles, bankQuestionType, bankQuestionTypes, filterBankQuestionRefs, getBankResultTags, indexedMarkBands, type BankQuestionFilter, type BankQuestionRef,
 } from "@/lib/questionBankIndex";
 import { parseShortcutFilters, type ShortcutFilters } from "@/lib/revisionShortcuts";
+import { unpackQuestionRefs, type PackedQuestionRefs } from "@/lib/questionBankWire";
 import { QuestionBankResults } from "./QuestionBankResults";
 import styles from "./QuestionBankFoundation.module.css";
 
@@ -202,7 +203,7 @@ type Props = {
   outlines: BankOutline[]; level: string; hasAs: boolean; alternateOutlines: BankOutline[];
   papers: BankFilterOption[]; sittings: BankFilterOption[]; tiers: BankFilterOption[];
   subjectPath: string;
-  questionRefs?: BankQuestionRef[];
+  questionRefs?: PackedQuestionRefs;
   questionStyles: ReturnType<typeof buildBankQuestionStyles>;
   /** Legacy eras of this course's past-paper archive, newest first. */
   legacyEras?: { id: string; label: string }[];
@@ -252,7 +253,8 @@ function paperTopicsFor(outline: BankOutline | undefined, labels = getBankPicker
 }
 
 
-export function QuestionBankFoundation({ outlines, alternateOutlines, level, hasAs, papers, sittings, tiers, subjectPath, questionRefs = [], questionStyles, legacyEras = [] }: Props) {
+export function QuestionBankFoundation({ outlines, alternateOutlines, level, hasAs, papers, sittings, tiers, subjectPath, questionRefs: packedRefs, questionStyles, legacyEras = [] }: Props) {
+  const questionRefs=useMemo(()=>packedRefs?unpackQuestionRefs(packedRefs):[],[packedRefs]);
   const aLevel = level === "a-level";
   const [examLevel, setExamLevel] = useState("all");
   const [schoolYear, setSchoolYear] = useState("all");

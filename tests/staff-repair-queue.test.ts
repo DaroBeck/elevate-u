@@ -93,13 +93,13 @@ test("reviewed Biology prompt repairs correspond to real outline codes and unres
     for (const repair of repairs[route]) {
       const question = rows.find(q => q.paperCode === repair.code && q.sitting === repair.sitting && q.ref === repair.ref && q.preview === repair.prompt);
       assert.ok(question, `${route}: ${repair.ref}`);
-      assert.deepEqual(question.codes, repair.topics);
+      assert.ok(repair.topics.every(code => question.codes.includes(code)));
       assert.ok(repair.topics.every(code => codes.has(code)), `${route}: ${repair.topics.join(",")}`);
       repaired++;
     }
   }
   assert.equal(repaired, 36);
-  assert.equal(untagged, 111 - repaired);
+  assert.equal(untagged, 57); // 18 further Cambridge gaps resolved by the new source patch.
   assert.equal(missingSchemes, 7);
 });
 

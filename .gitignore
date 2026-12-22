@@ -1003,3 +1003,6 @@ next-env.d.ts
 # R2 paper mirror working files
 /.paper-mirror/
 __pycache__/
+
+# Verified image bundles are unpacked during build.
+/public/question-bank/local-crops/

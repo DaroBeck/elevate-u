@@ -4,6 +4,7 @@
 // the mark scheme when asked for.
 import { PDFDocument, StandardFonts, degrees, rgb, type PDFFont, type PDFImage, type PDFPage } from "pdf-lib";
 import type { BankImage, BankQuestionRef } from "./questionBankIndex";
+import { localQuestionBankCrop } from "./questionBankCropUrl";
 import { duration } from "./questionBankPaper";
 
 /** The copyright line's holder for a board's questions. */
@@ -54,7 +55,7 @@ const pngCache = new Map<string, Promise<ArrayBuffer>>();
 
 function imageUrl(base: string, key: string) {
   const bank = base.replace(/\/+$/, "").split("/").pop() ?? "";
-  return `/api/question-bank/image/${key}.webp?bank=${encodeURIComponent(bank)}`;
+  return localQuestionBankCrop(bank,key+".webp") ?? `/api/question-bank/image/${key}.webp?bank=${encodeURIComponent(bank)}`;
 }
 
 function loadPng(base: string, key: string) {

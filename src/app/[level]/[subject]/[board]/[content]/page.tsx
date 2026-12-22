@@ -68,6 +68,7 @@ import { buildBankOutline, buildBankPaperFilters, buildBankQuestionStyles } from
 import { getRolloutQuestionRefs } from "@/lib/questionBankRollout";
 import { getIndexedQuestionRefs, hasIndexedQuestions } from "@/lib/questionBankIndexed";
 import { enrichBankPaperMetadata } from "@/lib/questionBankPaper";
+import { packQuestionRefs } from "@/lib/questionBankWire";
 import { getQuestionBankPilot } from "@/lib/questionBankPilot";
 import { getBankSpecificationDetails } from "@/lib/questionBankSpecDetails";
 import { TopicPracticeCatalogue } from "@/components/topical/TopicPracticeCatalogue";
@@ -303,7 +304,7 @@ export default async function SubjectContentPage({
             level={level}
             hasAs={bankAs}
             subjectPath={studySubject.path}
-            questionRefs={bankRefs}
+            questionRefs={packQuestionRefs(bankRefs)}
             questionStyles={buildBankQuestionStyles(subject, bankCourses, bankArchive)}
             {...buildBankPaperFilters(bankArchive, `${level}/${subject}/${board}`, bankCourses)}
           />

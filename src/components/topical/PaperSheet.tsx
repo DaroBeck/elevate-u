@@ -1,5 +1,7 @@
 "use client";
 
+import { questionBankCropUrl } from "@/lib/questionBankCropUrl";
+
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Check, ChevronDown, Flag, History, Plus, RotateCcw, Trash2, X } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -295,7 +297,7 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
       className={`${styles.ribbon} ${bookmarked ? styles.ribbonOn : ""}`}><span className="sr-only">{bookmarked ? "Bookmarked" : "Bookmark"}</span></button>
     <div className="space-y-1">
       {images.map(([key, w, h], i) => <div key={key} className={styles.crop} style={{ width: `${Math.min(100, (w / QUESTION_WIDTH) * 100)}%` }}>
-        <CropImage src={`${base}${key}.webp`} width={w} height={h} widthShare={100} alt={i === 0 ? label : ""} />
+        <CropImage src={questionBankCropUrl(base,key)} width={w} height={h} widthShare={100} alt={i === 0 ? label : ""} />
         {placed.get(key)?.map(item => objectiveBoxMode(item.part) === "letter"
           ? <LetterChoices key={`${item.part.id}-${item.index}`} placed={item} answerId={answerId(item.part.id)} answer={answers[answerId(item.part.id)]} locked={locked(item.part)} canEdit={canEdit} showVerdict={scored(item.part)} />
           : <AnswerBox key={`${item.part.id}-${item.index}`} placed={item} answerId={answerId(item.part.id)} answer={answers[answerId(item.part.id)]} verdict={verdict(item)} locked={locked(item.part)} canEdit={canEdit} />)}

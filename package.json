@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run prepare:grade-boundaries && prisma generate && next build",
-    "postinstall": "npm run unpack:grade-data && prisma generate",
+    "build": "npm run unpack:question-crops && npm run prepare:grade-boundaries && prisma generate && next build",
+    "postinstall": "npm run unpack:question-crops && npm run unpack:grade-data && prisma generate",
     "start": "next start",
     "lint": "eslint",
     "db:generate": "prisma generate",
@@ -13,6 +13,7 @@
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
     "prepare:grade-boundaries": "npm run unpack:grade-data && bash scripts/grade-boundaries/prepare-pdfs.sh",
+    "unpack:question-crops": "python3 scripts/question-bank/unpack_cambridge_crops.py",
     "unpack:grade-data": "node scripts/grade-boundaries/unpack-data.mjs",
     "papers:mirror": "tsx scripts/mirror-papers.ts",
     "papers:mirror:plan": "tsx scripts/mirror-papers.ts --plan"

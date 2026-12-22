@@ -1,5 +1,7 @@
 "use client";
 
+import { questionBankCropUrl } from "@/lib/questionBankCropUrl";
+
 import { NotebookStudyCaptureButton } from "@/components/notebook/NotebookStudyCaptureButton";
 import { QuestionWorkingTools } from "./QuestionWorkingTools";
 import { MathText } from "@/components/shared/MathText";
@@ -117,7 +119,7 @@ function Crops({ base, images, label, full = QUESTION_WIDTH }: { base: string; i
   return <div className={`${styles.sheet} space-y-1`}>
     {/* Plain images: crops are already sized WebP files served from storage. */}
     {/* Every crop is rendered at the same zoom, so its share of a full text width keeps all text the same size. */}
-    {images.map(([key, w, h], i) => <CropImage key={key} src={`${base}${key}.webp`} width={w} height={h}
+    {images.map(([key, w, h], i) => <CropImage key={key} src={questionBankCropUrl(base,key)} width={w} height={h}
       widthShare={Math.min(100, (w / full) * 100)} alt={i === 0 ? label : ""} />)}
   </div>;
 }

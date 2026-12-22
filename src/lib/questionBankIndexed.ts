@@ -109,13 +109,13 @@ const boards: Record<string, { board: string; subject: string }> = {
   "french/aqa": { board: "AQA", subject: "French" },
 };
 type TopicRepair = { code: string; sitting: string; ref: string; prompt: string; topics: string[] };
-// Exact reviewed prompt identities: only fill an empty tag list, never overwrite
-// source classifications or transfer a repair to a different re-indexed prompt.
+// Exact reviewed prompt identities: retain source classifications and existing
+// independently verified tags even when a later source index fills empty tags.
 const topicRepairs: Record<string, TopicRepair[]> = biologyTopicRepairs;
 function reviewedTopicCodes(route: string, paper: Paper, part: Part): string[] {
-  if (part.c.length) return part.c;
-  return topicRepairs[route]?.find(repair => repair.code === paper.code &&
-    repair.sitting === paper.sitting && repair.ref === part.ref && repair.prompt === part.t)?.topics ?? part.c;
+  const reviewed = topicRepairs[route]?.find(repair => repair.code === paper.code &&
+    repair.sitting === paper.sitting && repair.ref === part.ref && repair.prompt === part.t)?.topics;
+  return reviewed ? [...new Set([...part.c,...reviewed])] : part.c;
 }
 type SchemeRepair = { code: string; sitting: string; ref: string; prompt: string; url: string; page: number };
 const schemeRepairs: Record<string, SchemeRepair[]> = biologySchemePages;
