@@ -4,11 +4,13 @@ import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import {
+  allSubjectsForLevel,
   apCategories,
   examBoardsFor,
   ibGroups,
   ibLevelsFor,
   levelHasOtherSubjectsEntry,
+  OTHER_SUBJECTS_LABEL,
   slugify,
   subjectDisplayLabel,
   subjectsForLevel,
@@ -73,7 +75,10 @@ function buildGroups(level: Level, levelHref: string): MenuGroup[] {
       }),
     }));
   }
-  return subjectsForLevel(level).map((subject) => ({
+  const subjects = level === "as-level" || level === "a-level"
+    ? allSubjectsForLevel(level).filter(subject => subject !== OTHER_SUBJECTS_LABEL)
+    : subjectsForLevel(level);
+  return subjects.map((subject) => ({
     key: subject,
     label: subjectDisplayLabel(level, subject),
     entries: examBoardsFor(level, subject).map((board) => ({
@@ -95,7 +100,7 @@ export function LevelSubjectsMenu({
 }) {
   const level = levelHref.slice(1) as Level;
   const groups = useMemo(() => combinedGcse ? gcseHeaderGroups() : buildGroups(level, levelHref), [combinedGcse, level, levelHref]);
-  const showOtherSubjects = !combinedGcse && levelHasOtherSubjectsEntry(level);
+  const showOtherSubjects = !combinedGcse && level !== "as-level" && level !== "a-level" && levelHasOtherSubjectsEntry(level);
   const [activeKey, setActiveKey] = useState<string | null>(null);
   // Vertical offset (px) of the active row, so the flyout can sit next to it
   // rather than always at the top of the menu.
