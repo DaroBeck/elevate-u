@@ -236,6 +236,21 @@ function countBy(rows: BankQuestionRef[], key: (q: BankQuestionRef) => readonly 
   return out;
 }
 
+function paperTopicsFor(outline: BankOutline | undefined, labels = getBankPickerLabels(outline?.groups ?? [])) {
+  return (outline?.groups ?? []).flatMap(group => group.topics.map(topic => {
+    const leaves: BankTopic[] = [];
+    const walk = (t: BankTopic) => t.children?.length ? t.children.forEach(walk) : leaves.push(t);
+    walk(topic);
+    const codes = leaves.flatMap(t => t.displayNumber ? [t.displayNumber] : []);
+    return {
+      key: topic.id, number: labels.topics.get(topic.id)?.number ?? "", title: labels.topics.get(topic.id)?.title ?? topic.title,
+      module: group.id, moduleTitle: labels.sections.get(group.id)?.title ?? group.title,
+      codes, ids: leaves.map(t => t.id),
+    };
+  })).filter(t => t.codes.length);
+}
+
+
 export function QuestionBankFoundation({ outlines, alternateOutlines, level, hasAs, papers, sittings, tiers, subjectPath, questionRefs = [], questionStyles, legacyEras = [] }: Props) {
   const aLevel = level === "a-level";
   const [examLevel, setExamLevel] = useState("all");
@@ -374,17 +389,10 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
   const labels = useMemo(() => getBankPickerLabels(unfilteredGroups), [unfilteredGroups]);
   const resultTags = getBankResultTags(outline, labels);
   // The spec's topics (2.1 Cell structure…) with their leaf codes, for making papers.
-  const paperTopics = useMemo(() => (outline?.groups ?? []).flatMap(group => group.topics.map(topic => {
-    const leaves: BankTopic[] = [];
-    const walk = (t: BankTopic) => t.children?.length ? t.children.forEach(walk) : leaves.push(t);
-    walk(topic);
-    const codes = leaves.flatMap(t => t.displayNumber ? [t.displayNumber] : []);
-    return {
-      key: topic.id, number: labels.topics.get(topic.id)?.number ?? "", title: labels.topics.get(topic.id)?.title ?? topic.title,
-      module: group.id, moduleTitle: labels.sections.get(group.id)?.title ?? group.title,
-      codes, ids: leaves.map(t => t.id),
-    };
-  })).filter(t => t.codes.length), [outline, labels]);
+  const paperTopics = useMemo(() => paperTopicsFor(outline, labels), [outline, labels]);
+  const asLevelPaperTopics = useMemo(() => aLevel && examLevel === "all"
+    ? paperTopicsFor(alternateOutlines.find(option => option.id === spec) ?? alternateOutlines[0])
+    : undefined, [aLevel, alternateOutlines, examLevel, spec]);
   // The filters in words, for naming a paper made from these questions.
   const filterInfo = (() => {
     const topics: { number: string; title: string }[] = [];
@@ -408,7 +416,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
       ...Object.entries(skillRules).map(([id, rule]) => `${rule === "only" ? "Only" : "No"} ${(skillNames[id] ?? id).toLowerCase()}`),
       search.trim() && `Matching “${search.trim()}”`,
     ].filter((x): x is string => Boolean(x));
-    return { topics, others, scope: {
+    return { topics, others, asLevelTopics: asLevelPaperTopics, scope: {
       subjectPath, tier, era: specEra, examLevel: level === "as-level" ? "as-level" : examLevel, paperId: paper, sitting,
       qualificationFormat: ["linear", "modular", "9-1", "a-star-g"].includes(outline?.id ?? "") ? outline?.id : undefined,
       schoolYear, yearOf,

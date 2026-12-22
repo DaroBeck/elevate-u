@@ -45,7 +45,7 @@ const list = (words: string[]) => words.length > 1 ? `${words.slice(0, -1).join(
 const FILTERED_LIMIT = 150;
 
 /** The page's filters in words: its topics, and everything else ("Only 6–9 mark questions"). */
-export type PaperFilterInfo = { topics: { number: string; title: string }[]; others: string[]; scope?: PaperScope };
+export type PaperFilterInfo = { topics: { number: string; title: string }[]; others: string[]; scope?: PaperScope; asLevelTopics?: PaperTopic[] };
 
 type Mode = "filtered" | "full" | "custom";
 type Size = "time" | "marks" | "types";
@@ -64,7 +64,7 @@ type Props = {
   practise: (rows: BankQuestionRef[], minutes?: number) => void;
 };
 
-export function MakePaperDialog({ open, close, subject, pool, rows, whole, filterInfo, topics, fixed, practise }: Props) {
+export function MakePaperDialog({ open, close, subject, pool, rows, whole, filterInfo, topics: pageOutlineTopics, fixed, practise }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [mode, setMode] = useState<Mode>("filtered");
   // OCR's science specs are built from modules; Maths and Edexcel name topics, MEI Further Maths components.
@@ -105,16 +105,19 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
   const scopes = paperScopes(eligible, scopePath);
   const selectedScope = scopes.find(option => option.key === scopeChoice) ?? (scopes.length === 1 ? scopes[0] : undefined);
   const selectedRows = selectedScope ? eligible.filter(q => paperScopeKey(q, scopePath) === selectedScope.key) : [];
+  // The combined AS/A view displays the A Level outline. Once an AS paper
+  // is explicitly chosen, show the AS outline, never infer its topics merely
+  // because a number also exists in the A Level specification.
+  const useAsOutline = selectedRows[0]?.qualLevel === "as-level" && filterInfo?.asLevelTopics !== undefined;
+  const topics = useAsOutline ? filterInfo?.asLevelTopics ?? [] : pageOutlineTopics;
   const components = paperComponents(selectedRows);
   const comp = components.find(c => c.code === component) ?? components[0];
   const componentRows = comp ? selectedRows.filter(q => q.paperCode === comp.code) : [];
   const compTopics = comp ? componentTopics(componentRows, comp.code, topics) : [];
   const selectableTopics = mode === "full" ? compTopics : topics;
   // The page's topic filter, as whole topics, starts the custom paper's topics.
-  const pageTopics = useMemo(() => {
-    const numbers = filterInfo?.topics.map(t => t.number) ?? [];
-    return topics.filter(t => numbers.some(n => n === t.number || n.startsWith(`${t.number}.`))).map(t => t.key);
-  }, [filterInfo, topics]);
+  const numbers = useAsOutline ? [] : filterInfo?.topics.map(t => t.number) ?? [];
+  const pageTopics = topics.filter(t => numbers.some(n => n === t.number || n.startsWith(`${t.number}.`))).map(t => t.key);
   const pickedFull = fullTopics ?? compTopics.map(t => t.key);
   const pickedCustom = customTopics ?? (pageTopics.length ? pageTopics : topics.map(t => t.key));
   const picked = (mode === "full" ? pickedFull : pickedCustom).filter(key => selectableTopics.some(t => t.key === key));
@@ -164,8 +167,8 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
     details = [yearsPhrase(chosen)];
   } else if (filtered) {
     const info = filterInfo ?? { topics: [], others: [] };
-    title = [topicsPhrase(info.topics.map(t => t.number)) || "All topics", ...info.others].join(" · ");
-    details = [topicNames(info.topics), yearsPhrase(chosen), selectedRows.length > chosen.length ? `First ${chosen.length} of ${selectedRows.length} eligible question parts` : ""];
+    title = [useAsOutline ? "Filtered AS questions" : topicsPhrase(info.topics.map(t => t.number)) || "All topics", ...info.others].join(" · ");
+    details = [useAsOutline ? "" : topicNames(info.topics), yearsPhrase(chosen), selectedRows.length > chosen.length ? `First ${chosen.length} of ${selectedRows.length} eligible question parts` : ""];
   } else if (mode === "full" && comp) {
     title = [`${comp.label} (${comp.code}) practice paper`, sameAsComponent ? "" : topicsName(pickedRows, topics, unit), kindsOnly].filter(Boolean).join(" · ");
     details = [sameAsComponent ? "" : topicNames(pickedRows), `${marks} marks in ${duration(timeLimit)}`, yearsPhrase(chosen)];
@@ -292,6 +295,7 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
               </select>
             </label>}
 
+            {mode !== "filtered" && useAsOutline && <p className="text-xs text-secondary">AS topics are shown from the AS outline. Choose the AS topics you want here.</p>}
             {mode !== "filtered" && <TopicPicker unit={unit} topics={selectableTopics} rows={mode === "full" ? componentRows : selectedRows} picked={picked} set={keys => { setPicked(keys); changed(); }}
               note={mode === "full" && comp ? `${comp.label} only. Untick topics you haven’t learnt yet. With all component topics selected, untagged parts may be included.` : "Questions come from the ticked topics in your selected qualification and specification."}
               reset={mode === "full" && comp ? { label: `${comp.label}’s topics`, keys: compTopics.map(t => t.key) } : undefined} />}
