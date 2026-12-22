@@ -1,3 +1,5 @@
+import additionalPearsonLegacyDec22 from "./paperArchives/addons/legacy-pearson-dec22-exams.json";
+import additionalPearsonBtecDec22 from "./paperArchives/addons/legacy-pearson-dec22-btec.json";
 import ocrFunctionalSkillsDec22 from "./paperArchives/addons/ocr-functional-skills-dec22.json";
 import scottishSpecimensDec22 from "./paperArchives/addons/scottish-specimen-arrangements-dec22.json";
 import scottishSubjectsDec22 from "./paperArchives/addons/scottish-documented-subjects-dec22.json";
@@ -115,6 +117,8 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...(batch[key] ?? []), ...(code ? batch[`${category}/${code}`] ?? [] : []),
     ...((verifiedPaperCompanions as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...(newlyVerifiedPublisherResources[key] ?? []),
+    ...((additionalPearsonLegacyDec22 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((additionalPearsonBtecDec22 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((btecVerifiedRetiredDec22 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((btecQcfUnitSpecifications as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((cambridgeArchiveDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),

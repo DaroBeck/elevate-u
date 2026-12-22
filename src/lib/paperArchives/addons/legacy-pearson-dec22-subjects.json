@@ -1,0 +1,129 @@
+{
+  "legacy-pearson-gcse-specifications": [
+    {
+      "title": "Geography A",
+      "code": "2GA01",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2009/Specification%20and%20sample%20assessments/9781446911907_GCSE_Lin_Geog_A_Issue_5.pdf",
+      "resources": [
+        {
+          "label": "Pearson · Legacy specification · 2GA01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2009/Specification%20and%20sample%20assessments/9781446911907_GCSE_Lin_Geog_A_Issue_5.pdf"
+        }
+      ]
+    },
+    {
+      "title": "History B",
+      "code": "2HB01",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Specification%20and%20sample%20assessments/9781446907672_GCSE_Lin_History_B_Issue_5_for_WEB.pdf",
+      "resources": [
+        {
+          "label": "Pearson · Legacy specification · 2HB01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20B/2009/Specification%20and%20sample%20assessments/9781446907672_GCSE_Lin_History_B_Issue_5_for_WEB.pdf"
+        }
+      ]
+    },
+    {
+      "title": "History A",
+      "code": "2HA01",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Specification%20and%20sample%20assessments/9781446907665_GCSE_Lin_History_A_for_WEB.pdf",
+      "resources": [
+        {
+          "label": "Pearson · Legacy specification · 2HA01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History%20A/2009/Specification%20and%20sample%20assessments/9781446907665_GCSE_Lin_History_A_for_WEB.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Mathematics A",
+      "code": "1MA0",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Mathematics%20A/2010/Specification%20and%20sample%20assessments/UG029981_GCSE_MathsA_Spec_2012.pdf",
+      "resources": [
+        {
+          "label": "Pearson · Legacy specification · 1MA0",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Mathematics%20A/2010/Specification%20and%20sample%20assessments/UG029981_GCSE_MathsA_Spec_2012.pdf"
+        }
+      ]
+    },
+    {
+      "title": "English Language",
+      "code": "2EN01",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/English%20Language/2010/Specification%20and%20sample%20assessments/9781446912515_GCSE_Lin_EngLang_Issue_3.pdf",
+      "resources": [
+        {
+          "label": "Pearson · Legacy specification · 2EN01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/English%20Language/2010/Specification%20and%20sample%20assessments/9781446912515_GCSE_Lin_EngLang_Issue_3.pdf"
+        }
+      ]
+    }
+  ],
+  "legacy-pearson-igcse-specifications": [
+    {
+      "title": "Mathematics A",
+      "code": "4MA0",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Mathematics%20A/2009/Specification%20and%20sample%20assessments/UG022527-International-GCSE-in-Mathematics-Spec-A-for-web.pdf",
+      "resources": [
+        {
+          "label": "Pearson · Legacy specification · 4MA0",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Mathematics%20A/2009/Specification%20and%20sample%20assessments/UG022527-International-GCSE-in-Mathematics-Spec-A-for-web.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Human Biology",
+      "code": "4HB0",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Human%20Biology/2009/Specification%20and%20sample%20assessments/UG022524-International-GCSE-in-Human-Biology-4HB0-for-print.pdf",
+      "resources": [
+        {
+          "label": "Pearson · Legacy specification · 4HB0",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Human%20Biology/2009/Specification%20and%20sample%20assessments/UG022524-International-GCSE-in-Human-Biology-4HB0-for-print.pdf"
+        }
+      ]
+    },
+    {
+      "title": "English Language B",
+      "code": "4EB0",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/English%20Language%20B/2009/Specification%20and%20sample%20assessments/UG022517-International-GCSE-English-Language-Spec-B-4EB0-for-web.pdf",
+      "resources": [
+        {
+          "label": "Pearson · Legacy specification · 4EB0",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/English%20Language%20B/2009/Specification%20and%20sample%20assessments/UG022517-International-GCSE-English-Language-Spec-B-4EB0-for-web.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Accounting",
+      "code": "4AC0",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Accounting/2009/Specification%20and%20sample%20assessments/UG022505-International-GCSE-in-Accounting-4AC0-for-web.pdf",
+      "resources": [
+        {
+          "label": "Pearson · Legacy specification · 4AC0",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Accounting/2009/Specification%20and%20sample%20assessments/UG022505-International-GCSE-in-Accounting-4AC0-for-web.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Global Citizenship",
+      "code": "4GL0",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Global%20Citizenship/2009/Specification%20and%20sample%20assessments/UG025919-International-GCSE-in-Global-Citizenship-4GL0-for-web.pdf",
+      "resources": [
+        {
+          "label": "Pearson · Legacy specification · 4GL0",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Global%20Citizenship/2009/Specification%20and%20sample%20assessments/UG025919-International-GCSE-in-Global-Citizenship-4GL0-for-web.pdf"
+        }
+      ]
+    }
+  ],
+  "legacy-pearson-ial-2013": [
+    {
+      "title": "Mathematics, Further Mathematics and Pure Mathematics",
+      "code": "XMA01 / YMA01 / XFM01 / YFM01 / XPM01 / YPM01",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2013/Specification%20and%20sample%20assessments/9781446925201_IAL_Maths_Iss3.pdf",
+      "resources": [
+        {
+          "label": "Pearson · Legacy specification · XMA01 / YMA01 / XFM01 / YFM01 / XPM01 / YPM01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2013/Specification%20and%20sample%20assessments/9781446925201_IAL_Maths_Iss3.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import additionalPearsonSubjectsDec22 from "./paperArchives/addons/legacy-pearson-dec22-subjects.json";
 import legacySpecificationsPass2 from "./paperArchives/addons/legacy-ocr-wjec-specification-pass2.json";
 import pearsonLegacyGceDec20 from "./paperArchives/addons/legacy-publisher-1220-1.json";
 import publisherLegacyAdditionalDec20 from "./paperArchives/addons/legacy-publisher-1220-2.json";
@@ -38,7 +39,7 @@ export const historicalArchiveSubjects: readonly WithdrawalCollection[] = [
   ...(pearsonLegacyGceDec20 as readonly WithdrawalCollection[]),
   ...(publisherLegacyAdditionalDec20 as readonly WithdrawalCollection[]).map(group => ({
     ...group,
-    records: [...group.records, ...((legacySpecificationsPass2.appendRecords as Readonly<Record<string, readonly WithdrawalRecord[]>>)[group.id] ?? []),
+    records: [...group.records, ...((additionalPearsonSubjectsDec22 as Readonly<Record<string, readonly WithdrawalRecord[]>>)[group.id] ?? []), ...((legacySpecificationsPass2.appendRecords as Readonly<Record<string, readonly WithdrawalRecord[]>>)[group.id] ?? []),
       ...(group.id === "legacy-ocr-gcse-pre-reform" ? [
         {title:"Mathematics A", code:"J562", source:"https://www.ocr.org.uk/qualifications/gcse/mathematics-j560-from-2015/assessment/"},
         {title:"Mathematics B (Linear)", code:"J567", source:"https://www.ocr.org.uk/qualifications/gcse/mathematics-j560-from-2015/assessment/"},
