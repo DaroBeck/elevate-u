@@ -596,7 +596,7 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
         </div>
       </details>}
     </div>
-    {pictured && !practice && <MakePaperDialog open={paperOpen} close={() => setPaperOpen(false)} subject={subject} pool={display} rows={rows} whole={whole} filterInfo={filterInfo} topics={paperTopics} fixed={paperSet}
+    {pictured && !practice && <MakePaperDialog open={paperOpen} close={() => setPaperOpen(false)} subject={subject} pool={display} rows={accountStatus === "signed-in" || accountStatus === "off" ? rows : display} whole={whole} filterInfo={filterInfo} topics={paperTopics} fixed={paperSet}
       practise={(chosen, minutes) => start(chosen, minutes ?? false)} />}
     <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-secondary">
       <span>{pictured ? `Past-paper questions © ${copyrightHolder(rows[0]?.boardName) ?? "the exam board"}`
@@ -851,7 +851,7 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
     {lockedCount > 0 && <div className="rounded-xl border border-[#bd805e]/65 bg-[#bd805e]/10 p-4 text-sm">
       <p className="flex items-center gap-2 font-semibold"><LockKeyhole className="size-4 text-[var(--tier-bronze)]" aria-hidden="true" />
         {lockedCount} more {lockedCount === 1 ? "question matches" : "questions match"} these filters</p>
-      <p className="mt-1 text-secondary">You’re seeing the first {bankTasterQuestions}. Create a free account to open the whole Question Bank, and save your question practice.</p>
+      <p className="mt-1 text-secondary">You’re seeing the first {bankTasterQuestions}. Create a free account to open the whole Question Bank. Your practice is saved on this browser.</p>
       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
         <Link href="/sign-up" className="inline-flex min-h-10 items-center rounded-lg bg-accent px-3 font-semibold text-white hover:opacity-90">Create free account</Link>
         <Link href="/sign-in" className="inline-flex min-h-10 items-center font-semibold text-accent hover:underline">Sign in</Link>

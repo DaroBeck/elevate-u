@@ -136,9 +136,12 @@ export function paperScopes(rows: BankQuestionRef[], subjectPath = "") {
 /** A spec topic a paper can be built from: its leaf codes are what questions are tagged with. */
 export type PaperTopic = { key: string; number: string; title: string; module: string; moduleTitle: string; codes: string[] };
 
-export function onTopics(rows: BankQuestionRef[], topics: PaperTopic[]) {
+/** With whole questions requested, a topic selects an entire eligible source
+ * group. No sibling is drawn from outside the already scoped rows. */
+export function onTopics(rows: BankQuestionRef[], topics: PaperTopic[], whole = false) {
   const codes = new Set(topics.flatMap(t => t.codes));
-  return rows.filter(q => q.codes.some(c => codes.has(c)));
+  const matches = (q: BankQuestionRef) => q.codes.some(c => codes.has(c));
+  return whole ? groupPaperParts(rows, true).filter(group => group.some(matches)).flat() : rows.filter(matches);
 }
 
 /** The topics a component examines: its spec modules, else the topics its questions are tagged with. */
@@ -206,6 +209,24 @@ export function groupPaperParts(rows: BankQuestionRef[], whole: boolean) {
     groups.set(key, group);
   }
   return [...groups.values()].map(group => group.sort((a, b) => a.ref.localeCompare(b.ref, "en", { numeric: true })));
+}
+
+/** Whole-paper generation may not relax a structural filter to recover a
+ * sibling part. If the wider accessible source index contains excluded parts
+ * of the same question, omit that incomplete group instead. */
+export function completeEligiblePaperGroups(eligible: BankQuestionRef[], source: BankQuestionRef[]) {
+  const ids = new Set(eligible.map(q => q.id));
+  const incomplete = new Set<string>();
+  for (const group of groupPaperParts(source, true)) {
+    if (group.some(q => ids.has(q.id)) && !group.every(q => ids.has(q.id))) {
+      for (const q of group) incomplete.add(q.id);
+    }
+  }
+  return eligible.filter(q => !incomplete.has(q.id));
+}
+
+export function hasPartialSourceQuestions(selected: BankQuestionRef[], source: BankQuestionRef[]) {
+  return completeEligiblePaperGroups(selected, source).length < selected.length;
 }
 
 /** Keep whole groups at a PDF's size limit, rather than slicing the final question. */

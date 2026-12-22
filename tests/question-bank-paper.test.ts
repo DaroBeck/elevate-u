@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getIndexedQuestionRefs } from "../src/lib/questionBankIndexed";
-import { byTime, byType, countTypes, isMcq, marksOf, mcqMarksFor, newMix, paperComponents, realPaper, enrichBankPaperMetadata, scopePaperRows, paperScopes, paperScopeKey, qualificationFormatOf, groupPaperParts, limitPaperParts, type PaperScope } from "../src/lib/questionBankPaper";
+import { byTime, byType, countTypes, isMcq, marksOf, mcqMarksFor, newMix, paperComponents, realPaper, enrichBankPaperMetadata, scopePaperRows, paperScopes, paperScopeKey, qualificationFormatOf, groupPaperParts, limitPaperParts, onTopics, completeEligiblePaperGroups, hasPartialSourceQuestions, type PaperScope } from "../src/lib/questionBankPaper";
 import type { PastPaper } from "../src/lib/pastPapers";
 import { searchTerms, type BankQuestionRef } from "../src/lib/questionBankIndex";
 
@@ -119,4 +119,26 @@ test("new A Level Biology banks use only the selected exact component and level"
     const mix=newMix(selected, Math.min(component.indexedMarks,35),"both",2,mcqMarksFor(selected,component.code));
     assert.ok(mix.length && mix.every(q=>q.paperCode===component.code && q.qualLevel==="a-level" && !q.legacySpec),board);
   }
+});
+
+
+test("whole-topic papers keep all eligible sibling parts, but never widen structural scope or filtered sets", () => {
+  const base: BankQuestionRef = {...rows[0], id:"one-a", ref:"1(a)", marks:2, format:"structured", codes:["2.1"], questionPdf:"https://example.org/paper.pdf"};
+  const sibling = {...base,id:"one-b",ref:"1(b)",marks:3,codes:["2.2"]};
+  const otherPaper = {...base,id:"different",questionPdf:"https://example.org/different.pdf",codes:["2.1"]};
+  const topic = {key:"2.2",number:"2.2",title:"Topic",module:"2",moduleTitle:"Module",codes:["2.2"]};
+  assert.deepEqual(onTopics([base,sibling,otherPaper],[topic]).map(q=>q.id),["one-b"]);
+  assert.deepEqual(onTopics([base,sibling,otherPaper],[topic],true).map(q=>q.id),["one-a","one-b"]);
+  // A structural filter (such as school year) may exclude an indexed sibling:
+  // whole generation must skip that question, not re-add the excluded part.
+  const eligible = completeEligiblePaperGroups([sibling,otherPaper],[base,sibling,otherPaper]);
+  assert.deepEqual(eligible.map(q=>q.id),["different"]);
+  assert.deepEqual(onTopics(eligible,[topic],true),[]);
+  // Filtered/fixed selections must preserve exactly what was requested.
+  assert.deepEqual(limitPaperParts([sibling],150,true).map(q=>q.id),["one-b"]);
+  assert.equal(hasPartialSourceQuestions([sibling],[base,sibling]),true);
+  assert.equal(hasPartialSourceQuestions([base,sibling],[base,sibling,otherPaper]),false);
+  const whole = onTopics([base,sibling,otherPaper],[topic],true);
+  assert.deepEqual(newMix(whole,3,"written",1,0,true),[]);
+  assert.equal(marksOf(newMix(whole,5,"written",1,0,true)),5);
 });
