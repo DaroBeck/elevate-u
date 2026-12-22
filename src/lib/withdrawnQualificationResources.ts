@@ -1,3 +1,6 @@
+import scottishSpecimensDec22 from "./paperArchives/addons/scottish-specimen-arrangements-dec22.json";
+import scottishSubjectsDec22 from "./paperArchives/addons/scottish-documented-subjects-dec22.json";
+import edexcelCertificatesDec22 from "./paperArchives/addons/edexcel-certificates-dec22.json";
 import btecVerifiedRetiredDec22 from "./paperArchives/addons/btec-verified-retired-resources-dec22.json";
 import ocrOfficialLegacyDec22 from "./paperArchives/addons/verified-ocr-official-legacy-dec22.json";
 import scottishOfficialLegacyDec21 from "./paperArchives/addons/scottish-official-legacy-dec21.json";
@@ -58,16 +61,24 @@ const standalone = {
   })),
 };
 
+function withDocumentedScottishSubjects(group: WithdrawalCollection): WithdrawalCollection {
+  const extra = (scottishSubjectsDec22 as Readonly<Record<string, readonly WithdrawalRecord[]>>)[group.id];
+  if (!extra?.length) return group;
+  const existing = new Set(group.records.map(archiveSubjectKey));
+  return { ...group, records: [...group.records, ...extra.filter(record => !existing.has(archiveSubjectKey(record)))] };
+}
+
 export const archiveResourceCollections: readonly WithdrawalCollection[] = [
   standalone,
   ...withdrawalCollections.map(section => section.id === "historical-uk" ? {
     ...section, records: section.records.filter(record => !historicalPlaceholderTitles.has(record.title)),
   } : section),
-  ...historicalArchiveSubjects,
+  ...historicalArchiveSubjects.map(withDocumentedScottishSubjects),
+  edexcelCertificatesDec22,
   ...(btecLegacyCollections as readonly WithdrawalCollection[]),
   ...scottishHistoricalExamPapers,
   ...(scottishOrdinaryGradeDec21 as readonly WithdrawalCollection[]),
-  ...scottishLegacyHigherPapers,
+  ...scottishLegacyHigherPapers.map(withDocumentedScottishSubjects),
   ...(tLevelLegacyArchive as readonly WithdrawalCollection[]),
 ];
 
@@ -111,6 +122,7 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...((withdrawnPearsonBusiness as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...(scottishStandardGradeAdditions[key] ?? []),
     ...(scottishModernAdditions[key] ?? []),
+    ...((scottishSpecimensDec22 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((scottishOfficialLegacyDec21 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ocrWithdrawnDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ocrOfficialLegacyDec22 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),

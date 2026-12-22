@@ -20,7 +20,8 @@ test("the exact T Level course archives expose common Core papers and new compan
   }
 });
 test("MIR and EMPC reports and project grids stay on their exact pathways", () => {
-  const m = papers(maintenance).collections ?? [], f = papers(manufacturing).collections ?? [];
+  const historical = (subject:string) => (papers(subject).collections ?? []).filter(r => !/^(?:Grade exemplification|Sample assessment|Examiner report) · /i.test(r.label));
+  const m = historical(maintenance), f = historical(manufacturing);
   assert.equal(m.length,16); assert.equal(f.length,14);
   assert.ok(m.every(r=>/^8730-(?:12|033) |^MIR Practical/.test(r.label)));
   assert.ok(f.every(r=>/^8730-(?:13|034) /.test(r.label)));
@@ -33,5 +34,17 @@ test("additional pathways expose documents without editing the primary catalogue
   for (const entry of tLevelSupplementalResources) {
     assert.ok(entry.docs.length > 3);
     assert.equal(new Set(entry.docs.map(d=>d.url)).size,entry.docs.length);
+  }
+});
+
+test("public occupational specialism supporting documents stay on exact pathways", () => {
+  for (const [subject, code, count] of [[design, "8714", 22], [maintenance, "8712", 58], [manufacturing, "8713", 48]] as const) {
+    const a = papers(subject);
+    const docs = (a.collections ?? []).filter(r => /^(?:Grade exemplification|Sample assessment|Examiner report) · /i.test(r.label));
+    assert.equal(docs.length, count);
+    for(const doc of docs) {
+      assert.ok(doc.url.includes("/"+code+"/"));
+      assert.ok(!a.papers.some(p=>p.questionPaper===doc.url));
+    }
   }
 });

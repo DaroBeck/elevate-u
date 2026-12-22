@@ -1,0 +1,28 @@
+{
+  "scottish-advanced-higher-legacy": [
+    {
+      "title": "Electronics",
+      "detail": "Historical SQA course documented by the original publicly released specimen.",
+      "source": "https://www.sqa.org.uk/files/nq/c02713_sqp.pdf"
+    },
+    {
+      "title": "Psychology",
+      "detail": "Historical SQA course documented by the original publicly released specimen.",
+      "source": "https://www.sqa.org.uk/files/nq/Psychology.AH.pdf"
+    }
+  ],
+  "scottish-intermediate-1": [
+    {
+      "title": "Economics",
+      "detail": "Historical SQA course documented by the original publicly released specimen.",
+      "source": "https://www.sqa.org.uk/files/nq/c03810_sqp.pdf"
+    }
+  ],
+  "scottish-intermediate-2": [
+    {
+      "title": "Structures",
+      "detail": "Historical SQA course documented by the original publicly released specimen.",
+      "source": "https://www.sqa.org.uk/files/nq/c01811_sqp.pdf"
+    }
+  ]
+}

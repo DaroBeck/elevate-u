@@ -22,7 +22,7 @@ test("verified legacy Pearson and OCR files appear on exact archived subjects", 
     }
   }
   assert.equal(routes, 91);
-  assert.equal(resources.size, 2777);
+  assert.equal(resources.size, 2785);
 });
 
 test("follow-up OCR and WJEC legacy syllabuses attach to exact archive routes", () => {

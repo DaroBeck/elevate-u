@@ -66,6 +66,94 @@
             "href": "https://www.ocr.org.uk/Images/71427-specification.pdf"
           }
         ]
+      },
+      {
+        "title": "Design and Technology: Electronics and Control Systems",
+        "code": "J301",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/gcse-design-technology-290817/",
+        "resources": [
+          {
+            "label": "OCR · J301 specification (April 2012, version 1)",
+            "href": "https://www.ocr.org.uk/images/82551-specification.pdf"
+          }
+        ],
+        "date": "June 2018 final assessment"
+      },
+      {
+        "title": "Design and Technology: Industrial Technology",
+        "code": "J304",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/gcse-design-technology-290817/",
+        "resources": [
+          {
+            "label": "OCR · J304 specification (April 2012, version 1)",
+            "href": "https://www.ocr.org.uk/Images/82554-specification.pdf"
+          },
+          {
+            "label": "OCR · J304 specification (May 2016, version 2)",
+            "href": "https://www.ocr.org.uk/Images/324471-specification-from-2016-.pdf"
+          }
+        ],
+        "date": "June 2018 final assessment"
+      },
+      {
+        "title": "Design and Technology: Textile Technology",
+        "code": "J307",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/gcse-design-technology-290817/",
+        "resources": [
+          {
+            "label": "OCR · J307 specification (April 2012, version 1)",
+            "href": "https://www.ocr.org.uk/images/82556-specification.pdf"
+          },
+          {
+            "label": "OCR · J307 specification (May 2016, version 2)",
+            "href": "https://www.ocr.org.uk/Images/324473-specification-from-2016-.pdf"
+          }
+        ],
+        "date": "June 2018 final assessment"
+      },
+      {
+        "title": "Business Studies",
+        "code": "J253",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/gce-gcse-changes-september17-200417/",
+        "resources": [
+          {
+            "label": "OCR · J253 specification (April 2012, version 1)",
+            "href": "https://www.ocr.org.uk/Images/71415-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Economics",
+        "code": "J320",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/gce-gcse-changes-september17-200417/",
+        "resources": [
+          {
+            "label": "OCR · J320 specification (April 2012, version 1)",
+            "href": "https://www.ocr.org.uk/Images/82577-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Psychology",
+        "code": "J611",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/gce-gcse-changes-september17-200417/",
+        "resources": [
+          {
+            "label": "OCR · J611 specification (April 2012, version 1)",
+            "href": "https://www.ocr.org.uk/Images/82550-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Latin",
+        "code": "J281 / J081",
+        "source": "https://www.ocr.org.uk/images/71418-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J281 / J081 specification (April 2012, version 1)",
+            "href": "https://www.ocr.org.uk/images/71418-specification.pdf"
+          }
+        ]
       }
     ]
   },
