@@ -2,7 +2,7 @@
 
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   apCategories,
   examBoardsFor,
@@ -16,6 +16,7 @@ import {
 } from "@/lib/subjects";
 import { isScottishLevel, sqaBoard, sqaCategoriesFor } from "@/lib/sqaCourses";
 import { useNavDropdownClose } from "./NavDropdown";
+import { gcseHeaderGroups } from "@/lib/gcseHeaderMenu";
 
 type MenuLink = { label: string; href: string };
 // An entry in the flyout: either a direct link (label + links=[]/directHref)
@@ -86,13 +87,15 @@ function buildGroups(level: Level, levelHref: string): MenuGroup[] {
 export function LevelSubjectsMenu({
   levelHref,
   levelLabel,
+  combinedGcse = false,
 }: {
   levelHref: string;
   levelLabel: string;
+  combinedGcse?: boolean;
 }) {
   const level = levelHref.slice(1) as Level;
-  const groups = buildGroups(level, levelHref);
-  const showOtherSubjects = levelHasOtherSubjectsEntry(level);
+  const groups = useMemo(() => combinedGcse ? gcseHeaderGroups() : buildGroups(level, levelHref), [combinedGcse, level, levelHref]);
+  const showOtherSubjects = !combinedGcse && levelHasOtherSubjectsEntry(level);
   const [activeKey, setActiveKey] = useState<string | null>(null);
   // Vertical offset (px) of the active row, so the flyout can sit next to it
   // rather than always at the top of the menu.
@@ -135,8 +138,14 @@ export function LevelSubjectsMenu({
           onClick={closeMenu}
           className="mb-1 rounded-md border-b border-white/10 px-2 pb-2 text-sm font-semibold text-accent hover:text-accent/80"
         >
-          View all {levelLabel} subjects →
+          View all {combinedGcse ? "GCSE" : levelLabel} subjects →
         </Link>
+        {combinedGcse && (
+          <Link href="/igcse" onClick={closeMenu}
+            className="mb-1 rounded-md border-b border-white/10 px-2 pb-2 text-sm font-semibold text-accent hover:text-accent/80">
+            View all IGCSE subjects →
+          </Link>
+        )}
         {groups.map((group) => {
           const isActive = activeKey === group.key;
           return (
@@ -198,7 +207,7 @@ export function LevelSubjectsMenu({
           {activeGroup.entries.map((entry) =>
             entry.directHref ? (
               <Link
-                key={entry.label}
+                key={entry.directHref}
                 href={entry.directHref}
                 onClick={closeMenu}
                 className="block rounded-md px-2 py-1.5 text-sm text-secondary hover:bg-white/5 hover:text-foreground transition-colors"

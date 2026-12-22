@@ -5,15 +5,17 @@ import { useState } from "react";
 import type { HeaderLevelMenu } from "@/lib/navigation";
 import { LevelSubjectsMenu } from "./LevelSubjectsMenu";
 
-// One header menu for related levels (GCSE & IGCSE, AS & A Level): a switch
-// between them, over the chosen level's subjects. It opens on the level the
-// student is already browsing.
+// GCSE and IGCSE share one subject flyout; AS/A and Scotland retain
+// a level switch, initially on the qualification being browsed.
 export function CombinedLevelMenu({ menu }: { menu: HeaderLevelMenu }) {
   const pathname = usePathname() ?? "";
   const current = menu.levels.find((level) => pathname === level.href || pathname.startsWith(level.href + "/"));
   const [chosen, setChosen] = useState(current?.href ?? menu.levels[0].href);
   const level = menu.levels.find((item) => item.href === chosen) ?? menu.levels[0];
 
+  if (menu.levels[0]?.href === "/gcse" && menu.levels[1]?.href === "/igcse") {
+    return <LevelSubjectsMenu levelHref="/gcse" levelLabel="GCSE & IGCSE" combinedGcse />;
+  }
   if (menu.levels.length === 1) {
     return <LevelSubjectsMenu levelHref={level.href} levelLabel={level.label} />;
   }

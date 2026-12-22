@@ -25,8 +25,8 @@ export const levelNav: NavItem[] = [
 ];
 
 // The desktop header's level menus. Related levels share one menu, so its
-// name says plainly that both are offered (GCSE & IGCSE, AS & A Level); the
-// menu opens with a switch between them above that level's subjects.
+// name says plainly that both are offered. GCSE & IGCSE share subject
+// flyouts; AS & A Level and Scottish levels retain the qualification switch.
 export type HeaderLevelMenu = { label: string; levels: NavItem[] };
 
 const navItem = (href: string) => levelNav.find((item) => item.href === href)!;
