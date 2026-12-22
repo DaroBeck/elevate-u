@@ -408,7 +408,11 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
       ...Object.entries(skillRules).map(([id, rule]) => `${rule === "only" ? "Only" : "No"} ${(skillNames[id] ?? id).toLowerCase()}`),
       search.trim() && `Matching “${search.trim()}”`,
     ].filter((x): x is string => Boolean(x));
-    return { topics, others };
+    return { topics, others, scope: {
+      subjectPath, tier, era: specEra, examLevel: level === "as-level" ? "as-level" : examLevel, paperId: paper, sitting,
+      qualificationFormat: ["linear", "modular", "9-1", "a-star-g"].includes(outline?.id ?? "") ? outline?.id : undefined,
+      schoolYear, yearOf,
+    } };
   })();
   const groups = bankGroupsForTier(unfilteredGroups, tier).filter(g => g.topics.length)
     .filter(g => schoolYear === "all" || !hasYears || g.topics.some(t => !t.year || t.year === schoolYear));
