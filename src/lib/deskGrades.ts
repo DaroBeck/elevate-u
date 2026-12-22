@@ -104,6 +104,10 @@ export function gradeRowsForCourse(path: string, series: GradeBoundarySeries | u
       const candidates = papers.filter(p=>p.year===year && p.session===row.sitting && canonicalCode(p.code)===canonicalCode(c.code) &&
         (!p.kind || p.kind==="past") && !p.legacy && !p.modified && !p.modificationLabel && !p.assessmentType &&
         p.questionPaper && p.markScheme && (p.maxMarks===undefined || p.maxMarks===c.max) &&
+        // H640/03 can be offered as the pure-only 60-mark section. A complete 75-mark
+        // component requires the comprehension section too, even when a catalogue
+        // entry has omitted the raw maximum.
+        (c.code!=="H640/03" || /\bcomprehension\b/i.test(p.title) && !/\b(?:pure only|comprehension only|section [ab])\b/i.test(p.title)) &&
         !/\b(?:answer book|answer booklet|insert|formulae? (?:sheet|booklet)|data (?:sheet|booklet)|specimen|sample|practice|modified|legacy)\b/i.test(p.title));
       if (candidates.length!==1) return publishedRow;
       const key=pastPaperKey(candidates[0]);

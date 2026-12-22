@@ -148,3 +148,20 @@ test("duplicate or incomplete archive data never binds a complete set",()=>{
  assert.equal(find(papers.filter(p=>p!==first)),undefined);
  assert.ok(find([...papers,{...first,id:"modified",modified:true}]));
 });
+
+test("OCR MEI H640/03 requires the full 75-mark pure and comprehension component",()=>{
+ const path="/a-level/mathematics/ocr-b", subject=makeSubject(path);
+ const series=getGradeBoundarySeries("a-level","mathematics","ocr-b");
+ const papers=getExactPastPapers("a-level","mathematics","ocr-b")!.papers;
+ const row=courseRows(path).find(r=>r.sitting==="June 2025")!;
+ assert.equal(row.completeSet?.components[2].max,75);
+ const scores=makeScores(row,[80,80,60]);
+ assert.equal(gradeFromCompleteSet(subject,row,scores)?.mark,220);
+ assert.equal(gradeFromCompleteSet(subject,row,[...scores.slice(0,2),{...scores[2],max:60}]),undefined);
+ const full=papers.find(p=>p.session==="June 2025"&&p.code==="H640/03"&&p.title==="Pure mathematics and comprehension")!;
+ for(const maxMarks of [60,undefined]){
+   const replacement={...full,title:"Pure mathematics only",maxMarks};
+   const rows=gradeRowsForCourse(path,series,papers.map(p=>p===full?replacement:p));
+   assert.equal(rows.find(r=>r.sitting===row.sitting)?.completeSet,undefined);
+ }
+});
