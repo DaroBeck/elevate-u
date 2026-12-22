@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { FinishedPaperBankLinks } from "./FinishedPaperBankLinks";
 import { notebookCaptureHref } from "@/lib/notebookContext";
 import { useState, type FormEvent } from "react";
 import { PaperReviewActions, PaperReviewDialog, type PaperReviewAction } from "./PaperReviewDialog";
@@ -38,6 +39,7 @@ export function FinishedPaperReview({ archive, paper, scheme, source, onScoreSav
     setReview({ source: source(), score: { key, label: paper.title, value: raw, max: paper.maxMarks, mode }, open: true });
   }
   return <div className="space-y-3">
+    {paper?.questionPaper && <FinishedPaperBankLinks key={archive+paper.questionPaper} archive={archive} source={paper.questionPaper}/> }
     <PaperReviewActions scheme={scheme} choose={paper ? action=>setReview({source:source(),open:true,action}) : undefined} />
     {paper && <Link prefetch={false} className="hub-link min-h-11" href={notebookCaptureHref("/"+archive+"/past-papers?"+new URLSearchParams({focusPaper:pastPaperKey(paper)}), [paper.title,paper.session,paper.code].filter(Boolean).join(" · "))}>Take a note on this paper</Link>}
     {paper ? <>

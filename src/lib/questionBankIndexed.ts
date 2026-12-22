@@ -1,5 +1,7 @@
 import type { BankAnswerBox, BankImage, BankQuestionRef } from "./questionBankIndex";
 import type { BankDifficulty } from "./questionBankMarks";
+import biologySchemePages from "./questionBankData/biology-scheme-pages.json";
+import biologyTopicRepairs from "./questionBankData/biology-topic-repairs.json";
 import mirrorBase from "./paperArchives/mirror/base.json";
 import aqaGcseMaths from "./questionBankData/aqa-gcse-maths.json";
 import aqaGcseBiology from "./questionBankData/aqa-gcse-biology.json";
@@ -106,6 +108,23 @@ const boards: Record<string, { board: string; subject: string }> = {
   "english-literature/aqa": { board: "AQA", subject: "English Literature" },
   "french/aqa": { board: "AQA", subject: "French" },
 };
+type TopicRepair = { code: string; sitting: string; ref: string; prompt: string; topics: string[] };
+// Exact reviewed prompt identities: only fill an empty tag list, never overwrite
+// source classifications or transfer a repair to a different re-indexed prompt.
+const topicRepairs: Record<string, TopicRepair[]> = biologyTopicRepairs;
+function reviewedTopicCodes(route: string, paper: Paper, part: Part): string[] {
+  if (part.c.length) return part.c;
+  return topicRepairs[route]?.find(repair => repair.code === paper.code &&
+    repair.sitting === paper.sitting && repair.ref === part.ref && repair.prompt === part.t)?.topics ?? part.c;
+}
+type SchemeRepair = { code: string; sitting: string; ref: string; prompt: string; url: string; page: number };
+const schemeRepairs: Record<string, SchemeRepair[]> = biologySchemePages;
+function reviewedSchemePage(route: string, paper: Paper, part: Part): number {
+  if (part.ms?.length) return 1;
+  return schemeRepairs[route]?.find(repair => repair.code === paper.code &&
+    repair.sitting === paper.sitting && repair.ref === part.ref && repair.prompt === part.t &&
+    repair.url === paper.ms)?.page ?? 1;
+}
 const safe = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
 /** Every course with an indexed bank, as "level/subject/board". */
@@ -180,9 +199,9 @@ export function getIndexedQuestionRefs(level: string, subject: string, board: st
         ? { optionCount: 4, answers: letters, letters: true, ...(alsoAccepted.length ? { alsoAccepted } : {}) } : undefined,
       title: part.t || `Question ${part.ref}`, preview: part.t,
       examinerPdf: paper.er, format: part.f, ...(part.ln ? { answerLines: true } : {}),
-      skills: part.s ?? [], codes: part.c,
+      skills: part.s ?? [], codes: reviewedTopicCodes(route, paper, part),
       ...(paper.erc ? { examinerComments: { file: `/question-bank/examiner/${paper.erc}`, keys: part.e ?? [] } } : {}),
-      questionPage: 1, contextPage: 1, schemePage: 1, questionPdf: paper.qp, schemePdf: paper.ms,
+      questionPage: 1, contextPage: 1, schemePage: reviewedSchemePage(route, paper, part), questionPdf: paper.qp, schemePdf: paper.ms,
       images: { base: `${base}/${data.prefix}/`, stem: part.st ?? [], question: part.q, scheme: part.ms ?? [] },
       ...(part.au ? { audio: `${base}/${data.prefix}/audio/${part.au}` } : {}),
       ...(twins.has(index) ? (() => {

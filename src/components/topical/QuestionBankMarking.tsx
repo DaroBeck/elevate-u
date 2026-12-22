@@ -19,6 +19,27 @@ function tone(score: BankQuestionScore) {
   return "border-amber-400/50 bg-amber-500/10";
 }
 
+/** The scheme decides how credit is allocated: these are tally ticks, not inferred
+ * marking points. Level-based/extended responses retain the total-mark control. */
+export function MarkCreditTally({ max, initial, onSave }: { max: number; initial?: number; onSave: (awarded: number) => void }) {
+  const [ticks, setTicks] = useState(() => Array.from({length:max}, (_, index) => index < (initial ?? 0)));
+  const total = ticks.filter(Boolean).length;
+  return <fieldset className="space-y-2 rounded-lg border border-[var(--surface-border)] p-2">
+    <legend className="px-1 text-sm font-medium">Count individual marks</legend>
+    <p className="text-xs text-secondary">Tick once for each mark awarded by the official scheme, including method marks. These ticks count credit; they do not identify specific marking points.</p>
+    <div className="flex flex-wrap gap-1.5">
+      {ticks.map((checked,index) => <label key={index} className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1 rounded-lg border border-[var(--surface-border)] px-2 text-sm">
+        <input type="checkbox" className="size-4 accent-accent" checked={checked} aria-label={`Credit ${index+1} of ${max}`} onChange={event => { const selected=event.target.checked; setTicks(previous=>previous.map((tick, i)=>i===index ? selected : tick)); }} />
+        {index+1}
+      </label>)}
+    </div>
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="text-sm font-semibold tabular-nums" aria-live="polite">{total}/{max}</span>
+      <button type="button" className={button} onClick={()=>onSave(total)}>Save tally</button>
+    </div>
+  </fieldset>;
+}
+
 export function QuestionBankMarking({ question, current, answerOpen, freshRetry = false, answerScope, onAttemptScore, examMode = false, reviewed = false, locked = false, deadline }: {
   question: BankQuestionRef; current?: BankQuestionScore; answerOpen: boolean; freshRetry?: boolean;
   answerScope?: string; onAttemptScore?: (score: BankQuestionScore) => void;
@@ -105,6 +126,9 @@ export function QuestionBankMarking({ question, current, answerOpen, freshRetry 
         <span className="text-sm text-secondary">out of {question.marks}</span>
         <button type="submit" className={button}>{score ? "Update self-mark" : "Save self-mark"}</button>
       </form>)}
+    {!examMode && manual && answerOpen && !key && question.marks > 1 && question.marks <= CHIP_LIMIT && question.format !== "extended-response" && !question.skills.includes("extended") &&
+      <MarkCreditTally key={`${answerId}:${score?.awarded ?? "new"}`} max={question.marks} initial={score?.awarded}
+        onSave={awarded=>save({ awarded,max:question.marks,method:"self" })} />}
     {!examMode && manual && answerOpen && !score && <p className="text-xs text-secondary">Mark it yourself against the official mark scheme, method marks included.</p>}
     {feedback && <p role="status" className="text-sm text-secondary">{feedback}</p>}
   </section>;

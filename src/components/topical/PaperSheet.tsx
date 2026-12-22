@@ -9,10 +9,12 @@ import type { BankAnswerBox, BankImage, BankQuestionRef } from "@/lib/questionBa
 import { checkBankChoices, type BankQuestionScore } from "@/lib/questionBankMarks";
 import { writeQuestionScore } from "./questionScores";
 import {
-  MAX_ANSWER_TEXT, boxesForChoices, objectiveBoxMode, paperChoices, removeAttempt, startNewAttempt, usePaperAnswers, writePaperAnswer,
+  MAX_ANSWER_TEXT, hasPaperWorking, boxesForChoices, objectiveBoxMode, paperChoices, removeAttempt, startNewAttempt, usePaperAnswers, writePaperAnswer,
   type PaperAnswer, type PaperAttempt,
 } from "./paperAnswers";
 import styles from "./PaperSheet.module.css";
+import { QuestionWorkingTools } from "./QuestionWorkingTools";
+import { MathText } from "@/components/shared/MathText";
 
 // Pixel width of a full-width crop at the renderer's zoom: a question paper's text width.
 export const QUESTION_WIDTH = 1060;
@@ -142,7 +144,16 @@ function AnswerLines({ id, answer, base, label, readOnly, examMode, canEdit }: {
       placeholder="Write your answer here" className={styles.writing} spellCheck readOnly={readOnly}
       onFocus={() => setEditing(true)} onBlur={() => { setEditing(false); if (!examMode && canEdit() && draft !== stored) writePaperAnswer(id, { text: draft || undefined }, owner); }}
       onChange={e => { if (!canEdit()) return; const next=e.target.value; setDraft(next); if (examMode) writePaperAnswer(id, { text: next || undefined }, owner); }} />
+    {/\\(?:\(|frac|sqrt)/.test(draft) && <div className="whitespace-pre-wrap rounded border border-slate-200 p-2 text-sm" aria-label="Math formatting preview"><MathText text={draft}/></div>}
     <div className={styles.lineTools}>
+      <button type="button" disabled={readOnly} onClick={() => {
+        if(!canEdit())return;
+        const start=area.current?.selectionStart??draft.length,end=area.current?.selectionEnd??start;
+        const next=draft.slice(0,start)+String.raw`\(\frac{numerator}{denominator}\)`+draft.slice(end);
+        if(next.length>MAX_ANSWER_TEXT)return;
+        setDraft(next);writePaperAnswer(id,{text:next},owner);
+        requestAnimationFrame(()=>{area.current?.focus();area.current?.setSelectionRange(start+8,start+17);});
+      }}>Insert fraction</button>
       <button type="button" disabled={readOnly} onClick={() => { if (!canEdit()) return; writePaperAnswer(id, { extraLines: extra + MORE_LINES }, owner); area.current?.focus(); }}>
         <Plus aria-hidden="true" className="size-3.5" /> More space</button>
     </div>
@@ -170,7 +181,7 @@ function PreviousAttempts({ parts, answers, textId }: { parts: BankQuestionRef[]
   function restore(at: number) {
     for (const part of parts) {
       const attempt = answers[part.id]?.attempts?.find(a => a.at === at);
-      writePaperAnswer(part.id, { boxes: attempt?.boxes, choices: attempt?.choices, ...(part.id === textId ? { text: attempt?.text } : {}) }, owner);
+      writePaperAnswer(part.id, { boxes: attempt?.boxes, choices: attempt?.choices, ...(part.id === textId ? { text: attempt?.text, workingText: attempt?.workingText, workingMarks: attempt?.workingMarks, workingGrid: attempt?.workingGrid } : {}) }, owner);
     }
   }
   return <ol className={styles.attempts}>
@@ -192,8 +203,9 @@ function PreviousAttempts({ parts, answers, textId }: { parts: BankQuestionRef[]
           </span>
         </div>
         {picks.length > 0 && <p className={styles.attemptPicks}>{picks.join(" · ")}</p>}
-        {text && <p className={styles.attemptText}>{text}</p>}
-        {!text && !picks.length && <p className={styles.muted}>Nothing written</p>}
+        {text && <p className={styles.attemptText}><MathText text={text}/></p>}
+        {got.some(g=>hasPaperWorking(g.attempt)) && <p className={styles.muted}>Includes saved rough working or drawing. Select “Use this answer” to review it.</p>}
+        {!text && !picks.length && !got.some(g=>hasPaperWorking(g.attempt)) && <p className={styles.muted}>Nothing written</p>}
       </li>;
     })}
   </ol>;
@@ -263,7 +275,7 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
     const right = rightOptions(part).includes(index + 1);
     return chosen ? (right ? "right" : "wrong") : right ? "missed" : undefined;
   }
-  const hasWork = parts.some(p => answers[answerId(p.id)]?.text || Object.keys(answers[answerId(p.id)]?.boxes ?? {}).length || scoreOf(p));
+  const hasWork = parts.some(p => answers[answerId(p.id)]?.text || Object.keys(answers[answerId(p.id)]?.boxes ?? {}).length || hasPaperWorking(answers[answerId(p.id)]) || scoreOf(p));
   const attemptCount = new Set(parts.flatMap(p => (answers[answerId(p.id)]?.attempts ?? []).map(a => a.at))).size;
   function startAgain() {
     const at = Date.now();
@@ -338,7 +350,7 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
       </fieldset>;
     })}
     <div className={styles.footer}>
-      {lines ? <AnswerLines key={answerId(q.id)} id={answerId(q.id)} answer={answers[answerId(q.id)]} base={baseLines} label={`Your answer to ${label}`} examMode={examMode} readOnly={readOnly} canEdit={canEdit} />
+      {lines ? <AnswerLines key={owner+":"+answerId(q.id)} id={answerId(q.id)} answer={answers[answerId(q.id)]} base={baseLines} label={`Your answer to ${label}`} examMode={examMode} readOnly={readOnly} canEdit={canEdit} />
         : <div className={styles.checkRow}>
           {!examMode && !readOnly && waiting.length > 0 && <button type="button" className={styles.checkButton} disabled={ready.length !== waiting.length} onClick={check}>
             Check answer</button>}
@@ -353,6 +365,7 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
     {!examMode && !readOnly && lines && waiting.length > 0 && <div className={styles.checkRow}>
       <button type="button" className={styles.checkButton} disabled={ready.length !== waiting.length} onClick={check}>Check multiple choice</button>
     </div>}
+    <QuestionWorkingTools key={owner+":"+answerId(q.id)} id={answerId(q.id)} readOnly={readOnly} examMode={examMode} deadline={deadline}/>
     {reportTarget && <details className="mt-2 text-sm text-slate-800">
       <summary className="min-h-11 cursor-pointer rounded py-3 font-semibold underline decoration-slate-400 underline-offset-2 focus-visible:outline-2 focus-visible:outline-blue-700">
         Report an issue with this question

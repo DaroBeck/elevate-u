@@ -1,5 +1,7 @@
 "use client";
 
+import { useProtectedPapers, toggleProtectedPaper } from "@/components/study/useProtectedPapers";
+import { reservation, paperIsReserved } from "@/lib/protectedPapers";
 import { useAccountOwner } from "@/components/auth/AccountStatus";
 import { readPlannedStudy } from "@/components/hub/plannedStudyStorage";
 import { matchPlannedPaper, planRunParam, type PlannedRun } from "@/lib/plannedStudy";
@@ -84,6 +86,8 @@ export function PastPapersView({
   const savedRoutes = useExamRoutes(examRouteOwner);
   const routePath = "/" + storageKey;
   const owner = useAccountOwner();
+  const reservedForMock=useProtectedPapers(owner);
+  const [mockListError,setMockListError]=useState("");
   const routeParams = useSearchParams();
   const requestedPlanRun = routeParams.get(planRunParam);
   const requestedPlanPaper = routeParams.get(sharedPaperParam);
@@ -595,7 +599,7 @@ export function PastPapersView({
     const needsTier = !filters.variant && specificTierCount > 1;
     const nextQualification = filters.qualification || (combinedLevel ? "a-level" : undefined);
     const recommendation = checklistReady && !needsTier
-      ? nextArchivePaper(matchedPapers, checked, Number(availableMinutes), writtenPaper, nextQualification)
+      ? nextArchivePaper(matchedPapers.filter(p=>{const r=reservation(storageKey,p);return !r||!paperIsReserved(reservedForMock,r);}), checked, Number(availableMinutes), writtenPaper, nextQualification)
       : undefined;
     const timeBudget = <label className="flex items-center gap-2 text-xs text-secondary">
                 Time I have (min)
@@ -620,6 +624,12 @@ export function PastPapersView({
     return (
       <div className="mt-6 space-y-3">
         {sharedPaperNotice}
+        {!sharedPaper && owner && reservedForMock.some(p=>data.papers.some(row=>{const r=reservation(storageKey,row);return r?.course===p.course&&r.key===p.key;})) && <details className="rounded-xl border border-[var(--surface-border)] p-3">
+          <summary className="min-h-11 cursor-pointer font-semibold text-accent">Reserved mock papers</summary>
+          <p className="text-sm text-secondary">Keep these papers unseen: their questions are excluded from automatic practice suggestions. Your reservation stays in this browser.</p>
+          <ul className="mt-2 space-y-2">{reservedForMock.filter(p=>data.papers.some(row=>{const r=reservation(storageKey,row);return r?.course===p.course&&r.key===p.key;})).map(p=><li key={p.key} className="flex flex-wrap items-center justify-between gap-2 text-sm"><Link href={routePath+"/past-papers?"+new URLSearchParams({focusPaper:p.key})} className="min-h-11 flex items-center font-semibold text-accent underline">{p.title}</Link><button type="button" className="min-h-11 rounded-lg border border-[var(--surface-border)] px-3" onClick={()=>setMockListError(toggleProtectedPaper(owner,p)?"":"Could not release reservation.")}>Release</button></li>)}</ul>
+          {mockListError&&<p role="alert" className="text-sm">{mockListError}</p>}
+        </details>}
         {!sharedPaper && !legacy && (canFilterRoute || initialExamRoute) && <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-[var(--surface-border)] p-2.5 text-sm">
           {canFilterRoute ? <label className="inline-flex min-h-11 items-center gap-2 font-semibold">
             <input type="checkbox" className="size-4 shrink-0 accent-accent" checked={routeOnly} onChange={event=>{setRouteOnly(event.target.checked);}}/>
@@ -1168,6 +1178,11 @@ function PaperRow({
   onSit?: () => void;
   onReport?: () => void;
 }) {
+  const mockOwner = useAccountOwner();
+  const protectedPapers = useProtectedPapers(mockOwner);
+  const mockPaper = course && reservation(course,paper);
+  const reserved = Boolean(mockPaper && paperIsReserved(protectedPapers,mockPaper));
+  const [reservationError,setReservationError] = useState("");
   const num = value.trim() === "" ? NaN : Number(value);
   const canSave = Number.isFinite(num) && num >= 0 && (paper.maxMarks === undefined || num <= paper.maxMarks);
   const title = [paper.title, paper.session, paper.code].filter(Boolean).join(", ");
@@ -1227,11 +1242,13 @@ function PaperRow({
         <div className="min-w-0 flex-1 pt-0.5">
           {column && <p className="break-words text-[11px] font-semibold uppercase tracking-wide text-secondary lg:hidden">{column}</p>}
           <p className={"break-words text-sm font-semibold leading-snug " + (done ? "text-secondary line-through decoration-accent/60" : "text-foreground")}>{name}</p>
+          {reserved && <span className="text-xs font-semibold text-accent">Reserved for mock</span>}
           {metadata.length > 0 && <p className="break-words text-[11px] leading-snug text-secondary">{metadata.join(" · ")}</p>}
         </div>
         {savedPct !== null && <span className="shrink-0 rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold tabular-nums text-accent" title="Latest saved score">{savedPct}%</span>}
         {(pack || onReport || course) && <Popover label={`More for ${title}`} icon={<MoreHorizontal className="size-4" aria-hidden="true" />} small>
           <div className="grid gap-1">
+            {mockPaper && mockOwner && <button type="button" className="min-h-11 px-1.5 text-left text-sm font-medium text-accent" onClick={()=>setReservationError(toggleProtectedPaper(mockOwner,mockPaper)?"":"Could not save reservation in this browser.")}>{reserved ? "Release mock reservation" : "Reserve for an unseen mock"}</button>}
             {pack && <PaperPackLink course={course} paper={paper} questionsOnly={hidePack} />}
             {course && <button type="button" onClick={copyPaperLink} className="inline-flex min-h-11 items-center gap-1.5 px-1.5 text-left text-sm text-secondary hover:text-accent"
               aria-label={`Copy link to ${title}`}><Link2 className="size-3.5 shrink-0" aria-hidden="true" /> Share paper</button>}
@@ -1276,6 +1293,7 @@ function PaperRow({
         <audio id={`audio-${listening.url}`} controls autoPlay preload="metadata" src={listening.url} className="w-full"
           aria-label={`${listening.label} for ${title}`} />
       </div>}
+      {reservationError && <p role="alert" className="text-xs">{reservationError}</p>}
       {paperShareFeedback && <p role="status" className="text-xs text-secondary">{paperShareFeedback}</p>}
       {paperManualLink && <input aria-label="Shareable paper link" readOnly value={paperManualLink}
         onFocus={event => event.target.select()} className="min-h-11 w-full rounded border border-[var(--surface-border)] bg-primary px-2 text-sm" />}

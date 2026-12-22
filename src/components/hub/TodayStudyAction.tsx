@@ -1,5 +1,7 @@
 "use client";
 
+import { useProtectedPapers } from "@/components/study/useProtectedPapers";
+import { isProtectedMistake } from "@/lib/protectedPapers";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Clock3, Plus } from "lucide-react";
@@ -13,9 +15,11 @@ export function TodayStudyAction({ userId, subjects, visits, mistakes, now, toda
   userId: string; subjects: readonly StudySubject[]; visits: readonly StudyVisit[]; mistakes: readonly Mistake[]; now: number; today: string;
   availability: HubCourseAvailabilityMap; onAdd: () => void; pausedOnly?:boolean; busy?:boolean;
 }) {
+  const protectedPapers=useProtectedPapers(userId);
+  const eligibleMistakes=mistakes.filter(m=>!isProtectedMistake(protectedPapers,m));
   const guide = useQuickRunway(userId, subjects);
   const first = hubFirstStep({ subjects, latest: visits[0], availability,
-    recommendation: todayStudyAction({ subjects, visits, mistakes, now, today, ...guide }) });
+    recommendation: todayStudyAction({ subjects, visits, mistakes:eligibleMistakes, now, today, ...guide }) });
   const [selection, setSelection] = useState({ anchor: "", href: "" });
   if (first.kind === "add" && pausedOnly) return <>
     <h2 id="today-action-title" className="text-2xl font-extrabold">Your subjects are paused this week</h2>
@@ -28,7 +32,7 @@ export function TodayStudyAction({ userId, subjects, visits, mistakes, now, toda
     <button className="hub-primary mt-4" type="button" onClick={onAdd} aria-haspopup="dialog"><Plus className="size-4" aria-hidden="true" />Add to my desk</button>
   </>;
 
-  const choices = [first, ...alternativeHubSteps({ first, subjects, visits, availability, retries: dueStudyAlternatives(mistakes, now) })];
+  const choices = [first, ...alternativeHubSteps({ first, subjects, visits, availability, retries: dueStudyAlternatives(eligibleMistakes, now) })];
   const anchor = today + ":" + first.href;
   // Availability can arrive after the student has chosen an alternative.
   // Keep the chosen task, not its previous position in the list.

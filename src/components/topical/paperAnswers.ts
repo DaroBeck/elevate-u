@@ -2,14 +2,18 @@
 
 import { useSyncExternalStore } from "react";
 import { useAccountOwner } from "@/components/auth/AccountStatus";
+import { cleanExamMarks } from "@/lib/examDeskWork";
+import type { ExamMark } from "../pastpapers/ExamMarkup";
 import type { BankQuestionRef } from "@/lib/questionBankIndex";
 import { bankLocalPrefix, bankOwnerPrefix, bankStorageKey, bankStorageKeys, legacyAnswers, legacyAnswerPrefix,
   markLegacyImported, ownedLegacyBankValue, questionIdIsValid, storageKeys, bankPracticeSubmitted,
   readBankScoreStore, readBankBookmarkStore, hasRetainedLegacyBankData } from "@/lib/questionBankStorage";
 
 /** A finished go at a question, kept when the student starts again. */
-export type PaperAttempt = { at: number; text?: string; boxes?: Record<string, string>; choices?: number[]; score?: { awarded: number; max: number } };
-export type PaperAnswer = { text?: string; extraLines?: number; boxes?: Record<string, string>; choices?: number[]; attempts?: PaperAttempt[]; at: number };
+type Working = { workingText?: string; workingMarks?: ExamMark[]; workingGrid?: boolean };
+export function hasPaperWorking(answer?: Working) { return Boolean(answer?.workingText?.trim() || answer?.workingMarks?.length); }
+export type PaperAttempt = Working & { at: number; text?: string; boxes?: Record<string, string>; choices?: number[]; score?: { awarded: number; max: number } };
+export type PaperAnswer = Working & { text?: string; extraLines?: number; boxes?: Record<string, string>; choices?: number[]; attempts?: PaperAttempt[]; at: number };
 
 const changed = "elevateu:qbank-answers-changed";
 export const MAX_ANSWER_TEXT = 6_000;
@@ -70,6 +74,11 @@ function scoreFrom(value: unknown) {
   if (typeof awarded === "number" && typeof max === "number" && Number.isInteger(awarded) && Number.isInteger(max) &&
       awarded >= 0 && max > 0 && awarded <= max && max <= 150) return { awarded, max };
 }
+function workingFrom(value: Record<string, unknown>): Working {
+  const workingText = typeof value.workingText === "string" ? value.workingText.slice(0, MAX_ANSWER_TEXT) : "";
+  const workingMarks = cleanExamMarks(value.workingMarks);
+  return { ...(workingText ? { workingText } : {}), ...(workingMarks.length ? { workingMarks } : {}), ...(value.workingGrid === true ? { workingGrid:true } : {}) };
+}
 function attemptFrom(value: unknown): PaperAttempt | undefined {
   if (!value || typeof value !== "object") return;
   const v = value as Record<string, unknown>;
@@ -77,9 +86,10 @@ function attemptFrom(value: unknown): PaperAttempt | undefined {
   const text = typeof v.text === "string" ? v.text.slice(0, MAX_ANSWER_TEXT) : undefined;
   const boxes = boxesFrom(v.boxes);
   const choices = choicesFrom(v.choices);
-  if (!text && !boxes && !choices && !score) return;
+  const working=workingFrom(v);
+  if (!text && !boxes && !choices && !score && !hasPaperWorking(working)) return;
   return { at: typeof v.at === "number" && Number.isFinite(v.at) ? v.at : 0,
-    ...(text ? { text } : {}), ...(boxes ? { boxes } : {}), ...(choices ? { choices } : {}), ...(score ? { score } : {}) };
+    ...working, ...(text ? { text } : {}), ...(boxes ? { boxes } : {}), ...(choices ? { choices } : {}), ...(score ? { score } : {}) };
 }
 function answerFrom(value: unknown): PaperAnswer | undefined {
   if (!value || typeof value !== "object" || Array.isArray(value)) return;
@@ -88,6 +98,7 @@ function answerFrom(value: unknown): PaperAnswer | undefined {
   const choices = choicesFrom(v.choices);
   const attempts = Array.isArray(v.attempts) ? v.attempts.flatMap(a => attemptFrom(a) ?? []) : [];
   return {
+    ...workingFrom(v),
     ...(typeof v.text === "string" && v.text ? { text: v.text.slice(0, MAX_ANSWER_TEXT) } : {}),
     ...(Number.isInteger(v.extraLines) && (v.extraLines as number) > 0 ? { extraLines: Math.min(40, v.extraLines as number) } : {}),
     ...(boxes ? { boxes } : {}), ...(choices ? { choices } : {}), ...(attempts.length ? { attempts } : {}),
@@ -257,7 +268,7 @@ export function useRetainedLegacyBankData() {
 }
 
 const isEmpty = (a: PaperAnswer) => !a.text?.trim() && !a.extraLines && !Object.keys(a.boxes ?? {}).length &&
-  !a.choices?.length && !a.attempts?.length;
+  !a.choices?.length && !a.attempts?.length && !hasPaperWorking(a) && !a.workingGrid;
 
 function flushPaperAnswers(owner: string, keys: readonly string[]) {
   if (!keys.length) return true;
@@ -295,7 +306,9 @@ export function writePaperAnswer(id: string, change: Partial<Omit<PaperAnswer, "
   const current = getPaperAnswer(id, owner);
   const next = change === null ? undefined : { ...current, ...change, at: Date.now() };
   if (next?.text) next.text = next.text.slice(0, MAX_ANSWER_TEXT);
-  for (const field of ["text", "extraLines", "boxes", "choices", "attempts"] as const)
+  if (next?.workingText) next.workingText = next.workingText.slice(0, MAX_ANSWER_TEXT);
+  if (next?.workingMarks) next.workingMarks = cleanExamMarks(next.workingMarks);
+  for (const field of ["text", "extraLines", "boxes", "choices", "attempts", "workingText", "workingMarks", "workingGrid"] as const)
     if (next && next[field] === undefined) delete next[field];
   const key = paperAnswerStorageKey(owner, id);
   pending.set(key, next && !isEmpty(next) ? next : null);
@@ -305,9 +318,9 @@ export function writePaperAnswer(id: string, change: Partial<Omit<PaperAnswer, "
 export function startNewAttempt(id: string, score?: { awarded: number; max: number }, at = Date.now(), owner: string | null = null) {
   if (!owner) return false;
   const current = getPaperAnswer(id, owner);
-  const attempt = attemptFrom({ at, text: current?.text, boxes: current?.boxes, choices: current?.choices, score });
+  const attempt = attemptFrom({ at, text: current?.text, boxes: current?.boxes, choices: current?.choices, workingText:current?.workingText, workingMarks:current?.workingMarks, workingGrid:current?.workingGrid, score });
   const attempts = [...(attempt ? [attempt] : []), ...(current?.attempts ?? [])];
-  return writePaperAnswer(id, { text: undefined, boxes: undefined, choices: undefined, extraLines: undefined, attempts: attempts.length ? attempts : undefined }, owner);
+  return writePaperAnswer(id, { text: undefined, boxes: undefined, choices: undefined, extraLines: undefined, workingText:undefined, workingMarks:undefined, workingGrid:undefined, attempts: attempts.length ? attempts : undefined }, owner);
 }
 
 /** Forget one previous attempt, only on the active owner's sheet. */

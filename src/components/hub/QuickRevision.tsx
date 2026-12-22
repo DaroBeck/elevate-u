@@ -2,6 +2,8 @@
 
 import { OpenTimerButton } from "@/components/studyTimer/OpenTimerButton";
 import { DocumentLink } from "@/components/shared/DocumentLink";
+import { useProtectedPapers } from "@/components/study/useProtectedPapers";
+import { isProtectedMistake, reservation, paperIsReserved } from "@/lib/protectedPapers";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Play, Sparkles } from "lucide-react";
@@ -30,8 +32,10 @@ export function QuickRevision({userId,subjects,visits,mistakes,now,today}:{
   const [notice,setNotice]=useState("");
   const [tier,setTier]=useState("");
   const [results,setResults]=useState<{key:string;papers:QuickPaper[]}>();
+  const protectedPapers=useProtectedPapers(userId);
+  const eligibleMistakes=mistakes.filter(m=>!isProtectedMistake(protectedPapers,m));
   const guide=useQuickRunway(userId,subjects);
-  const pick=quickPick({subjects,visits,mistakes,now,today,minutes,...guide});
+  const pick=quickPick({subjects,visits,mistakes:eligibleMistakes,now,today,minutes,...guide});
   const lookup=minutes===45&&pick?.kind==="questions" ? new URLSearchParams(leastRecent(subjects,visits).slice(0,6).map(s=>["course",s.path])).toString():"";
   useEffect(()=>{
     if(!lookup)return;
@@ -41,7 +45,8 @@ export function QuickRevision({userId,subjects,visits,mistakes,now,today}:{
       .catch(()=>{if(!controller.signal.aborted)setResults({key:lookup,papers:[]});});
     return ()=>controller.abort();
   },[lookup]);
-  const available=lookup&&results?.key===lookup?results.papers.filter(p=>subjects.some(s=>s.path===p.path)&&eligibleQuickPaper(p.paper,minutes)&&freshPaper(p,now)):[];
+  const isReserved=(p:QuickPaper)=>{const r=reservation(p.path,p.paper);return !!r&&paperIsReserved(protectedPapers,r);};
+  const available=lookup&&results?.key===lookup?results.papers.filter(p=>subjects.some(s=>s.path===p.path)&&eligibleQuickPaper(p.paper,minutes)&&!isReserved(p)&&freshPaper(p,now)):[];
   const tiers=[...new Set(available.map(p=>quickPaperTier(p.paper)).filter(Boolean))];
   const fitting=available.find(p=>eligibleQuickPaper(p.paper,minutes,tier));
   const searching=Boolean(lookup&&results?.key!==lookup);
@@ -50,7 +55,7 @@ export function QuickRevision({userId,subjects,visits,mistakes,now,today}:{
     if(quickFocus(userId,minutes)==="busy"){setNotice("Finish or stop the current focus timer first.");return;}
     const key=pastPaperKey(fitting.paper), archive=fitting.path.slice(1), seconds=fitting.paper.durationMinutes!*60;
     const href=studyLink(fitting.path+"/past-papers?"+new URLSearchParams({attempt:key}),fitting.path);
-    if(!href||!freshPaper(fitting,at)){setNotice("This paper already has an attempt or saved score. Open the archive to choose another.");return;}
+    if(!href||isReserved(fitting)||!freshPaper(fitting,at)){setNotice("This paper already has an attempt or saved score. Open the archive to choose another.");return;}
     try {
       localStorage.setItem(paperAttemptKey(archive,key),JSON.stringify({endsAt:at+seconds*1000,finishedAt:null,answers:"",totalSeconds:seconds,extraPercent:0}));
       notifyChecklistChanged();

@@ -78,7 +78,7 @@ export default async function RepairQueue({ searchParams }: { searchParams: Prom
     <header>
       <p className="text-xs font-semibold uppercase tracking-wider text-brain">Admin View</p>
       <h1 className="mt-1 text-3xl font-extrabold">Repair queue</h1>
-      <p className="mt-2 max-w-3xl text-sm text-secondary">Review Question Bank crops and tier matches, missing inserts and broken links. Check the evidence before making an edit.</p>
+      <p className="mt-2 max-w-3xl text-sm text-secondary">Review Question Bank crops, topic tags, mark-scheme crops and tier matches, missing inserts and broken links. Check the evidence before making an edit.</p>
       <div className="flex flex-wrap gap-x-4"><Link className={action} href={inboxPath}>Open Resource Inbox</Link>
         <Link className={action} href="/staff/resource-coverage#fix-first">See resource coverage</Link></div>
     </header>
@@ -98,7 +98,7 @@ export default async function RepairQueue({ searchParams }: { searchParams: Prom
     {visible.length ? <ol className="space-y-2">{visible.map(item => {
       const views = usage?.views.get(item.page);
       return <li key={item.id} className={panel + " min-w-0"}>
-        <p className="text-sm text-secondary">{repairCategories[item.category]} · {item.status === "confirmed" ? "Confirmed by source check" : "Needs review"}
+        <p className="text-sm text-secondary">{repairCategories[item.category]} · {item.status === "confirmed" ? "Confirmed by source check" : item.status === "unavailable" ? "Not indexed · needs review" : "Needs review"}
           {views !== undefined ? ` · ${views.toLocaleString("en-GB")} page views` : ""}</p>
         <h2 className="mt-1 break-words font-bold">{item.item}</h2>
         <p className="mt-1 break-all text-xs text-secondary">{item.page}</p>

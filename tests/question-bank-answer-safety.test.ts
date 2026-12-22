@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { getPaperAnswer, paperAnswerBackup, paperAnswerStorageKey, retryPaperAnswerSave, startNewAttempt, writePaperAnswer } from "../src/components/topical/paperAnswers";
+import { getPaperAnswer, hasPaperWorking, paperAnswerBackup, paperAnswerStorageKey, retryPaperAnswerSave, startNewAttempt, writePaperAnswer } from "../src/components/topical/paperAnswers";
 
 test("storage quota errors preserve old answers and keep unsaved answers exportable only to their profile", () => {
   const owner = "user_quota";
@@ -43,6 +43,16 @@ test("storage quota errors preserve old answers and keep unsaved answers exporta
     assert.equal(JSON.parse(data.get(paperAnswerStorageKey(owner, history))!).attempts.length, 30);
     assert.equal(JSON.parse(data.get(paperAnswerStorageKey(owner, history))!).attempts.at(-1).text.length, 6000);
     assert.equal(getPaperAnswer(history, null), undefined);
+    const working = "gcse-chemistry-aqa-2024-working";
+    const stroke = {id:"stroke",kind:"line" as const,color:"#18264b",width:4,opacity:1,points:[{x:0,y:20,p:.5},{x:10,y:30,p:.5}]};
+    assert.ok(writePaperAnswer(working,{workingText:"method",workingMarks:[stroke],workingGrid:true},owner));
+    assert.ok(hasPaperWorking(getPaperAnswer(working,owner)));
+    assert.equal(getPaperAnswer(working,other),undefined);
+    assert.deepEqual(JSON.parse(paperAnswerBackup(owner)).answers[working].workingMarks,[stroke]);
+    assert.ok(startNewAttempt(working,undefined,100,owner));
+    assert.equal(hasPaperWorking(getPaperAnswer(working,owner)),false);
+    assert.deepEqual(getPaperAnswer(working,owner)?.attempts?.[0].workingMarks,[stroke]);
+    assert.equal(getPaperAnswer(working,owner)?.attempts?.[0].workingText,"method");
   } finally {
     for (const [name, descriptor] of originals) {
       if (descriptor) Object.defineProperty(globalThis, name, descriptor);
@@ -66,10 +76,11 @@ test("a stale tab cannot change a submitted attempt, and an unproved legacy reco
   }});
   try {
     assert.equal(getPaperAnswer("gcse-chemistry-aqa-2024-q1", owner), undefined);
-    assert.ok(writePaperAnswer(id, {text: "submitted answer", choices:[1]}, owner));
+    assert.ok(writePaperAnswer(id, {text: "submitted answer", choices:[1], workingText:"original method"}, owner));
     data.set("elevateu:qbank-local:v3:user_exam:practice-session:/gcse/chemistry/aqa:try-submitted", JSON.stringify({submittedAt: 100}));
-    assert.equal(writePaperAnswer(id, {text: "late change", choices:[2]}, owner), false);
+    assert.equal(writePaperAnswer(id, {text: "late change", choices:[2], workingText:"late method"}, owner), false);
     assert.equal(getPaperAnswer(id, owner)?.text, "submitted answer");
+    assert.equal(getPaperAnswer(id,owner)?.workingText,"original method");
     assert.deepEqual(getPaperAnswer(id, owner)?.choices, [1]);
     assert.equal(getPaperAnswer(id, "user_else"), undefined);
     assert.equal(JSON.stringify(paperAnswerBackup("user_else")).includes("submitted answer"), false);

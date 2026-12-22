@@ -433,7 +433,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
     setInboxDraft({id,itemId:item.id});
   }
   const original=draft&&entries.find(e=>e.id===draft.id);
-  const selectedResource=draft?.sourceHref&&(draft.resourceKind==="topic"||draft.resourceKind==="paper"||draft.resourceKind==="cards")
+  const selectedResource=draft?.sourceHref&&(draft.resourceKind==="topic"||draft.resourceKind==="paper"||draft.resourceKind==="cards"||draft.resourceKind==="collection")
     ? {kind:draft.resourceKind,href:draft.sourceHref,label:draft.title} : undefined;
   const copyDate=/^\d{4}-\d{2}-\d{2}$/.test(copyTarget)&&Number.isFinite(+dayAt(copyTarget))&&dateKey(dayAt(copyTarget))===copyTarget?copyTarget:undefined;
   const copyResult=copyOpen&&copyDate ? copyWeekPlan(selected,copyDate,entries,usualConflicts(seriesDays(monday(copyDate),7)),examDates):undefined;
@@ -596,7 +596,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
             onClick={()=>{update({date:slot.date,time:slot.time});setSlots(undefined);}}>{format(slot.date,{weekday:"short",day:"numeric",month:"short"})} · {slot.time}{slot.preferred?" · Free period":""}</button>):<p className="text-xs text-secondary" role="status">No matching time in the next seven days. Try a shorter block or check your availability.</p>}</div>}
         </div>
         <PlanResourcePicker coursePath={draft.subjectKey} value={selectedResource} onChange={chooseResource}/>
-        {draft.sourceHref&&<Link href={draft.sourceHref} className="hub-link min-h-9 text-xs">Open {draft.resourceKind==="paper"?"past paper":draft.resourceKind==="cards"?"flashcards":parseNotebookHref(draft.sourceHref)?"notebook page":"course topic"} <ExternalLink size={13} aria-hidden/></Link>}
+        {draft.sourceHref&&<Link href={draft.sourceHref} className="hub-link min-h-9 text-xs">Open {draft.resourceKind==="paper"?"past paper":draft.resourceKind==="cards"?"flashcards":draft.resourceKind==="collection"?"practice collection":parseNotebookHref(draft.sourceHref)?"notebook page":"course topic"} <ExternalLink size={13} aria-hidden/></Link>}
         <label className="block space-y-1 text-sm font-medium">Block name<input required maxLength={100} className={input} value={draft.title} placeholder="e.g. Chemistry homework" onChange={e=>update({title:e.target.value})}/></label>
         <fieldset><legend className="mb-1 text-sm font-medium">Block colour</legend><div className="planner-color-pick">
           {plannerColors.map(color=><button type="button" key={color} aria-pressed={color===(draft.color??colors[draft.subjectKey??""]??subjectCalendarColor(draft.subjectKey??""))}

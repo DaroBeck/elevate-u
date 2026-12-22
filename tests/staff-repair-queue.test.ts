@@ -68,3 +68,56 @@ test("the actual Admin View entry guards data reads and cannot appear in the sta
   assert.match(layout, /href: "\/staff\/repair-queue", label: "Repair Queue", adminOnly: true/);
   assert.match(layout, /!item\.adminOnly \|\| adminView/);
 });
+
+test("reviewed Biology prompt repairs correspond to real outline codes and unresolved items distinguish absent crops from broken ones", async () => {
+  const { buildBankOutline } = await import("../src/lib/questionBank");
+  const { bankTopicCodeIndex } = await import("../src/lib/questionBankIndex");
+  const { getCourseOverview } = await import("../src/lib/courseOverview");
+  const { getBankSpecificationDetails } = await import("../src/lib/questionBankSpecDetails");
+  const repairs = JSON.parse(readFileSync(new URL("../src/lib/questionBankData/biology-topic-repairs.json", import.meta.url), "utf8")) as Record<string, { code: string; sitting: string; ref: string; prompt: string; topics: string[] }[]>;
+  let repaired = 0, untagged = 0, missingSchemes = 0;
+  for (const route of indexedQuestionRoutes().filter(route => /^(?:as|a)-level\/biology\//.test(route))) {
+    const [level, subject, board] = route.split("/");
+    const rows = getIndexedQuestionRefs(level, subject, board);
+    const findings = indexedRepairs(`/${route}/question-bank`, rows);
+    const missingTags = findings.filter(item => item.category === "topic");
+    const schemes = findings.filter(item => item.category === "scheme");
+    assert.equal(missingTags.length, rows.filter(q => q.images && !q.codes.length).length);
+    assert.equal(schemes.length, rows.filter(q => q.images && !q.images.scheme.length).length);
+    assert.ok([...missingTags, ...schemes].every(item => item.status === "unavailable" && item.href?.includes("?item=")));
+    untagged += missingTags.length;
+    missingSchemes += schemes.length;
+    if (!repairs[route]) continue;
+    const outlines = buildBankOutline(getCourseOverview(level, subject, board), level, subject, board, await getBankSpecificationDetails(level, subject, board));
+    const codes = new Set(outlines.flatMap(outline => [...bankTopicCodeIndex(outline).keys()]));
+    for (const repair of repairs[route]) {
+      const question = rows.find(q => q.paperCode === repair.code && q.sitting === repair.sitting && q.ref === repair.ref && q.preview === repair.prompt);
+      assert.ok(question, `${route}: ${repair.ref}`);
+      assert.deepEqual(question.codes, repair.topics);
+      assert.ok(repair.topics.every(code => codes.has(code)), `${route}: ${repair.topics.join(",")}`);
+      repaired++;
+    }
+  }
+  assert.equal(repaired, 36);
+  assert.equal(untagged, 111 - repaired);
+  assert.equal(missingSchemes, 7);
+});
+
+test("all seven unavailable Biology scheme crops have exact verified PDF page fallbacks", () => {
+  const repairs = JSON.parse(readFileSync(new URL("../src/lib/questionBankData/biology-scheme-pages.json", import.meta.url), "utf8")) as Record<string, { code: string; sitting: string; ref: string; url: string; page: number }[]>;
+  let checked = 0;
+  for (const [route, entries] of Object.entries(repairs)) {
+    const [level, subject, board] = route.split("/");
+    const rows = getIndexedQuestionRefs(level, subject, board);
+    for (const expected of entries) {
+      const question = rows.find(q => q.paperCode === expected.code && q.sitting === expected.sitting && q.ref === expected.ref)!;
+      assert.ok(question);
+      assert.equal(question.schemePdf, expected.url);
+      assert.equal(question.schemePage, expected.page);
+      assert.equal(question.images?.scheme.length, 0);
+      assert.match(indexedRepairs(`/${route}/question-bank`, [question]).find(f => f.category === "scheme")!.evidence, /verified PDF page/);
+      checked++;
+    }
+  }
+  assert.equal(checked, 7);
+});

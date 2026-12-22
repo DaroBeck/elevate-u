@@ -88,3 +88,13 @@ test("malformed records never render as a valid practice session", () => {
   assert.equal(parsePracticeSession(JSON.stringify({...draft("try-timed","exam"),deadline:undefined})),undefined);
   assert.deepEqual(parsePracticeSession(JSON.stringify({...draft(),marks:{q1:{awarded:99,max:2,method:"self"}}}))?.marks,{});
 });
+
+test("question flags persist through leave, resume and submission without retaining unknown ids", ()=>{
+  const storage=new MemoryStorage();
+  const d={...draft(),flagged:["q2","q2","unknown"]};
+  const paused=pausePractice(d,4000);
+  assert.ok(writePracticeSession(storage,"user_a",course,paused));
+  const restored=readPracticeSessions(storage,"user_a",course)[0];
+  assert.deepEqual(restored.flagged,["q2"]);
+  assert.deepEqual(submitPractice(resumePractice(restored,5000),6000,[],{}).flagged,["q2"]);
+});

@@ -20,6 +20,7 @@ export type PracticeSession = {
   prior: PracticeMarks;
   retry?: boolean;
   visited: string[];
+  flagged?: string[];
   answered?: string[];
   submittedAt?: number;
 };
@@ -60,6 +61,7 @@ export function parsePracticeSession(raw: string | null): PracticeSession | unde
       ...(p.retry ? { retry: true } : {}),
       marks: markMap(p.marks, known), prior: markMap(p.prior, known),
       visited: stringIds(p.visited).filter(id => known.has(id)),
+      ...(Array.isArray(p.flagged) ? { flagged: stringIds(p.flagged).filter(id => known.has(id)) } : {}),
       ...(Array.isArray(p.answered) ? { answered: stringIds(p.answered).filter(id => known.has(id)) } : {}),
     };
   } catch { return; }

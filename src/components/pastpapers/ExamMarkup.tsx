@@ -34,7 +34,7 @@ function Drawing({m,selected}:{m:ExamMark;selected?:boolean}){
   })}{selected&&<circle cx={first.x} cy={first.y} r="7" stroke="#3b82f6" fill="none"/>}</g>;
 }
 
-export function ExamMarkup({marks,onChange,disabled=false}:{marks:ExamMark[];onChange:(m:ExamMark[])=>void;disabled?:boolean}){
+export function ExamMarkup({marks,onChange,disabled=false,graphGrid=false}:{marks:ExamMark[];onChange:(m:ExamMark[])=>void;disabled?:boolean;graphGrid?:boolean}){
   const [tool,setTool]=useState<Tool>("Pen"),[color,setColor]=useState("#18264b"),[nib,setNib]=useState(4);
   const [pressure,setPressure]=useState(true),[smooth,setSmooth]=useState(true),[ruled,setRuled]=useState(false),[zoom,setZoom]=useState(100);
   const [selected,setSelected]=useState(""),[label,setLabel]=useState(""),[at,setAt]=useState<ExamPoint>(),[preview,setPreview]=useState<ExamMark>();
@@ -133,8 +133,8 @@ export function ExamMarkup({marks,onChange,disabled=false}:{marks:ExamMark[];onC
           const dir:Record<string,[number,number]>={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
           if(tool==="Select"&&selected&&dir[e.key]){e.preventDefault();const [x,y]=dir[e.key],n=e.shiftKey?15:3;commit(marks.map(m=>m.id===selected?move(m,x*n,y*n):m));}
         }}>
-        <defs><pattern id={id} width="1000" height="28" patternUnits="userSpaceOnUse"><path d="M0 27.5H1000" stroke="#dce5f2" /></pattern></defs>
-        <rect width={W} height={H} fill="white"/>{ruled&&<rect width={W} height={H} fill={`url(#${id})`} />}
+        <defs><pattern id={id} width="1000" height="28" patternUnits="userSpaceOnUse"><path d="M0 27.5H1000" stroke="#dce5f2" /></pattern><pattern id={id+"-graph"} width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ccdbea" strokeWidth="1"/></pattern></defs>
+        <rect width={W} height={H} fill="white"/>{graphGrid ? <><rect width={W} height={H} fill={`url(#${id}-graph)`}/><path d="M0 340H1000M500 0V680" stroke="#94a3b8" strokeWidth={2}/></> : ruled&&<rect width={W} height={H} fill={`url(#${id})`} />}
         {marks.filter(m=>m.id!==preview?.id&&!erased.has(m.id)).map(m=><Drawing key={m.id} m={m} selected={m.id===selected} />)}
         {preview&&<Drawing m={preview} selected={preview.id===selected}/>}
         {at&&!disabled&&<circle cx={at.x} cy={at.y} r="5" stroke="#3b82f6" strokeWidth="2" fill="none"/>}

@@ -1,5 +1,7 @@
 "use client";
 
+import { useProtectedPapers } from "./useProtectedPapers";
+import { isProtectedMistake } from "@/lib/protectedPapers";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAccountOwner } from "@/components/auth/AccountStatus";
@@ -61,7 +63,10 @@ function SessionPanel({ owner, mistakes, scores, now }: { owner: string; mistake
   const [status, setStatus] = useState("");
   const [clock, setClock] = useState(now);
   const asOf = Math.max(now, clock);
-  const plan = makePlan(mistakes, scores, asOf);
+  const protectedPapers = useProtectedPapers(owner);
+  const [includeProtected,setIncludeProtected]=useState(false);
+  const available = includeProtected ? mistakes : mistakes.filter(m=>!isProtectedMistake(protectedPapers,m));
+  const plan = makePlan(available, scores, asOf);
   useEffect(() => {
     const frame = requestAnimationFrame(() => { setSession(readSession(owner)); setClock(Date.now()); });
     return () => cancelAnimationFrame(frame);
@@ -95,10 +100,11 @@ function SessionPanel({ owner, mistakes, scores, now }: { owner: string; mistake
       <p className="mt-1 text-sm text-secondary">A short mix of due questions from your Mistake Bank. Nothing extra to fill the time.</p>
     </div>
     {!session ? <>
+      {protectedPapers.length>0 && <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={includeProtected} onChange={e=>setIncludeProtected(e.target.checked)}/> Include questions from reserved mocks</label>}
       {plan.items.length ? <>
         <p className="text-sm">{plan.items.length} {plan.items.length === 1 ? "question" : "questions"} · {new Set(plan.items.map(item => item.subject)).size} {new Set(plan.items.map(item => item.subject)).size === 1 ? "subject" : "subjects"} · about {plan.minutes} min</p>
         <button type="button" className={action} onClick={() => {
-          const fresh = makePlan(mistakes, scores, Date.now());
+          const fresh = makePlan(available, scores, Date.now());
           if (fresh.items.length) save({ items: fresh.items.map(({id, minutes}) => ({id, minutes})), index: 0, reviewed: 0 });
         }}>I have 15 minutes</button>
       </> : <p className="text-sm text-secondary">No due questions with an exact question link that fit 15 minutes. Your other retries are still below.</p>}
@@ -108,9 +114,10 @@ function SessionPanel({ owner, mistakes, scores, now }: { owner: string; mistake
     </> : <>
       <div aria-live="polite">
         <p className="text-xs font-semibold text-accent">Question {session.index + 1} of {session.items.length} · about {slot.minutes} min</p>
-        {current && <><h3 className="mt-1 break-words font-semibold">{current.title}</h3>{current.subject && <p className="text-sm text-secondary">{current.subject}</p>}</>}
+        {current && (includeProtected || !isProtectedMistake(protectedPapers,current)) && <><h3 className="mt-1 break-words font-semibold">{current.title}</h3>{current.subject && <p className="text-sm text-secondary">{current.subject}</p>}</>}
       </div>
       {!current ? <p className="text-sm text-secondary">This question is no longer in your Mistake Bank.</p>
+        : !includeProtected && isProtectedMistake(protectedPapers,current) ? <div className="flex flex-wrap items-center gap-2"><p className="text-sm">This question belongs to a reserved mock.</p><button type="button" className={secondary} onClick={()=>setIncludeProtected(true)}>Reveal anyway</button></div>
         : !mistakeIsDue(current, asOf) ? <div className="flex flex-wrap items-center gap-2">
           <p className="text-sm text-secondary">This question has already been reviewed or rescheduled.</p>
           <button type="button" onClick={() => next(true)} className={action}>Continue</button>

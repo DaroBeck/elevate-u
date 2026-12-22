@@ -1,7 +1,7 @@
 import {parsePlanResource} from "./planResourceLinks";
 import {isPlannerColor,type PlannerColor} from "./plannerColors";
 import {parseMistakeReviewHref} from "./paperQuestionRetry";
-export type PlannerResourceKind = "topic"|"paper"|"cards";
+export type PlannerResourceKind = "topic"|"paper"|"cards"|"collection";
 export type PlannerEntry = {id:string; title:string; date:string; time:string; duration:number; subjectKey?:string; status?:"planned"|"done"|"skipped"|"moved"; movedFrom?:string; originalDuration?:number; completedOn?:string; reviewStage?:number; reviewHandled?:true; noReview?:true; planKey?:string; sourceHref?:string; color?:PlannerColor; resourceKind?:PlannerResourceKind};
 export type PlannerSubject = { key: string; label: string };
 
@@ -54,7 +54,7 @@ export function parsePlanner(raw:string):PlannerEntry[] {
       const href=linked?.href ?? (v.resourceKind!=="topic"&&v.resourceKind!=="paper" ? cleanPlannerSource(v.sourceHref,item.subjectKey,v.resourceKind) : undefined);
       if(href) {
         item.sourceHref=href;
-        if(v.resourceKind==="topic"||v.resourceKind==="paper"||v.resourceKind==="cards")item.resourceKind=v.resourceKind;
+        if(v.resourceKind==="topic"||v.resourceKind==="paper"||v.resourceKind==="cards"||v.resourceKind==="collection")item.resourceKind=v.resourceKind;
       }
       if (item.status === "done" && typeof v.completedOn === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.completedOn)
         && Number.isFinite(+dayAt(v.completedOn)) && dateKey(dayAt(v.completedOn)) === v.completedOn) item.completedOn = v.completedOn;

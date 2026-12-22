@@ -45,11 +45,14 @@ function CourseResourcePicker({coursePath,value,onChange}:{
   return <fieldset className="min-w-0 space-y-2">
     <legend className="mb-2 text-sm font-semibold">What will you work on?</legend>
     <div className="flex flex-wrap gap-1 rounded-lg border border-[var(--surface-border)] bg-[var(--surface)] p-1">
-      {tabs.map(([id,label])=><button key={id} type="button" aria-pressed={id===mode} disabled={!coursePath&&id!=="free"}
+      {(value?.kind==="collection"?[...tabs,["collection","Collection"] as const]:tabs).map(([id,label])=><button key={id} type="button" aria-pressed={id===mode} disabled={!coursePath&&id!=="free"}
         className={"min-h-10 flex-1 whitespace-nowrap rounded-md px-2.5 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-45 "+(id===mode?"bg-[var(--surface-strong)] text-foreground shadow-sm":"text-secondary hover:text-foreground")}
         onClick={()=>{if(id===mode)return;setMode(id);setQuery("");onChange(id==="cards"&&coursePath?{kind:"cards",label:"Flashcards",href:coursePath+"/flashcards"}:undefined);}}>{label}</button>)}
     </div>
     {!coursePath&&<p className="text-xs text-secondary">Choose a subject to link a topic or paper.</p>}
+    {coursePath&&mode==="collection"&&value?.kind==="collection"&&<div className="flex items-center gap-2 rounded-lg border border-accent/30 bg-accent/10 px-3 text-sm">
+      <span className="min-w-0 flex-1 break-words font-semibold">{value.label} · Practice collection</span>
+      <button type="button" className="min-h-11 px-2" onClick={()=>{onChange(undefined);setMode("free");}}>Remove</button></div>}
     {coursePath&&mode==="cards"&&<p className="text-xs text-secondary">This block will open the course’s Flashcards page.</p>}
     {coursePath&&(mode==="topic"||mode==="paper")&&<div className="space-y-2">
       {value&&<div className="flex items-center gap-2 rounded-lg border border-accent/30 bg-accent/10 px-3 text-sm">
