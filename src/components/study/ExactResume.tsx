@@ -1,4 +1,6 @@
 "use client";
+import { useAccountOwner } from "@/components/auth/AccountStatus";
+import { bankStorageKey } from "@/lib/questionBankStorage";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { scopedStudyKey, studyScopeChanged } from "@/lib/accountStudyScope";
@@ -8,16 +10,24 @@ import { paperAttemptKey } from "@/lib/paperChecklist";
 const changed="elevateu:exact-resume";
 const key=()=>scopedStudyKey("eu-exact-resume:v1"); // Outside the account sync namespace, including for guests.
 function read(): string | null {try{return localStorage.getItem(key());}catch{return null;}}
+function questionResume(owner: string | null) { try { return owner ? localStorage.getItem(bankStorageKey(owner, "exact-resume")) : null; } catch { return null; } }
+function readForProfile(owner: string | null) {
+  const raw = read();
+  const general = parseExactResume(raw)?.kind === "question" ? null : raw;
+  const question = questionResume(owner);
+  const at = (value: string | null) => { try { return Number(JSON.parse(value ?? "{}").at) || 0; } catch { return 0; } };
+  return question && (!general || at(question) >= at(general)) ? question : general;
+}
 function subscribe(cb:()=>void){
   const events=[changed,studyScopeChanged,"storage"];
   events.forEach(x=>window.addEventListener(x,cb));
   return ()=>events.forEach(x=>window.removeEventListener(x,cb));
 }
-export function rememberExactStudy(kind:ExactResume["kind"],path:string,id:string,label:string) {
+export function rememberExactStudy(kind:ExactResume["kind"],path:string,id:string,label:string,owner: string | null = null) {
   const param=kind==="paper"?"attempt":kind==="checklist"?"topic":"item";
-  const raw=JSON.stringify({kind,href:path+"?"+new URLSearchParams({[param]:id}),label:label.slice(0,160)});
-  if(!parseExactResume(raw))return;
-  try{localStorage.setItem(key(),raw);window.dispatchEvent(new Event(changed));}catch{/* Browser storage may be unavailable. */}
+  const raw=JSON.stringify({kind,href:path+"?"+new URLSearchParams({[param]:id}),label:label.slice(0,160),at:Date.now()});
+  if(!parseExactResume(raw) || kind === "question" && !owner)return;
+  try{localStorage.setItem(kind === "question" && owner ? bankStorageKey(owner, "exact-resume") : key(),raw);window.dispatchEvent(new Event(changed));}catch{/* Browser storage may be unavailable. */}
 }
 export function forgetExactPaper(path:string,id:string){
   const item=parseExactResume(read());
@@ -25,7 +35,8 @@ export function forgetExactPaper(path:string,id:string){
   try{localStorage.removeItem(key());window.dispatchEvent(new Event(changed));}catch{/* Browser storage may be unavailable. */}
 }
 export function useExactStudyResume(now: number) {
-  const item=parseExactResume(useSyncExternalStore(subscribe,read,()=>null));
+  const owner = useAccountOwner();
+  const item=parseExactResume(useSyncExternalStore(subscribe,()=>readForProfile(owner),()=>null));
   if(!item)return;
   if(item.kind==="paper"){
     const [path,query]=item.href.split("?");

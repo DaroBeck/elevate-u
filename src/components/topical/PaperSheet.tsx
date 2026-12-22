@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Check, ChevronDown, Flag, History, Plus, RotateCcw, Trash2, X } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { useAccountOwner } from "@/components/auth/AccountStatus";
 import { ReportResource } from "@/components/subjects/ReportResource";
 import type { BankAnswerBox, BankImage, BankQuestionRef } from "@/lib/questionBankIndex";
 import { checkBankChoices, type BankQuestionScore } from "@/lib/questionBankMarks";
@@ -63,17 +64,19 @@ const rightOptions = (part: BankQuestionRef) =>
   part.objective ? [...part.objective.answers, ...(part.marks === 1 ? part.objective.alsoAccepted ?? [] : [])] : [];
 
 /** One printed answer box, drawn as a button over it: a tick on a click, or a letter or number typed into it. */
-function AnswerBox({ placed, answer, verdict, locked, answerId }: { placed: PlacedBox; answerId: string; answer?: PaperAnswer; verdict: Verdict; locked: boolean }) {
+function AnswerBox({ placed, answer, verdict, locked, answerId, canEdit }: { placed: PlacedBox; answerId: string; answer?: PaperAnswer; verdict: Verdict; locked: boolean; canEdit: () => boolean }) {
+  const owner = useAccountOwner();
   const { part, index, box, single, ratio } = placed;
   const mark = answer?.boxes?.[index] ?? "";
   const label = `Answer box ${index + 1} for Q${part.ref}`;
   const mode = objectiveBoxMode(part);
   function set(value: string) {
+    if (!canEdit()) return;
     let boxes = { ...answer?.boxes };
     // A one-answer question takes one choice: a new one moves it.
     if (value && mode === "options" && part.marks === 1) boxes = {};
     if (value) boxes[index] = value; else delete boxes[index];
-    writePaperAnswer(answerId, { boxes: Object.keys(boxes).length ? boxes : undefined });
+    writePaperAnswer(answerId, { boxes: Object.keys(boxes).length ? boxes : undefined }, owner);
   }
   const className = `${styles.box} ${verdict ? styles[verdict] : ""}`;
   if (single && !mode) return <input aria-label={`${label}: type your answer`} className={`${className} ${styles.boxInput}`} style={place(box)}
@@ -94,19 +97,21 @@ function AnswerBox({ placed, answer, verdict, locked, answerId }: { placed: Plac
 }
 
 /** OCR's single "Your answer" box, replaced by the four options as buttons. */
-function LetterChoices({ placed, answer, locked, answerId }: { placed: PlacedBox; answerId: string; answer?: PaperAnswer; locked: boolean }) {
+function LetterChoices({ placed, answer, locked, answerId, canEdit, showVerdict }: { placed: PlacedBox; answerId: string; answer?: PaperAnswer; locked: boolean; canEdit: () => boolean; showVerdict: boolean }) {
+  const owner = useAccountOwner();
   const { part, box } = placed;
   const chosen = paperChoices(part, answer);
   const right = rightOptions(part);
   const count = part.objective?.optionCount ?? 4;
   function toggle(n: number) {
+    if (!canEdit()) return;
     const next = chosen.includes(n) ? chosen.filter(x => x !== n) : part.marks === 1 ? [n] : chosen.length < part.marks ? [...chosen, n] : chosen;
-    writePaperAnswer(answerId, { boxes: boxesForChoices(part, next) });
+    writePaperAnswer(answerId, { boxes: boxesForChoices(part, next) }, owner);
   }
   return <div role="group" aria-label={`Your answer to Q${part.ref}`} className={styles.letterRow}
     style={{ left: `${box.left * 100}%`, top: `${(box.top + box.height / 2) * 100}%`, height: `max(${box.height * 100}%, ${MIN_BUTTON}rem)` }}>
     {Array.from({ length: count }, (_, i) => i + 1).map(n => {
-      const verdict: Verdict = !locked ? undefined : chosen.includes(n) ? (right.includes(n) ? "right" : "wrong") : right.includes(n) ? "missed" : undefined;
+      const verdict: Verdict = !showVerdict ? undefined : chosen.includes(n) ? (right.includes(n) ? "right" : "wrong") : right.includes(n) ? "missed" : undefined;
       return <button key={n} type="button" aria-pressed={chosen.includes(n)} aria-label={`Option ${LETTERS[n - 1]} for Q${part.ref}`}
         disabled={locked} onClick={() => toggle(n)}
         className={`${styles.box} ${styles.letter} ${verdict ? styles[verdict] : ""}`}>{LETTERS[n - 1]}</button>;
@@ -115,7 +120,8 @@ function LetterChoices({ placed, answer, locked, answerId }: { placed: PlacedBox
 }
 
 /** Typed answer lines under the question, ruled like the paper, with room to add more. */
-function AnswerLines({ id, answer, base, label }: { id: string; answer?: PaperAnswer; base: number; label: string }) {
+function AnswerLines({ id, answer, base, label, readOnly, examMode, canEdit }: { id: string; answer?: PaperAnswer; base: number; label: string; readOnly: boolean; examMode: boolean; canEdit: () => boolean }) {
+  const owner = useAccountOwner();
   const [draft, setDraft] = useState(answer?.text ?? "");
   const [editing, setEditing] = useState(false);
   const area = useRef<HTMLTextAreaElement>(null);
@@ -124,20 +130,20 @@ function AnswerLines({ id, answer, base, label }: { id: string; answer?: PaperAn
   // eslint-disable-next-line react-hooks/set-state-in-effect -- follow the stored answer while not editing
   useEffect(() => { if (!editing) setDraft(stored); }, [stored, editing]);
   useEffect(() => {
-    if (draft === stored) return;
-    const timer = setTimeout(() => writePaperAnswer(id, { text: draft || undefined }), 400);
+    if (draft === stored || readOnly || examMode) return;
+    const timer = setTimeout(() => writePaperAnswer(id, { text: draft || undefined }, owner), 400);
     return () => clearTimeout(timer);
-  }, [draft, stored, id]);
+  }, [draft, stored, id, owner, readOnly, examMode]);
   const extra = answer?.extraLines ?? 0;
   const lines = Math.max(base + extra, draft.split("\n").length + 1);
   return <div className={styles.lines}>
     <label className="sr-only" htmlFor={`answer-${id}`}>{label}</label>
     <textarea ref={area} id={`answer-${id}`} value={draft} rows={lines} maxLength={MAX_ANSWER_TEXT}
-      placeholder="Write your answer here" className={styles.writing} spellCheck
-      onFocus={() => setEditing(true)} onBlur={() => { setEditing(false); if (draft !== stored) writePaperAnswer(id, { text: draft || undefined }); }}
-      onChange={e => setDraft(e.target.value)} />
+      placeholder="Write your answer here" className={styles.writing} spellCheck readOnly={readOnly}
+      onFocus={() => setEditing(true)} onBlur={() => { setEditing(false); if (!examMode && canEdit() && draft !== stored) writePaperAnswer(id, { text: draft || undefined }, owner); }}
+      onChange={e => { if (!canEdit()) return; const next=e.target.value; setDraft(next); if (examMode) writePaperAnswer(id, { text: next || undefined }, owner); }} />
     <div className={styles.lineTools}>
-      <button type="button" onClick={() => { writePaperAnswer(id, { extraLines: extra + MORE_LINES }); area.current?.focus(); }}>
+      <button type="button" disabled={readOnly} onClick={() => { if (!canEdit()) return; writePaperAnswer(id, { extraLines: extra + MORE_LINES }, owner); area.current?.focus(); }}>
         <Plus aria-hidden="true" className="size-3.5" /> More space</button>
     </div>
   </div>;
@@ -146,9 +152,9 @@ function AnswerLines({ id, answer, base, label }: { id: string; answer?: PaperAn
 const when = (at: number) => new Date(at).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
 /** What was put in a part's boxes, in words. */
-function boxesInWords(part: BankQuestionRef, attempt: Pick<PaperAttempt, "boxes">) {
+function boxesInWords(part: BankQuestionRef, attempt: Pick<PaperAttempt, "boxes" | "choices">) {
   const boxes = attempt.boxes ?? {};
-  if (!Object.keys(boxes).length) return "";
+  if (!Object.keys(boxes).length) return attempt.choices?.length ? `Answer ${attempt.choices.map(n => LETTERS[n-1] ?? n).join(", ")}` : "";
   if (objectiveBoxMode(part)) return `Answer ${paperChoices(part, attempt).map(n => LETTERS[n - 1]).join(", ")}`;
   const entries = Object.entries(boxes).sort((a, b) => Number(a[0]) - Number(b[0]));
   const ticked = entries.filter(([, v]) => v === "✓").map(([i]) => Number(i) + 1);
@@ -158,12 +164,13 @@ function boxesInWords(part: BankQuestionRef, attempt: Pick<PaperAttempt, "boxes"
 
 /** Earlier goes at this question, newest first, each with its mark, kept when the student starts again. */
 function PreviousAttempts({ parts, answers, textId }: { parts: BankQuestionRef[]; answers: Readonly<Record<string, PaperAnswer>>; textId: string }) {
+  const owner = useAccountOwner();
   const times = [...new Set(parts.flatMap(p => (answers[p.id]?.attempts ?? []).map(a => a.at)))].sort((a, b) => b - a);
   if (!times.length) return null;
   function restore(at: number) {
     for (const part of parts) {
       const attempt = answers[part.id]?.attempts?.find(a => a.at === at);
-      writePaperAnswer(part.id, { boxes: attempt?.boxes, ...(part.id === textId ? { text: attempt?.text } : {}) });
+      writePaperAnswer(part.id, { boxes: attempt?.boxes, choices: attempt?.choices, ...(part.id === textId ? { text: attempt?.text } : {}) }, owner);
     }
   }
   return <ol className={styles.attempts}>
@@ -180,7 +187,7 @@ function PreviousAttempts({ parts, answers, textId }: { parts: BankQuestionRef[]
           {scored.length > 0 && <span className={`${styles.attemptScore} ${awarded === max ? styles.full : awarded === 0 ? styles.none : styles.some}`}>{awarded}/{max}</span>}
           <span className="ml-auto flex gap-3">
             <button type="button" onClick={() => restore(at)}>Use this answer</button>
-            <button type="button" aria-label={`Delete attempt ${times.length - n}`} onClick={() => parts.forEach(p => removeAttempt(p.id, at))}>
+            <button type="button" aria-label={`Delete attempt ${times.length - n}`} onClick={() => parts.forEach(p => removeAttempt(p.id, at, owner))}>
               <Trash2 aria-hidden="true" className="size-3.5" /></button>
           </span>
         </div>
@@ -197,7 +204,7 @@ function PreviousAttempts({ parts, answers, textId }: { parts: BankQuestionRef[]
  * into buttons, a bookmark ribbon on the top edge, ruled answer lines, the marks box,
  * and the student's previous attempts.
  */
-export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark, scores, lines = true, fresh = false, answerScope, onAttemptScore }: {
+export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark, scores, lines = true, fresh = false, answerScope, onAttemptScore, examMode = false, readOnly = false, deadline }: {
   parts: BankQuestionRef[]; base: string; images: BankImage[]; label: string;
   bookmarked: boolean; onBookmark: () => void;
   scores: Record<string, BankQuestionScore | undefined>;
@@ -207,7 +214,16 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
   fresh?: boolean;
   answerScope?: string;
   onAttemptScore?: (id: string, score: BankQuestionScore) => void;
+  /** In a running exam selections are editable, but no answers or scores may be revealed. */
+  examMode?: boolean;
+  /** A submitted attempt's answer is immutable; it can still be self-marked. */
+  readOnly?: boolean;
+  deadline?: number;
 }) {
+  const owner = useAccountOwner();
+  // Check the clock only from input event handlers, never while rendering.
+  // eslint-disable-next-line react-hooks/purity
+  const canEdit = () => Boolean(owner && !readOnly && (deadline === undefined || Date.now() < deadline));
   const q = parts[0];
   const answerId = (id: string) => answerScope ? `${answerScope}:${id}` : id;
   const answers = usePaperAnswers(answerId(q.id));
@@ -217,7 +233,7 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
   const reportPart = parts.find(part => part.id === resourceReport?.id);
   const reportTarget = level && subject && board && section === "question-bank" ? { level, subject, board, section } : undefined;
   const [status, setStatus] = useState("");
-  const scoreOf = (p: BankQuestionRef) => scores[p.id]?.max === p.marks ? scores[p.id] : undefined;
+  const scoreOf = (p: BankQuestionRef) => !examMode && scores[p.id]?.max === p.marks ? scores[p.id] : undefined;
   const placed = new Map<string, PlacedBox[]>();
   for (const part of parts) for (const [index, box] of (part.boxes ?? []).entries()) {
     const image = part.images?.question.find(img => img[0] === box.image);
@@ -229,18 +245,20 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
   const awarded = marked ? parts.reduce((t, p) => t + (scoreOf(p)?.awarded ?? 0), 0) : undefined;
   // Multiple choice answered on the paper: checked from the sheet, then locked until the student starts again.
   const onPaper = fresh && !onAttemptScore ? [] : parts.filter(p => objectiveBoxMode(p) && p.objective);
-  const locked = (p: BankQuestionRef) => Boolean(objectiveBoxMode(p) && scoreOf(p)?.method === "checked");
+  const scored = (p: BankQuestionRef) => Boolean(!examMode && objectiveBoxMode(p) && scoreOf(p)?.method === "checked");
+  const locked = (p: BankQuestionRef) => readOnly || scored(p);
   const ready = onPaper.filter(p => !scoreOf(p) && paperChoices(p, answers[answerId(p.id)]).length === p.marks);
   const waiting = onPaper.filter(p => !scoreOf(p));
   function check() {
+    if (examMode || readOnly || !canEdit()) return;
     for (const p of ready) {
       const score = checkBankChoices(p.objective!, paperChoices(p, answers[answerId(p.id)]), p.marks);
       if (score && onAttemptScore) onAttemptScore(p.id, score);
-      else if (score && !fresh) writeQuestionScore(p.id, score);
+      else if (score && !fresh) writeQuestionScore(p.id, score, owner);
     }
   }
   function verdict({ part, index }: PlacedBox): Verdict {
-    if (!locked(part) || objectiveBoxMode(part) !== "options") return;
+    if (!scored(part) || objectiveBoxMode(part) !== "options") return;
     const chosen = Boolean(answers[answerId(part.id)]?.boxes?.[index]);
     const right = rightOptions(part).includes(index + 1);
     return chosen ? (right ? "right" : "wrong") : right ? "missed" : undefined;
@@ -252,8 +270,8 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
     let ok = true;
     for (const p of parts) {
       const s = scoreOf(p);
-      ok = startNewAttempt(p.id, s ? { awarded: s.awarded, max: s.max } : undefined, at) && ok;
-      if (s && !fresh) ok = writeQuestionScore(p.id, undefined) && ok;
+      ok = startNewAttempt(p.id, s ? { awarded: s.awarded, max: s.max } : undefined, at, owner) && ok;
+      if (s && !fresh) ok = writeQuestionScore(p.id, undefined, owner) && ok;
     }
     setStatus(ok ? "Fresh sheet. Your last attempt is in Previous attempts." : "This browser couldn’t start a new attempt.");
   }
@@ -267,8 +285,8 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
       {images.map(([key, w, h], i) => <div key={key} className={styles.crop} style={{ width: `${Math.min(100, (w / QUESTION_WIDTH) * 100)}%` }}>
         <CropImage src={`${base}${key}.webp`} width={w} height={h} widthShare={100} alt={i === 0 ? label : ""} />
         {placed.get(key)?.map(item => objectiveBoxMode(item.part) === "letter"
-          ? <LetterChoices key={`${item.part.id}-${item.index}`} placed={item} answerId={answerId(item.part.id)} answer={answers[answerId(item.part.id)]} locked={locked(item.part)} />
-          : <AnswerBox key={`${item.part.id}-${item.index}`} placed={item} answerId={answerId(item.part.id)} answer={answers[answerId(item.part.id)]} verdict={verdict(item)} locked={locked(item.part)} />)}
+          ? <LetterChoices key={`${item.part.id}-${item.index}`} placed={item} answerId={answerId(item.part.id)} answer={answers[answerId(item.part.id)]} locked={locked(item.part)} canEdit={canEdit} showVerdict={scored(item.part)} />
+          : <AnswerBox key={`${item.part.id}-${item.index}`} placed={item} answerId={answerId(item.part.id)} answer={answers[answerId(item.part.id)]} verdict={verdict(item)} locked={locked(item.part)} canEdit={canEdit} />)}
       </div>)}
     </div>
     {onPaper.length > 0 && <div className="my-3 grid gap-3">
@@ -285,8 +303,9 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
                 aria-pressed={selected} disabled={fixed || (!selected && part.marks > 1 && chosen.length >= part.marks)}
                 className="min-h-11 min-w-11 rounded-lg border border-slate-400 font-semibold text-slate-950 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-blue-700 aria-pressed:border-blue-800 aria-pressed:bg-blue-100 disabled:opacity-60"
                 onClick={() => {
+                  if (!canEdit()) return;
                   const next = selected ? chosen.filter(x => x !== n) : part.marks === 1 ? [n] : [...chosen, n];
-                  writePaperAnswer(id, { boxes: boxesForChoices(part, next) });
+                  writePaperAnswer(id, { boxes: boxesForChoices(part, next) }, owner);
                 }}>{LETTERS[n - 1]}</button>;
             })}
           </div>
@@ -297,9 +316,10 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
       const id = answerId(part.id);
       const boxes = answers[id]?.boxes ?? {};
       const updateBox = (index: number, value: string) => {
+        if (!canEdit()) return;
         const next = { ...boxes };
         if (value) next[index] = value; else delete next[index];
-        writePaperAnswer(id, { boxes: Object.keys(next).length ? next : undefined });
+        writePaperAnswer(id, { boxes: Object.keys(next).length ? next : undefined }, owner);
       };
       return <fieldset key={part.id} className="my-3 min-w-0 rounded-lg border border-slate-300 px-3 pb-3">
         <legend className="px-1.5 text-sm font-semibold">{`Q${part.ref}: answer boxes`}</legend>
@@ -318,11 +338,11 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
       </fieldset>;
     })}
     <div className={styles.footer}>
-      {lines ? <AnswerLines key={answerId(q.id)} id={answerId(q.id)} answer={answers[answerId(q.id)]} base={baseLines} label={`Your answer to ${label}`} />
+      {lines ? <AnswerLines key={answerId(q.id)} id={answerId(q.id)} answer={answers[answerId(q.id)]} base={baseLines} label={`Your answer to ${label}`} examMode={examMode} readOnly={readOnly} canEdit={canEdit} />
         : <div className={styles.checkRow}>
-          {waiting.length > 0 && <button type="button" className={styles.checkButton} disabled={ready.length !== waiting.length} onClick={check}>
+          {!examMode && !readOnly && waiting.length > 0 && <button type="button" className={styles.checkButton} disabled={ready.length !== waiting.length} onClick={check}>
             Check answer</button>}
-          {waiting.length > 0 && ready.length !== waiting.length && <span className={styles.muted}>
+          {!examMode && !readOnly && waiting.length > 0 && ready.length !== waiting.length && <span className={styles.muted}>
             {onPaper.length === 1 && onPaper[0].marks > 1 ? `Choose ${onPaper[0].marks} answers` : "Choose an answer above or on the paper"}</span>}
         </div>}
       <div className={styles.markBox} aria-label={awarded === undefined ? `${marks} marks available` : `${awarded} out of ${marks} marks`} role="img">
@@ -330,7 +350,7 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
         <span className={styles.available}>{marks}</span>
       </div>
     </div>
-    {lines && waiting.length > 0 && <div className={styles.checkRow}>
+    {!examMode && !readOnly && lines && waiting.length > 0 && <div className={styles.checkRow}>
       <button type="button" className={styles.checkButton} disabled={ready.length !== waiting.length} onClick={check}>Check multiple choice</button>
     </div>}
     {reportTarget && <details className="mt-2 text-sm text-slate-800">

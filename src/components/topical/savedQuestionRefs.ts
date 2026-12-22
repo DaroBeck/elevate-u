@@ -1,25 +1,36 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { useAccountOwner } from "@/components/auth/AccountStatus";
+import { bankLocalPrefix, readBankBookmarkStore, writeBankBookmarks } from "@/lib/questionBankStorage";
 
-const key = "elevateu:saved-question-refs:v1";
 const changed = "elevateu:saved-question-refs-changed";
 const empty: readonly string[] = [];
-let previous: string | null = null;
-let ids = empty;
-function read() {
+let revision = 0;
+let listening = false;
+function beginListening() {
+  if (listening || typeof window === "undefined") return;
+  listening = true;
+  window.addEventListener("storage", e => { if (e.key === null || e.key.startsWith(bankLocalPrefix)) revision++; });
+  window.addEventListener(changed, () => { revision++; });
+}
+const cache = new Map<string, { revision: number; signature: string; ids: readonly string[] }>();
+function read(owner: string | null) {
+  if (!owner) return empty;
+  beginListening();
+  const cached = cache.get(owner);
+  if (cached?.revision === revision) return cached.ids;
   try {
-    const raw = localStorage.getItem(key);
-    if (previous === raw) return ids;
-    const stored: unknown = JSON.parse(raw ?? "[]");
-    ids = Array.isArray(stored) ? stored.filter((value): value is string =>
-      typeof value === "string" && /^[a-z0-9_.:-]{1,150}$/i.test(value)).slice(0, 500) : empty;
-    previous = raw;
-  } catch { /* Readable data remains available when storage is unavailable. */ }
-  return ids;
+    const ids = readBankBookmarkStore(localStorage, owner);
+    const signature = JSON.stringify(ids);
+    const previous = cache.get(owner);
+    if (previous?.signature === signature) { previous.revision = revision; return previous.ids; }
+    cache.set(owner, { revision, signature, ids });
+    return ids;
+  } catch { return cache.get(owner)?.ids ?? empty; }
 }
 function subscribe(listener: () => void) {
-  const storage = (e: StorageEvent) => { if (e.key === key || e.key === null) listener(); };
+  const storage = (e: StorageEvent) => { if (e.key === null || e.key.startsWith(bankLocalPrefix)) listener(); };
   window.addEventListener(changed, listener);
   window.addEventListener("storage", storage);
   return () => {
@@ -27,17 +38,14 @@ function subscribe(listener: () => void) {
     window.removeEventListener("storage", storage);
   };
 }
-export function useSavedQuestionRefs() { return useSyncExternalStore(subscribe, read, () => empty); }
-
-export function updateSavedQuestionRefs(values: readonly string[], save: boolean) {
-  const set = new Set(read());
-  for (const id of values) {
-    if (save) set.add(id);
-    else set.delete(id);
-  }
-  if (set.size > 500) return false;
+export function useSavedQuestionRefs() {
+  const owner = useAccountOwner();
+  return useSyncExternalStore(subscribe, () => read(owner), () => empty);
+}
+export function updateSavedQuestionRefs(values: readonly string[], save: boolean, owner: string | null = null) {
+  if (!owner) return false;
   try {
-    localStorage.setItem(key, JSON.stringify([...set]));
+    if (!writeBankBookmarks(localStorage, owner, values, save)) return false;
     window.dispatchEvent(new Event(changed));
     return true;
   } catch { return false; }

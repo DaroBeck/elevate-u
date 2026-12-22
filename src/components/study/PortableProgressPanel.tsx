@@ -1,5 +1,6 @@
 "use client";
 
+import { useAccountOwner } from "@/components/auth/AccountStatus";
 import { bankScoresChanged } from "@/lib/questionBankMarks";
 import { useId, useState, useSyncExternalStore } from "react";
 import { getStudyAccountScope, paperDataChanged, studyDataChanged, studyScopeChanged } from "@/lib/accountStudyScope";
@@ -11,7 +12,7 @@ const options: ReadonlyArray<{ id: BrowserProgressCategory; label: string }> = [
   { id: "subjects", label: "Desk subjects (unsynced browser list)" },
   { id: "ratings", label: "Topic checklist ratings (this browser)" },
   { id: "scores", label: "Saved paper scores and attempt history (this browser)" },
-  { id: "bankScores", label: "Question Bank marks (this browser)" },
+  { id: "bankScores", label: "Question Bank marks (this profile on this browser)" },
 ];
 
 function subscribeScope(callback: () => void) {
@@ -21,21 +22,22 @@ function subscribeScope(callback: () => void) {
 
 export function PortableProgressPanel() {
   const titleId = useId();
+  const bankOwner = useAccountOwner();
   const scope = useSyncExternalStore(subscribeScope, getStudyAccountScope, () => null);
   const [download, setDownload] = useState<PortableProgressCategory[]>([]);
   const [remove, setRemove] = useState<BrowserProgressCategory[]>([]);
-  const [confirmation, setConfirmation] = useState<{ scope: string | null; categories: BrowserProgressCategory[] } | null>(null);
+  const [confirmation, setConfirmation] = useState<{ scope: string | null; bankOwner: string | null; categories: BrowserProgressCategory[] } | null>(null);
   const [message, setMessage] = useState("");
   const downloadSelection = download.filter(item => item !== "accountSubjects" || Boolean(scope));
 
   function exportData() {
     try {
-      if (scope !== getStudyAccountScope()) {
+      if (scope !== getStudyAccountScope() || (downloadSelection.includes("bankScores") && !bankOwner)) {
         setMessage("Your browser’s sync status changed. Review your choices before downloading again.");
         return;
       }
       const now = new Date();
-      const exported = exportPortableProgress(localStorage, new Set(downloadSelection), scope, now);
+      const exported = exportPortableProgress(localStorage, new Set(downloadSelection), scope, now, bankOwner);
       const file = new Blob([JSON.stringify(exported, null, 2) + "\n"], { type: "application/json" });
       const url = URL.createObjectURL(file);
       const link = document.createElement("a");
@@ -55,12 +57,12 @@ export function PortableProgressPanel() {
   function clearData() {
     if (!confirmation) return;
     setConfirmation(null);
-    if (confirmation.scope !== getStudyAccountScope()) {
+    if (confirmation.scope !== getStudyAccountScope() || confirmation.bankOwner !== bankOwner || (confirmation.categories.includes("bankScores") && !bankOwner)) {
       setMessage("Your browser’s sync status changed. Review your choices before confirming again.");
       return;
     }
     try {
-      const count = clearPortableProgress(localStorage, new Set(confirmation.categories), confirmation.scope);
+      const count = clearPortableProgress(localStorage, new Set(confirmation.categories), confirmation.scope, confirmation.bankOwner);
       if (count) {
         if (!confirmation.scope && confirmation.categories.includes("subjects")) window.dispatchEvent(new Event(studyDataChanged));
         if (confirmation.categories.includes("ratings")) window.dispatchEvent(new Event("elevateu:subject-checklist"));
@@ -103,7 +105,7 @@ export function PortableProgressPanel() {
             {item.label}
           </label>)}
         {!confirmation ? <button type="button" className="hub-soft mt-2 min-h-11 disabled:opacity-50" disabled={!remove.length}
-          onClick={() => { setMessage(""); setConfirmation({scope, categories: remove}); }}>Review what will be cleared</button> :
+          onClick={() => { setMessage(""); setConfirmation({scope, bankOwner, categories: remove}); }}>Review what will be cleared</button> :
           <div className="mt-2 rounded-lg border border-[var(--surface-border)] p-3">
             <p className="text-sm font-semibold">This cannot be undone.</p>
             <ul className="ml-4 list-disc text-sm">{options.filter(item => confirmation.categories.includes(item.id)).map(item => <li key={item.id}>{item.label}</li>)}</ul>

@@ -133,7 +133,7 @@ function GradeEditor({subject,values,practice,options,fetchError,onSave,onClose}
           <p className="mt-1 text-xs text-secondary">{practice.entries.length===1 ? "Based on one verified timed result." : `Average of ${practice.entries.length} grades, rounded down to the lower grade if between two.`} {practice.kind==="component" ? "This is for one component, not your overall grade." : "This is not a school prediction or an awarded grade."}</p>
           <details className="mt-2"><summary className="min-h-11 cursor-pointer font-semibold">Results used</summary>
             <ul className="space-y-2">{practice.entries.map((entry,index)=><li key={index} className="break-words">
-              {entry.label} · {entry.mark}/{entry.max} · {entry.grade} · <a href={entry.source} className="text-accent underline">Official boundaries</a>
+              {entry.label} · {entry.mark}/{entry.max} · {entry.grade} · <a href={entry.source} className="text-accent underline">Official boundaries</a>{entry.aggregationSource && <> · <a href={entry.aggregationSource} className="text-accent underline">Assessment weighting</a></>}
             </li>)}</ul>
           </details>
         </div> : <p className="text-sm text-secondary">{!options&&!fetchError&&supportsCompletePracticeSets(subject.path) ? "Checking official boundaries. You can save this setting now." : "No eligible scores yet. You can save this setting now."} <Link href={subject.path+"/past-papers"} className="font-semibold text-accent underline">Save a timed score on Past Papers</Link>.</p>}

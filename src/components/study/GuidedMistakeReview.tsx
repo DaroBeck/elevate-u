@@ -1,5 +1,6 @@
 "use client";
 
+import { useAccountOwner } from "@/components/auth/AccountStatus";
 import Link from "next/link";
 import { useState } from "react";
 import { DocumentLink } from "@/components/shared/DocumentLink";
@@ -27,6 +28,10 @@ function Crops({ base, images, heading }: { base: string; images: BankImage[]; h
 }
 
 export function GuidedMistakeReview({ questions }: { questions: Question[] }) {
+  const owner = useAccountOwner();
+  return owner ? <ProfileGuidedMistakeReview key={owner} owner={owner} questions={questions}/> : null;
+}
+function ProfileGuidedMistakeReview({ questions, owner }: { questions: Question[]; owner: string }) {
   const { mistakes } = useStudy();
   const scores = useQuestionScores();
   const [session, setSession] = useState<string[]>();
@@ -65,7 +70,7 @@ export function GuidedMistakeReview({ questions }: { questions: Question[] }) {
       <p className="mt-2 text-sm text-secondary">Your marks and next review dates are in Saved &amp; retries.</p>
       <Link className={button+" mt-3"} href="/hub">Back to Student Hub</Link>
     </section> : question ? <Attempt key={question.id} question={question} position={index+1} total={session.length}
-      onSave={value=>{const saved=saveGuidedMistakeMark(question.id,`Question ${question.ref} · ${question.sitting}`,question.ref,value,scores[question.id]); if(saved) writeQuestionScore(question.id,value); return saved;}}
+      onSave={value=>{const saved=saveGuidedMistakeMark(question.id,`Question ${question.ref} · ${question.sitting}`,question.ref,value,scores[question.id]); if(saved) writeQuestionScore(question.id,value,owner); return saved;}}
       onNext={()=>{setNow(Date.now());setIndex(index+1);}} /> : null}
   </div>;
 }

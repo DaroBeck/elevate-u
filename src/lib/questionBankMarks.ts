@@ -45,8 +45,8 @@ export function parseBankScores(raw: string | null): Record<string,BankQuestionS
   try {
     const value = JSON.parse(raw ?? "{}");
     if (!value || typeof value !== "object" || Array.isArray(value)) return result;
-    for (const [id, v] of Object.entries(value).slice(0,750)) {
-      if (!/^[a-z0-9][a-z0-9_.:-]{0,149}$/i.test(id) || id === "constructor") continue;
+    for (const [id, v] of Object.entries(value)) {
+      if (!/^[a-z0-9][a-z0-9_.:-]{0,249}$/i.test(id) || ["constructor", "__proto__", "prototype"].includes(id)) continue;
       if (!v || typeof v !== "object" || !("awarded" in v && "max" in v && "method" in v)) continue;
       if (typeof v.awarded !== "number" || typeof v.max !== "number" || !Number.isInteger(v.awarded) ||
         !Number.isInteger(v.max) || v.awarded < 0 || v.max < 1 || v.awarded > v.max || v.max > 150 ||

@@ -40,7 +40,7 @@ function device(server: ReturnType<typeof account>) {
   return { storage, announced, sync };
 }
 
-const SCORES = "elevateu:question-scores:v1";
+const SCORES = "elevateu:example-progress:v1"; // generic synced record; Question Bank is private/local
 const PLAN = (who: string) => `elevateu:study-planner:v1:${who}`;
 
 test("a guest's work moves into the account and reaches a second device", async () => {
@@ -145,4 +145,20 @@ test("old account-sync metadata does not overwrite or delete private Notebook da
   other.storage.setItem(oldGuest,"Private guest copy");
   other.sync.begin("user_b");
   assert.equal(other.storage.getItem(privateNote.replace("user_a","user_b")),null);
+});
+
+test("legacy unowned bank data and current scoped Question Bank records stay on this browser", async () => {
+  const server = account("user_b"), laptop = device(server);
+  const privateKey = "elevateu:qbank-local:v3:user_a:answers:abc";
+  const oldKey = "elevateu:question-scores:v1";
+  laptop.storage.setItem(privateKey, "{\"secret\":true}");
+  laptop.storage.setItem(oldKey, "{\"q1\":1}");
+  laptop.sync.begin("user_b");
+  await laptop.sync.pull("user_b");
+  await laptop.sync.push("user_b");
+  laptop.sync.signedOut();
+  assert.equal(server.rows.has(privateKey), false);
+  assert.equal(server.rows.has(oldKey), false);
+  assert.equal(laptop.storage.getItem(privateKey), "{\"secret\":true}");
+  assert.equal(laptop.storage.getItem(oldKey), "{\"q1\":1}");
 });

@@ -1,5 +1,6 @@
 "use client";
 
+import { useAccountOwner } from "@/components/auth/AccountStatus";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import Link from "next/link";
 import { bookmarksHref, libraryHref, mistakeBankHref } from "@/lib/deskNavigation";
@@ -75,6 +76,7 @@ const paperStatusLabel = { right: "Got it", unsure: "Unsure", wrong: "Wrong" } a
 const pill = "inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold";
 
 export function MistakeBank({initialReview, mode="mistakes"}:{initialReview?:string; mode?:"mistakes"|"bookmarks"}={}) {
+  const owner = useAccountOwner();
   const { mistakes } = useStudy();
   const bookmarks = useSavedQuestionRefs();
   const scores = useQuestionScores();
@@ -216,7 +218,7 @@ export function MistakeBank({initialReview, mode="mistakes"}:{initialReview?:str
                   <button type="button" className="min-h-10 px-1 text-accent hover:underline" onClick={() => move(true)}>Got it</button>
                 </>}
                 {isBookmarks && !m && row.href && <button type="button" className="min-h-10 text-accent hover:underline" onClick={() => { const ok=addStudyMistake({title:row.title,subject:row.subject,href:row.href,question:"",notes:""},Date.now());setStatus(ok ? "Added to Mistake Bank. Your bookmark is still here." : "Couldn’t add this to Mistake Bank."); }}>Add to Mistake Bank</button>}
-                {isBookmarks && row.bookmark && <button type="button" className="min-h-10 text-secondary hover:underline" onClick={() => setStatus(updateSavedQuestionRefs([row.bookmark!], false) ? "Bookmark removed." : "This browser couldn’t remove the bookmark.")}>Remove bookmark</button>}
+                {isBookmarks && row.bookmark && <button type="button" className="min-h-10 text-secondary hover:underline" onClick={() => setStatus(updateSavedQuestionRefs([row.bookmark!], false, owner) ? "Bookmark removed." : "This browser couldn’t remove the bookmark.")}>Remove bookmark</button>}
                 {!isBookmarks && m && <button type="button" aria-label={`${row.suggestedByScore ? "Remove retry record" : "Remove retry"} for ${m.title}`}
                   className="min-h-10 text-secondary hover:underline" onClick={() => {
                     const ok = removeStudyMistakes(row.mistakes.map(entry => entry.id));

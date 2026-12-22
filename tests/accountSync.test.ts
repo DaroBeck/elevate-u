@@ -3,7 +3,7 @@ import test from "node:test";
 import { adoptedKey, fingerprint, isSyncedKey, mergeStored, parsePush } from "../src/lib/accountSync";
 
 test("only the student's own study keys are synced", () => {
-  assert.equal(isSyncedKey("elevateu:question-scores:v1", "user_a"), true);
+  assert.equal(isSyncedKey("elevateu:question-scores:v1", "user_a"), false);
   assert.equal(isSyncedKey("elevateu:study-planner:v1:user_a", "user_a"), true);
   assert.equal(isSyncedKey("elevateu:study-planner:v1:user_b", "user_a"), false);
   assert.equal(isSyncedKey("elevateu:study-planner:v1:visitor", "user_a"), false);
@@ -43,7 +43,7 @@ test("changes made on two devices are both kept", () => {
 });
 
 test("pushes are checked", () => {
-  const ok = { items: [{ key: "elevateu:question-scores:v1", value: "{}", base: 0 }, { key: "elevateu:hub-activity:v1", value: null, base: 5 }] };
+  const ok = { items: [{ key: "elevateu:example-progress:v1", value: "{}", base: 0 }, { key: "elevateu:hub-activity:v1", value: null, base: 5 }] };
   assert.equal(parsePush(ok, "user_a")?.length, 2);
   assert.equal(parsePush({ items: [{ key: "elevateu:x:user_b", value: "1", base: 0 }] }, "user_a"), undefined);
   assert.equal(parsePush({ items: [{ key: "elevateu:x", value: "x".repeat(200_001), base: 0 }] }, "user_a"), undefined);
@@ -55,6 +55,12 @@ test("pushes are checked", () => {
 test("private Notebook keys are not pushed, restored or adopted into account sync", () => {
   const owner="user_a";
   for(const key of [
+    "elevateu:qbank-local:v3:user_a:scores:00",
+    "elevateu:qbank-local:v3:user_a:practice:biology",
+    "elevateu:question-scores:v1",
+    "elevateu:question-session-scores:v1",
+    "elevateu:saved-question-refs:v1",
+    "elevateu:qbank-answers:v2:gcse-biology-aqa",
     "elevateu:my-notebook:v1:account:user_a",
     "elevateu:my-notebook:v1:account:user_a:recovery",
     "elevateu:my-notebook-collections:v1:account:user_a",

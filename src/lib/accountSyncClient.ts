@@ -1,5 +1,6 @@
 // The browser half of account sync (src/components/sync/AccountSync.tsx runs it),
 // written against small interfaces so tests can play two devices against a fake account.
+import { retainLegacyBankProvenance } from "./questionBankStorage";
 import { MAX_BATCH, SYNC_PREFIX, adoptedKey, fingerprint, isSyncedKey, mergeStored, type SyncResult } from "./accountSync";
 
 export type SyncStorage = Pick<Storage, "getItem" | "setItem" | "removeItem" | "key" | "length">;
@@ -23,6 +24,7 @@ export function createSync({ storage, request, announce, status }: SyncDeps) {
     try {
       const raw = JSON.parse(storage.getItem(META_KEY) ?? "{}");
       const account=typeof raw.account === "string" ? raw.account : undefined;
+      retainLegacyBankProvenance(storage, account, raw.synced);
       // Older clients may still have metadata for keys no longer handled by sync.
       // Drop the bookkeeping, never the device’s private data.
       const synced=raw.synced && typeof raw.synced === "object"

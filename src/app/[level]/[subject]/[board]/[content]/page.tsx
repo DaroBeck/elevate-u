@@ -67,6 +67,7 @@ import { getCourseOverview } from "@/lib/courseOverview";
 import { buildBankOutline, buildBankPaperFilters, buildBankQuestionStyles } from "@/lib/questionBank";
 import { getRolloutQuestionRefs } from "@/lib/questionBankRollout";
 import { getIndexedQuestionRefs, hasIndexedQuestions } from "@/lib/questionBankIndexed";
+import { enrichBankPaperMetadata } from "@/lib/questionBankPaper";
 import { getQuestionBankPilot } from "@/lib/questionBankPilot";
 import { getBankSpecificationDetails } from "@/lib/questionBankSpecDetails";
 import { TopicPracticeCatalogue } from "@/components/topical/TopicPracticeCatalogue";
@@ -195,7 +196,11 @@ export default async function SubjectContentPage({
     : legacyErasFor(bankFullArchive.legacySpecs ?? [], bankArchive.filter(paper => paper.legacy));
   // Legacy-specification questions go under the archive's era for their specification.
   const eraOf = (spec: string) => archiveEras.find(era => era.matches({ legacySpec: spec } as PastPaper))?.id ?? "legacy";
-  const bankRefs = allBankRefs.map(q => q.legacySpec ? { ...q, era: eraOf(q.legacySpec) } : q);
+  const bankEraRefs = allBankRefs.map(q => q.legacySpec ? { ...q, era: eraOf(q.legacySpec) } : q);
+  // AS companion banks may be merged into an A Level route. Their own archive
+  // is included only for matching the exact source component.
+  const bankMetadataArchive = isQuestionBank && bankAs ? [...bankArchive, ...(getPastPapers("as-level", subject, board)?.papers ?? []).map(p => ({ ...p, qualificationLevel: "as-level" as const }))] : bankArchive;
+  const bankRefs = isQuestionBank ? enrichBankPaperMetadata(bankEraRefs, bankMetadataArchive, studySubject.path) : bankEraRefs;
   const currentBankRefs = allBankRefs.filter(q => !q.legacySpec);
   const bankLegacyEras = !bankFullArchive ? [] : usesFsmqLegacyPeriods(`${level}/${subject}/${board}`)
     ? fsmqLegacyPeriods.map(({ id, label }) => ({ id, label }))

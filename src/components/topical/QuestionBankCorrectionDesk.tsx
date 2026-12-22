@@ -36,8 +36,8 @@ function CorrectionFields({ q, score, subjectPath, attemptId, control }: Correct
   const id = attemptId ? `${attemptId}:${q.id}` : "";
   const stored = usePaperAnswers(id);
   const answer = id ? stored[id] : undefined;
-  const choices = paperChoices(q, answer);
-  const boxes = objectiveBoxMode(q)
+  const choices = objectiveBoxMode(q) ? paperChoices(q, answer) : (answer?.choices ?? []);
+  const boxes = q.objective
     ? choices.length ? `Selected: ${choices.map(n => n >= 1 && n <= 26 ? String.fromCharCode(64 + n) : n).join(", ")}` : ""
     : Object.entries(answer?.boxes ?? {}).map(([i, value]) => `Box ${Number(i) + 1}: ${value}`).join("\n");
   const savedOriginal = [answer?.text?.trim(), boxes].filter(Boolean).join("\n\n").slice(0, notebookCorrectionFieldLimit);

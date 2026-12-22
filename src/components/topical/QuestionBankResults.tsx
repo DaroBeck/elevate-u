@@ -17,13 +17,14 @@ import { markFreshQuestionViews, useFreshQuestionViews } from "./useFreshQuestio
 import { addStudyMistake } from "@/components/study/studyStorage";
 import { groupBankQuestionRefs, questionPdfPage, type BankImage, type BankQuestionRef, type BankResultTag } from "@/lib/questionBankIndex";
 import { updateSavedQuestionRefs, useSavedQuestionRefs } from "./savedQuestionRefs";
-import { bankDifficultyLabels } from "@/lib/questionBankMarks";
+import { bankDifficultyLabels, checkBankChoices } from "@/lib/questionBankMarks";
+import { practiceElapsed, practiceModeLabel, practiceTotals, pausePractice, resumePractice, movePractice, submitPractice, readPracticeSessions, writePracticeSession, type PracticeSession } from "@/lib/questionPracticeSessions";
 import { minutesForMarks } from "@/lib/questionBankPaper";
 import { copyrightHolder } from "@/lib/paperPdf";
 import { QuestionBankMarking } from "./QuestionBankMarking";
 import { CropImage, PaperSheet, QUESTION_WIDTH } from "./PaperSheet";
 import { hasQuestionViewport, useQuestionViewport } from "./useQuestionViewport";
-import { MAX_ANSWER_TEXT, objectiveBoxMode, usePaperAnswers, writePaperAnswer } from "./paperAnswers";
+import { MAX_ANSWER_TEXT, objectiveBoxMode, getPaperAnswer, paperChoices, retryPaperAnswerSave, usePaperAnswers, writePaperAnswer } from "./paperAnswers";
 import { QuestionBankCorrectionDesk } from "./QuestionBankCorrectionDesk";
 import { PaperAnswerSaveStatus } from "./PaperAnswerSaveStatus";
 import { useQuestionScores, recordCompletedQuestionSession } from "./questionScores";
@@ -113,19 +114,19 @@ function Crops({ base, images, label, full = QUESTION_WIDTH }: { base: string; i
   </div>;
 }
 
-function FallbackWorking({ id }: { id: string }) {
+function FallbackWorking({ id, locked = false, deadline }: { id: string; locked?: boolean; deadline?: number }) {
+  const owner = useAccountOwner();
   const stored = usePaperAnswers(id);
   return <label className="block text-sm font-medium">Your working
     <textarea className="mt-1 block w-full rounded-lg border border-[var(--surface-border)] bg-primary p-2 text-base"
-      rows={4} maxLength={MAX_ANSWER_TEXT} value={stored[id]?.text ?? ""}
-      onChange={e => writePaperAnswer(id, { text: e.target.value || undefined })}
+      rows={4} maxLength={MAX_ANSWER_TEXT} readOnly={locked} value={stored[id]?.text ?? ""}
+      onChange={e => { if (!locked && (deadline === undefined || wallClock() < deadline)) writePaperAnswer(id, { text: e.target.value || undefined }, owner); }}
       placeholder="Optional. Compare it with the mark scheme when you’re ready." />
   </label>;
 }
 
-type Marks = Record<string, BankQuestionScore | undefined>;
-type Practice = { ids: string[]; at: number; ends?: number; attemptId: string; marks: Marks; prior: Marks; retry?: boolean };
-type Scorecard = Pick<Practice, "ids" | "marks" | "prior"> & { attemptId?: string };
+type Practice = PracticeSession;
+type Scorecard = PracticeSession;
 
 type Props = {
   matches: BankQuestionRef[];
@@ -142,7 +143,13 @@ type Props = {
   paperTopics?: PaperTopic[];
 };
 
-export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, picked, selectTag, subject = "Practice paper", filterInfo, paperTopics = [] }: Props) {
+export function QuestionBankResults(props: Props) {
+  const owner = useAccountOwner();
+  // React state and local storage must never cross an account boundary.
+  return owner ? <OwnedQuestionBankResults key={owner} owner={owner} {...props} /> : <p role="status" className="mt-4 text-sm text-secondary">Loading your Question Bank workspace…</p>;
+}
+
+function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, picked, selectTag, subject = "Practice paper", filterInfo, paperTopics = [], owner }: Props & { owner: string }) {
   const saved = useSavedQuestionRefs();
   const scores = useQuestionScores();
   const soloScores = useQuestionScores(false);
@@ -166,15 +173,21 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   const [summary, setSummary] = useState<Scorecard>();
   const [retryScope, setRetryScope] = useState<string>();
   const [recoveryIds, setRecoveryIds] = useState<string[]>([]);
-  const [stored, setStored] = useState<Practice>();
+  const [sessions, setSessions] = useState<Practice[]>([]);
+  const [reviewQuestion, setReviewQuestion] = useState<string>();
+  const [extraTime, setExtraTime] = useState("0");
+  const [confirmSubmit, setConfirmSubmit] = useState(false);
+  const [legacyFound, setLegacyFound] = useState(false);
+  const submitting = useRef<string | undefined>(undefined);
   const [size, setSize] = useState(16);
   const [limit, setLimit] = useState(PAGE);
   const [now, setNow] = useState(() => Date.now());
-  const storeKey = `eu-qbank-practice:${subjectPath}`;
-  const historyKey = `eu-qbank-history:${subjectPath}`;
-  const [history, setHistory] = useState<Scorecard[]>([]);
-  const visibleScores = practice ? practice.marks : freshRetry ? {} : soloScores;
-  const answerScope = practice?.attemptId ?? retryScope;
+  const history = sessions.filter(session => session.submittedAt !== undefined).sort((a,b)=>(b.submittedAt ?? 0)-(a.submittedAt ?? 0));
+  const unfinished = sessions.filter(session => session.submittedAt === undefined);
+  const reviewing = !practice && summary && reviewQuestion && summary.ids.includes(reviewQuestion) ? summary : undefined;
+  const examActive = practice?.mode === "exam";
+  const visibleScores = practice ? (examActive ? {} : practice.marks) : reviewing ? reviewing.marks : freshRetry ? {} : soloScores;
+  const answerScope = practice?.attemptId ?? reviewing?.attemptId ?? retryScope;
   const rowsById = new Map(rows.map(q => [q.id,q]));
   const pictured = rows.some(q => q.images);
   const savedHere = rows.filter(q => saved.includes(q.id));
@@ -195,13 +208,14 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   if (order.size) display.sort((a,b) => (order.get(a.id) ?? Infinity) - (order.get(b.id) ?? Infinity));
   const groups = groupBankQuestionRefs(display, whole);
   const practising = practice ? rowsById.get(practice.ids[practice.at]) : undefined;
-  const cards = focused ? [[focused]] : practising ? [[practising]] : groups;
+  const reviewRow = reviewing && reviewQuestion ? rowsById.get(reviewQuestion) : undefined;
+  const cards = practice ? (practising ? [[practising]] : []) : reviewRow ? [[reviewRow]] : focused ? [[focused]] : groups;
   const practiceScores = practice?.ids.flatMap(id => { const score = practice.marks[id]; return score && score.max === rowsById.get(id)?.marks ? [score] : []; }) ?? [];
   const viewportRoot = useRef<HTMLElement>(null);
   function revealViewportQuestion(id: string) {
     const index = cards.findIndex(parts => parts.some(part => part.id === id));
     if (index < 0) {
-      if (focusedId === id || !rows.some(row => row.id === id)) return false;
+      if (practice || reviewing || focusedId === id || !rows.some(row => row.id === id)) return false;
       setFocusedId(id);
       return true;
     }
@@ -210,11 +224,12 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     return true;
   }
   const visibleLayout = cards.slice(0, limit).map(parts => parts.map(p => p.id).join(" ")).join("|");
-  useQuestionViewport(viewportRoot, subjectPath, visibleLayout + "/" + answerFor.join("|"), revealViewportQuestion);
-  const activityOwner = useAccountOwner();
+  useQuestionViewport(viewportRoot, subjectPath + "|" + owner, visibleLayout + "/" + answerFor.join("|"), revealViewportQuestion);
+  const activityOwner = owner;
   const recentViews = useFreshQuestionViews(viewportRoot, subjectPath, activityOwner, visibleLayout);
   const timedRows = display.slice(0, size);
-  const left = practice?.ends ? Math.max(0, practice.ends - now) : undefined;
+  const left = practice?.deadline === undefined ? undefined : Math.max(0, practice.deadline - now);
+  const examLocked = Boolean(examActive && left === 0);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -227,26 +242,33 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     if (progress === "retry" || progress === "unmarked" || progress === "marked") setProgressFilter(progress);
     // "?saved=1": the Student Hub's link to the questions the student bookmarked.
     if (params.get("saved") === "1") setSavedOnly(true);
-    try {
-      const raw = JSON.parse(localStorage.getItem(storeKey) ?? "null");
-      if (raw && Array.isArray(raw.ids) && raw.ids.length && Number.isInteger(raw.at)) setStored({ ...raw, attemptId: raw.attemptId ?? `try-${crypto.randomUUID().slice(0, 12)}`, marks: raw.marks ?? {}, prior: raw.prior ?? {} });
-      const history = JSON.parse(localStorage.getItem(historyKey) ?? "[]");
-      if (Array.isArray(history) && history.length) {
-        setHistory(history);
-        if (!id) setSummary(history[history.length - 1]);
-      }
-    } catch { /* No saved practice. */ }
-  }, [storeKey, historyKey]);
+    function load() {
+      try {
+        const list = readPracticeSessions(localStorage, owner, subjectPath);
+        setSessions(list);
+        // Old sessions have no trustworthy owner. Leave them untouched, never show them to another sign-in.
+        setLegacyFound(Boolean(localStorage.getItem(`eu-qbank-practice:${subjectPath}`) || localStorage.getItem(`eu-qbank-history:${subjectPath}`)));
+      } catch { setStatus("This browser couldn’t load your saved sessions."); }
+    }
+    load();
+    const changed = (event: StorageEvent) => { if (!event.key || event.key.includes(":practice-session:")) load(); };
+    window.addEventListener("storage", changed);
+    return () => window.removeEventListener("storage", changed);
+  }, [owner, subjectPath]);
 
   useEffect(() => {
-    if (focusedId && !hasQuestionViewport(subjectPath, focusedId)) document.getElementById(questionId(focusedId))?.scrollIntoView({ block: "start" });
-  }, [focusedId, subjectPath]);
+    if (focusedId && !hasQuestionViewport(subjectPath + "|" + owner, focusedId)) document.getElementById(questionId(focusedId))?.scrollIntoView({ block: "start" });
+  }, [focusedId, subjectPath, owner]);
+
+  useEffect(() => {
+    if (reviewQuestion) document.getElementById(questionId(reviewQuestion))?.scrollIntoView({block:"start"});
+  }, [reviewQuestion]);
 
   const focusedQuestion = focused?.id;
   const focusedLabel = focused ? `Q${focused.ref} · ${focused.sitting} · ${focused.paperCode}` : "";
   useEffect(() => {
-    if (focusedQuestion && !freshRetry) rememberExactStudy("question",subjectPath+"/question-bank",focusedQuestion,focusedLabel);
-  }, [focusedQuestion, focusedLabel, freshRetry, subjectPath]);
+    if (focusedQuestion && !freshRetry) rememberExactStudy("question",subjectPath+"/question-bank",focusedQuestion,focusedLabel,owner);
+  }, [focusedQuestion, focusedLabel, freshRetry, subjectPath, owner]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -254,39 +276,116 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     setRecoveryIds(readTopicRecoveryIds(params, new Set(rows.map(q => q.id))));
   }, [rows]);
 
-  useEffect(() => {
-    if (!practice?.ends) return;
-    const timer = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(timer);
-  }, [practice?.ends]);
-
-  function finish() {
-    if (practice) {
-      const card = { attemptId: practice.attemptId, ids: practice.ids, marks: { ...practice.marks }, prior: { ...practice.prior } };
-      setSummary(card);
-      try {
-        const storedHistory = JSON.parse(localStorage.getItem(historyKey) ?? "[]");
-        const next = [...(Array.isArray(storedHistory) ? storedHistory : []), card];
-        localStorage.setItem(historyKey, JSON.stringify(next));
-        setHistory(next);
-      } catch { setStatus("This browser couldn’t save the scorecard to history."); }
-      if (!recordCompletedQuestionSession(card.marks)) setStatus("This browser couldn’t update Question Bank progress. Your finished scorecard is shown below.");
-    }
-    setPractice(undefined);
+  const activeRef = useRef<Practice | undefined>(undefined);
+  // The ref is kept in event handlers, not during render: rapid MCQ edits and navigation save the same attempt.
+  function persist(session: Practice) {
+    let ok = false;
+    try { ok = writePracticeSession(localStorage, owner, subjectPath, session); } catch { /* browser storage blocked */ }
+    if (ok) setSessions(existing => [...existing.filter(item => item.attemptId !== session.attemptId), session]
+      .sort((a, b) => b.savedAt - a.savedAt));
+    if (!ok) setStatus("This browser couldn’t save this session. Keep this tab open and try saving again; your older saved attempts are unchanged.");
+    return ok;
+  }
+  function setActive(session: Practice | undefined) {
+    activeRef.current = session;
+    setPracticeState(session);
   }
 
+  const active = Boolean(practice);
   useEffect(() => {
-    if (!practice) return;
-    try { localStorage.setItem(storeKey, JSON.stringify(practice)); }
-    catch {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- surface a failed browser write
-      setStatus("This browser couldn’t save the attempt.");
+    if (!active) return;
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    // Store the elapsed checkpoint and current position while a session is open.
+    const checkpoint = () => {
+      const active = activeRef.current;
+      if (active) { try { writePracticeSession(localStorage, owner, subjectPath, { ...active, savedAt: Date.now() }); } catch { /* previous checkpoint remains */ } }
+    };
+    const saver = setInterval(checkpoint, 10000);
+    window.addEventListener("pagehide", checkpoint);
+    return () => { clearInterval(timer); clearInterval(saver); window.removeEventListener("pagehide", checkpoint); checkpoint(); };
+  }, [active, owner, subjectPath]); // active attempt changes are written synchronously
+
+  const idleTimed = !practice && unfinished.some(session => session.deadline !== undefined);
+  useEffect(() => {
+    if (!idleTimed) return;
+    const timer = setInterval(() => setNow(Date.now()), 5000);
+    return () => clearInterval(timer);
+  }, [idleTimed]);
+
+  function finish(active = activeRef.current) {
+    if (!active || submitting.current === active.attemptId) return;
+    // Submission freezes the answer store; flush any previous failed writes first.
+    if (!retryPaperAnswerSave(owner, active.attemptId)) {
+      setStatus("Your answers could not all be saved yet. Keep this tab open, use the backup or retry saving, then submit. The exam clock will not grant extra time.");
+      return;
     }
-  }, [practice, storeKey]);
+    submitting.current = active.attemptId;
+    const at = wallClock();
+    const marks = { ...active.marks };
+    const answered: string[] = [];
+    for (const id of active.ids) {
+      const q = rowsById.get(id);
+      const response = getPaperAnswer(`${active.attemptId}:${id}`, owner);
+      const completed = Boolean(response?.text?.trim() || Object.values(response?.boxes ?? {}).some(Boolean) || response?.choices?.length || marks[id]);
+      if (completed) answered.push(id);
+      if (active.mode === "exam" && q?.objective) {
+        const choices = objectiveBoxMode(q) ? paperChoices(q, response) : (response?.choices ?? []);
+        const checked = checkBankChoices(q.objective, choices, q.marks);
+        if (checked) marks[id] = checked;
+        else if (!completed) marks[id] = { awarded: 0, max: q.marks, method: "checked" };
+      }
+    }
+    const card = submitPractice(active, at, answered, marks);
+    if (!persist(card)) {
+      // Another tab may have submitted this attempt while this one remained open.
+      try {
+        const saved = readPracticeSessions(localStorage, owner, subjectPath);
+        const existing = saved.find(session => session.attemptId === active.attemptId && session.submittedAt !== undefined);
+        if (existing) {
+          setSessions(saved); setActive(undefined); setSummary(existing); setConfirmSubmit(false);
+          setAnswerFor([]); setReportFor([]); setReviewQuestion(undefined);
+          setStatus("This exam was already submitted in another tab. Its original scorecard is shown.");
+          return;
+        }
+      } catch { /* keep current active attempt */ }
+      submitting.current = undefined;
+      setConfirmSubmit(false);
+      return; // No submission until the scorecard is durable; keep the old session available.
+    }
+    setActive(undefined);
+    setConfirmSubmit(false);
+    setAnswerFor([]);
+    setReportFor([]);
+    setReviewQuestion(undefined);
+    setSummary(card);
+    if (!recordCompletedQuestionSession(card.marks, at, owner)) setStatus("Your scorecard is saved, but Question Bank progress couldn’t update.");
+  }
+  // At zero lock answers immediately. The effect submits only once, not once per render.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (examLocked && practice) finish(practice); }, [examLocked, practice?.attemptId]);
 
   function saveAttemptScore(id: string, value: BankQuestionScore | undefined) {
-    // Functional updates keep all parts checked in one event, without side effects in the updater.
-    setPracticeState(active => active ? { ...active, marks: { ...active.marks, [id]: value } } : active);
+    const active = activeRef.current;
+    if (!active || active.mode === "exam") return;
+    const next = { ...active, marks: { ...active.marks, [id]: value }, savedAt: wallClock() };
+    persist(next);
+    setActive(next);
+  }
+
+  function saveReviewScore(id: string, value: BankQuestionScore) {
+    if (!reviewing) return;
+    if (reviewing.maxMarks?.[id] !== undefined && reviewing.maxMarks[id] !== value.max) {
+      setStatus("This question's published marks changed since submission. Its original scorecard is unchanged.");
+      return;
+    }
+    // Use the latest persisted card rather than writing stale marks for a different question.
+    let current = reviewing;
+    try { current = readPracticeSessions(localStorage, owner, subjectPath).find(s => s.attemptId === reviewing.attemptId && s.submittedAt !== undefined) ?? reviewing; } catch { /* keep visible card */ }
+    const next = { ...current, marks: { ...current.marks, [id]: value }, savedAt: wallClock() };
+    if (persist(next)) {
+      setSummary(next);
+      if (!recordCompletedQuestionSession({[id]: value}, next.submittedAt ?? next.savedAt, owner)) setStatus("This marking change is saved in the scorecard, but Question Bank progress couldn’t update.");
+    }
   }
 
   function saveDropped(parts: BankQuestionRef[]) {
@@ -300,19 +399,28 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   }
 
   function setPractice(next: Practice | undefined) {
-    if (next) {
-      if (next.attemptId !== practice?.attemptId) { setAnswerFor([]); setReportFor([]); }
-      setSummary(undefined);
-      setFocusedId(undefined);
-      const q = rowsById.get(next.ids[next.at]);
-      if(q) rememberExactStudy("question",subjectPath+"/question-bank",q.id,`Q${q.ref} · ${q.sitting} · ${q.paperCode}`);
+    const current = activeRef.current;
+    const at = wallClock();
+    if (current && (!next || next.attemptId !== current.attemptId)) {
+      const paused = pausePractice(current, at);
+      if (!persist(paused)) return;
     }
-    setPracticeState(next);
-    try {
-      if (next) localStorage.setItem(storeKey, JSON.stringify(next)); else localStorage.removeItem(storeKey);
-    } catch { /* Storage unavailable. */ }
-    setStored(next);
-    if (next) window.scrollTo({ top: document.getElementById("bank-results")?.offsetTop ?? 0, behavior: "smooth" });
+    if (!next) { setActive(undefined); setConfirmSubmit(false); return; }
+    const same = current?.attemptId === next.attemptId;
+    const activated = same ? { ...next, savedAt: at } : resumePractice(next, at);
+    if (!persist(activated)) return;
+    if (!same) { setAnswerFor([]); setReportFor([]); setSummary(undefined); setReviewQuestion(undefined); setConfirmSubmit(false); setPaperOpen(false); }
+    setFocusedId(undefined);
+    setNow(at);
+    const q = rowsById.get(activated.ids[activated.at]);
+    if(q) rememberExactStudy("question",subjectPath+"/question-bank",q.id,`Q${q.ref} · ${q.sitting} · ${q.paperCode}`,owner);
+    setActive(activated);
+    window.scrollTo({ top: document.getElementById("bank-results")?.offsetTop ?? 0, behavior: "smooth" });
+  }
+  function move(index: number) {
+    if (activeRef.current && !(activeRef.current.mode === "exam" && wallClock() >= (activeRef.current.deadline ?? 0))) {
+      setPractice(movePractice(activeRef.current, index, wallClock()));
+    }
   }
 
   function toggleSet(parts: BankQuestionRef[]) {
@@ -326,9 +434,16 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     if (!parts.length) return;
     const at = wallClock();
     setNow(at);
-    const minutes = typeof timed === "number" ? timed : timed ? minutesFor(parts) : 0;
+    const baseMinutes = typeof timed === "number" ? timed : timed ? minutesFor(parts) : 0;
+    const extraPercent = baseMinutes && typeof timed !== "number" ? Math.max(0, Math.min(100, Number(extraTime) || 0)) : 0;
+    const allowedMinutes = baseMinutes ? Math.ceil(baseMinutes * (1 + extraPercent / 100)) : 0;
+    const ids = [...new Set(parts.map(q => q.id))];
     setFreshRetry(false); setRetryScope(undefined);
-    setPractice({ ids: parts.map(q => q.id), at: 0, attemptId: `try-${crypto.randomUUID().slice(0, 12)}`, marks: {}, prior: Object.fromEntries(parts.map(q => [q.id, previous?.marks[q.id] ?? previous?.prior[q.id] ?? [...history].reverse().find(card => card.marks[q.id])?.marks[q.id] ?? scores[q.id]])), retry: Boolean(previous), ...(minutes ? { ends: at + minutes * 60_000 } : {}) });
+    setPractice({ ids, at: 0, attemptId: `try-${crypto.randomUUID().slice(0, 12)}`,
+      maxMarks: Object.fromEntries(parts.map(q=>[q.id,q.marks])), mode: baseMinutes ? "exam" : "practice", startedAt: at, savedAt: at, elapsedMs: 0, visited: [ids[0]], marks: {},
+      prior: Object.fromEntries(parts.map(q => [q.id, previous?.marks[q.id] ?? previous?.prior[q.id] ?? history.find(card => card.marks[q.id])?.marks[q.id] ?? scores[q.id]])),
+      retry: Boolean(previous), ...(allowedMinutes ? { allowedMinutes, extraPercent, deadline: at + allowedMinutes * 60_000 } : {}) });
+
   }
 
   function differentCalculation(question: BankQuestionRef) {
@@ -339,7 +454,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       for (const id of recentViews.current.keys()) seen.add(id);
       for (const id of Object.keys(scores)) if (scores[id]) seen.add(id);
       for (const card of history) for (const id of card.ids) seen.add(id);
-      if (stored) for (const id of stored.ids) seen.add(id);
+      for (const session of unfinished) for (const id of session.ids) seen.add(id);
       const next = pickFreshCalculation(question, pool, tags, seen, rows);
       if (!next) {
         setStatus(`Q${question.ref}: no unseen calculation at this level is available for the same skill yet.`);
@@ -365,7 +480,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
   }
 
   function bookmark(parts: BankQuestionRef[], save: boolean) {
-    const ok = updateSavedQuestionRefs(parts.map(q => q.id), save);
+    const ok = updateSavedQuestionRefs(parts.map(q => q.id), save, owner);
     setStatus(ok ? (save ? "Added to Bookmarks on My Desk." : "Bookmark removed.") : "This browser could not update your saved questions.");
   }
 
@@ -381,14 +496,15 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (e.altKey || e.ctrlKey || e.metaKey || target?.closest("input, textarea, select, [contenteditable=true]")) return;
-      if (e.key === "ArrowRight" && practice.at + 1 < practice.ids.length) setPractice({ ...practice, at: practice.at + 1 });
-      if (e.key === "ArrowLeft" && practice.at > 0) setPractice({ ...practice, at: practice.at - 1 });
+      if (e.key === "ArrowRight" && practice.at + 1 < practice.ids.length) move(practice.at + 1);
+      if (e.key === "ArrowLeft" && practice.at > 0) move(practice.at - 1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  const resumable = !practice && stored && stored.ids.every(id => rowsById.has(id)) ? stored : undefined;
+  const resumable = unfinished.filter(session => session.ids.every(id => rowsById.has(id)));
+  const dateLabel = (at: number) => new Date(at).toLocaleString("en-GB", {dateStyle:"medium", timeStyle:"short"});
   const clock = (ms: number) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
 
   return <section ref={viewportRoot} id="bank-results" aria-label="Past paper question results" className="mt-5 space-y-4">
@@ -399,6 +515,23 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       <a className={control+" mt-2"} href={subjectPath+"/question-bank"}>Return to the question bank</a>
       <Link className={control+" mt-2 ml-2"} href="/hub?view=mistakes">Record how it went in Mistake Bank</Link>
     </div> : <>
+    {!practice && legacyFound && <p className="text-xs text-secondary">Older, unassigned browser attempts are still preserved on this device. They aren’t shown here because they may belong to someone else using this browser.</p>}
+    {!practice && unfinished.length > 0 && <section aria-label="Unfinished practice sessions" className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3">
+      <h2 className="font-semibold">Resume a session ({unfinished.length})</h2>
+      <p className="mt-1 text-xs text-secondary">Start another practice whenever you like. Your unfinished sessions stay here. Timed exams keep counting down while you leave the page.</p>
+      <ul className="mt-2 grid gap-2">
+        {unfinished.map(session => {
+          const valid = resumable.some(item => item.attemptId === session.attemptId);
+          const expired = session.deadline !== undefined && session.deadline <= now;
+          return <li key={session.attemptId} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2">
+            <div><p className="text-sm font-semibold">{practiceModeLabel(session.mode)} · {plural(session.ids.length, "question")}</p>
+              <p className="text-xs text-secondary">{dateLabel(session.startedAt)} · Question {session.at + 1} of {session.ids.length}{session.mode === "exam" ? expired ? " · Time expired" : " · Timer continues" : " · Paused"}{!valid && " · Some source questions are no longer available"}</p>
+            </div>
+            <button type="button" disabled={!valid} className={control} onClick={() => setPractice(session)}>{expired ? "Submit expired exam" : "Resume"}</button>
+          </li>;
+        })}
+      </ul>
+    </section>}
     {recoveryIds.length > 0 && !practice && <div className="rounded-xl border border-[var(--surface-border)] p-3">
       <p className="text-sm font-semibold">Topic review</p>
       <p className="text-xs text-secondary">Retry the first question, then work through any questions you haven’t marked yet.</p>
@@ -414,7 +547,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       {!practice && <div className="inline-flex overflow-visible rounded-xl">
         <button type="button" disabled={!display.length} onClick={() => start(timedRows)}
           className="inline-flex min-h-11 items-center gap-2 rounded-l-xl bg-accent/90 px-4 font-semibold text-primary hover:bg-accent focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50">
-          <Play className="size-4 fill-current" aria-hidden="true" /> Start
+          <Play className="size-4 fill-current" aria-hidden="true" /> Practice
           <span className="text-xs font-medium opacity-80">{plural(timedRows.length, "question")} · {minutesFor(timedRows)} min</span>
         </button>
         <details className="relative">
@@ -430,18 +563,21 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
             </label>
             <button type="button" className={control+" justify-start"} disabled={!display.length} onClick={e => { closeMenu(e.currentTarget); start(timedRows); }}>
               <Play className="size-4" aria-hidden="true" /> Practise {plural(timedRows.length, "question")}, mark as you go</button>
+            <label className="flex items-center justify-between gap-2 px-2 py-1.5 text-sm">Exam extra time
+              <span className="flex items-center gap-1"><input type="number" min={0} max={100} step={5} aria-label="Exam extra time percentage" className="w-20 rounded-md border border-[var(--surface-border)] bg-primary px-1.5 py-1" value={extraTime} onChange={e=>setExtraTime(e.target.value)}/> %</span></label>
+            <div className="flex flex-wrap gap-1 px-2">{[0,25,50,100].map(pct=><button key={pct} type="button" aria-pressed={Number(extraTime)===pct} className="min-h-10 rounded border border-[var(--surface-border)] px-2 text-xs aria-pressed:bg-accent/15" onClick={()=>setExtraTime(String(pct))}>{pct===0?"None":`+${pct}%`}</button>)}</div>
             <button type="button" className={control+" justify-start"} disabled={!display.length} onClick={e => { closeMenu(e.currentTarget); start(timedRows, true); }}>
-              <Clock className="size-4" aria-hidden="true" /> Against the clock · {minutesFor(timedRows)} min</button>
+              <Clock className="size-4" aria-hidden="true" /> Timed exam · {Math.ceil(minutesFor(timedRows)*(1+Math.max(0,Math.min(100,Number(extraTime)||0))/100))} min</button>
+            <p className="px-2 text-xs text-secondary">Answers and reports stay hidden until you submit. The exam timer does not pause.</p>
             <button type="button" className={control+" justify-start"} disabled={!display.length} onClick={e => { closeMenu(e.currentTarget); start(display); }}>
               <Play className="size-4" aria-hidden="true" /> All {plural(display.length, "question")}</button>
-            <button type="button" className={control+" justify-start"} disabled={!resumable} onClick={e => { closeMenu(e.currentTarget); if (resumable) setPractice(resumable); }}>
-              <RotateCcw className="size-4" aria-hidden="true" /> {resumable ? `Resume · question ${resumable.at + 1} of ${resumable.ids.length}` : "Nothing to resume"}</button>
+
           </div>
         </details>
       </div>}
       {pictured && !practice && <button type="button" className={control+" min-h-11"} disabled={!display.length} onClick={() => { setPaperSet(undefined); setPaperOpen(true); }}>
         <FileText className="size-4" aria-hidden="true" /> Make a paper</button>}
-      <details className="relative ml-auto">
+      {!practice && <details className="relative ml-auto">
         <summary className={control+" min-h-11 cursor-pointer list-none"}>More options <ChevronDown className="size-3.5" aria-hidden="true" /></summary>
         <div className="absolute right-0 z-20 mt-2 grid min-w-64 gap-1 rounded-xl border border-[var(--surface-border)] bg-primary p-2 shadow-lg">
           <label className="grid gap-1 px-1 py-1 text-sm">Marking status
@@ -458,9 +594,9 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
           {shuffled.length > 0 && <button type="button" className={control+" justify-start"} onClick={() => setShuffled([])}>Restore filter order</button>}
           <Link className={control+" justify-start"} href={`${subjectPath}/past-papers`}>Whole past papers →</Link>
         </div>
-      </details>
+      </details>}
     </div>
-    {pictured && <MakePaperDialog open={paperOpen} close={() => setPaperOpen(false)} subject={subject} pool={display} rows={rows} whole={whole} filterInfo={filterInfo} topics={paperTopics} fixed={paperSet}
+    {pictured && !practice && <MakePaperDialog open={paperOpen} close={() => setPaperOpen(false)} subject={subject} pool={display} rows={rows} whole={whole} filterInfo={filterInfo} topics={paperTopics} fixed={paperSet}
       practise={(chosen, minutes) => start(chosen, minutes ?? false)} />}
     <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-secondary">
       <span>{pictured ? `Past-paper questions © ${copyrightHolder(rows[0]?.boardName) ?? "the exam board"}`
@@ -484,9 +620,9 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         {progressFilter === "unmarked" ? "Show every question" : "Only ones I haven’t done"}</button>}
     </div>}
     {history.length > 0 && !practice && !freshRetry && <label className="block text-sm text-secondary">Saved scorecards
-      <select className={control+" ml-2 bg-primary"} value={summary ? history.indexOf(summary) : -1} onChange={e => setSummary(history[Number(e.target.value)])}>
-        <option value={-1}>Choose an attempt</option>
-        {history.map((card, i) => <option key={i} value={i}>{`Attempt ${i+1} · ${plural(card.ids.length, "question")}`}</option>)}
+      <select className={control+" ml-2 bg-primary"} value={summary?.attemptId ?? ""} onChange={e => { setSummary(history.find(card=>card.attemptId===e.target.value)); setReviewQuestion(undefined); setAnswerFor([]); setReportFor([]); }}>
+        <option value="">Choose an attempt</option>
+        {history.map(card => <option key={card.attemptId} value={card.attemptId}>{dateLabel(card.submittedAt ?? card.savedAt)} · {practiceModeLabel(card.mode)} · {plural(card.ids.length, "question")}</option>)}
       </select>
     </label>}
     {summary && !practice && (() => {
@@ -494,45 +630,49 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       const done = summary.ids.flatMap(id => rowsById.get(id) ?? []);
       const markedRows = done.flatMap(q => {
         const score = scores[q.id];
-        return score?.max === q.marks ? [{ q, score }] : [];
+        return score?.max === (summary.maxMarks?.[q.id] ?? q.marks) ? [{ q, score }] : [];
       });
-      const got = markedRows.reduce((t, { score }) => t + score.awarded, 0);
-      const out = markedRows.reduce((t, { score }) => t + score.max, 0);
+      const totals = practiceTotals(summary, id => rowsById.get(id)?.marks);
+      const { awarded: got, markedMax: out, allMax, fullPercent, markedPercent, unavailable } = totals;
       const droppedRows = markedRows.flatMap(({ q, score }) => score.awarded < score.max ? [q] : []);
       const markedIds = new Set(markedRows.map(({ q }) => q.id));
-      const share = out ? Math.round((got / out) * 100) : 0;
+
       return <section aria-label="Practice scorecard" className="rounded-2xl border border-accent/40 bg-[var(--surface)] p-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-secondary">Practice finished</p>
-            <p className="mt-1 text-3xl font-semibold tabular-nums">{out ? `${share}%` : "Not marked yet"}</p>
-            <p className="text-sm text-secondary">{out ? `${got}/${out} marks · ` : ""}{markedRows.length} of {plural(done.length, "question")} marked</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-secondary">{practiceModeLabel(summary.mode)} finished · {dateLabel(summary.submittedAt ?? summary.savedAt)}</p>
+            <p className="mt-1 text-3xl font-semibold tabular-nums">{fullPercent === undefined ? "Whole-test total unavailable" : `${got}/${allMax} · ${fullPercent}%`}</p>
+            <p className="text-sm text-secondary">Whole test{markedRows.length < done.length && " (provisional until marking is complete)"}</p>
+            <p className="mt-1 text-sm"><strong>{out ? `${got}/${out} (${markedPercent}%)` : "Not marked yet"}</strong> of marked questions · {markedRows.length} of {plural(summary.ids.length, "question")} marked</p>
+            <p className="mt-1 text-xs text-secondary">Time taken: {clock(summary.elapsedMs)}{summary.mode === "exam" && summary.allowedMinutes ? ` / ${summary.allowedMinutes} min allowed` : ""} · {totals.skipped ?? "Unknown number of"} unanswered · {totals.unvisited} not visited{unavailable > 0 && ` · ${unavailable} source questions unavailable`}</p>
           </div>
-          <button type="button" className={control} onClick={() => setSummary(undefined)}>Close</button>
+          <button type="button" className={control} onClick={() => {setSummary(undefined);setReviewQuestion(undefined);setAnswerFor([]);setReportFor([]);}}>Close</button>
         </div>
         <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Your marks by question">
           {done.map(q => {
             const storedScore = scores[q.id];
-            const v = storedScore?.max === q.marks ? storedScore : undefined;
+            const v = storedScore?.max === (summary.maxMarks?.[q.id] ?? q.marks) ? storedScore : undefined;
             const tint = !v ? "border-[var(--surface-border)] text-secondary" : v.awarded === v.max ? "border-emerald-500/50 bg-emerald-500/10" : v.awarded === 0 ? "border-red-400/50 bg-red-500/10" : "border-amber-400/50 bg-amber-500/10";
-            return <li key={q.id}><button type="button" onClick={() => setFocusedId(q.id)}
+            return <li key={q.id}><button type="button" onClick={() => {setReviewQuestion(q.id);setFocusedId(undefined);setAnswerFor([q.id]);setReportFor([]);}}
               className={`min-h-9 rounded-lg border px-2.5 text-sm tabular-nums hover:border-accent focus-visible:outline-2 focus-visible:outline-accent ${tint}`}>
-              Q{q.ref} <span className="font-semibold">{v ? `${v.awarded}/${v.max}` : "–"}</span>{v && summary.prior[q.id]?.max === v.max && <span className="ml-1 text-secondary"> · previous {summary.prior[q.id]?.awarded}/{v.max}</span>}</button></li>;
+              Q{q.ref} <span className="font-semibold">{v ? `${v.awarded}/${v.max}` : summary.answered?.includes(q.id) ? "Unmarked" : "Skipped"}</span>{v && summary.prior[q.id]?.max === v.max && <span className="ml-1 text-secondary"> · previous {summary.prior[q.id]?.awarded}/{v.max}</span>}</button></li>;
           })}
         </ul>
         <div className="mt-3 flex flex-wrap gap-2">
+          {/* eslint-disable-next-line react-hooks/refs -- start reads activeRef only from this click handler */}
           {droppedRows.length > 0 && <button type="button" className={control+" bg-accent/15 text-accent"} onClick={() => start(droppedRows, false, summary)}>
             <RotateCcw className="size-4" aria-hidden="true" /> Retry the {plural(droppedRows.length, "question")} you dropped marks on</button>}
           {droppedRows.length > 0 && <button type="button" className={control} onClick={() => saveDropped(droppedRows)}>Save them to Mistake Bank</button>}
           {droppedRows.map(q => differentButton(q, true))}
-          {done.length > markedRows.length && <button type="button" className={control} onClick={() => start(done.filter(q => !markedIds.has(q.id)))}>Finish the unmarked ones</button>}
+          {done.length > markedRows.length && <button type="button" className={control} onClick={() => {const next=done.find(q=>!markedIds.has(q.id));if(next){setReviewQuestion(next.id);setFocusedId(undefined);setAnswerFor([next.id]);setReportFor([]);}}}>Review and mark the unmarked ones</button>}
+          {reviewing && <button type="button" className={control} onClick={() => {setReviewQuestion(undefined);setAnswerFor([]);}}>Close question review</button>}
         </div>
         {droppedRows.length > 0 && <QuestionBankCorrectionDesk key={summary.attemptId ?? String(history.indexOf(summary))} subjectPath={subjectPath}
           attemptId={summary.attemptId} control={control} rows={markedRows.filter(({ score }) => score.awarded < score.max)} />}
       </section>;
     })()}
     {status && <p className="text-sm text-accent" role="status">{status}</p>}
-    {setOpen && <section aria-label="Practice set" className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3">
+    {setOpen && !practice && <section aria-label="Practice set" className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3">
       {!setRows.length ? <p className="text-sm text-secondary">Use “Add to set” on any question.</p> : <>
         <ul className="mb-3 space-y-1 text-sm">
           {setRows.map(q => <li className="flex flex-wrap items-center justify-between gap-x-3" key={q.id}>
@@ -549,20 +689,30 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
       </>}
     </section>}
     {practice && practising && <div className="sticky top-16 z-10 flex flex-wrap items-center gap-2 rounded-xl border border-[var(--surface-border)] bg-primary p-2 shadow-lg">
-      <span className="mr-auto px-2 text-sm font-medium">{practice.ends ? "Timed practice" : "Practice"} · {practice.at+1} of {practice.ids.length}
-        {practiceScores.length > 0 && <span className="block text-xs text-secondary">
+      <span className="mr-auto px-2 text-sm font-medium">{practiceModeLabel(practice.mode)} · {practice.at+1} of {practice.ids.length}
+        {examActive && <span className="block text-xs text-secondary">Answers and marks hidden until submission</span>}
+        {!examActive && practiceScores.length > 0 && <span className="block text-xs text-secondary">
           {practiceScores.reduce((total,v)=>total+v.awarded,0)}/{practiceScores.reduce((total,v)=>total+v.max,0)} so far · {practiceScores.length} marked
         </span>}
       </span>
+      {left === undefined && <span className="px-2 py-1 text-xs text-secondary">Elapsed {clock(practiceElapsed(practice,now))}</span>}
       {left !== undefined && <span role="timer" className={`rounded-lg px-2 py-1 font-mono text-sm ${left === 0 ? "bg-red-500/20 text-red-300" : "bg-accent/10"}`}>
         {left === 0 ? "Time’s up" : clock(left)}
       </span>}
-      <button type="button" className={control} disabled={practice.at===0} onClick={() => setPractice({...practice,at:practice.at-1})}><ChevronLeft className="size-4" aria-hidden="true" /> Previous</button>
+      <button type="button" className={control} disabled={practice.at===0 || examLocked} onClick={() => move(practice.at-1)}><ChevronLeft className="size-4" aria-hidden="true" /> Previous</button>
       {practice.at+1 < practice.ids.length
-        ? <button type="button" className={control} onClick={() => setPractice({...practice,at:practice.at+1})}>Next <ChevronRight className="size-4" aria-hidden="true" /></button>
-        : <button type="button" className={control+" bg-accent/15 text-accent"} onClick={finish}>Finish and see your score</button>}
-      <button type="button" className={control} onClick={finish}>End practice</button>
+        ? <button type="button" className={control} disabled={examLocked} onClick={() => move(practice.at+1)}>Next <ChevronRight className="size-4" aria-hidden="true" /></button>
+        : <button type="button" className={control+" bg-accent/15 text-accent"} onClick={()=>setConfirmSubmit(true)}>{examActive ? "Submit exam" : "Finish and see your score"}</button>}
+      <button type="button" className={control} onClick={()=>setPractice(undefined)}>{examActive ? "Leave & save (clock keeps running)" : "Pause and save"}</button>
+      <button type="button" className={control} onClick={()=>setConfirmSubmit(true)}>{examActive ? "Submit now" : "End practice"}</button>
+      {confirmSubmit && <div role="group" aria-label="Confirm submission" className="basis-full rounded-lg border border-[var(--surface-border)] p-2">
+        <p className="mb-2 text-sm">{examActive ? "Submit your exam? This locks your answers and reveals marking resources." : "Finish this practice? You can review the original answers afterwards."}</p>
+        <button type="button" className={control+" mr-2"} onClick={()=>finish()}>Confirm submission</button>
+        <button type="button" className={control} onClick={()=>setConfirmSubmit(false)}>Keep working</button>
+      </div>}
+      {examLocked && <button type="button" className={control} onClick={()=>finish()}>Save submitted exam</button>}
     </div>}
+    {reviewing && <p role="status" className="rounded-lg bg-[var(--surface)] px-3 py-2 text-sm">Reviewing your submitted answers. You can mark these, but your original answer is read-only.</p>}
     {!cards.length && <p className="rounded-lg border border-[var(--surface-border)] p-3 text-sm text-secondary">
       {savedOnly ? "No saved questions match these filters." : "No questions match these filters. Try clearing a topic or another filter."}
     </p>}
@@ -572,9 +722,9 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     <div className="divide-y divide-[var(--surface-border)]">
       {(freshRetry && !focused ? [] : cards).slice(0, limit).map(parts => {
         const q = parts[0];
-        const isWhole = whole && !practising && !focused;
+        const isWhole = whole && !practising && !focused && !reviewing;
         const number = isWhole ? q.ref.replace(/\(.*$/, "").split(".")[0] : q.ref;
-        const open = answerFor.includes(q.id);
+        const open = !examActive && answerFor.includes(q.id);
         const bookmarked = parts.every(part => saved.includes(part.id));
         const inSet = parts.every(part => setIds.includes(part.id));
         const details = [...new Set(parts.flatMap(part => part.codes))].flatMap(code => tags.get(code) ?? []);
@@ -583,7 +733,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
         const images = q.images ? questionImages(parts) : [];
         const recordings = [...new Set(parts.flatMap(part => part.audio ? [part.audio] : []))];
         const scheme = q.images ? schemeImages(parts) : [];
-        const reportOpen = reportFor.includes(q.id) && (!(practice?.retry || freshRetry) || open);
+        const reportOpen = !examActive && reportFor.includes(q.id) && (!(practice?.retry || freshRetry) || open);
         const hasReport = Boolean(q.examinerComments || q.examinerPdf);
         const bars = difficultyBars[q.difficulty ?? ""];
         const partScores = parts.map(part => visibleScores[part.id]?.max === part.marks ? visibleScores[part.id] : undefined);
@@ -597,7 +747,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
             {details.map(tag => <div key={tag.code} className="min-w-0">
               <p className={styles.topicPath}>{tag.parent}</p>
               <button type="button" className="min-h-9 text-left text-sm font-medium text-accent underline-offset-4 hover:underline aria-pressed:underline"
-                data-qbank-filter aria-pressed={tag.ids.every(id => picked.has(id))} onClick={() => {selectTag(tag);setPractice(undefined);}}>
+                disabled={Boolean(practice || reviewing)} data-qbank-filter aria-pressed={tag.ids.every(id => picked.has(id))} onClick={() => {selectTag(tag);setPractice(undefined);}}>
                 {tag.number && <span className="mr-1 text-xs text-secondary">{tag.number}</span>}{tag.title}
               </button>
             </div>)}
@@ -621,8 +771,8 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
               <audio controls preload="none" src={src} className="w-full" aria-label={`Recording for question ${number}`} />
             </div>)}
             {images.length ? <PaperSheet parts={parts} base={q.images!.base} images={images} label={`Question ${number}`}
-              bookmarked={bookmarked} onBookmark={() => bookmark(parts, !bookmarked)} scores={visibleScores} answerScope={answerScope}
-              lines={!parts.every(part => objectiveBoxMode(part) || (part.format === "multiple-choice" && (part.boxes?.length ?? 0) >= 2))} fresh={freshRetry} onAttemptScore={practice ? saveAttemptScore : undefined} />
+              bookmarked={bookmarked} onBookmark={() => bookmark(parts, !bookmarked)} scores={visibleScores} answerScope={answerScope} examMode={examActive} readOnly={Boolean(reviewing || examLocked)} deadline={practice?.deadline}
+              lines={!parts.every(part => objectiveBoxMode(part) || (part.format === "multiple-choice" && (part.boxes?.length ?? 0) >= 2))} fresh={freshRetry} onAttemptScore={practice ? saveAttemptScore : reviewing ? saveReviewScore : undefined} />
             : <div className="relative">
               <div className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3 sm:p-4">
                 <p className="text-xs font-semibold uppercase tracking-wide text-secondary">{isWhole ? "Question overview" : formats[q.format] ?? "Question preview"}</p>
@@ -641,11 +791,11 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
                 <Bookmark aria-hidden="true" className={`size-5 ${bookmarked ? "fill-current" : ""}`} />
               </button>
             </div>}
-            {!images.length && (practising || freshRetry) && <FallbackWorking id={answerScope ? `${answerScope}:${q.id}` : q.id} />}
+            {!images.length && (practising || freshRetry || reviewing) && <FallbackWorking id={answerScope ? `${answerScope}:${q.id}` : q.id} locked={Boolean(reviewing || examLocked)} deadline={practice?.deadline} />}
             <div className="flex flex-wrap items-center gap-2">
-              <button type="button" className={control+" bg-accent/15 text-accent"} aria-expanded={open} aria-controls={`mark-${q.id}`} data-qbank-anchor-control="mark-scheme"
-                onClick={() => {setAnswerFor(open ? answerFor.filter(id=>id!==q.id) : [...answerFor,q.id]);rememberExactStudy("question",subjectPath+"/question-bank",q.id,`Q${q.ref} · ${q.sitting} · ${q.paperCode}`);}}>
-                {open ? "Hide mark scheme" : (practice?.retry || freshRetry) ? "Reveal mark scheme" : "Mark scheme"}</button>
+              {!examActive && <button type="button" className={control+" bg-accent/15 text-accent"} aria-expanded={open} aria-controls={`mark-${q.id}`} data-qbank-anchor-control="mark-scheme"
+                onClick={() => {setAnswerFor(open ? answerFor.filter(id=>id!==q.id) : [...answerFor,q.id]);rememberExactStudy("question",subjectPath+"/question-bank",q.id,`Q${q.ref} · ${q.sitting} · ${q.paperCode}`,owner);}}>
+                {open ? "Hide mark scheme" : (practice?.retry || freshRetry) ? "Reveal mark scheme" : "Mark scheme"}</button>}
               <button type="button" className={control} aria-pressed={inSet} onClick={() => toggleSet(parts)}>{inSet ? "✓ In your set" : "+ Add to set"}</button>
               {parts.length===1
                 ? <NotebookStudyCaptureButton className={control} ariaLabel={`Take a note on question ${q.ref}`}
@@ -661,8 +811,8 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
                 <summary className={control+" cursor-pointer list-none"}>More <ChevronDown className="size-3.5" aria-hidden="true" /></summary>
                 <div className="absolute left-0 z-10 mt-1 grid min-w-56 gap-1 rounded-xl border border-[var(--surface-border)] bg-primary p-2 shadow-lg">
                   <DocumentLink className={control+" justify-start"} href={q.questionPdf}>Original paper {arrow}</DocumentLink>
-                  {(!(practice?.retry || freshRetry) || open) && <DocumentLink className={control+" justify-start"} href={q.schemePdf}>Whole mark scheme {arrow}</DocumentLink>}
-                  {(!(practice?.retry || freshRetry) || open) && q.examinerPdf && <DocumentLink className={control+" justify-start"} href={q.examinerPdf}>Full examiners’ report {arrow}</DocumentLink>}
+                  {!examActive && (!(practice?.retry || freshRetry) || open) && <DocumentLink className={control+" justify-start"} href={q.schemePdf}>Whole mark scheme {arrow}</DocumentLink>}
+                  {!examActive && (!(practice?.retry || freshRetry) || open) && q.examinerPdf && <DocumentLink className={control+" justify-start"} href={q.examinerPdf}>Full examiners’ report {arrow}</DocumentLink>}
                 </div>
               </details>
             </div>
@@ -674,22 +824,22 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
                 </div>)}
             </div>
             {(!isWhole || open) && parts.map(part => <QuestionBankMarking key={answerScope ? `${answerScope}:${part.id}` : part.id} question={part}
-              current={visibleScores[part.id]} freshRetry={freshRetry} answerScope={answerScope} answerOpen={open}
-              onAttemptScore={practice ? value => saveAttemptScore(part.id, value) : undefined} />)}
+              current={visibleScores[part.id]} freshRetry={freshRetry} answerScope={answerScope} answerOpen={open} examMode={examActive} reviewed={Boolean(reviewing)} locked={examLocked} deadline={practice?.deadline}
+              onAttemptScore={practice ? value => saveAttemptScore(part.id, value) : reviewing ? value => saveReviewScore(part.id, value) : undefined} />)}
             {!freshRetry && !practice && dropped.some(part => part.skills.includes("calculation")) &&
               <div className="flex flex-wrap gap-2">{dropped.map(part => differentButton(part, parts.length > 1))}</div>}
-            {!freshRetry && (parts.length===1 ? <BankMistakeActions question={q} coursePath={subjectPath} control={control} prompt={dropped.length > 0}/> :
+            {!examActive && !freshRetry && (parts.length===1 ? <BankMistakeActions question={q} coursePath={subjectPath} control={control} prompt={dropped.length > 0}/> :
               <details className="rounded-lg border border-[var(--surface-border)] px-2 py-1">
                 <summary className="min-h-10 cursor-pointer py-2 text-sm font-medium">Save a question part to Mistake Bank{dropped.length > 0 && ` · marks dropped on ${dropped.map(p => `Q${p.ref}`).join(", ")}`}</summary>
                 <ul className="space-y-3 pb-2">{parts.map(part=><li key={part.id} className="flex flex-wrap items-start gap-2"><span className="min-h-9 pt-2 text-sm font-semibold">Q{part.ref}</span><BankMistakeActions question={part} coursePath={subjectPath} control={control} prompt={dropped.includes(part)}/></li>)}</ul>
               </details>)}
           </div>
           <div className="min-w-0 sm:col-start-2 lg:col-start-3 lg:row-start-1">
-            {hasReport && (!(practice?.retry || freshRetry) || open) && <button type="button" className={control+" w-full justify-between lg:w-auto"} aria-expanded={reportOpen} aria-controls={`report-${q.id}`}
+            {!examActive && hasReport && (!(practice?.retry || freshRetry) || open) && <button type="button" className={control+" w-full justify-between lg:w-auto"} aria-expanded={reportOpen} aria-controls={`report-${q.id}`}
               onClick={() => setReportFor(reportOpen ? reportFor.filter(id => id !== q.id) : [...reportFor, q.id])}>
               {reportOpen ? "Hide examiner’s report" : "Examiner’s report"} <ChevronDown aria-hidden="true" className={`size-3.5 transition-transform ${reportOpen ? "rotate-180" : ""}`} />
             </button>}
-            {hasReport && (!(practice?.retry || freshRetry) || open) && reportOpen && <div id={`report-${q.id}`} className="mt-2">
+            {!examActive && hasReport && (!(practice?.retry || freshRetry) || open) && reportOpen && <div id={`report-${q.id}`} className="mt-2">
               {q.examinerComments ? <ExaminerComments parts={parts} id={`report-${q.id}`} />
                 : <p className="text-sm text-secondary">There are no per-question comments for this paper yet. <DocumentLink className="text-accent hover:underline"
                   href={q.examinerPdf}>Open the examiners’ report</DocumentLink>.</p>}
@@ -701,7 +851,7 @@ export function QuestionBankResults({ matches, rows, whole, subjectPath, tags, p
     {lockedCount > 0 && <div className="rounded-xl border border-[#bd805e]/65 bg-[#bd805e]/10 p-4 text-sm">
       <p className="flex items-center gap-2 font-semibold"><LockKeyhole className="size-4 text-[var(--tier-bronze)]" aria-hidden="true" />
         {lockedCount} more {lockedCount === 1 ? "question matches" : "questions match"} these filters</p>
-      <p className="mt-1 text-secondary">You’re seeing the first {bankTasterQuestions}. Create a free account to open the whole Question Bank, save questions and keep your scores on every device.</p>
+      <p className="mt-1 text-secondary">You’re seeing the first {bankTasterQuestions}. Create a free account to open the whole Question Bank, and save your question practice.</p>
       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
         <Link href="/sign-up" className="inline-flex min-h-10 items-center rounded-lg bg-accent px-3 font-semibold text-white hover:opacity-90">Create free account</Link>
         <Link href="/sign-in" className="inline-flex min-h-10 items-center font-semibold text-accent hover:underline">Sign in</Link>

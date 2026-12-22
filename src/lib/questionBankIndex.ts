@@ -23,6 +23,10 @@ export type BankQuestionRef = {
   // (an id of the past-paper archive's legacy eras); a current-specification question has neither.
   legacySpec?: string;
   era?: string;
+  /** Verified source-paper metadata, independent of question response format. */
+  qualificationFormat?: string;
+  componentDurationMinutes?: number;
+  componentMaxMarks?: number;
   ref: string;
   marks: number;
   difficulty?: BankDifficulty;
