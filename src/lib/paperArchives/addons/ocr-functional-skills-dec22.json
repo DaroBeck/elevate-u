@@ -1,0 +1,142 @@
+{
+  "id": "ocr-functional-skills-mathematics",
+  "title": "Withdrawn OCR Functional Skills Mathematics",
+  "scope": "Entry Level · Level 1 · Level 2 · OCR",
+  "summary": "Archived OCR qualifications (not the current Functional Skills courses offered by other awarding organisations). The original PDFs are indexed by the publisher; OCR may restrict access by network or region. The historical practice booklets are not live examination papers.",
+  "sources": [
+    {
+      "label": "OCR final withdrawal arrangements",
+      "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-qualifications-withdrawal-596624/"
+    },
+    {
+      "label": "Final legacy apprentice extension",
+      "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-legacy-level1-level2-extension-603968/"
+    }
+  ],
+  "records": [
+    {
+      "title": "Mathematics Level 1 (legacy 2010)",
+      "code": "09865",
+      "date": "21 May 2021 final apprentice certification",
+      "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-legacy-level1-level2-extension-603968/",
+      "resources": [
+        {
+          "label": "2013 sample paper MA09 and resource booklet",
+          "href": "https://www.ocr.org.uk/Images/138146-level-1-question-paper-and-resource-booklet-january.pdf"
+        },
+        {
+          "href": "https://www.ocr.org.uk/Images/504022-practice-paper-1-level-1-question-paper-answer-booklet-and-mark-scheme.pdf",
+          "label": "2018 practice question paper and mark scheme · Set 1"
+        },
+        {
+          "href": "https://www.ocr.org.uk/Images/504023-practice-paper-2-level-1-question-paper-answer-booklet-and-mark-scheme.pdf",
+          "label": "2018 practice question paper and mark scheme · Set 2"
+        },
+        {
+          "href": "https://www.ocr.org.uk/Images/504024-practice-paper-3-level-1-question-paper-answer-booklet-and-mark-scheme.pdf",
+          "label": "2018 practice question paper and mark scheme · Set 3"
+        },
+        {
+          "href": "https://www.ocr.org.uk/Images/504025-practice-paper-4-level-1-question-paper-answer-booklet-and-mark-scheme.pdf",
+          "label": "2018 practice question paper and mark scheme · Set 4"
+        },
+        {
+          "href": "https://www.ocr.org.uk/Images/504028-practice-paper-5-level-1-question-paper-answer-booklet-and-mark-scheme.pdf",
+          "label": "2018 practice question paper and mark scheme · Set 5"
+        }
+      ]
+    },
+    {
+      "title": "Mathematics Level 2 (legacy 2010)",
+      "code": "09866",
+      "date": "21 May 2021 final apprentice certification",
+      "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-legacy-level1-level2-extension-603968/",
+      "resources": [
+        {
+          "label": "2010 sample assessment materials",
+          "href": "https://www.ocr.org.uk/images/69616-sample-assessment-materials.pdf"
+        },
+        {
+          "href": "https://www.ocr.org.uk/Images/504034-practice-paper-1-level-2-question-paper-answer-booklet-and-mark-scheme.pdf",
+          "label": "2018 practice question paper and mark scheme · Set 1"
+        },
+        {
+          "href": "https://www.ocr.org.uk/Images/504035-practice-paper-2-level-2-question-paper-answer-booklet-and-mark-scheme.pdf",
+          "label": "2018 practice question paper and mark scheme · Set 2"
+        },
+        {
+          "href": "https://www.ocr.org.uk/Images/504036-practice-paper-3-level-2-question-paper-answer-booklet-and-mark-scheme.pdf",
+          "label": "2018 practice question paper and mark scheme · Set 3"
+        },
+        {
+          "href": "https://www.ocr.org.uk/Images/504037-practice-paper-4-level-2-question-paper-answer-booklet-and-mark-scheme.pdf",
+          "label": "2018 practice question paper and mark scheme · Set 4"
+        },
+        {
+          "href": "https://www.ocr.org.uk/Images/504038-practice-paper-5-level-2-question-paper-answer-booklet-and-mark-scheme.pdf",
+          "label": "2018 practice question paper and mark scheme · Set 5"
+        }
+      ]
+    },
+    {
+      "title": "Mathematics Level 1 (2019 specification)",
+      "code": "08848",
+      "date": "31 January 2021 scheduled final certification",
+      "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-qualifications-withdrawal-596624/",
+      "resources": [
+        {
+          "label": "2019 specification (Levels 1 and 2)",
+          "href": "https://www.ocr.org.uk/Images/537865-specification-level-1-and-2.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Mathematics Level 2 (2019 specification)",
+      "code": "08849",
+      "date": "31 January 2021 scheduled final certification",
+      "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-qualifications-withdrawal-596624/",
+      "resources": [
+        {
+          "label": "2019 specification (Levels 1 and 2)",
+          "href": "https://www.ocr.org.uk/Images/537865-specification-level-1-and-2.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Mathematics Entry Level 1 (2019 specification)",
+      "code": "08845",
+      "date": "31 January 2021 scheduled final certification",
+      "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-qualifications-withdrawal-596624/",
+      "resources": [
+        {
+          "label": "2019 specification (Entry Levels 1–3)",
+          "href": "https://www.ocr.org.uk/Images/537864-specification-entry-level.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Mathematics Entry Level 2 (2019 specification)",
+      "code": "08846",
+      "date": "31 January 2021 scheduled final certification",
+      "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-qualifications-withdrawal-596624/",
+      "resources": [
+        {
+          "label": "2019 specification (Entry Levels 1–3)",
+          "href": "https://www.ocr.org.uk/Images/537864-specification-entry-level.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Mathematics Entry Level 3 (2019 specification)",
+      "code": "08847",
+      "date": "31 January 2021 scheduled final certification",
+      "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-qualifications-withdrawal-596624/",
+      "resources": [
+        {
+          "label": "2019 specification (Entry Levels 1–3)",
+          "href": "https://www.ocr.org.uk/Images/537864-specification-entry-level.pdf"
+        }
+      ]
+    }
+  ]
+}

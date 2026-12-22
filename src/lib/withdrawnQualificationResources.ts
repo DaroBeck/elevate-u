@@ -1,3 +1,4 @@
+import ocrFunctionalSkillsDec22 from "./paperArchives/addons/ocr-functional-skills-dec22.json";
 import scottishSpecimensDec22 from "./paperArchives/addons/scottish-specimen-arrangements-dec22.json";
 import scottishSubjectsDec22 from "./paperArchives/addons/scottish-documented-subjects-dec22.json";
 import edexcelCertificatesDec22 from "./paperArchives/addons/edexcel-certificates-dec22.json";
@@ -75,6 +76,7 @@ export const archiveResourceCollections: readonly WithdrawalCollection[] = [
   } : section),
   ...historicalArchiveSubjects.map(withDocumentedScottishSubjects),
   edexcelCertificatesDec22,
+  ocrFunctionalSkillsDec22,
   ...(btecLegacyCollections as readonly WithdrawalCollection[]),
   ...scottishHistoricalExamPapers,
   ...(scottishOrdinaryGradeDec21 as readonly WithdrawalCollection[]),
