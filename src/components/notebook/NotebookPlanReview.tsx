@@ -31,7 +31,7 @@ export function NotebookPlanReview({scope,noteId}:{scope:string;noteId:string}) 
     if(!checked.ok){setResult(checked);return;}
     const added=addPrepSessions(scope,[checked.draft],now);
     setResult(added===1 ? {message:"Added to your Study Plan.",href:"/hub?view=plan&day="+date}
-      : {message:added===0?"This overlaps a study session or a block in your Usual Week. Choose another slot.":"Couldn’t save to this browser. Your plan hasn’t changed."});
+      : {message:added===0?"This overlaps a study session, Usual Week block or linked calendar event. Choose another slot.":"Couldn’t save to this browser. Your plan hasn’t changed."});
   }
   return <details className="w-full rounded-xl border border-[var(--surface-border)] p-3">
     <summary className="min-h-11 content-center cursor-pointer text-sm font-semibold">Plan a review</summary>

@@ -7,7 +7,7 @@ import type { StudySubject } from "./studyWorkspace";
 export type CoursePlanUnit={ key:string; title:string; item?:string };
 export type CoursePlanRequest={ course:StudySubject; title:string; units:CoursePlanUnit[] };
 export type CoursePlanSuggestion=Suggestion & {planKey:string; sourceHref:string};
-const pathPattern=/^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+$/;
+const pathPattern=/^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]+\/[a-z0-9-]+$/;
 export const coursePlanIdPattern=/^[a-f0-9-]{36}$/;
 export const coursePlanRequestKey=(id:string)=>"elevateu:course-plan-request:v1:"+id;
 const plain=(value:unknown,max:number)=>typeof value==="string"?value.trim().slice(0,max):"";

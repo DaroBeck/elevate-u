@@ -7,21 +7,21 @@ import { LevelSubjectsMenu } from "./LevelSubjectsMenu";
 
 // GCSE and IGCSE share one subject flyout; AS/A and Scotland retain
 // a level switch, initially on the qualification being browsed.
-export function CombinedLevelMenu({ menu }: { menu: HeaderLevelMenu }) {
+export function CombinedLevelMenu({ menu, stacked = false, onNavigate }: { menu: HeaderLevelMenu; stacked?: boolean; onNavigate?: () => void }) {
   const pathname = usePathname() ?? "";
   const current = menu.levels.find((level) => pathname === level.href || pathname.startsWith(level.href + "/"));
   const [chosen, setChosen] = useState(current?.href ?? menu.levels[0].href);
   const level = menu.levels.find((item) => item.href === chosen) ?? menu.levels[0];
 
   if (menu.levels[0]?.href === "/gcse" && menu.levels[1]?.href === "/igcse") {
-    return <LevelSubjectsMenu levelHref="/gcse" levelLabel="GCSE & IGCSE" combinedGcse />;
+    return <LevelSubjectsMenu levelHref="/gcse" levelLabel="GCSE & IGCSE" combinedGcse stacked={stacked} onNavigate={onNavigate} />;
   }
   if (menu.levels.length === 1) {
-    return <LevelSubjectsMenu levelHref={level.href} levelLabel={level.label} />;
+    return <LevelSubjectsMenu levelHref={level.href} levelLabel={level.label} stacked={stacked} onNavigate={onNavigate} />;
   }
   return (
     <div className="flex flex-col gap-2">
-      <div role="group" aria-label={`Choose ${menu.label}`} className="flex w-72 rounded-lg border border-white/10 bg-white/5 p-0.5">
+      <div role="group" aria-label={`Choose ${menu.label}`} className={`flex ${stacked ? "w-full" : "w-72"} rounded-lg border border-white/10 bg-white/5 p-0.5`}>
         {menu.levels.map((item) => {
           const active = item.href === level.href;
           return (
@@ -39,7 +39,7 @@ export function CombinedLevelMenu({ menu }: { menu: HeaderLevelMenu }) {
           );
         })}
       </div>
-      <LevelSubjectsMenu key={level.href} levelHref={level.href} levelLabel={level.label} />
+      <LevelSubjectsMenu key={level.href} levelHref={level.href} levelLabel={level.label} stacked={stacked} onNavigate={onNavigate} />
     </div>
   );
 }

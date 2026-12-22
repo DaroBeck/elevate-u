@@ -8,7 +8,7 @@ export type ProgressItem = { kind:SyncKind; itemKey:string; value:ProgressValue|
 export type CloudItem = ProgressItem & {revision:number};
 export type ProgressChange = ProgressItem & {revision:number};
 export const recordKey = (row:Pick<ProgressItem,"kind"|"itemKey">) => row.kind+":"+row.itemKey;
-export const syncedArchive=/^(gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+$/;
+export const syncedArchive=/^(gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]+\/[a-z0-9-]+$/;
 export const paperItemKey=(archive:string,paper:string)=>archive+"|"+paper;
 export function splitPaperItem(key:string) {
   const i=key.indexOf("|");const archive=key.slice(0,i), paper=key.slice(i+1);

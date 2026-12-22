@@ -215,3 +215,13 @@ export function getIndexedQuestionRefs(level: string, subject: string, board: st
     };
   });
 }
+
+/** A lightweight server catalogue count; don't generate images, answer keys or tier twins for a tile. */
+export function indexedQuestionPartCount(level: string, subject: string, board: string): number {
+  const data = indexed[`${level}/${subject}/${board}`];
+  if (!data) return 0;
+  return new Set(data.parts.flatMap(part => {
+    const paper = data.papers[part.p];
+    return paper?.qp && part.ref ? [JSON.stringify([paper.year,paper.sitting,paper.code,part.ref])] : [];
+  })).size;
+}

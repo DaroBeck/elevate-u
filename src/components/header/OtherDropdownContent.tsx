@@ -2,22 +2,30 @@
 
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { headerSearchMatches } from "@/lib/headerMenuSearch";
 import { otherQualificationMenus } from "@/lib/otherQualificationMenu";
 import { otherDropdown } from "@/lib/navigation";
 import { LockedLink } from "./LockedLink";
 import { useNavDropdownClose } from "./NavDropdown";
 
 export function OtherDropdownContent() {
+  const [query,setQuery] = useState("");
+  const searchId=useId();
+  const visible=otherDropdown.filter(item=>headerSearchMatches(query,item.label)||otherQualificationMenus[item.href]?.some(course=>headerSearchMatches(query,item.label,course.label)));
   const [activeHref, setActiveHref] = useState<string | null>(null);
   const nested = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const activeItems = activeHref ? otherQualificationMenus[activeHref] : undefined;
+  const activeLabel=otherDropdown.find(item=>item.href===activeHref)?.label??"";
+  const activeItems = activeHref ? otherQualificationMenus[activeHref]?.filter(item=>headerSearchMatches(query,activeLabel,item.label)) : undefined;
   const closeMenu = useNavDropdownClose();
 
   return (
     <div className="relative flex w-56 flex-col">
-      {otherDropdown.map((item) => {
+      <label htmlFor={searchId} className="sr-only">Search other qualifications</label>
+      <input type="search" id={searchId} value={query} onChange={event=>{setQuery(event.target.value);setActiveHref(null);}} placeholder="Search qualifications" className="mb-2 min-h-11 w-full rounded-lg border border-white/15 bg-primary px-2 text-sm focus-visible:outline-2 focus-visible:outline-accent"/>
+      {visible.length===0 && <p className="px-2 text-sm text-secondary">No matching qualifications.</p>}
+      {visible.map((item) => {
         const items = otherQualificationMenus[item.href];
         if (!items) {
           return <LockedLink key={item.href} item={item} onNavigate={closeMenu} />;

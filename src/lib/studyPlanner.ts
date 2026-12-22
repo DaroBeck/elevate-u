@@ -25,7 +25,7 @@ function cleanPlannerSource(value:unknown,course?:string,kind?:PlannerResourceKi
   if(typeof value!=="string"||value.length>1400)return;
   const note=kind===undefined?(parseNotebookHref(value)??parseMistakeReviewHref(value)):undefined;
   if(note)return note;
-  const exact=/^(\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+)\/(full-course(?:\?item=[%a-zA-Z0-9+_.~*-]+)?|flashcards)$/.exec(value);
+  const exact=/^(\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]+\/[a-z0-9-]+)\/(full-course(?:\?item=[%a-zA-Z0-9+_.~*-]+)?|flashcards)$/.exec(value);
   if(!exact||(course&&exact[1]!==course))return;
   if(exact[2]==="flashcards")return kind==="cards"&&course?value:undefined;
   return kind===undefined?value:undefined;

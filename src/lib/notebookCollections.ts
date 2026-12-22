@@ -32,7 +32,7 @@ const presetIds = new Set(presets.map(item => item.id));
 const normalize = (input: string) => input.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
 const titleLimit = 80, tagLimit = 16, phraseLimit = 180;
 const tidy = (text: string, limit: number) => text.trim().replace(/\s+/g, " ").slice(0, limit);
-const subjectPattern = /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|pre-u|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+$/;
+const subjectPattern = /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|pre-u|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]+\/[a-z0-9-]+$/;
 
 export function parseCollectionTags(value: string): string[] {
   return [...new Set(value.split(",").map(s => normalize(s.replace(/^\s*#/, "")).slice(0,40)).filter(Boolean))].slice(0,tagLimit);

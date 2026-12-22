@@ -6,7 +6,7 @@ export function parseExactResume(raw:string|null):ExactResume|undefined {
     if(typeof v?.href!=="string" || typeof v.label!=="string" || !v.label.trim() || v.label.length>160 || v.href.includes("\\"))return;
     const u=new URL(v.href,"https://resume.invalid");
     if(u.origin!=="https://resume.invalid" || !v.href.startsWith("/") || v.href.startsWith("//") || u.hash)return;
-    const match=/^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+\/(past-papers|question-bank|learning-checklist)$/.exec(u.pathname);
+    const match=/^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]+\/[a-z0-9-]+\/(past-papers|question-bank|learning-checklist)$/.exec(u.pathname);
     if(!match)return;
     const expected={paper:["past-papers","attempt"],checklist:["learning-checklist","topic"],question:["question-bank","item"]}[v.kind as ExactResume["kind"]];
     const key=expected && u.searchParams.get(expected[1]);

@@ -30,7 +30,7 @@ function lastWeekSoFar(rows: readonly HubActivity[], now: number) {
 }
 
 export const progressSections = [
-  ["progress-time", "Study time"], ["progress-goals", "Goals"], ["progress-papers", "Papers"],
+  ["progress-readiness", "Exam readiness"], ["progress-time", "Study time"], ["progress-goals", "Goals"], ["progress-papers", "Papers"],
   ["weekly-review", "Weekly review"], ["progress-topics", "Topics"], ["year-activity", "Year"], ["progress-settings", "Settings"],
 ] as const;
 

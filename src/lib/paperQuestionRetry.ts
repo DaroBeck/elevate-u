@@ -2,7 +2,7 @@ import { pdfViewport } from "./pdfViewport";
 import { studyLink, type Mistake } from "./studyWorkspace";
 
 type PaperIdentity = Pick<Mistake, "href" | "question">;
-const publicPath = /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+\/past-papers$/;
+const publicPath = /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]+\/[a-z0-9-]+\/past-papers$/;
 const safeId = /^[a-zA-Z0-9-]{1,80}$/;
 export const retryAnswerLimit = 5000;
 

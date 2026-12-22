@@ -6,6 +6,7 @@ import { minutesForMarks } from "@/lib/questionBankPaper";
 import type { BankQuestionRef } from "@/lib/questionBankIndex";
 import { deletePracticeCollection, privateCollectionHref, readPracticeCollections, resolveCollectionIds, sharedCollectionHref, validCollectionName, writePracticeCollection, type PracticeCollection } from "@/lib/practiceCollections";
 import Link from "next/link";
+import {DirectPlanDialog} from "@/components/hub/DirectPlanDialog";
 const button = "inline-flex min-h-11 items-center justify-center rounded-lg border border-[var(--surface-border)] px-3 text-sm font-medium hover:bg-accent/10 focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50";
 
 export function PracticeCollections({owner,course,eligible,selected,suggested,onStart,onLoad}:{
@@ -18,6 +19,7 @@ export function PracticeCollections({owner,course,eligible,selected,suggested,on
   const [notice,setNotice]=useState("");
   const [shared,setShared]=useState<string[]>();
   const [wanted,setWanted]=useState<string>();
+  const [scheduled,setScheduled]=useState<{item:PracticeCollection;duration:number}>();
   const [confirmDelete,setConfirmDelete]=useState<string>();
   const allowed=new Set(eligible.map(q=>q.id));
   const rowMap=new Map(eligible.map(q=>[q.id,q]));
@@ -34,12 +36,12 @@ export function PracticeCollections({owner,course,eligible,selected,suggested,on
     return ()=>window.removeEventListener("storage",changed);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[owner,course]);
-  function save(rows:BankQuestionRef[]){
+  function save(rows:BankQuestionRef[],schedule=false){
     if(!validCollectionName(name)||!rows.length)return;
     const ids=rows.map(q=>q.id);
     if(ids.some(id=>!allowed.has(id))){setNotice("Some questions are not currently eligible. Remove them before saving.");return;}
     const item={id:crypto.randomUUID(),course,name:name.trim(),ids,createdAt:Date.now()};
-    if(writePracticeCollection(localStorage,owner,item)){reload();setName("");setNotice("Collection saved on this device.");}
+    if(writePracticeCollection(localStorage,owner,item)){reload();setName("");setNotice("Collection saved on this device.");if(schedule)setScheduled({item,duration:minutesForMarks(rows.reduce((sum,q)=>sum+q.marks,0),1.35)});}
     else setNotice("Couldn’t save your collection. Existing collections are unchanged.");
   }
   function rename(item:PracticeCollection){
@@ -70,7 +72,8 @@ export function PracticeCollections({owner,course,eligible,selected,suggested,on
         <button className={button} type="button" disabled={blocked||!rows.length} onClick={()=>onStart(rows,true)}>Timed exam</button>
         <button className={button} type="button" disabled={blocked||!rows.length} onClick={()=>onLoad(resolved.ids)}>Load into practice set</button>
         <button className={button} type="button" disabled={blocked||!rows.length} onClick={()=>share(resolved.ids)}>Copy share link</button>
-        {item&&<button className={button} type="button" disabled={blocked||!rows.length} onClick={()=>plan(item,rows)}>Add to Study Inbox</button>}
+        {item&&<><button className={button} type="button" disabled={blocked||!rows.length} onClick={()=>plan(item,rows)}>Add to Study Inbox</button>
+        <button className={button} type="button" disabled={blocked||!rows.length} onClick={()=>setScheduled({item,duration:minutesForMarks(rows.reduce((sum,q)=>sum+q.marks,0),1.35)})}>Schedule in calendar</button></>}
       </div>
     </div>;
   }
@@ -85,6 +88,7 @@ export function PracticeCollections({owner,course,eligible,selected,suggested,on
         <input className="mt-1 block min-h-11 w-full rounded-lg border border-[var(--surface-border)] bg-primary px-3" maxLength={100} value={name} onChange={e=>setName(e.target.value)} placeholder="e.g. Difficult integration" /></label>
       {editing?<><button type="button" className={button} disabled={!validCollectionName(name)} onClick={()=>{const item=items.find(i=>i.id===editing);if(item)rename(item);}}>Save name</button><button type="button" className={button} onClick={()=>{setEditing(undefined);setName("");}}>Cancel</button></>:<>
         <button type="button" className={button} disabled={!validCollectionName(name)||!selected.length} onClick={()=>save(selected)}>Save practice set ({selected.length})</button>
+        <button type="button" className={button} disabled={!validCollectionName(name)||!selected.length} onClick={()=>save(selected,true)}>Save set and schedule</button>
         <button type="button" className={button} disabled={!validCollectionName(name)||!suggested.length} onClick={()=>save(suggested)}>Save current selection ({suggested.length})</button>
       </>}
     </div>
@@ -95,5 +99,6 @@ export function PracticeCollections({owner,course,eligible,selected,suggested,on
       {confirmDelete===item.id?<><button type="button" className={button} onClick={()=>{if(deletePracticeCollection(localStorage,owner,item.id)){reload();setNotice("Collection deleted. Your attempts are unchanged.");}else setNotice("Couldn’t delete collection.");setConfirmDelete(undefined);}}>Confirm delete</button><button type="button" className={button} onClick={()=>setConfirmDelete(undefined)}>Cancel</button></>:<button type="button" className={button} onClick={()=>setConfirmDelete(item.id)}>Delete</button>}</div>
       {actions(item.ids,item)}
     </li>)}</ul>
+    {scheduled&&<DirectPlanDialog owner={owner} course={course} resource={{kind:"collection",label:scheduled.item.name,href:privateCollectionHref(course,scheduled.item.id)!}} duration={scheduled.duration} onClose={()=>setScheduled(undefined)} stillAvailable={()=>{try{return readPracticeCollections(localStorage,owner,course).some(item=>item.id===scheduled.item.id&&item.ids.every(id=>allowed.has(id)));}catch{return false;}}}/>}
   </details>;
 }

@@ -17,7 +17,7 @@ export type ExamRoutes = Record<string,SavedExamRoute>;
 export const emptyExamRoutes:ExamRoutes = {};
 export const examRouteEvent="elevateu:exam-route-changed";
 export const examRouteKey=(userId:string)=>"elevateu:exam-routes:v1:"+userId;
-const coursePathPattern=/^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|other)\/[a-z0-9-]{1,100}\/[a-z0-9-]{1,100}$/;
+const coursePathPattern=/^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher|other)\/[a-z0-9-]{1,100}\/[a-z0-9-]{1,100}$/;
 const optionPattern=/^[a-zA-Z0-9:_./-]{1,140}$/;
 export const componentCode=(value:string)=>value.toUpperCase().replace(/\s/g,"").replace(/\/0+(?=\d)/,"/");
 export function parseExamRoutes(raw:string|null):ExamRoutes {

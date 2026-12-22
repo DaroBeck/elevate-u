@@ -7,7 +7,9 @@ import { SubjectPageHeading } from "@/components/subjects/SubjectPageHeading";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { CourseContext } from "@/components/study/CourseContext";
 import { Suspense } from "react";
-import { hasIndexedQuestions } from "@/lib/questionBankIndexed";
+import { hasIndexedQuestions, indexedQuestionPartCount } from "@/lib/questionBankIndexed";
+import { describeResourceTiles } from "@/lib/courseTileAvailability";
+import { fsmqPracticeMetadata } from "@/lib/topicPracticeFsmq";
 import { getQuestionBankPilot } from "@/lib/questionBankPilot";
 import { getRolloutQuestionRefs } from "@/lib/questionBankRollout";
 import { nextOfficialSitting } from "@/lib/examEssentials";
@@ -192,9 +194,10 @@ export default async function SubjectBoardPage({
     ]);
   const contentBlocks = overview.filter(hasContentBlock);
   const builtInCourse = getPublishedFsmqCourse([level,subject,board].join("/"));
-  const fsmqLessonOutline = builtInCourse && !course.topics.length && !course.description?.trim();
+  const fsmqLessonOutline = Boolean(builtInCourse && !course.topics.length && !course.description?.trim());
+  const displayedCourse = fsmqLessonOutline ? builtInCourse ?? course : course;
   const resources = getAvailableResources({
-    pastPapers, mastery, revisionNotes, topicalQuestions, course: builtInCourse ?? course,
+    pastPapers, mastery, revisionNotes, topicalQuestions, course: displayedCourse,
   });
   if (studySubject.path === `/${fsmqFullCourseKey}`) resources["topic-practice"] = true;
 
@@ -218,7 +221,16 @@ export default async function SubjectBoardPage({
   const courseVariants = getCourseOverview(level, subject, board);
   const family = appliedFamily(subjectName);
   // The exact archive keeps AS and A Level, and board-specific resources, separate.
-  const hasFrequency = hasIndexedQuestions(level, subject, board) || getQuestionBankPilot(level, subject, board).length > 0 || getRolloutQuestionRefs(level, subject, board).length > 0;
+  const countsIndexed = hasIndexedQuestions(level, subject, board);
+  const ownParts = countsIndexed ? indexedQuestionPartCount(level, subject, board)
+    : new Set([...getQuestionBankPilot(level, subject, board), ...getRolloutQuestionRefs(level, subject, board)].map(q=>q.id)).size;
+  const asParts = level === "a-level" && examBoardsFor("as-level",subjectName).some(b=>b.code===board)
+    ? countsIndexed ? indexedQuestionPartCount("as-level", subject, board) : getRolloutQuestionRefs("as-level",subject,board).length : 0;
+  const hasFrequency = ownParts+asParts > 0;
+  const tileAvailability = describeResourceTiles({pastPapers, mastery, revisionNotes,
+    course: displayedCourse, indexedParts:ownParts+asParts, includesAs:asParts>0,
+    practicePacks:studySubject.path === `/${fsmqFullCourseKey}` ? fsmqPracticeMetadata.length : 0,
+  });
   const nextSitting = nextOfficialSitting(studySubject.path);
   const sittingDate = nextSitting && new Intl.DateTimeFormat("en-GB", {
     dateStyle:"long", timeZone:"Europe/London",
@@ -275,7 +287,7 @@ export default async function SubjectBoardPage({
 
       <section id="subject-resources" className="mt-8 scroll-mt-24" aria-label="Subject content">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <p className="text-xs text-secondary">Coloured locks show which membership includes each resource.</p>
+          <p className="text-xs text-secondary">Coloured locks show membership access. Counts cover all listed tiers, options and formats, not every individual route through the course.</p>
           <Link href="/memberships" className="text-xs font-semibold text-accent hover:underline">Compare memberships</Link>
         </div>
         <Suspense fallback={<p className="text-sm text-secondary">Loading resources…</p>}><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -309,9 +321,7 @@ export default async function SubjectBoardPage({
                   <p className="mt-4 font-bold text-foreground">{label}</p>
                   <p className="mt-1 text-sm text-secondary">{description}</p>
                   <div className="mt-3 flex flex-wrap items-center gap-2">
-                    {slug === "full-course" || slug === "topic-practice"
-                      ? <span className="text-xs font-semibold text-secondary">{slug === "full-course" ? "Course outline" : "Topic list"}</span>
-                      : <ComingSoon />}
+                    {tileAvailability[slug] === "Coming soon" ? <ComingSoon /> : <span className="text-xs font-semibold text-secondary">{tileAvailability[slug]}</span>}
                     {tierNote && <span className="text-xs text-secondary">{tierNote}</span>}
                   </div>
                 </CourseResourceLink>
@@ -330,6 +340,7 @@ export default async function SubjectBoardPage({
                 </div>
                 <p className="mt-4 font-bold text-foreground">{labelText}</p>
                 <p className="mt-1 text-sm text-secondary">{detail}</p>
+                <p className="mt-3 rounded-lg bg-[var(--surface)] px-2.5 py-2 text-xs font-semibold text-foreground">{tileAvailability[slug]}</p>
                 {tierNote && <p className="mt-2 text-xs text-secondary">{tierNote}</p>}
               </CourseResourceLink>
             );

@@ -1,7 +1,7 @@
 import { collectionIdPattern, privateCollectionHref } from "./practiceCollections";
 export type PlanResource = {kind:"topic"|"paper"|"collection"; label:string; href:string};
 export type PlanResourceOption = PlanResource & {detail?:string; duration?:number};
-export const planCoursePattern=/^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+$/;
+export const planCoursePattern=/^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]+\/[a-z0-9-]+$/;
 
 /** Validate persisted picks without accepting arbitrary URLs or losing their exact selectors. */
 export function parsePlanResource(value:unknown,coursePath:unknown):PlanResource|undefined {

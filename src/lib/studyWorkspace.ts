@@ -14,7 +14,7 @@ export type StudyWorkspace = { subjects: StudySubject[]; recent: StudyVisit[]; m
 export const EMPTY_STUDY: StudyWorkspace = { subjects: [], recent: [], mistakes: [] };
 export const DAY = 86_400_000;
 
-const levelPath = "(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)";
+const levelPath = "(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)";
 const subjectCore = "/" + levelPath + "/[a-z0-9-]+/[a-z0-9-]+";
 const subjectPattern = new RegExp("^" + subjectCore + "$");
 const resourcePattern = new RegExp("^(" + subjectCore + ")(?:/[a-z0-9-]+)?$");
@@ -51,7 +51,7 @@ export function officialPaperLink(value: unknown): string | undefined {
     const u = new URL(value);
     const official = ["aqa.org.uk", "ocr.org.uk", "pearson.com", "cambridgeinternational.org",
       "wjec.co.uk", "eduqas.co.uk", "cbac.co.uk", "ccea.org.uk", "oxfordaqa.com", "ibo.org",
-      "collegeboard.org", "healthandcarelearning.wales"];
+      "collegeboard.org", "healthandcarelearning.wales", "sqa.org.uk"];
     const host = official.some(domain => u.hostname === domain || u.hostname.endsWith("." + domain))
       || (mirrorHost !== "" && u.hostname === mirrorHost);
     if (u.protocol === "https:" && host && !u.username && !u.password && !u.search) return u.href;

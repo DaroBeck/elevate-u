@@ -1,8 +1,8 @@
 "use client";
 
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Search } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import {
   allSubjectsForLevel,
   apCategories,
@@ -18,6 +18,7 @@ import {
 } from "@/lib/subjects";
 import { isScottishLevel, sqaBoard, sqaCategoriesFor } from "@/lib/sqaCourses";
 import { useNavDropdownClose } from "./NavDropdown";
+import { filterHeaderGroups } from "@/lib/headerMenuSearch";
 import { gcseHeaderGroups } from "@/lib/gcseHeaderMenu";
 
 type MenuLink = { label: string; href: string };
@@ -93,14 +94,21 @@ export function LevelSubjectsMenu({
   levelHref,
   levelLabel,
   combinedGcse = false,
+  stacked = false,
+  onNavigate,
 }: {
   levelHref: string;
   levelLabel: string;
   combinedGcse?: boolean;
+  stacked?: boolean;
+  onNavigate?: () => void;
 }) {
   const level = levelHref.slice(1) as Level;
   const groups = useMemo(() => combinedGcse ? gcseHeaderGroups() : buildGroups(level, levelHref), [combinedGcse, level, levelHref]);
   const showOtherSubjects = !combinedGcse && level !== "as-level" && level !== "a-level" && levelHasOtherSubjectsEntry(level);
+  const [query, setQuery] = useState("");
+  const searchId = useId();
+  const filtered = useMemo(() => filterHeaderGroups(groups, query), [groups, query]);
   const [activeKey, setActiveKey] = useState<string | null>(null);
   // Vertical offset (px) of the active row, so the flyout can sit next to it
   // rather than always at the top of the menu.
@@ -110,9 +118,10 @@ export function LevelSubjectsMenu({
   const flyoutRef = useRef<HTMLDivElement>(null);
   const groupTrigger = useRef<HTMLButtonElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const closeMenu = useNavDropdownClose();
+  const dropdownClose = useNavDropdownClose();
+  const closeMenu = onNavigate ?? dropdownClose;
 
-  const activeGroup = groups.find((group) => group.key === activeKey);
+  const activeGroup = filtered.find((group) => group.key === activeKey);
   // IB entries carry SL/HL sub-links, which need a wider, taller flyout.
   const isNested = level === "ib";
 
@@ -136,8 +145,18 @@ export function LevelSubjectsMenu({
   }
 
   return (
-    <div ref={containerRef} className="relative flex">
-      <div className="scroll-thin flex max-h-[28rem] w-72 flex-col overflow-y-scroll pr-1">
+    <div ref={containerRef} className={`relative flex ${stacked ? "w-full flex-col" : ""}`}>
+      <div className={`scroll-thin flex max-h-[28rem] flex-col overflow-y-auto pr-1 ${stacked ? "w-full" : "w-72"}`}>
+        <div className="sticky top-0 z-10 bg-primary-light pb-2 pt-1">
+          <label className="sr-only" htmlFor={searchId}>Search {levelLabel} subjects</label>
+          <div className="relative">
+            <Search aria-hidden="true" className="absolute left-2.5 top-3.5 size-4 text-secondary" />
+            <input id={searchId} type="search" value={query} placeholder="Search subjects or boards" onChange={event=>{setQuery(event.target.value);setActiveKey(null);}}
+              onKeyDown={event=>{if(event.key==="ArrowDown"){event.preventDefault();containerRef.current?.querySelector<HTMLButtonElement>("[data-subject-group]")?.focus();}}}
+              className="min-h-11 w-full rounded-lg border border-white/15 bg-primary pl-8 pr-2 text-base text-foreground placeholder:text-secondary sm:text-sm focus-visible:outline-2 focus-visible:outline-accent" />
+          </div>
+          <p className="mt-1 px-1 text-xs text-secondary" aria-live="polite">{query.trim() ? `${filtered.length} matching ${filtered.length===1?"group":"groups"}` : ""}</p>
+        </div>
         <Link
           href={levelHref}
           onClick={closeMenu}
@@ -151,21 +170,23 @@ export function LevelSubjectsMenu({
             View all IGCSE subjects →
           </Link>
         )}
-        {groups.map((group) => {
+        {filtered.length===0 && <p className="px-2 py-3 text-sm text-secondary">No matching subjects. Try another name or exam board.</p>}
+        {filtered.map((group) => {
           const isActive = activeKey === group.key;
           return (
             <button
               key={group.key}
+              data-subject-group
               type="button"
               onClick={(e) => {
                 const show = !isActive;
                 groupTrigger.current = e.currentTarget;
                 toggleGroup(group.key, e.currentTarget);
-                if (show && e.detail === 0) requestAnimationFrame(() => flyoutRef.current?.querySelector("a")?.focus());
+                if (show && (stacked || e.detail === 0)) requestAnimationFrame(() => flyoutRef.current?.querySelector("a")?.focus());
               }}
               onKeyDown={e => { if (e.key === "Escape" && isActive) { e.preventDefault(); e.stopPropagation(); setActiveKey(null); } }}
               aria-expanded={isActive}
-              className={`flex items-center justify-between gap-2 whitespace-nowrap rounded-md px-2 py-1.5 text-left text-sm transition-colors ${
+              className={`flex items-center justify-between gap-2 rounded-md px-2 py-1.5 min-h-9 text-left text-sm transition-colors ${
                 isActive
                   ? "bg-white/10 text-foreground"
                   : "text-secondary hover:bg-white/5 hover:text-foreground"
@@ -201,10 +222,8 @@ export function LevelSubjectsMenu({
             if (e.key === "Escape") setActiveKey(null);
             groupTrigger.current?.focus();
           }}
-          style={{ top: flyoutTop, maxHeight: flyoutHeight }}
-          className={`scroll-thin absolute ${flyoutLeft ? "right-full mr-2" : "left-full ml-2"} overflow-y-auto rounded-xl border border-white/10 bg-primary-light p-2 shadow-xl shadow-black/40 ${
-            isNested ? "w-72" : "w-64"
-          }`}
+          style={stacked ? undefined : { top: flyoutTop, maxHeight: flyoutHeight }}
+          className={`scroll-thin overflow-y-auto rounded-xl border border-white/10 bg-primary-light p-2 ${stacked ? "mt-2 max-h-64 w-full" : `absolute ${flyoutLeft ? "right-full mr-2" : "left-full ml-2"} shadow-xl shadow-black/40 ${isNested ? "w-72" : "w-64"}`}`}
         >
           <p className="mb-1 px-2 py-1 text-xs font-semibold uppercase leading-snug tracking-wider text-secondary">
             {activeGroup.label}

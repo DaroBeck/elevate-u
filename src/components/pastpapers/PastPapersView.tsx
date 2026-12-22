@@ -1,5 +1,6 @@
 "use client";
 
+import { DirectPlanDialog } from "@/components/hub/DirectPlanDialog";
 import { useProtectedPapers, toggleProtectedPaper } from "@/components/study/useProtectedPapers";
 import { reservation, paperIsReserved } from "@/lib/protectedPapers";
 import { useAccountOwner } from "@/components/auth/AccountStatus";
@@ -1182,6 +1183,7 @@ function PaperRow({
   const protectedPapers = useProtectedPapers(mockOwner);
   const mockPaper = course && reservation(course,paper);
   const reserved = Boolean(mockPaper && paperIsReserved(protectedPapers,mockPaper));
+  const [scheduleMock,setScheduleMock]=useState(false);
   const [reservationError,setReservationError] = useState("");
   const num = value.trim() === "" ? NaN : Number(value);
   const canSave = Number.isFinite(num) && num >= 0 && (paper.maxMarks === undefined || num <= paper.maxMarks);
@@ -1278,7 +1280,9 @@ function PaperRow({
         {onSit && <button type="button" onClick={onSit} className={chip + " font-semibold text-accent"}>
           <Clock3 className="size-3.5 shrink-0" aria-hidden="true" /> {freeResponse ? "Practise section" : "Sit it"}
         </button>}
+        {onSit&&mockOwner&&course&&<button type="button" className={chip} onClick={()=>setScheduleMock(true)}>Schedule {freeResponse?"practice":"mock"}</button>}
       </div>
+      {scheduleMock&&mockOwner&&course&&<DirectPlanDialog owner={mockOwner} course={"/"+course} resource={{kind:"paper",label:[paper.session,paper.title,paper.code].filter(Boolean).join(" · ").slice(0,230),href:"/"+course+"/past-papers?"+new URLSearchParams({focusPaper:pastPaperKey(paper)})}} duration={paper.durationMinutes??25} onClose={()=>setScheduleMock(false)}/>}
       {documentStatuses.length > 0 && <details className="text-xs text-secondary">
         <summary className="min-h-11 cursor-pointer py-3 font-medium">Document availability</summary>
         <ul className="space-y-1.5 pb-2">

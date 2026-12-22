@@ -13,6 +13,7 @@ import {
 import {
   bankQuestionEra, bankQuestionStyles, bankQuestionType, bankQuestionTypes, filterBankQuestionRefs, getBankResultTags, indexedMarkBands, type BankQuestionFilter, type BankQuestionRef,
 } from "@/lib/questionBankIndex";
+import { parseShortcutFilters, type ShortcutFilters } from "@/lib/revisionShortcuts";
 import { QuestionBankResults } from "./QuestionBankResults";
 import styles from "./QuestionBankFoundation.module.css";
 
@@ -385,6 +386,19 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
     for (const name of ["item", "topicId", "topic", "spec", "group"]) url.searchParams.delete(name);
     if (url.href !== window.location.href) window.history.replaceState(null, "", url);
   }
+  useEffect(() => {
+    const saved = parseShortcutFilters(new URLSearchParams(window.location.search).get("shortcutFilters"));
+    if (!saved) return;
+    const options = saved.examLevel === "as-level" && aLevel ? alternateOutlines : outlines;
+    if (!options.some(option=>option.id===saved.spec)) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restore only an explicitly pinned filter profile
+    setExamLevel(saved.examLevel); setSchoolYear(saved.schoolYear); setSpec(saved.spec);
+    setChosen(new Set(saved.topics)); setDifficulty(saved.difficulties); setBands(saved.bands); setTypes(saved.types);
+    setPaper(saved.paper); setSitting(saved.sitting); setTier(saved.tier); setSpecEra(saved.era);
+    setFormats(saved.formats); setSkillRules(saved.skillRules); setSearch(saved.search); setSort(saved.sort);
+    setShow(saved.show); setHideRepeats(saved.hideRepeats);
+  }, [outlines, alternateOutlines, aLevel, savedTier, savedFormat]);
+  const shortcutFilters: ShortcutFilters = {topics:[...chosen].sort(),examLevel,schoolYear,spec:outline?.id??"",tier,paper,sitting,era:specEra,difficulties:difficultyChoice,bands,types,formats,skillRules,search,sort,show,hideRepeats};
   const unfilteredGroups = useMemo(() => outline?.groups ?? [], [outline]);
   const labels = useMemo(() => getBankPickerLabels(unfilteredGroups), [unfilteredGroups]);
   const resultTags = getBankResultTags(outline, labels);
@@ -586,7 +600,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
       </div>
     </section>
     {indexed ? <QuestionBankResults key={matches.length + ":" + (matches[0]?.id ?? "")} matches={matches} rows={questionRefs} whole={show === "whole"} subjectPath={subjectPath}
-      tags={resultTags} picked={chosen} selectTag={tag => setChosen(new Set(tag.ids))} subject={subjectTitle} filterInfo={filterInfo} paperTopics={paperTopics} />
+      tags={resultTags} picked={chosen} selectTag={tag => setChosen(new Set(tag.ids))} subject={subjectTitle} shortcutFilters={shortcutFilters} filterInfo={filterInfo} paperTopics={paperTopics} />
       : <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg px-1 py-1 text-sm text-secondary">
       <p>No questions with verified mark schemes yet.</p>
       <Link href={`${subjectPath}/past-papers`} className="rounded font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">View whole past papers →</Link>

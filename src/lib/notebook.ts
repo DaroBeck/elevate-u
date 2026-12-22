@@ -56,7 +56,7 @@ export interface NotebookSearchOptions {
   onlyTrash?: boolean; favorite?: boolean; tag?: string; parentId?: string | null; now?:number;
 }
 
-const notebookCoursePattern = /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+$/;
+const notebookCoursePattern = /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]+\/[a-z0-9-]+$/;
 export function notebookCoursePath(value: unknown): string | undefined {
   return typeof value === "string" && value.length <= 210 && notebookCoursePattern.exec(value)?.[0] === value ? value : undefined;
 }

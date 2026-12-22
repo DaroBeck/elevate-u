@@ -41,7 +41,9 @@ import { ReviewQueue, TopicsToRevisit } from "./ReviewQueue";
 import { Canopy } from "@/components/canopy/Canopy";
 import { HubCalendarExport } from "./HubCalendarExport";
 import { ProgressOverview } from "./ProgressOverview";
+import { ExamReadiness } from "./ExamReadiness";
 import { FocusTimer, useLegacyFocusRun } from "./FocusTimer";
+import { RevisionShortcuts } from "@/components/study/RevisionShortcuts";
 import { TodayAgenda, TodayTimer, DeskShortcuts } from "./TodayPanels";
 import { BookShelf } from "@/components/shared/BookShelf";
 import { usePaperQuestions } from "@/components/pastpapers/paperQuestionStore";
@@ -429,6 +431,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
             </div>
             <div className="min-w-0 space-y-3">
               <TodayTimer subjects={activeSubjects.length ? activeSubjects : subjects} />
+              <RevisionShortcuts />
               <DeskShortcuts due={due} bookmarks={bookmarkCount + paperBookmarkCount} />
               {!display.hideStreak && <StreakCard stats={weekStats} />}
               <WeeklyGoals userId={userId} stats={weekStats} />
@@ -470,6 +473,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
           {(current === "saved" || current === "mistakes") && <><HHeading title={current === "saved" ? "Bookmarks" : "Mistake Bank"} description={current === "saved" ? "Questions you saved from Question Banks and past papers." : "Questions that went wrong come back here until you get them right."} /><MistakeBank key={current + (initialReview ?? "all")} initialReview={current === "mistakes" ? initialReview : undefined} mode={current === "saved" ? "bookmarks" : "mistakes"} /></>}
           {current === "progress" && <><HHeading title="Progress" description="How much you’ve studied, what you’ve finished and what to look at next." />
             <ProgressOverview stats={stats} rows={time} now={now} hideStreak={display.hideStreak} subjects={subjects} />
+            <ExamReadiness subjects={subjects} now={now} />
             <div id="progress-time" className="progress-anchor"><ProgressTracking activity={time} now={now} today={today} showCanopy={Boolean(canopyAvailable||canopyDemo)} /></div>
             <div className="mb-4 grid gap-3"><div id="progress-goals" className={"progress-anchor grid gap-3"+(display.hideStreak?"":" md:grid-cols-2")}>{!display.hideStreak && <StreakCard stats={weekStats} />}<WeeklyGoals userId={userId} stats={weekStats} /></div><div id="progress-papers" className="progress-anchor grid gap-3"><PaperProgress subjects={subjects} progress={paperProgress} /><PaperScoreTrends subjects={subjects} /></div></div>
             <section className="hub-card mb-4 p-4 sm:p-5" aria-labelledby="weekly-review">

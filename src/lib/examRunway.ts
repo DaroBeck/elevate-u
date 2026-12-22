@@ -13,7 +13,7 @@ export type BoardExam = { id:string; title:string; date:string; session:"AM"|"PM
 export type Runway = { manual:Exam[]; overrides:Exam[]; hidden:string[]; selected:string[]; auto:boolean; confidence:Ratings };
 export const emptyRunway:Runway = {manual:[],overrides:[],hidden:[],selected:[],auto:true,confidence:{}};
 const timePattern=/^([01]\d|2[0-3]):[0-5]\d$/;
-const subjectPattern=/^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+$/;
+const subjectPattern=/^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]+\/[a-z0-9-]+$/;
 const idPattern=/^[a-zA-Z0-9-]{1,120}$/;
 export function validExamDate(date:string) {
   return /^20\d{2}-\d{2}-\d{2}$/.test(date) && Number.isFinite(+dayAt(date)) && dateKey(dayAt(date))===date;

@@ -35,6 +35,8 @@ import { PaperAnswerSaveStatus } from "./PaperAnswerSaveStatus";
 import { useQuestionScores, recordCompletedQuestionSession } from "./questionScores";
 import type { BankQuestionScore } from "@/lib/questionBankMarks";
 import { ExaminerComments } from "./ExaminerComments";
+import { RevisionShortcutButton } from "@/components/study/RevisionShortcuts";
+import type { ShortcutFilters } from "@/lib/revisionShortcuts";
 import { PracticeCollections } from "./PracticeCollections";
 import { MakePaperDialog, type PaperFilterInfo } from "./MakePaperDialog";
 import type { PaperTopic } from "@/lib/questionBankPaper";
@@ -147,6 +149,7 @@ type Props = {
   filterInfo?: PaperFilterInfo;
   /** The spec's topics, for building a paper from chosen topics. */
   paperTopics?: PaperTopic[];
+  shortcutFilters?: ShortcutFilters;
 };
 
 export function QuestionBankResults(props: Props) {
@@ -155,7 +158,7 @@ export function QuestionBankResults(props: Props) {
   return owner ? <OwnedQuestionBankResults key={owner} owner={owner} {...props} /> : <p role="status" className="mt-4 text-sm text-secondary">Loading your Question Bank workspace…</p>;
 }
 
-function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, picked, selectTag, subject = "Practice paper", filterInfo, paperTopics = [], owner }: Props & { owner: string }) {
+function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, picked, selectTag, subject = "Practice paper", filterInfo, paperTopics = [], shortcutFilters, owner }: Props & { owner: string }) {
   const protectedPapers = useProtectedPapers(owner);
   const [includeProtected,setIncludeProtected] = useState(false);
   const saved = useSavedQuestionRefs();
@@ -600,6 +603,9 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
       </div>}
       {pictured && !practice && <button type="button" className={control+" min-h-11"} disabled={!display.length} onClick={() => { setPaperSet(undefined); setPaperOpen(true); }}>
         <FileText className="size-4" aria-hidden="true" /> Make a paper</button>}
+      {!practice && !reviewing && !focusedId && shortcutFilters && <RevisionShortcutButton
+        href={subjectPath+"/question-bank?"+new URLSearchParams({shortcutFilters:JSON.stringify(shortcutFilters),progress:progressFilter,...(savedOnly?{saved:"1"}:{})})}
+        label={[subject,"Question Bank",...filterInfo?.topics.map(t=>t.title).slice(0,3)??[],shortcutFilters.tier==="all"?"":shortcutFilters.tier,progressFilter==="unmarked"?"Unattempted":progressFilter==="retry"?"Retry":progressFilter==="marked"?"Marked":"",savedOnly?"Saved only":""].filter(Boolean).join(" · ")} />}
       {!practice && <details className="relative ml-auto">
         <summary className={control+" min-h-11 cursor-pointer list-none"}>More options <ChevronDown className="size-3.5" aria-hidden="true" /></summary>
         <div className="absolute right-0 z-20 mt-2 grid min-w-64 gap-1 rounded-xl border border-[var(--surface-border)] bg-primary p-2 shadow-lg">

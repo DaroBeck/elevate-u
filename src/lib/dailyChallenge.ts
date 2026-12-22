@@ -14,7 +14,7 @@ export type DailyLedger=Record<string,DailyResult>;
 export const emptyLedger:DailyLedger={};
 const dayFormat=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"});
 const dayMatch=/^20\d{2}-\d{2}-\d{2}$/;
-const routeMatch=/^\/(gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+$/;
+const routeMatch=/^\/(gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]+\/[a-z0-9-]+$/;
 export function dailyDate(timestamp:number) {
   const parts=dayFormat.formatToParts(timestamp);
   return ["year","month","day"].map(type=>parts.find(p=>p.type===type)?.value).join("-");
