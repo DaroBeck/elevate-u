@@ -1,3 +1,4 @@
+// Publisher-indexed assessment documents; public PDF links verified directly.
 import additionalPearsonLegacyDec22 from "./paperArchives/addons/legacy-pearson-dec22-exams.json";
 import additionalPearsonBtecDec22 from "./paperArchives/addons/legacy-pearson-dec22-btec.json";
 import ocrFunctionalSkillsDec22 from "./paperArchives/addons/ocr-functional-skills-dec22.json";
@@ -195,6 +196,8 @@ export function isExamMaterial(resource: ArchiveResource) {
 
 export function isArchiveQuestionPaper(resource: ArchiveResource) {
   const { href, label } = resource;
+  // Publisher-classified support documents can mention a paper number without being a question paper.
+  if (/^Pearson · (?:Exemplar material|Exemplification booklet|Exemplar exam material|Student work and commentaries|Resource booklet|Advance information and pre release material|Pre release material|Marking guidelines|Assessment grid|Specification(?: erratum| guidance| update)?|Grading guidance) ·/i.test(label)) return false;
   if (/^\d{4} paper insert or companion\b/i.test(label)) return false;
   if (href.startsWith("/archive/") && /browse all available .*past papers/i.test(label)) return true;
   if (!/\.(?:pdf|ashx|jpe?g|png)(?:[?#]|$)/i.test(href)) return false;

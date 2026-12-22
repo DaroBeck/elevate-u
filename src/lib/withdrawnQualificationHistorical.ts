@@ -1,3 +1,4 @@
+// Historical course codes checked against the covers of public Pearson specifications.
 import additionalPearsonSubjectsDec22 from "./paperArchives/addons/legacy-pearson-dec22-subjects.json";
 import legacySpecificationsPass2 from "./paperArchives/addons/legacy-ocr-wjec-specification-pass2.json";
 import pearsonLegacyGceDec20 from "./paperArchives/addons/legacy-publisher-1220-1.json";

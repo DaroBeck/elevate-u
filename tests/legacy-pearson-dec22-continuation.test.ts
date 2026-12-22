@@ -15,7 +15,7 @@ test("additional legacy Edexcel assessment materials are visible on their exact 
       assert.ok(!seen.has(doc.href),doc.href);
       seen.add(doc.href);
       assert.ok(entry.resources.some(v=>v.href===doc.href),doc.href);
-      if(/Pearson · (?:Examiner report|Mark scheme|Moderator report) ·/i.test(doc.label)) assert.equal(isArchiveQuestionPaper(doc),false,doc.label);
+      if(/Pearson · (?:Examiner report|Mark scheme|Moderator report|Exemplar material|Exemplification booklet|Resource booklet|Advance information and pre release material|Pre release material|Marking guidelines|Assessment grid) ·/i.test(doc.label)) assert.equal(isArchiveQuestionPaper(doc),false,doc.label);
     }
   }
   assert.ok(seen.size>=9);
