@@ -462,8 +462,8 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
     setFormats([]); setSkillRules({}); setSearch(""); setShow("parts"); setSort("newest"); setHideRepeats(true);
   }
   const scrollToPanel = () => { setHidden(false); panel.current?.scrollIntoView({ behavior: "smooth", block: "start" }); };
-  return <div className="mt-5">
-    {pictured && panelOut !== undefined && <div style={{ top: panelOut }} className={`fixed inset-x-0 z-30 border-b ${line} bg-primary/95 backdrop-blur`}>
+  return <div data-qbank-foundation className="mt-5">
+    {pictured && panelOut !== undefined && <div data-qbank-chrome style={{ top: panelOut }} className={`fixed inset-x-0 z-30 border-b ${line} bg-primary/95 backdrop-blur`}>
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2 text-sm">
         <span className="min-w-0 truncate font-semibold">{subjectTitle}</span>
         <span className="text-secondary">· {matches.length.toLocaleString()} {matches.length === 1 ? "question" : "questions"}</span>
@@ -471,7 +471,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
           <SlidersHorizontal className="size-4" aria-hidden="true" /> Filters</button>
       </div>
     </div>}
-    <section ref={panel} aria-label="Question Bank filters" className={`scroll-mt-20 rounded-xl border ${line} ${styles.panel} p-3 sm:p-5`}>
+    <section data-qbank-chrome ref={panel} aria-label="Question Bank filters" className={`scroll-mt-20 rounded-xl border ${line} ${styles.panel} p-3 sm:p-5`}>
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" aria-expanded={!hidden} aria-controls="bank-filter-body" onClick={() => setHidden(!hidden)}
           className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border ${line} bg-primary-light px-3 text-sm font-medium hover:bg-[var(--surface)] ${focus}`}>

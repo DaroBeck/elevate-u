@@ -34,8 +34,16 @@ export function deletePracticeCollection(storage: BankStorage, owner: string, id
   if (!owner || !collectionIdPattern.test(id)) return false;
   try { storage.removeItem(key(owner,id)); return true; } catch { return false; }
 }
-export function privateCollectionHref(course: string, id: string) {
-  return validCollectionCourse(course) && collectionIdPattern.test(id) ? course + "/question-bank?" + new URLSearchParams({ collection:id }) : undefined;
+export type CollectionStudyMode = "practice" | "exam";
+/** A schedule link names a private collection and optional intended mode. Older
+ * links have no mode and still let students choose; never infer a timer. */
+export function collectionStudyMode(query: URLSearchParams): CollectionStudyMode | undefined {
+  const value=query.get("collectionMode");
+  return query.getAll("collectionMode").length===1 && (value==="practice" || value==="exam") ? value : undefined;
+}
+export function privateCollectionHref(course: string, id: string, mode?: CollectionStudyMode) {
+  return validCollectionCourse(course) && collectionIdPattern.test(id) && (mode===undefined || mode==="practice" || mode==="exam")
+    ? course + "/question-bank?" + new URLSearchParams({ collection:id, ...(mode ? {collectionMode:mode} : {}) }) : undefined;
 }
 /** Explicit shared links contain only exact public references, no name or account data. */
 export function sharedCollectionHref(course: string, ids: readonly string[]) {

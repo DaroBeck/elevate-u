@@ -5,6 +5,7 @@ import {ArrowRight,CalendarDays} from "lucide-react";
 import {useCallback,useMemo,useState,useSyncExternalStore} from "react";
 import {DocumentLink} from "@/components/shared/DocumentLink";
 import data from "@/lib/examRunway2027.json";
+import { officialTimetableLink, timetableVerification, publishedSessionLabel } from "@/lib/examTimetableSources";
 import {examRouteHref,examRoutePaperCodes,meiCodes,type ExamRoutes} from "@/lib/myExamRoute";
 import {useExamRoutes} from "@/lib/myExamRouteBrowser";
 import {emptyRunway,examDaysLeft,parseRunway,type BoardExam,type Runway} from "@/lib/examRunway";
@@ -16,7 +17,6 @@ import {ExamCalendar,type ExamCalendarEvent} from "./ExamCalendar";
 const changed="elevateu:runway-changed";
 const key=(id:string)=>"elevateu:exam-runway:v1:"+id;
 const rows=data.exams as BoardExam[];
-const sources:Record<string,string>=data.sources;
 const cache=new Map<string,{raw:string|null;value:Runway}>();
 const card="hub-card p-4 sm:p-5";
 function subscribe(fn:()=>void) {
@@ -85,18 +85,21 @@ export function ExamRunway({userId,subjects,today,calendarExport}:{
   const choices=subjects.map(subject=>({subject,exams:optional.filter(e=>e.subjectPath===subject.path)})).filter(group=>group.exams.length>0);
   const unmatched=subjects.filter(s=>!available.some(e=>e.subjectPath===s.path));
   const events:ExamCalendarEvent[]=useMemo(()=>exams.map(e=>({
-    id:e.id,title:e.title,date:e.date,source:sources[e.source],href:e.subjectPath,
+    id:e.id,title:e.title,date:e.date,source:officialTimetableLink(e),href:e.subjectPath,
   })),[exams]);
   function examCard(exam:BoardExam) {
     const subject=byPath.get(exam.subjectPath);
+    const source=officialTimetableLink(exam), verification=timetableVerification(exam.source);
     return <li key={exam.id} className={card+" flex flex-wrap items-center justify-between gap-3"}>
       <div className="min-w-0">
         <p className="text-xs font-semibold text-accent">{subject?.level} · {subject?.board}</p>
         <h4 className="mt-1 break-words text-base font-bold">{exam.title}</h4>
         <time dateTime={exam.date} className="mt-1 block text-sm text-secondary">{fullDate(exam.date)}</time>
+        <p className="text-xs text-secondary">{publishedSessionLabel(exam)}</p>
+        {verification&&<p className="mt-1 text-xs text-secondary">Source checked <time dateTime={verification.verifiedOn}>{fullDate(verification.verifiedOn)}</time> · {verification.revision}</p>}
       </div>
       <div className="flex flex-wrap items-center gap-x-3">
-        {sources[exam.source]&&<DocumentLink className="hub-link min-h-11" href={sources[exam.source]}>Official timetable</DocumentLink>}
+        {source&&<DocumentLink className="hub-link min-h-11" href={source}>Official timetable{exam.sourcePage ? ` · page ${exam.sourcePage}` : ""}</DocumentLink>}
         <Link className="hub-link min-h-11" href={exam.subjectPath}>Resources <ArrowRight className="size-4" aria-hidden="true"/></Link>
       </div>
     </li>;

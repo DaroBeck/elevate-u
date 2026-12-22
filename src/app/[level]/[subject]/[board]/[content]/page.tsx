@@ -62,6 +62,7 @@ import { getMembershipStatus, getRevisionNotesAccess } from "@/lib/membership.se
 import { flattenSubtopics, noteIndicesForChoice, revisionReaderData } from "@/lib/revisionNotes";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { RevisionNotesView } from "@/components/revision/RevisionNotesView";
+import bankStyles from "@/components/topical/QuestionBankFoundation.module.css";
 import { QuestionBankFoundation } from "@/components/topical/QuestionBankFoundation";
 import { getCourseOverview } from "@/lib/courseOverview";
 import { buildBankOutline, buildBankPaperFilters, buildBankQuestionStyles } from "@/lib/questionBank";
@@ -254,7 +255,7 @@ export default async function SubjectContentPage({
   const setupSpecs = [...new Map((getCourseOverview(level, subject, board) ?? []).filter(v => v.code).map(v => [v.code, { code: v.code, name: v.name }])).values()];
 
   return (
-    <div className="mx-auto grid max-w-[90rem] gap-5 px-4 pt-8 pb-28 sm:px-6 sm:pt-12 xl:pb-12 xl:grid-cols-[13.5rem_minmax(0,1fr)] xl:gap-7">
+    <div className={`mx-auto grid max-w-[90rem] gap-5 px-4 pt-8 pb-28 sm:px-6 sm:pt-12 xl:pb-12 xl:grid-cols-[13.5rem_minmax(0,1fr)] xl:gap-7 ${isQuestionBank?bankStyles.focusPage:""}`}>
       <Suspense fallback={null}><SubjectResourceNavigation
         coursePath={studySubject.path}
         courseName={subjectName}
@@ -265,7 +266,7 @@ export default async function SubjectContentPage({
         ap={level === "ap"}
         hasArchiveFilters={Boolean(displayedArchive?.papers.length)}
       /></Suspense>
-      <div className="min-w-0">
+      <div className="min-w-0" data-qbank-course-content={isQuestionBank?true:undefined}>
         <SubjectPageHeading resource levelHref={`/${level}`} levelLabel={levelLabel} courseHref={studySubject.path}
           courseName={level === "ap" ? subjectName : `${subjectName} · ${examBoard.name}`}
           title={displayLabel} description={isPastPapers ? "" : contentType.description}

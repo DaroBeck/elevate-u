@@ -6,8 +6,8 @@ import type { StudySubjectDefaults } from "./studySubjectDefaults";
 export type ReadinessOutline = { id: string; label: string; rows: string[] };
 export type ReadinessMetadata = {
   outlines: ReadinessOutline[];
-  questions: { id:string; marks:number; tier?:string; format?:string; code?:string }[];
-  papers: { key:string; tier:string; format?:string; code?:string }[];
+  questions: { id:string; marks:number; tier?:string; format?:string; code?:string; label?:string; qualification?:string }[];
+  papers: { key:string; tier:string; format?:string; code?:string; label?:string; qualification?:string }[];
 };
 export function readinessOutlines(outlines: readonly BankOutline[], extras: ChecklistExtras):ReadinessOutline[] {
   const ids=(topic:BankTopic, parent:string[]):string[]=>{
@@ -84,4 +84,29 @@ export function recordReadinessTimedFinish(store:TimedStore,owner:string,archive
 }
 export function hasReadinessTimedCompletion(store:Pick<Storage,"getItem">,owner:string,archive:string,key:string,now:number){
   try{const d=JSON.parse(store.getItem(timedKey(owner,archive,key))??"{}");return typeof d.completed==="number"&&d.completed>0&&d.completed<=now;}catch{return false;}
+}
+
+type ComponentSource = { code?:string; tier?:string; format?:string; qualification?:string; label?:string };
+/** Do not merge variants, optional modules, AS/A Level or missing/known codes. */
+export function readinessComponentKey(source:ComponentSource) {
+  const code=source.code?.trim().replace(/\s+/g,"").toUpperCase();
+  const label=source.label?.trim();
+  if(!code&&!label)return;
+  return JSON.stringify([code??"",code?"":label?.toLowerCase(),norm(source.tier)??"",norm(source.format)??"",norm(source.qualification)??""]);
+}
+export function readinessComponents(metadata:ReadinessMetadata, scores:Readonly<Record<string,BankQuestionScore>>, completed:(paper:ReadinessMetadata["papers"][number])=>boolean,now:number,defaults?:StudySubjectDefaults) {
+  type Group={key:string;label:string;code?:string;tier?:string;format?:string;qualification?:string;questions:ReadinessMetadata["questions"];papers:ReadinessMetadata["papers"]};
+  const groups=new Map<string,Group>();
+  const add=(source:ComponentSource)=>{
+    if(!matches(source.tier,source.format,source.code,defaults))return;
+    const key=readinessComponentKey(source);
+    if(!key)return;
+    let group=groups.get(key);
+    if(!group){group={key,label:source.label??source.code??"Component",code:source.code,tier:source.tier,format:source.format,qualification:source.qualification,questions:[],papers:[]};groups.set(key,group);}
+    return group;
+  };
+  for(const q of metadata.questions)add(q)?.questions.push(q);
+  for(const p of metadata.papers)add(p)?.papers.push(p);
+  return [...groups.values()].map(g=>({...g,recent:readinessRecentQuestions(g.questions,scores,now),timed:{available:new Set(g.papers.map(p=>p.key)).size,completed:new Set(g.papers.filter(completed).map(p=>p.key)).size}}))
+    .sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true})||(a.code??"").localeCompare(b.code??"",undefined,{numeric:true})||a.key.localeCompare(b.key));
 }

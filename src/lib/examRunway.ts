@@ -9,7 +9,7 @@ export const examPrep = [
 ] as const;
 export type SchoolExamDetails = { venue?:string; seat?:string; arrival?:string };
 export type Exam = { school?:SchoolExamDetails; id:string; title:string; date:string; time?:string; subjectPath?:string; done:string[]; detailsEdited?:boolean };
-export type BoardExam = { id:string; title:string; date:string; session:"AM"|"PM"; subjectPath:string; codes:string[]; source:string; optional?:boolean };
+export type BoardExam = { id:string; title:string; date:string; session:"AM"|"PM"; subjectPath:string; codes:string[]; source:string; optional?:boolean; publishedStart?:string; publishedEnd?:string; publishedEndApprox?:boolean; sourcePage?:number; sessionLabel?:string };
 export type Runway = { manual:Exam[]; overrides:Exam[]; hidden:string[]; selected:string[]; auto:boolean; confidence:Ratings };
 export const emptyRunway:Runway = {manual:[],overrides:[],hidden:[],selected:[],auto:true,confidence:{}};
 const timePattern=/^([01]\d|2[0-3]):[0-5]\d$/;
@@ -45,7 +45,7 @@ export function parseRunway(raw:string|null):Runway {
   }catch{return emptyRunway;}
 }
 export function nominalBoardTime(exam:BoardExam) {
-  return exam.session==="AM"?"09:00":"13:30";
+  return exam.publishedStart ?? (exam.session==="AM"?"09:00":"13:30");
 }
 export function mergeRunway(state:Runway, rows:readonly BoardExam[], savedPaths:readonly string[]) {
   const paths=new Set(savedPaths), hidden=new Set(state.hidden), selected=new Set(state.selected), overrides=new Map(state.overrides.map(x=>[x.id,x]));

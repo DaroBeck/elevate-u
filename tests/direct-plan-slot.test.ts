@@ -20,3 +20,14 @@ test("mock source is exact, and invalid or conflicting course targets and past t
   assert.equal(directPlanSlot(resource,course,"Mock","60","2027-01-09",time,now).ok,false);
   assert.equal(directPlanSlot(resource,course,"Mock","60",date,"23:30",now).ok,false);
 });
+
+
+test("timed and untimed exact collection mode is not lost by the direct scheduling form",()=>{
+  for(const mode of ["practice","exam"]) {
+    const href=course+"/question-bank?collection=a1234567-1234-1234-1234-123456789012&collectionMode="+mode;
+    const result=directPlanSlot({kind:"collection",label:"Cells",href},course,"Cells","25",date,time,now);
+    assert.ok(result.ok);
+    const [entry]=parsePlanner(JSON.stringify([{...result.draft,id:"block"}]));
+    assert.equal(entry.sourceHref,href);
+  }
+});

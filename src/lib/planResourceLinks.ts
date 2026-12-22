@@ -1,4 +1,4 @@
-import { collectionIdPattern, privateCollectionHref } from "./practiceCollections";
+import { collectionIdPattern, collectionStudyMode, privateCollectionHref } from "./practiceCollections";
 export type PlanResource = {kind:"topic"|"paper"|"collection"; label:string; href:string};
 export type PlanResourceOption = PlanResource & {detail?:string; duration?:number};
 export const planCoursePattern=/^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]+\/[a-z0-9-]+$/;
@@ -13,8 +13,10 @@ export function parsePlanResource(value:unknown,coursePath:unknown):PlanResource
     const url=new URL(href,"https://elevateu.invalid");
     if(kind==="collection"){
       const id=url.searchParams.get("collection");
-      if(!id||!collectionIdPattern.test(id)||url.origin!=="https://elevateu.invalid"||url.pathname!==coursePath+"/question-bank"||url.hash||url.searchParams.size!==1)return;
-      const canonical=privateCollectionHref(coursePath,id);
+      const mode=collectionStudyMode(url.searchParams);
+      if(!id||!collectionIdPattern.test(id)||url.origin!=="https://elevateu.invalid"||url.pathname!==coursePath+"/question-bank"||url.hash||
+        url.searchParams.getAll("collection").length!==1||url.searchParams.size!==(mode?2:1))return;
+      const canonical=privateCollectionHref(coursePath,id,mode);
       return canonical?{kind,label:label.trim(),href:canonical}:undefined;
     }
     const [resource,key]=kind==="topic"?["learning-checklist","topic"]:["past-papers","focusPaper"];

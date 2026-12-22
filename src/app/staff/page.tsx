@@ -45,6 +45,7 @@ export default async function StaffOverviewPage() {
             {[
               ["/staff/resource-reports", "Resource Inbox", "Triage reports and repair links."],
               ["/staff/repair-queue", "Repair Queue", "Review broken crops, tier matches, missing inserts and source links."],
+              ["/staff/question-bank-editor", "Question Bank editor", "Review exact question tags and crops against the original source."],
               ["/staff/resource-coverage", "Resource Coverage", "Fix first: missing files, broken links and verified release gaps."],
               ["/staff/resource-coverage/catalogue", "Course Coverage Catalogue", "What’s listed and what needs checking across all qualifications."],
               ["/staff/resource-changes", "Resource Changes", "Find recent fixes and reviewed reports."],

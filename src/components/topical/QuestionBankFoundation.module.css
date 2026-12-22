@@ -260,3 +260,28 @@
 }
 :global([data-theme="cozy"]) .card { background-color: #fffaf1; border-color: #b0a18c; }
 :global([data-theme="cozy"]) .cardPrimary { background: linear-gradient(135deg,var(--site-chip-papers),var(--site-chip-spec)); }
+
+/* Focus mode leaves the same question/session mounted, removing only chrome
+   around it. The timer, flag, mark-scheme permissions and saved work stay intact. */
+.focusPage:has([data-qbank-focus-active="true"]) {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 76rem;
+  padding-top: 1rem;
+  padding-bottom: 3rem;
+}
+.focusPage:has([data-qbank-focus-active="true"]) > aside,
+.focusPage:has([data-qbank-focus-active="true"]) > [data-subject-resource-bar],
+.focusPage:has([data-qbank-focus-active="true"]) [data-qbank-course-content] > :not([data-qbank-foundation]),
+.focusPage:has([data-qbank-focus-active="true"]) [data-qbank-chrome],
+.focusPage:has([data-qbank-focus-active="true"]) [data-qbank-topic-sidebar] {
+  display: none;
+}
+.focusPage [data-qbank-focus-active="true"] article[data-qbank-question] {
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: auto;
+  max-width: 60rem;
+}
+.focusPage [data-qbank-focus-active="true"] [data-qbank-report-column] {
+  grid-column: 1;
+  grid-row: auto;
+}

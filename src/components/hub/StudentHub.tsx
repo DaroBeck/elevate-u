@@ -36,6 +36,7 @@ import { TodayStudyAction } from "./TodayStudyAction";
 import { FirstDeskStart } from "./FirstDeskStart";
 import { PaperScoreTrends } from "./PaperScoreTrends";
 import { PortableProgressPanel } from "@/components/study/PortableProgressPanel";
+import { StudyRecoveryPanel } from "@/components/study/StudyRecoveryPanel";
 import { StudySyncPanel } from "@/components/study/StudySync";
 import { ReviewQueue, TopicsToRevisit } from "./ReviewQueue";
 import { Canopy } from "@/components/canopy/Canopy";
@@ -519,6 +520,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               <div className="mt-3 space-y-3">
               <HubDisplayPreferences userId={userId} />
               <StudySyncPanel />
+              <StudyRecoveryPanel key={userId} userId={userId} />
               <PortableProgressPanel />
               </div>
             </details>

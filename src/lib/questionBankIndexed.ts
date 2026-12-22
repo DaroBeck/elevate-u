@@ -1,5 +1,7 @@
 import type { BankAnswerBox, BankImage, BankQuestionRef } from "./questionBankIndex";
 import type { BankDifficulty } from "./questionBankMarks";
+import { applyPublishedQuestionCorrections } from "./questionBankCorrection";
+import publishedCorrections from "./questionBankData/published-corrections.json";
 import cambridgeCropQuality from "./questionBankData/cambridge-crop-quality.json";
 import verifiedCropPages from "./questionBankData/verified-crop-pages.json";
 import verifiedReferences from "./questionBankData/verified-question-references.json";
@@ -164,6 +166,12 @@ const safe = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(
 /** Every course with an indexed bank, as "level/subject/board". */
 export const indexedQuestionRoutes = () => Object.keys(indexed);
 
+/** Raw bundled routes for guarded admin release review, including sibling routes sharing the crop prefix. */
+export function getIndexedBankData(route: string) {
+  const prefix = indexed[route]?.prefix;
+  return prefix ? Object.fromEntries(Object.entries(indexed).filter(([, bank]) => bank.prefix === prefix)) : undefined;
+}
+
 export function hasIndexedQuestions(level: string, subject: string, board: string) {
   return Boolean(indexed[`${level}/${subject}/${board}`]);
 }
@@ -215,6 +223,7 @@ export function getIndexedQuestionRefs(level: string, subject: string, board: st
   });
   const twins = new Map<number, number>();
   for (const [a, b] of findTierTwins(data.papers, data.parts)) { twins.set(a, b); twins.set(b, a); }
+  const patches = (publishedCorrections as Record<string, unknown[]>)[route] ?? [];
   return data.parts.map((part, index) => {
     const paper = data.papers[part.p];
     // "B/A": the answer, then letters the mark scheme also allows
@@ -226,7 +235,7 @@ export function getIndexedQuestionRefs(level: string, subject: string, board: st
     const cropQuality = [...new Set([...(part.qc ?? []), ...(data.prefix.endsWith("/cambridge-a-level-biology")
       ? [...part.q, ...(part.st ?? [])].flatMap(([key]) => (cambridgeCropFlags[key] ?? []).map(edge => key + " " + edge))
       : [])])];
-    return {
+    const row: BankQuestionRef = {
       id: ids[index],
       paperId: `:${paper.label}`, paperCode: paper.code, year: paper.year, sitting: paper.sitting,
       qualLevel, paperLabel: paper.label, paperTitle: paper.title, ...(paper.tier ? { tier: paper.tier } : {}),
@@ -252,6 +261,7 @@ export function getIndexedQuestionRefs(level: string, subject: string, board: st
         return image ? [{ image: image[0], left: x0 / image[1], top: y0 / image[2], width: (x1 - x0) / image[1], height: (y1 - y0) / image[2] }] : [];
       }) } : {}),
     };
+    return patches.length ? applyPublishedQuestionCorrections(route,row,patches) : row;
   });
 }
 

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parsePracticeCollection, readPracticeCollections, writePracticeCollection, deletePracticeCollection, privateCollectionHref, sharedCollectionHref, resolveCollectionIds } from "../src/lib/practiceCollections";
+import { collectionStudyMode, parsePracticeCollection, readPracticeCollections, writePracticeCollection, deletePracticeCollection, privateCollectionHref, sharedCollectionHref, resolveCollectionIds } from "../src/lib/practiceCollections";
 import { parsePlanResource } from "../src/lib/planResourceLinks";
 import { parsePlanner } from "../src/lib/studyPlanner";
 import { parseStudyInbox } from "../src/lib/studyInboxStorage";
@@ -64,4 +64,24 @@ test("an exact saved set stays intact when a paper is reserved and becomes avail
   const eligible = new Set(rows.filter(q=>!isProtectedQuestion([mock],q,course)).map(q=>q.id));
   assert.deepEqual(resolveCollectionIds(saved,eligible),{ids:[other.id],unavailable:1});
   assert.deepEqual(resolveCollectionIds(saved,new Set(rows.map(q=>q.id))),{ids:saved,unavailable:0});
+});
+
+
+test("planned sets retain exactly one declared practice mode through calendar and inbox storage",()=>{
+  for(const mode of ["practice","exam"] as const) {
+    const href=privateCollectionHref(course,id,mode)!;
+    const params=new URL(href,"https://elevateu.invalid").searchParams;
+    assert.equal(collectionStudyMode(params),mode);
+    assert.deepEqual(parsePlanResource({kind:"collection",label:item.name,href},course),{kind:"collection",label:item.name,href});
+    assert.equal(parsePlanResource({kind:"collection",label:item.name,href:href+"&collectionMode=practice"},course),undefined);
+    assert.equal(parsePlanResource({kind:"collection",label:item.name,href:href+"&collection="+id},course),undefined);
+    assert.equal(parsePlanResource({kind:"collection",label:item.name,href:href+"&unknown=1"},course),undefined);
+    const entry={id,title:item.name,subjectKey:course,duration:15,sourceHref:href,resourceKind:"collection"};
+    const inbox=parseStudyInbox(JSON.stringify([{...entry,kind:"task",createdAt:1}]));
+    assert.equal(inbox[0].kind==="task"&&inbox[0].sourceHref,href);
+    const plan=parsePlanner(JSON.stringify([{...entry,date:"2026-12-22",time:"14:00"}]));
+    assert.equal(plan[0].sourceHref,href);
+  }
+  assert.equal(collectionStudyMode(new URLSearchParams("collectionMode=invalid")),undefined);
+  assert.equal(parsePlanResource({kind:"collection",label:item.name,href:privateCollectionHref(course,id)+"&collectionMode=invalid"},course),undefined);
 });

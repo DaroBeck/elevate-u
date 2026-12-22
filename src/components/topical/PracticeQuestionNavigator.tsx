@@ -17,10 +17,10 @@ function NavigatorCell({session,id,index,row,locked,move}:{session:PracticeSessi
     {index+1}<span className="block text-[10px] font-normal">{state==="Unanswered"?"—":marked?"Marked":"Done"}</span>{flagged&&<span aria-hidden="true" className="absolute right-0.5 top-0 text-amber-500">⚑</span>}
   </button>;
 }
-export function PracticeQuestionNavigator({session,rows,locked,move,toggleFlag}:{session:PracticeSession;rows:ReadonlyMap<string,BankQuestionRef>;locked:boolean;move:(index:number)=>void;toggleFlag:()=>void}) {
+export function PracticeQuestionNavigator({session,rows,locked,move,toggleFlag,focusMode=false}:{session:PracticeSession;rows:ReadonlyMap<string,BankQuestionRef>;locked:boolean;move:(index:number)=>void;toggleFlag:()=>void;focusMode?:boolean}) {
   const [filter,setFilter]=useState<"all"|"flagged">("all");
   const flagged=session.flagged??[];
-  return <details open className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3">
+  return <details key={focusMode?"focused":"normal"} open={!focusMode} className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-3">
     <summary className="flex min-h-11 cursor-pointer items-center font-semibold">Question navigator · {session.at+1}/{session.ids.length} <span className="ml-auto text-xs text-secondary">{flagged.length} flagged</span></summary>
     <div className="my-2 flex flex-wrap items-center gap-2">
       <button type="button" disabled={locked} aria-pressed={flagged.includes(session.ids[session.at])} onClick={toggleFlag} className="min-h-11 rounded-lg border border-[var(--surface-border)] px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-accent">{flagged.includes(session.ids[session.at])?"⚑ Remove flag":"⚐ Flag current question"}</button>

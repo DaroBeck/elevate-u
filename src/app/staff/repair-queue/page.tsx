@@ -115,6 +115,7 @@ export default async function RepairQueue({ searchParams }: { searchParams: Prom
         <p className="mt-2 text-sm text-secondary">{item.evidence}</p>
         <div className="flex flex-wrap gap-x-4">
           {item.href && <Link className={action} href={item.href}>View affected resource</Link>}
+          {item.href?.includes("/question-bank?item=") && <Link className={action} href={"/staff/question-bank-editor?"+new URLSearchParams({route:item.page.slice(1).replace(/\/question-bank$/, ""),item:item.href.split("?item=")[1]})}>Review in Question Bank editor</Link>}
           {item.reportIds.map((id, index) => <Link key={id} className={action} href={inboxPath + "/" + id}>
             {item.reportIds.length === 1 ? "Review report" : `Review report ${index + 1}`}
           </Link>)}

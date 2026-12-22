@@ -12,7 +12,7 @@ import { StaffContinueBar } from "./StaffContinueBar";
 const staffNavGroups: { heading: string | null; items: { href: string; label: string; adminOnly?: boolean }[] }[] = [
   {
     heading: null,
-    items: [{ href: "/staff", label: "Overview" }, { href: "/staff/resource-reports", label: "Resource inbox", adminOnly: true }, { href: "/staff/repair-queue", label: "Repair Queue", adminOnly: true }, { href: "/staff/resource-coverage", label: "Resource coverage", adminOnly: true }, { href: "/staff/resource-changes", label: "Resource Changes", adminOnly: true }],
+    items: [{ href: "/staff", label: "Overview" }, { href: "/staff/resource-reports", label: "Resource inbox", adminOnly: true }, { href: "/staff/repair-queue", label: "Repair Queue", adminOnly: true }, { href: "/staff/resource-coverage", label: "Resource coverage", adminOnly: true }, { href: "/staff/resource-changes", label: "Resource Changes", adminOnly: true }, { href: "/staff/resource-preflight", label: "Resource Preflight", adminOnly: true }],
   },
   {
     heading: "Subject content",
@@ -21,6 +21,7 @@ const staffNavGroups: { heading: string | null; items: { href: string; label: st
       { href: "/staff/past-papers", label: "Past Papers" },
       { href: "/staff/revision-notes", label: "Revision Notes" },
       { href: "/staff/topical-questions", label: "Topical Questions" },
+      { href: "/staff/question-bank-editor", label: "Question Bank editor", adminOnly: true },
       { href: "/staff/subject-mastery", label: "Subject Mastery" },
       { href: "/staff/course", label: "Full Course", adminOnly: true },
       { href: "/staff/grade-boundaries", label: "Grade Boundaries" },

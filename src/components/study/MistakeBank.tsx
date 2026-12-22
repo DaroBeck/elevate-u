@@ -17,6 +17,7 @@ import { removePaperBookmark, usePaperQuestions } from "@/components/pastpapers/
 import { mistakeReviewHref, paperQuestionTarget } from "@/lib/paperQuestionRetry";
 import { PaperQuestionRetry } from "./PaperQuestionRetry";
 import { WeakSpotsSession } from "./WeakSpotsSession";
+import { hasMistakeReason,mistakePatternSummary,mistakeReasons,type MistakeReason } from "@/lib/mistakePatterns";
 import { useQuestionScores } from "@/components/topical/questionScores";
 import { updateSavedQuestionRefs, useSavedQuestionRefs } from "@/components/topical/savedQuestionRefs";
 
@@ -31,7 +32,7 @@ export function MistakeForm({ source, onSaved }: { source?: MistakeSource; onSav
     if (!title.trim()) { setStatus("Enter a question or topic name."); return; }
     const saved = addStudyMistake({
       title, subject: source?.subject || String(data.get("subject") || ""),
-      question: String(data.get("question") || ""), notes: String(data.get("notes") || ""),
+      question: String(data.get("question") || ""), notes: [String(data.get("reason")||""),String(data.get("notes")||"")].filter(Boolean).join("\n"),
       href: source?.href, paperUrl: source?.paperUrl,
     });
     setStatus(saved ? "Saved to Mistake Bank." : "Couldn’t save this. Check that browser storage is enabled or remove an older entry.");
@@ -56,6 +57,7 @@ export function MistakeForm({ source, onSaved }: { source?: MistakeSource; onSav
       <label htmlFor={id + "-question"} className="block text-sm font-medium">Question number (optional)
         <input id={id + "-question"} name="question" defaultValue={source?.question} maxLength={40} placeholder="e.g. 3(b)" className={input} />
       </label>
+      <label className="block text-sm font-medium">Reason (optional)<select name="reason" defaultValue="" className={input}><option value="">Choose if known</option>{mistakeReasons.map(r=><option key={r}>{r}</option>)}</select></label>
       <label htmlFor={id + "-notes"} className="block text-sm font-medium">What tripped you up? (optional)
         <textarea id={id + "-notes"} name="notes" maxLength={800} rows={3} className={input} />
       </label>
@@ -87,6 +89,8 @@ export function MistakeBank({initialReview, mode="mistakes"}:{initialReview?:str
   const [status, setStatus] = useState("");
   const [query, setQuery] = useState("");
   const [subjectFilter, setSubjectFilter] = useState("");
+  const [reasonFilter,setReasonFilter]=useState<MistakeReason>();
+  const patterns=mistakePatternSummary(mistakes.filter(m=>!subjectFilter||m.subject===subjectFilter));
   const isBookmarks = mode === "bookmarks";
   const allRows = buildSavedRevision(bookmarks, scores, mistakes, now);
   const mistakeRows = allRows.filter(row => row.mistakes.length > 0 || row.state === "retry");
@@ -98,7 +102,7 @@ export function MistakeBank({initialReview, mode="mistakes"}:{initialReview?:str
   const matches = (title: string, subject: string, extra = "") => (!subjectFilter || subject === subjectFilter) &&
     (!words || (title + " " + subject + " " + extra).toLowerCase().includes(words));
   const shown = (isBookmarks ? rows : rows.filter(row => review ? row.mistakes.some(m => m.id === review) :
-    filter === "all" || row.state === filter)).filter(row => review || matches(row.title, row.subject, row.mistakes.map(m => m.question + " " + m.notes).join(" ")));
+    filter === "all" || row.state === filter)).filter(row => review || matches(row.title, row.subject, row.mistakes.map(m => m.question + " " + m.notes).join(" "))).filter(row=>isBookmarks||review||!reasonFilter||hasMistakeReason(row.mistakes,reasonFilter));
   const shownPapers = isBookmarks ? paperMarks.filter(p => matches(p.title, p.subject, "question " + p.question)) : [];
   const due = mistakeRows.filter(row => row.state === "retry").length;
   const countFor = (id: ReviewFilter) => mistakeRows.filter(row => id === "all" || row.state === id).length;
@@ -139,6 +143,15 @@ export function MistakeBank({initialReview, mode="mistakes"}:{initialReview?:str
         </details>
       </div>}
 
+      {!isBookmarks && !review && <section className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-4" aria-label="Mistake patterns">
+        <h2 className="font-bold">Mistake patterns{subjectFilter?" · "+subjectFilter:""}</h2>
+        <p className="mt-1 text-sm text-secondary">{patterns.rated}/{patterns.total} saved questions have a selected reason. Reasons can overlap; free-text notes and low scores are never guessed.</p>
+        {patterns.reasons.length>0?<div className="mt-3 grid gap-2 sm:grid-cols-2">{patterns.reasons.map(({reason,count})=><button type="button" key={reason} aria-pressed={reason===reasonFilter} onClick={()=>{setReasonFilter(reason===reasonFilter?undefined:reason);setFilter("all");}} className="min-h-11 rounded-lg border border-[var(--surface-border)] p-2 text-left aria-pressed:border-accent hover:border-accent">
+          <span className="flex justify-between gap-2 text-sm font-semibold"><span>{reason}</span><span>{count}</span></span>
+          <span aria-hidden="true" className="mt-2 block h-1.5 rounded-full bg-accent/10"><span className="block h-full rounded-full bg-accent" style={{width:100*count/Math.max(1,patterns.rated)+"%"}}/></span>
+        </button>)}</div>:<p className="mt-2 text-sm text-secondary">Choose why marks were lost when you save a question, or add a reason to an existing mistake.</p>}
+        {reasonFilter&&<button onClick={()=>setReasonFilter(undefined)} type="button" className="hub-link min-h-11">Clear reason filter</button>}
+      </section>}
       {!isBookmarks && !review && <WeakSpotsSession mistakes={mistakes} scores={scores} now={now} />}
 
       <section aria-labelledby="mistake-list" className="space-y-3">
@@ -160,7 +173,7 @@ export function MistakeBank({initialReview, mode="mistakes"}:{initialReview?:str
         </div>
         <p className="text-sm text-secondary" aria-live="polite">{status}</p>
         {!shown.length && !shownPapers.length && <div className="rounded-xl border border-dashed border-[var(--surface-border-strong)] bg-[var(--surface)] p-6 text-center text-sm text-secondary">
-          {words || subjectFilter ? "Nothing matches that search." : isBookmarks ? <>No bookmarks yet. Open a Question Bank or sit a past paper and tap the bookmark on any question. <Link className="hub-link min-h-11 justify-center" href={libraryHref}>Browse the Library</Link></>
+          {words || subjectFilter || reasonFilter ? "Nothing matches those filters." : isBookmarks ? <>No bookmarks yet. Open a Question Bank or sit a past paper and tap the bookmark on any question. <Link className="hub-link min-h-11 justify-center" href={libraryHref}>Browse the Library</Link></>
             : review ? "This retry is no longer saved. Choose Show all to see the rest." : filter === "all" ? <>No retries yet. When a question goes wrong in a Question Bank or a past paper, send it here and it comes back for a retry. <Link className="hub-link min-h-11 justify-center" href={libraryHref}>Find something to practise</Link></> : "Nothing in this view right now."}
         </div>}
         <ul className="space-y-2.5">

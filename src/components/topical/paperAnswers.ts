@@ -105,6 +105,11 @@ function answerFrom(value: unknown): PaperAnswer | undefined {
     at: typeof v.at === "number" && Number.isFinite(v.at) ? v.at : 0,
   };
 }
+/** Portable restores use the exact same answer and drawing sanitizers as local storage. */
+export function parsePortablePaperAnswer(value: unknown) {
+  if (!value || typeof value !== "object" || Array.isArray(value) || !("at" in value) || typeof value.at !== "number" || !Number.isFinite(value.at) || value.at < 0) return;
+  return answerFrom(value);
+}
 function parseLegacy(raw: string): Record<string, PaperAnswer> | undefined {
   try {
     const value: unknown = JSON.parse(raw);

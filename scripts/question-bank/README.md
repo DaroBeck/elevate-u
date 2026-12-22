@@ -470,3 +470,17 @@ figures, reviewed in the Admin Repair Queue. Continued pages and intentionally
 cut frames may trigger this signal. It is never an automatic deletion or
 proof of a faulty crop. The queue also checks duplicate references, repeated
 context, suspect topic tags and missing mark-scheme crops.
+
+### Review a correction from Admin View
+
+The Question Bank editor (`/staff/question-bank-editor`) requires an admin account and active Admin View. Search by exact course, sitting, paper code and question reference, check the original publisher PDF, review topic/difficulty/skill tags and existing crop order, and download the server-validated correction JSON. Existing exact-question crop keys and dimensions are immutable; newly rendered images should go through the bulk crop repair workflow.
+
+A download is **not** a publication. Indexed question banks are repository assets, so this workflow intentionally stages a correction for a normal source-control release instead of claiming a database save. Review the exported before/after and source, then run:
+
+```sh
+node --import tsx scripts/question-bank/apply-correction.ts correction.json
+node --import tsx scripts/question-bank/apply-correction.ts correction.json --write
+node --import tsx scripts/question-bank/check-quality.ts --route gcse/biology/aqa
+```
+
+The dry run checks the exact indexed source and current editable values. `--write` stages the validated patch in `src/lib/questionBankData/published-corrections.json` locally. Review the diff and build/test the normal preview before publication. The reader applies a released correction only while its source and before snapshot still match the indexed question; stale patches fail closed. Do not add arbitrary remote crop URLs, invent PDF pages, or change official marks through a correction. Existing answer-box crop references must remain valid.

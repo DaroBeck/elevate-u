@@ -2,6 +2,7 @@
 
 import { BookOpen, Check, FileText, Search, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { collectionStudyMode, privateCollectionHref } from "@/lib/practiceCollections";
 import { parsePlanResource, type PlanResource, type PlanResourceOption } from "@/lib/planResourceLinks";
 export type PlanStudyResource = PlanResource | {kind:"cards";label:string;href:string};
 export type { PlanResource } from "@/lib/planResourceLinks";
@@ -50,9 +51,16 @@ function CourseResourcePicker({coursePath,value,onChange}:{
         onClick={()=>{if(id===mode)return;setMode(id);setQuery("");onChange(id==="cards"&&coursePath?{kind:"cards",label:"Flashcards",href:coursePath+"/flashcards"}:undefined);}}>{label}</button>)}
     </div>
     {!coursePath&&<p className="text-xs text-secondary">Choose a subject to link a topic or paper.</p>}
-    {coursePath&&mode==="collection"&&value?.kind==="collection"&&<div className="flex items-center gap-2 rounded-lg border border-accent/30 bg-accent/10 px-3 text-sm">
-      <span className="min-w-0 flex-1 break-words font-semibold">{value.label} · Practice collection</span>
-      <button type="button" className="min-h-11 px-2" onClick={()=>{onChange(undefined);setMode("free");}}>Remove</button></div>}
+    {coursePath&&mode==="collection"&&value?.kind==="collection"&&<div className="space-y-2 rounded-lg border border-accent/30 bg-accent/10 p-3 text-sm">
+      <div className="flex items-center gap-2"><span className="min-w-0 flex-1 break-words font-semibold">{value.label} · Practice collection</span>
+      <button type="button" className="min-h-11 px-2" onClick={()=>{onChange(undefined);setMode("free");}}>Remove</button></div>
+      <label className="flex flex-wrap items-center gap-2">Study mode <select className="min-h-11 min-w-0 max-w-full rounded-lg border border-[var(--surface-border)] bg-primary px-2"
+        value={collectionStudyMode(new URLSearchParams(value.href.split("?")[1]))??"choose"} onChange={event=>{
+          const desired=event.target.value; const id=new URLSearchParams(value.href.split("?")[1]).get("collection");
+          const href=id?privateCollectionHref(coursePath,id,desired==="exam"?"exam":desired==="practice"?"practice":undefined):undefined;
+          if(href)onChange({...value,href});
+        }}><option value="choose">Choose when opening</option><option value="practice">Untimed practice</option><option value="exam">Timed exam</option></select></label>
+      <p className="text-xs text-secondary">Your saved mode opens with the exact collection. Nothing starts automatically.</p></div>}
     {coursePath&&mode==="cards"&&<p className="text-xs text-secondary">This block will open the course’s Flashcards page.</p>}
     {coursePath&&(mode==="topic"||mode==="paper")&&<div className="space-y-2">
       {value&&<div className="flex items-center gap-2 rounded-lg border border-accent/30 bg-accent/10 px-3 text-sm">
