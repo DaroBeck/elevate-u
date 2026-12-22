@@ -104,6 +104,16 @@ def safe(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
+def source_pages(part):
+    """Physical one-based PDF pages from the source region lists.
+    Separate inserts are not pages of the question paper and must not affect the
+    question/context locator. A missing scheme is represented by zero."""
+    first = lambda name: next((r[0] + 1 for r in part.get(name, []) if isinstance(r[0], int) and r[0] >= 0), 0)
+    question = first("ownRegions")
+    context = first("stemRegions") or question
+    return [question, min(question, context) if question else 0, first("schemeRegions")]
+
+
 def main(parts_path, papers_path, prefix, out_path, examiner_dir=None):
     parts = json.load(open(parts_path))
     papers = json.load(open(papers_path))
@@ -143,7 +153,10 @@ def main(parts_path, papers_path, prefix, out_path, examiner_dir=None):
             "p": index[x["qp"]], "ref": x["ref"], "m": x["marks"], "f": x["format"], "d": x["difficulty"],
             "c": x["codes"], "t": x["prompt"],
             "q": key(x["own"]),
+            "pg": source_pages(x),
         }
+        if x.get("cropQuality"):
+            row["qc"] = sorted(set(x["cropQuality"]))
         if x["format"] != "multiple-choice" and has_answer_lines(files.get(x["qp"]), x["ownRegions"]):
             row["ln"] = 1        # the crop has its own answer lines; the app's PDF adds lines to the rest
         if x["skills"]:

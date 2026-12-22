@@ -20,6 +20,7 @@ import sys
 
 import pymupdf
 from PIL import Image, ImageChops, ImageDraw
+from crop_quality import possible_clipped_edges
 
 ZOOM = 2.0
 
@@ -417,9 +418,11 @@ def main(parts_path, out_dir, prefix):
     os.makedirs(out_dir, exist_ok=True)
     pages = Pages()
     made = 0
+    edge_checks = {}
     cambridge = prefix.rsplit("/", 1)[-1].startswith("cambridge-")
     for n, part in enumerate(parts):
         paper = papers[part["qp"]]
+        part["cropQuality"] = []
         for field, kind, path, src in (("stemRegions", "stem", paper["qp_file"], paper["qp"]),
                                        ("ownRegions", "own", paper["qp_file"], paper["qp"]),
                                        ("schemeRegions", "scheme", paper["ms_file"], paper["ms"]),
@@ -472,6 +475,11 @@ def main(parts_path, out_dir, prefix):
                     w, h = img.size
                     open(size_file, "w").write(f"{w} {h}")
                     made += 1
+                if kind in ("stem", "own", "insert") and os.path.exists(file):
+                    if key not in edge_checks:
+                        with Image.open(file) as saved:
+                            edge_checks[key] = possible_clipped_edges(saved)
+                    part["cropQuality"].extend(f"{key} {edge}" for edge in edge_checks[key])
                 out.append([f"{prefix}/{key}.webp", w, h])
             part[kind] = out
         if n % 200 == 0:

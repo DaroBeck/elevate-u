@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parsePracticeSession, pausePractice, practiceElapsed, practiceTotals, resumePractice, movePractice, submitPractice, readPracticeSessions, writePracticeSession, type PracticeSession } from "../src/lib/questionPracticeSessions";
+import { beginQuestionFocus, checkpointQuestionFocus, setQuestionConfidence, lockQuestionConfidence, parsePracticeSession, pausePractice, practiceElapsed, practiceTotals, resumePractice, movePractice, submitPractice, readPracticeSessions, writePracticeSession, type PracticeSession } from "../src/lib/questionPracticeSessions";
 
 class MemoryStorage {
   readonly data = new Map<string,string>();
@@ -97,4 +97,67 @@ test("question flags persist through leave, resume and submission without retain
   const restored=readPracticeSessions(storage,"user_a",course)[0];
   assert.deepEqual(restored.flagged,["q2"]);
   assert.deepEqual(submitPractice(resumePractice(restored,5000),6000,[],{}).flagged,["q2"]);
+});
+
+test("question focus measures repeated visits, stops when hidden, and resumes without counting away time", () => {
+  let s = beginQuestionFocus({...draft(),questionTiming:{byId:{}}},1000,true);
+  s=checkpointQuestionFocus(s,4000,false); // tab hidden
+  s=checkpointQuestionFocus(s,24000,false); // still hidden
+  s=checkpointQuestionFocus(s,30000,true);
+  s=movePractice(s,1,32000);
+  s=beginQuestionFocus(s,32000,true);
+  s=movePractice(s,0,36000);
+  s=beginQuestionFocus(s,36000,true);
+  s=pausePractice(s,37000);
+  assert.deepEqual(s.questionTiming?.byId,{q1:6000,q2:4000});
+  const stored=parsePracticeSession(JSON.stringify(s))!;
+  assert.equal(stored.questionTiming?.focusStartedAt,undefined);
+  s=beginQuestionFocus(resumePractice(stored,100000),100000,true);
+  s=submitPractice(s,102000,[],{});
+  assert.deepEqual(s.questionTiming?.byId,{q1:8000,q2:4000});
+  assert.equal(s.questionTiming?.focusStartedAt,undefined);
+});
+test("exam deadline and foreground question time are separate, including a sleeping tab", () => {
+  let s = beginQuestionFocus({...draft("try-time","exam"),questionTiming:{byId:{}}},1000,true);
+  s=checkpointQuestionFocus(s,6000,false);
+  s=beginQuestionFocus(s,51000,true);
+  assert.equal(practiceElapsed(s,51000),50000);
+  s=submitPractice(s,70000,[],{});
+  assert.equal(s.elapsedMs,60000);
+  assert.deepEqual(s.questionTiming?.byId,{q1:15000});
+  let sleeping=beginQuestionFocus({...draft(),questionTiming:{byId:{}}},1000,true);
+  sleeping=checkpointQuestionFocus(sleeping,3600000,true);
+  assert.equal(sleeping.questionTiming?.byId.q1,0);
+  assert.equal(sleeping.questionTiming?.partial,true);
+});
+test("restoring a checkpoint never counts a persisted live anchor", () => {
+  const s=checkpointQuestionFocus(beginQuestionFocus({...draft(),questionTiming:{byId:{}}},1000,true),11000,true);
+  const stored=parsePracticeSession(JSON.stringify({...s,savedAt:11000}))!;
+  assert.equal(stored.questionTiming?.focusStartedAt,undefined);
+  const resumed=beginQuestionFocus(resumePractice(stored,91000),91000,true);
+  assert.deepEqual(submitPractice(resumed,94000,[],{}).questionTiming?.byId,{q1:13000});
+  assert.equal(beginQuestionFocus(draft(),10000,true).questionTiming?.partial,true);
+});
+test("confidence can be chosen, changed and cleared before checking; revealing or submitting locks it", () => {
+  let s=setQuestionConfidence(draft(),"q1","guessed",1100);
+  s=setQuestionConfidence(s,"q1","unsure",1200);
+  s=setQuestionConfidence(s,"q1",undefined,1300);
+  assert.deepEqual(s.confidence,{});
+  s=setQuestionConfidence(s,"q1","guessed",1400);
+  s=lockQuestionConfidence(s,["q1","q2","unknown"]);
+  const restored=parsePracticeSession(JSON.stringify(s))!;
+  assert.equal(restored.confidence?.q1,"guessed");
+  assert.deepEqual(restored.confidenceLocked,["q1","q2"]);
+  assert.equal(setQuestionConfidence(restored,"q1","confident",1500),restored);
+  assert.equal(setQuestionConfidence(restored,"q2","confident",1500),restored);
+  const card=submitPractice(restored,2000,["q1"],{q1:{awarded:2,max:2,method:"checked"}});
+  assert.equal(setQuestionConfidence(card,"q3","confident",3000),card);
+  const timed=draft("try-expired","exam");
+  assert.equal(setQuestionConfidence(timed,"q1","confident",61000),timed);
+});
+test("untrusted question timing and confidence are restricted to attempt IDs and valid values",()=>{
+  const parsed=parsePracticeSession(JSON.stringify({...draft(),questionTiming:{byId:{q1:3000,q2:-1,q3:"10",unknown:3000},focusStartedAt:1000},confidence:{q1:"guessed",q2:"after",unknown:"confident"},confidenceLocked:["q1","unknown"]}))!;
+  assert.deepEqual(parsed.questionTiming,{byId:{q1:3000}});
+  assert.deepEqual(parsed.confidence,{q1:"guessed"});
+  assert.deepEqual(parsed.confidenceLocked,["q1"]);
 });

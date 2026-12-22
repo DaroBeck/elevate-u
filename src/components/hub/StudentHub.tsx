@@ -31,7 +31,7 @@ import { syncStatusText, useSyncStatus } from "@/components/sync/syncStatus";
 import { QuickRevision } from "./QuickRevision";
 import { shiftWeek, weekReview, weekStart, weeklyTrackedSeconds } from "@/lib/hubWeek";
 import { useWeekPreferences } from "./WeekPreferences";
-import { ExactResumeLink, useExactStudyResume } from "@/components/study/ExactResume";
+import { ExactResumeLink, useExactStudyResume, usePracticeResumes } from "@/components/study/ExactResume";
 import { TodayStudyAction } from "./TodayStudyAction";
 import { FirstDeskStart } from "./FirstDeskStart";
 import { PaperScoreTrends } from "./PaperScoreTrends";
@@ -224,6 +224,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
   const [browserTime, setNow] = useState<number>();
   const now = browserTime ?? serverTime;
   const exactResume = useExactStudyResume(now);
+  const practiceResumes = usePracticeResumes();
   const [message, setMessage] = useState("");
   const [pickerOpen, setPickerOpen] = useState(false);
   const [firstPickerOpen, setFirstPickerOpen] = useState(false);
@@ -382,7 +383,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
                 {deskAdded && <p role="status" className="mt-2 rounded-lg border border-[var(--surface-border)] bg-[var(--surface)] px-3 py-2 text-sm">{deskAdded} added to My Desk.</p>}
                 {subjects.length > 0 ? <ul className="desk-today-books mt-3">{subjects.slice(0,6).map((s,i) => {
                   const previous=workspace.recent.find(v=>v.subject.path===s.path && v.href!==s.path);
-                  const exact=resumeForCourse(exactResume,s.path);
+                  const exact=resumeForCourse(exactResume,s.path,practiceResumes);
                   const paused = prefs.paused.includes(s.path);
                   const context = [s.level, s.board, s.defaults?.tier,
                     s.defaults?.format && studyFormatLabels[s.defaults.format]].filter(Boolean).join(" · ");

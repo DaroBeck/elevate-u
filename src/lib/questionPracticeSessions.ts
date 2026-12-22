@@ -3,6 +3,9 @@ import type { BankQuestionScore } from "./questionBankMarks";
 
 export type PracticeMarks = Record<string, BankQuestionScore | undefined>;
 export type PracticeMode = "practice" | "exam";
+export const confidenceLabels = { confident: "Confident", unsure: "Unsure", guessed: "Guessed" } as const;
+export type QuestionConfidence = keyof typeof confidenceLabels;
+type QuestionTiming = { byId: Record<string, number>; partial?: boolean; focusStartedAt?: number };
 export type PracticeSession = {
   attemptId: string;
   ids: string[];
@@ -23,6 +26,11 @@ export type PracticeSession = {
   flagged?: string[];
   answered?: string[];
   submittedAt?: number;
+  /** Approximate foreground time on each question, independent of the exam clock. */
+  questionTiming?: QuestionTiming;
+  /** Optional pre-reveal confidence; never inferred from post-marking behaviour. */
+  confidence?: Record<string, QuestionConfidence>;
+  confidenceLocked?: string[];
 };
 export type PracticeStorage = Pick<Storage, "getItem" | "setItem" | "length" | "key">;
 const idPattern = /^[a-z0-9_.:-]{1,240}$/i;
@@ -40,6 +48,9 @@ function markMap(v: unknown, ids: ReadonlySet<string>): PracticeMarks {
     out[k] = { awarded: score.awarded, max: score.max, method: score.method, ...(integer(score.at) ? { at: score.at } : {}) };
   }
   return out;
+}
+function isConfidence(value: unknown): value is QuestionConfidence {
+  return value === "confident" || value === "unsure" || value === "guessed";
 }
 export function parsePracticeSession(raw: string | null): PracticeSession | undefined {
   try {
@@ -63,6 +74,13 @@ export function parsePracticeSession(raw: string | null): PracticeSession | unde
       visited: stringIds(p.visited).filter(id => known.has(id)),
       ...(Array.isArray(p.flagged) ? { flagged: stringIds(p.flagged).filter(id => known.has(id)) } : {}),
       ...(Array.isArray(p.answered) ? { answered: stringIds(p.answered).filter(id => known.has(id)) } : {}),
+      // Never restore a live focus anchor from storage: it cannot account for time spent away.
+      ...(p.questionTiming?.byId && typeof p.questionTiming.byId === "object" ? { questionTiming: {
+        byId: Object.fromEntries(ids.filter(id => integer(p.questionTiming.byId[id])).map(id => [id, p.questionTiming.byId[id]])),
+        ...(p.questionTiming.partial === true ? { partial: true } : {}),
+      } } : {}),
+      ...(p.confidence && typeof p.confidence === "object" ? { confidence: Object.fromEntries(ids.filter(id => isConfidence(p.confidence[id])).map(id => [id, p.confidence[id]])) } : {}),
+      ...(Array.isArray(p.confidenceLocked) ? { confidenceLocked: stringIds(p.confidenceLocked).filter(id => known.has(id)) } : {}),
     };
   } catch { return; }
 }
@@ -99,8 +117,42 @@ export function practiceElapsed(session: PracticeSession, now: number) {
   if (session.mode === "exam") return Math.max(0, Math.min(now, session.deadline ?? now) - session.startedAt);
   return Math.max(0, session.elapsedMs + (session.runStartedAt === undefined ? 0 : Math.max(0, now - session.runStartedAt)));
 }
+/** Keep a separate active question clock. A large unobserved gap (sleep or tab freeze)
+ * is deliberately not extrapolated: active time is an approximate lower bound. */
+export function checkpointQuestionFocus(session: PracticeSession, now: number, focused: boolean): PracticeSession {
+  if (!session.questionTiming || session.submittedAt !== undefined) return session;
+  const timing = session.questionTiming;
+  const id = session.ids[session.at];
+  const until = Math.min(now, session.deadline ?? now);
+  const from = timing.focusStartedAt;
+  const delta = from === undefined ? 0 : Math.max(0, until - from);
+  const elapsed = delta <= 20_000 ? delta : 0;
+  return { ...session, questionTiming: {
+    ...timing,
+    byId: from === undefined ? timing.byId : { ...timing.byId, [id]: (timing.byId[id] ?? 0) + elapsed },
+    ...(delta > 20_000 ? { partial: true } : {}),
+    focusStartedAt: focused && now < (session.deadline ?? Infinity) ? now : undefined,
+  } };
+}
+export function beginQuestionFocus(session: PracticeSession, now: number, focused: boolean): PracticeSession {
+  // An earlier session lacks its historic per-question data; retain it as a partial breakdown.
+  const prepared = { ...session, questionTiming: session.questionTiming ?? { byId: {}, partial: true } };
+  return checkpointQuestionFocus(prepared, now, focused);
+}
+export function lockQuestionConfidence(session: PracticeSession, ids: readonly string[]): PracticeSession {
+  const locked = new Set(session.confidenceLocked);
+  for (const id of ids) if (session.ids.includes(id)) locked.add(id);
+  return { ...session, confidenceLocked: [...locked] };
+}
+export function setQuestionConfidence(session: PracticeSession, id: string, value: QuestionConfidence | undefined, now: number): PracticeSession {
+  if (session.submittedAt !== undefined || now >= (session.deadline ?? Infinity) || !session.ids.includes(id) || session.marks[id] || session.confidenceLocked?.includes(id)) return session;
+  const confidence = { ...session.confidence };
+  if (value === undefined) delete confidence[id];
+  else if (isConfidence(value)) confidence[id] = value;
+  return { ...session, confidence, savedAt: now };
+}
 export function pausePractice(session: PracticeSession, now: number): PracticeSession {
-  return { ...session, elapsedMs: practiceElapsed(session, now), runStartedAt: undefined, savedAt: now };
+  return { ...checkpointQuestionFocus(session, now, false), elapsedMs: practiceElapsed(session, now), runStartedAt: undefined, savedAt: now };
 }
 export function resumePractice(session: PracticeSession, now: number): PracticeSession {
   // An interrupted mark-as-you-go session counts time only until its last durable checkpoint, not the time it spent closed.
@@ -109,11 +161,11 @@ export function resumePractice(session: PracticeSession, now: number): PracticeS
 }
 export function movePractice(session: PracticeSession, index: number, now: number): PracticeSession {
   const at = Math.max(0, Math.min(session.ids.length - 1, index));
-  return { ...session, at, savedAt: now, visited: [...new Set([...session.visited, session.ids[at]])] };
+  return { ...checkpointQuestionFocus(session, now, false), at, savedAt: now, visited: [...new Set([...session.visited, session.ids[at]])] };
 }
 export function submitPractice(session: PracticeSession, now: number, answered: string[], marks: PracticeMarks): PracticeSession {
   const elapsedMs = practiceElapsed(session, now);
-  return { ...session, marks, answered: answered.filter(id => session.ids.includes(id)), submittedAt: now, savedAt: now, elapsedMs, runStartedAt: undefined };
+  return { ...checkpointQuestionFocus(session, now, false), marks, answered: answered.filter(id => session.ids.includes(id)), submittedAt: now, savedAt: now, elapsedMs, runStartedAt: undefined };
 }
 export const practiceModeLabel = (mode: PracticeMode) => mode === "exam" ? "Timed exam" : "Mark-as-you-go practice";
 export function practiceTotals(session: Pick<PracticeSession, "ids" | "marks" | "answered" | "visited" | "maxMarks">, marksFor: (id: string) => number | undefined) {

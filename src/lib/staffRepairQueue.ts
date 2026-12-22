@@ -3,6 +3,7 @@ import type { BankImage, BankQuestionRef } from "./questionBankIndex";
 
 export const repairCategories = {
   crop: "Question crops and answer boxes",
+  quality: "Question Bank quality checks",
   topic: "Missing topic tags",
   scheme: "Missing mark-scheme crops",
   tier: "Tier matches",

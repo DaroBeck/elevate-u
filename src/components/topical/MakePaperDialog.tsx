@@ -10,7 +10,7 @@ import {
   groupPaperParts, limitPaperParts, completeEligiblePaperGroups, hasPartialSourceQuestions, MINUTES_PER_MARK,
   type PaperScope, type PaperQuestions, type PaperTopic, type PaperTypeCounts,
 } from "@/lib/questionBankPaper";
-import { buildPaperPdf, copyrightHolder, type PaperStyle } from "@/lib/paperPdf";
+import { buildPaperPdf, copyrightHolder, paperDocumentLabels, type PaperDocumentKind, type PaperStyle } from "@/lib/paperPdf";
 
 const times = [15, 30, 45, 60, 90];
 const markSizes = [10, 20, 30, 50, 70];
@@ -82,7 +82,7 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
   const [counts, setCounts] = useState<PaperTypeCounts>({ ...emptyTypeCounts, mcq: 5, short: 3, medium: 2 });
   const [seed, setSeed] = useState(1);
   const [ownMinutes, setOwnMinutes] = useState<number>();
-  const [scheme, setScheme] = useState(true);
+  const [documentKind, setDocumentKind] = useState<PaperDocumentKind>("combined");
   const [style, setStyle] = useState<PaperStyle>("standard");
   const [pdf, setPdf] = useState<{ url: string; key: string; pages: number }>();
   const [building, setBuilding] = useState<{ key: string; done: number }>();
@@ -184,7 +184,7 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
     title = [lead, allTopics ? "All topics" : topicsName(pickedRows, topics, unit), size === "types" ? "" : kindsOnly].filter(Boolean).join(" · ");
     details = [allTopics ? "" : topicNames(pickedRows), yearsPhrase(chosen)];
   }
-  const options = { title, details: [selectedScope?.label, ...details, !fixed && !filtered && wholePaper ? "Whole eligible questions; a selected topic may include sibling parts on other topics in this scope" : "", timingLabel].filter(Boolean).join(". "), subject: scopedSubject, copyright: copyrightHolder(chosen[0]?.boardName), style, scheme, minutes: timeLimit };
+  const options = { title, details: [selectedScope?.label, ...details, !fixed && !filtered && wholePaper ? "Whole eligible questions; a selected topic may include sibling parts on other topics in this scope" : "", timingLabel].filter(Boolean).join(". "), subject: scopedSubject, copyright: copyrightHolder(chosen[0]?.boardName), style, scheme: documentKind === "combined", documentKind, minutes: timeLimit };
   const key = JSON.stringify([chosen.map(q => q.id), options]);
 
   // Rebuild the preview shortly after the choices settle.
@@ -214,7 +214,7 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
     if (!pdf || !ready) return;
     const a = document.createElement("a");
     a.href = pdf.url;
-    a.download = fileName(`${scopedSubject} ${title}`);
+    a.download = fileName(`${paperDocumentLabels[documentKind]} ${scopedSubject} ${title}`);
     a.click();
   }
   const setPicked = (keys: string[]) => (mode === "full" ? setFullTopics : setCustomTopics)(keys);
@@ -318,8 +318,16 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
                   className="rounded-xl border border-[var(--bank-border)] p-3 text-left text-sm aria-checked:border-[var(--bank-selected-border)] aria-checked:bg-[var(--bank-selected-border)]/20">
                   <span className="block font-semibold">{name}</span><span className="text-xs text-secondary">{detail}</span></button>)}
             </div>
-            <label className="flex cursor-pointer items-center justify-between gap-3 text-sm font-medium">Mark scheme at the end
-              <input type="checkbox" className="size-5" checked={scheme} onChange={e => setScheme(e.target.checked)} /></label>
+            <label className="grid gap-1 text-sm font-semibold">Document to preview and download
+              <select className={field} value={documentKind} onChange={e=>setDocumentKind(e.target.value as PaperDocumentKind)}>
+                <option value="combined">Question paper and mark scheme (combined)</option>
+                <option value="all">Question paper, answer booklet and mark scheme (combined)</option>
+                <option value="questions">Question paper only</option>
+                <option value="booklet">Blank answer booklet only</option>
+                <option value="scheme">Mark scheme only</option>
+              </select>
+            </label>
+            <p className="text-xs text-secondary">Download each separately by changing this option. Questions keep the same numbering and original source references.</p>
             <label className="flex items-center justify-between gap-3 text-sm font-medium">Time allowed
               <span className="flex items-center gap-2"><input type="number" min={1} max={300} value={timeLimit} aria-label="Time allowed in minutes"
                 onChange={e => setOwnMinutes(Math.max(1, Math.min(300, Number(e.target.value) || 1)))} className={`${field} w-20`} /> min</span></label>
@@ -340,7 +348,7 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
             <div className="mt-4 grid gap-2">
               <button type="button" disabled={!ready} onClick={download}
                 className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--bank-selected-border)] font-semibold text-white disabled:opacity-40">
-                <Download className="size-4" aria-hidden="true" /> Download PDF</button>
+                <Download className="size-4" aria-hidden="true" /> Download {documentKind==="combined" || documentKind==="all"?"combined PDF":paperDocumentLabels[documentKind].toLowerCase()}</button>
               <button type="button" disabled={!chosen.length} onClick={() => { practise(chosen, timeLimit); close(); }}
                 className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--bank-border)] font-semibold hover:bg-[var(--bank-module)] disabled:opacity-40">
                 Do it here, timed exam <span aria-hidden="true">→</span></button>

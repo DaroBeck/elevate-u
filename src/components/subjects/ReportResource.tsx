@@ -7,12 +7,12 @@ import { reportResource, type ResourceReportTarget, type ResourceReportResult } 
 const fieldStyle = "w-full rounded-lg border border-white/15 bg-primary px-3 py-2 text-base sm:text-sm text-foreground focus-visible:outline-2 focus-visible:outline-accent";
 const sections = [["learning-checklist", "Learning Checklist"], ["specification", "Specification or syllabus"], ["overview", "Course overview"], ["past-papers", "Past papers or mark schemes"], ["grade-boundaries", "Grade boundaries"], ["revision-notes", "Revision notes"], ["question-bank", "Question Bank"], ["topic-practice", "Topic Practice"],["blurt-mode","Blurt Mode"],["topic-frequency","Topic Frequency Heatmap"], ["subject-mastery", "Subject mastery"], ["flashcards", "Flashcards"], ["mindmaps", "Mindmaps"], ["mock-papers", "Mock papers"], ["solved-papers-model-answers", "Solved papers or model answers"], ["full-course", "Full course"]] as const;
 
-export function ReportResource({ target, initialItem = "", initialKind = "", initialDocument = "", inline = false, documents, acceptingSubmissions = true }: { target: ResourceReportTarget; initialItem?: string; initialKind?: "" | "missing" | "broken"; initialDocument?: string; inline?: boolean; documents?: readonly {field:string;label:string}[]; acceptingSubmissions?: boolean }) {
+export function ReportResource({ target, initialItem = "", initialKind = "", initialDocument = "", initialDetails = "", inline = false, documents, acceptingSubmissions = true }: { target: ResourceReportTarget; initialItem?: string; initialKind?: "" | "missing" | "broken"; initialDocument?: string; initialDetails?: string; inline?: boolean; documents?: readonly {field:string;label:string}[]; acceptingSubmissions?: boolean }) {
   const [state, action, pending] = useActionState(reportResource.bind(null, target), null as ResourceReportResult);
   const [resource, setResource] = useState("");
   const [kind, setKind] = useState(initialKind);
   const [item, setItem] = useState(initialItem);
-  const [details, setDetails] = useState("");
+  const [details, setDetails] = useState(initialDetails);
   const disclosure = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     if (inline || initialItem) return;

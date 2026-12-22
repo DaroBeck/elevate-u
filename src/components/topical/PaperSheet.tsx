@@ -2,10 +2,12 @@
 
 import { questionBankCropUrl } from "@/lib/questionBankCropUrl";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { Check, ChevronDown, Flag, History, Plus, RotateCcw, Trash2, X } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { Check, ChevronDown, ExternalLink, Flag, History, Plus, RotateCcw, Trash2, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useAccountOwner } from "@/components/auth/AccountStatus";
+import { DocumentLink } from "@/components/shared/DocumentLink";
+import { cropReportTarget, describeBankCrop, type BankCropRecovery } from "@/lib/questionBankCropRecovery";
 import { ReportResource } from "@/components/subjects/ReportResource";
 import type { BankAnswerBox, BankImage, BankQuestionRef } from "@/lib/questionBankIndex";
 import { checkBankChoices, type BankQuestionScore } from "@/lib/questionBankMarks";
@@ -26,29 +28,53 @@ const LETTERS = "ABCD";
 // The smallest answer button, in rem.
 const MIN_BUTTON = 1.85;
 
-/** A crop that failed to load is retried a few times, then says so and offers a retry. */
-export function CropImage({ src, width, height, widthShare, alt }: { src: string; width: number; height: number; widthShare: number; alt: string }) {
+/** A crop that failed to load is retried, then offers its source and an exact report.
+ *  Printed answer overlays are not interactive while their underlying image is missing. */
+export function CropImage({ src, width, height, widthShare, alt, recovery, children }: {
+  src: string; width: number; height: number; widthShare: number; alt: string;
+  recovery?: BankCropRecovery; children?: ReactNode;
+}) {
+  const path = usePathname();
   const [attempt, setAttempt] = useState(0);
+  const [cycle, setCycle] = useState(0);
   const [state, setState] = useState<"loading" | "loaded" | "failed">("loading");
+  const [reportOpen, setReportOpen] = useState(false);
   useEffect(() => {
     if (state !== "failed" || attempt >= RETRY_DELAYS.length) return;
     const timer = setTimeout(() => { setAttempt(n => n + 1); setState("loading"); }, RETRY_DELAYS[attempt]);
     return () => clearTimeout(timer);
   }, [state, attempt]);
-  const url = attempt ? `${src}?retry=${attempt}` : src;
+  const url = attempt || cycle ? `${src}${src.includes("?") ? "&" : "?"}retry=${cycle}-${attempt}` : src;
+  const target = recovery && cropReportTarget(path, recovery);
   if (state === "failed" && attempt >= RETRY_DELAYS.length) {
-    return <div role="alert" className={styles.cropFailed} style={{ width: `${widthShare}%`, aspectRatio: `${width} / ${height}` }}>
-      <span>This part of the question didn’t load.</span>
-      <button type="button" onClick={() => { setAttempt(1); setState("loading"); }}>
-        <RotateCcw aria-hidden="true" className="size-3.5" /> Try again
-      </button>
+    return <div className={styles.cropFailed}>
+      <p role="alert" className="font-semibold">{recovery ? `The ${recovery.label} image didn’t load.` : "This part of the question didn’t load."}</p>
+      {recovery && <p>{recovery.part.sitting} · {recovery.part.paperCode} · Q{recovery.refs.join(", Q")}</p>}
+      <div className={styles.cropFailedActions}>
+        {recovery?.href && <DocumentLink href={recovery.href} documentType="pdf">
+          Open original {recovery.kind === "scheme" ? "mark scheme" : "paper"}{recovery.sourcePage ? ` (start page ${recovery.sourcePage})` : ""} <ExternalLink aria-hidden="true" className="size-3.5" />
+        </DocumentLink>}
+        <button type="button" onClick={() => { setCycle(Date.now()); setAttempt(0); setState("loading"); }}>
+          <RotateCcw aria-hidden="true" className="size-3.5" /> Try again
+        </button>
+        {target && <button type="button" aria-expanded={reportOpen} onClick={() => setReportOpen(value => !value)}>
+          <Flag aria-hidden="true" className="size-3.5" /> {reportOpen ? "Close report" : "Report this image"}
+        </button>}
+      </div>
+      {recovery?.href && !recovery.sourcePage && <p>The exact page hasn’t been verified. Find the question in the original PDF.</p>}
+      {target && recovery && reportOpen && <div className="w-full min-w-0 rounded-lg bg-primary p-3 text-foreground">
+        <ReportResource key={recovery.key + recovery.part.id} target={target} initialKind="broken"
+          initialItem={recovery.item} initialDetails={recovery.details} inline />
+      </div>}
     </div>;
   }
-  // eslint-disable-next-line @next/next/no-img-element -- crops are sized WebP files served from storage
-  return <img src={url} width={width} height={height} loading="lazy" decoding="async"
-    className={state === "loading" ? styles.cropLoading : undefined}
-    onLoad={() => setState("loaded")} onError={() => setState("failed")}
-    style={{ width: `${widthShare}%` }} alt={alt} />;
+  return <div className={styles.crop} style={{ width: `${widthShare}%` }}>
+    {/* eslint-disable-next-line @next/next/no-img-element -- crops are sized WebP files served from storage */}
+    <img key={url} src={url} width={width} height={height} loading="lazy" decoding="async"
+      className={state !== "loaded" ? styles.cropLoading : undefined}
+      onLoad={() => setState("loaded")} onError={() => setState("failed")} alt={alt} />
+    {state === "loaded" && children}
+  </div>;
 }
 
 /** `ratio`: the printed box's width over its height, in pixels. */
@@ -296,12 +322,12 @@ export function PaperSheet({ parts, base, images, label, bookmarked, onBookmark,
       aria-label={bookmarked ? `Remove the bookmark from ${label}` : `Bookmark ${label}`} title={bookmarked ? "Bookmarked: in Bookmarks on My Desk" : "Bookmark this question"}
       className={`${styles.ribbon} ${bookmarked ? styles.ribbonOn : ""}`}><span className="sr-only">{bookmarked ? "Bookmarked" : "Bookmark"}</span></button>
     <div className="space-y-1">
-      {images.map(([key, w, h], i) => <div key={key} className={styles.crop} style={{ width: `${Math.min(100, (w / QUESTION_WIDTH) * 100)}%` }}>
-        <CropImage src={questionBankCropUrl(base,key)} width={w} height={h} widthShare={100} alt={i === 0 ? label : ""} />
+      {images.map(([key, w, h], i) => <CropImage key={key} src={questionBankCropUrl(base,key)} width={w} height={h}
+        widthShare={Math.min(100, (w / QUESTION_WIDTH) * 100)} alt={i === 0 ? label : ""} recovery={describeBankCrop(parts,key,"question")}>
         {placed.get(key)?.map(item => objectiveBoxMode(item.part) === "letter"
           ? <LetterChoices key={`${item.part.id}-${item.index}`} placed={item} answerId={answerId(item.part.id)} answer={answers[answerId(item.part.id)]} locked={locked(item.part)} canEdit={canEdit} showVerdict={scored(item.part)} />
           : <AnswerBox key={`${item.part.id}-${item.index}`} placed={item} answerId={answerId(item.part.id)} answer={answers[answerId(item.part.id)]} verdict={verdict(item)} locked={locked(item.part)} canEdit={canEdit} />)}
-      </div>)}
+      </CropImage>)}
     </div>
     {onPaper.length > 0 && <div className="my-3 grid gap-3">
       {onPaper.map(part => {

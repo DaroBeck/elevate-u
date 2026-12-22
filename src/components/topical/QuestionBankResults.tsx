@@ -1,6 +1,7 @@
 "use client";
 
 import { questionBankCropUrl } from "@/lib/questionBankCropUrl";
+import { describeBankCrop } from "@/lib/questionBankCropRecovery";
 
 import { NotebookStudyCaptureButton } from "@/components/notebook/NotebookStudyCaptureButton";
 import { QuestionWorkingTools } from "./QuestionWorkingTools";
@@ -13,7 +14,7 @@ import Link from "next/link";
 import { Bookmark, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, ExternalLink, FileText, LockKeyhole, Play, RotateCcw, Shuffle } from "lucide-react";
 import { useAccountOwner, useAccountStatus } from "@/components/auth/AccountStatus";
 import { bankTaster, bankTasterQuestions } from "@/lib/resourceAccess";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BankMistakeActions } from "./BankMistakeActions";
 import { useProtectedPapers } from "@/components/study/useProtectedPapers";
 import { isProtectedQuestion } from "@/lib/protectedPapers";
@@ -23,7 +24,8 @@ import { addStudyMistake } from "@/components/study/studyStorage";
 import { groupBankQuestionRefs, questionPdfPage, type BankImage, type BankQuestionRef, type BankResultTag } from "@/lib/questionBankIndex";
 import { updateSavedQuestionRefs, useSavedQuestionRefs } from "./savedQuestionRefs";
 import { bankDifficultyLabels, checkBankChoices } from "@/lib/questionBankMarks";
-import { practiceElapsed, practiceModeLabel, practiceTotals, pausePractice, resumePractice, movePractice, submitPractice, readPracticeSessions, writePracticeSession, type PracticeSession } from "@/lib/questionPracticeSessions";
+import { checkpointQuestionFocus, beginQuestionFocus, setQuestionConfidence, lockQuestionConfidence, type QuestionConfidence, practiceElapsed, practiceModeLabel, practiceTotals, pausePractice, resumePractice, movePractice, submitPractice, readPracticeSessions, writePracticeSession, type PracticeSession } from "@/lib/questionPracticeSessions";
+import { getPracticeResume, practiceResumeChanged, resumeAttemptId } from "@/lib/questionPracticeResume";
 import { minutesForMarks } from "@/lib/questionBankPaper";
 import { copyrightHolder } from "@/lib/paperPdf";
 import { QuestionBankMarking } from "./QuestionBankMarking";
@@ -32,6 +34,8 @@ import { CropImage, PaperSheet, QUESTION_WIDTH } from "./PaperSheet";
 import { hasQuestionViewport, useQuestionViewport } from "./useQuestionViewport";
 import { MAX_ANSWER_TEXT, hasPaperWorking, objectiveBoxMode, getPaperAnswer, paperChoices, retryPaperAnswerSave, usePaperAnswers, writePaperAnswer } from "./paperAnswers";
 import { QuestionBankCorrectionDesk } from "./QuestionBankCorrectionDesk";
+import { PracticeSessionAnalysis, QuestionConfidencePicker } from "./PracticeSessionAnalysis";
+import { CompletedPracticeExport } from "./CompletedPracticeExport";
 import { PracticeQuestionNavigator } from "./PracticeQuestionNavigator";
 import { PaperAnswerSaveStatus } from "./PaperAnswerSaveStatus";
 import { useQuestionScores, recordCompletedQuestionSession } from "./questionScores";
@@ -69,6 +73,7 @@ function Bars({ n }: { n: number }) {
 }
 // Only read in event handlers and timers.
 const wallClock = () => Date.now();
+const inForeground = () => document.visibilityState === "visible" && document.hasFocus();
 const plural = (n: number, word: string) => `${n.toLocaleString("en-GB")} ${word}${n === 1 ? "" : "s"}`;
 
 function downloadReferences(rows: BankQuestionRef[], reports: boolean) {
@@ -76,7 +81,7 @@ function downloadReferences(rows: BankQuestionRef[], reports: boolean) {
     ...rows.flatMap(q => [
       `Q${q.ref} · ${q.sitting} · ${q.paperCode} · ${q.marks} marks · ${q.title}`,
       `Question: ${questionPdfPage(q.questionPdf,q.questionPage)}`,
-      ...(q.contextPage < q.questionPage ? [`Context: ${questionPdfPage(q.questionPdf,q.contextPage)}`] : []),
+      ...(q.contextPage > 0 && q.contextPage < q.questionPage ? [`Context: ${questionPdfPage(q.questionPdf,q.contextPage)}`] : []),
       `Mark scheme: ${questionPdfPage(q.schemePdf,q.schemePage)}`,
       ...(reports && q.examinerPdf ? [`Examiner’s report: ${q.examinerPdf}`] : []),
       "",
@@ -115,12 +120,12 @@ function schemeImages(parts: BankQuestionRef[]) {
   return parts.flatMap(part => part.images?.scheme ?? []).filter(img => !seen.has(img[0]) && Boolean(seen.add(img[0])));
 }
 
-function Crops({ base, images, label, full = QUESTION_WIDTH }: { base: string; images: BankImage[]; label: string; full?: number }) {
+function Crops({ base, images, label, parts, full = QUESTION_WIDTH }: { base: string; images: BankImage[]; label: string; parts: BankQuestionRef[]; full?: number }) {
   return <div className={`${styles.sheet} space-y-1`}>
     {/* Plain images: crops are already sized WebP files served from storage. */}
     {/* Every crop is rendered at the same zoom, so its share of a full text width keeps all text the same size. */}
     {images.map(([key, w, h], i) => <CropImage key={key} src={questionBankCropUrl(base,key)} width={w} height={h}
-      widthShare={Math.min(100, (w / full) * 100)} alt={i === 0 ? label : ""} />)}
+      widthShare={Math.min(100, (w / full) * 100)} alt={i === 0 ? label : ""} recovery={describeBankCrop(parts,key,"scheme")} />)}
   </div>;
 }
 
@@ -201,29 +206,34 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
   const examActive = practice?.mode === "exam";
   const visibleScores = practice ? (examActive ? {} : practice.marks) : reviewing ? reviewing.marks : freshRetry ? {} : soloScores;
   const answerScope = practice?.attemptId ?? reviewing?.attemptId ?? retryScope;
-  const rowsById = new Map(rows.map(q => [q.id,q]));
-  const eligibleRows = includeProtected ? rows : rows.filter(q=>!isProtectedQuestion(protectedPapers,q,subjectPath));
-  const eligibleIds = new Set(eligibleRows.map(q=>q.id));
+  // The one-second clock must not regroup or rescan the bank unless inputs changed.
+  const rowsById = useMemo(() => new Map(rows.map(q => [q.id,q])), [rows]);
+  const eligibleRows = useMemo(() => includeProtected ? rows : rows.filter(q=>!isProtectedQuestion(protectedPapers,q,subjectPath)), [includeProtected,rows,protectedPapers,subjectPath]);
+  const eligibleIds = useMemo(() => new Set(eligibleRows.map(q=>q.id)), [eligibleRows]);
   const hiddenMockCount = rows.length-eligibleRows.length;
-  const pictured = rows.some(q => q.images);
-  const savedHere = rows.filter(q => saved.includes(q.id));
+  const pictured = useMemo(() => rows.some(q => q.images), [rows]);
+  const savedIds = useMemo(() => new Set(saved), [saved]);
+  const savedHere = useMemo(() => rows.filter(q => savedIds.has(q.id)), [rows,savedIds]);
   const setRows = setIds.flatMap(id => eligibleIds.has(id) ? rowsById.get(id) ?? [] : []);
   const focused = focusedId ? rowsById.get(focusedId) : undefined;
-  const allMatching = (focused ? [focused] : matches).filter(q => {
+  const allMatching = useMemo(() => (focused ? [focused] : matches).filter(q => {
     if (!eligibleIds.has(q.id)) return false;
     if (focused) return true;
-    if (savedOnly && !saved.includes(q.id)) return false;
+    if (savedOnly && !savedIds.has(q.id)) return false;
     const s = scores[q.id];
     const marked = s?.max === q.marks;
     return progressFilter === "all" || (progressFilter === "unmarked" && !marked) ||
       (progressFilter === "marked" && marked) || (progressFilter === "retry" && marked && s.awarded < s.max);
-  });
+  }), [focused,matches,eligibleIds,savedOnly,savedIds,scores,progressFilter]);
   // Visitors get a taster of each filtered list; a free account opens the whole bank.
   const accountStatus = useAccountStatus();
-  const { shown: display, locked: lockedCount } = bankTaster(allMatching, accountStatus);
-  const order = new Map(shuffled.map((id,index) => [id,index]));
-  if (order.size) display.sort((a,b) => (order.get(a.id) ?? Infinity) - (order.get(b.id) ?? Infinity));
-  const groups = groupBankQuestionRefs(display, whole);
+  const { shown: display, locked: lockedCount } = useMemo(() => {
+    const result = bankTaster(allMatching, accountStatus);
+    const order = new Map(shuffled.map((id,index) => [id,index]));
+    if (order.size) result.shown.sort((a,b) => (order.get(a.id) ?? Infinity) - (order.get(b.id) ?? Infinity));
+    return result;
+  }, [allMatching,accountStatus,shuffled]);
+  const groups = useMemo(() => groupBankQuestionRefs(display, whole), [display,whole]);
   const practising = practice ? rowsById.get(practice.ids[practice.at]) : undefined;
   const reviewRow = reviewing && reviewQuestion ? rowsById.get(reviewQuestion) : undefined;
   const cards = practice ? (practising ? [[practising]] : []) : reviewRow ? [[reviewRow]] : focused && eligibleIds.has(focused.id) ? [[focused]] : groups;
@@ -294,18 +304,32 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
   }, [rows]);
 
   const activeRef = useRef<Practice | undefined>(undefined);
+  const openedResume = useRef<string | undefined>(undefined);
   // The ref is kept in event handlers, not during render: rapid MCQ edits and navigation save the same attempt.
   function persist(session: Practice) {
     let ok = false;
     try { ok = writePracticeSession(localStorage, owner, subjectPath, session); } catch { /* browser storage blocked */ }
-    if (ok) setSessions(existing => [...existing.filter(item => item.attemptId !== session.attemptId), session]
-      .sort((a, b) => b.savedAt - a.savedAt));
+    if (ok) {
+      setSessions(existing => [...existing.filter(item => item.attemptId !== session.attemptId), session]
+        .sort((a, b) => b.savedAt - a.savedAt));
+      window.dispatchEvent(new Event(practiceResumeChanged));
+    }
     if (!ok) setStatus("This browser couldn’t save this session. Keep this tab open and try saving again; your older saved attempts are unchanged.");
     return ok;
   }
   function setActive(session: Practice | undefined) {
     activeRef.current = session;
     setPracticeState(session);
+    // Refresh/back to this active page should reopen the exact attempt rather than a loose question.
+    try {
+      const url = new URL(window.location.href);
+      if (session) {
+        url.searchParams.set("resumeSession",session.attemptId);
+        url.searchParams.delete("item");
+        url.searchParams.delete("retry");
+      } else url.searchParams.delete("resumeSession");
+      if (url.href !== window.location.href) window.history.replaceState(window.history.state,"",url);
+    } catch { /* The persisted session remains available from My Desk. */ }
   }
 
   const active = Boolean(practice);
@@ -313,13 +337,33 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
     if (!active) return;
     const timer = setInterval(() => setNow(Date.now()), 1000);
     // Store the elapsed checkpoint and current position while a session is open.
-    const checkpoint = () => {
-      const active = activeRef.current;
-      if (active) { try { writePracticeSession(localStorage, owner, subjectPath, { ...active, savedAt: Date.now() }); } catch { /* previous checkpoint remains */ } }
+    const checkpoint = (foreground: boolean) => {
+      const session = activeRef.current;
+      if (!session) return;
+      const at = wallClock();
+      const next = { ...checkpointQuestionFocus(session, at, foreground), savedAt: at };
+      // Keep the live focus anchor in the ref, not React state; persistence is a checkpoint,
+      // not evidence that the student returned to a hidden tab.
+      activeRef.current = next;
+      try { writePracticeSession(localStorage, owner, subjectPath, next); } catch { /* previous checkpoint remains */ }
     };
-    const saver = setInterval(checkpoint, 10000);
-    window.addEventListener("pagehide", checkpoint);
-    return () => { clearInterval(timer); clearInterval(saver); window.removeEventListener("pagehide", checkpoint); checkpoint(); };
+    const checkVisibility = () => checkpoint(inForeground());
+    const stop = () => checkpoint(false);
+    const saver = setInterval(checkVisibility, 10000);
+    document.addEventListener("visibilitychange", checkVisibility);
+    window.addEventListener("focus", checkVisibility);
+    window.addEventListener("blur", stop);
+    window.addEventListener("pagehide", stop);
+    window.addEventListener("pageshow", checkVisibility);
+    return () => {
+      clearInterval(timer); clearInterval(saver);
+      document.removeEventListener("visibilitychange", checkVisibility);
+      window.removeEventListener("focus", checkVisibility);
+      window.removeEventListener("blur", stop);
+      window.removeEventListener("pagehide", stop);
+      window.removeEventListener("pageshow", checkVisibility);
+      stop();
+    };
   }, [active, owner, subjectPath]); // active attempt changes are written synchronously
 
   const idleTimed = !practice && unfinished.some(session => session.deadline !== undefined);
@@ -331,6 +375,8 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
 
   function finish(active = activeRef.current) {
     if (!active || submitting.current === active.attemptId) return;
+    // Periodic checkpoints update the ref without re-rendering.
+    if (activeRef.current?.attemptId === active.attemptId) active = activeRef.current;
     // Submission freezes the answer store; flush any previous failed writes first.
     if (!retryPaperAnswerSave(owner, active.attemptId)) {
       setStatus("Your answers could not all be saved yet. Keep this tab open, use the backup or retry saving, then submit. The exam clock will not grant extra time.");
@@ -384,9 +430,30 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
   function saveAttemptScore(id: string, value: BankQuestionScore | undefined) {
     const active = activeRef.current;
     if (!active || active.mode === "exam") return;
-    const next = { ...active, marks: { ...active.marks, [id]: value }, savedAt: wallClock() };
+    const at = wallClock();
+    const next = { ...lockQuestionConfidence(checkpointQuestionFocus(active, at, inForeground()), [id]), marks: { ...active.marks, [id]: value }, savedAt: at };
     persist(next);
     setActive(next);
+  }
+
+  function rateConfidence(id: string, value: QuestionConfidence | undefined) {
+    const current = activeRef.current;
+    if (!current) return;
+    const at = wallClock();
+    const next = setQuestionConfidence(current, id, value, at);
+    if (next !== current && persist(next)) setActive(next);
+  }
+  function lockConfidence(ids: readonly string[]) {
+    const current = activeRef.current;
+    if (!current || current.mode === "exam") return;
+    const next = { ...lockQuestionConfidence(current, ids), savedAt: wallClock() };
+    // Prevent retroactive rating even if the browser is temporarily unable to save.
+    persist(next); setActive(next);
+  }
+  function lockPaperConfidence(question: BankQuestionRef, resource: "schemePdf" | "examinerPdf") {
+    if (!question[resource]) return;
+    const ids = activeRef.current?.ids.filter(id => rowsById.get(id)?.[resource] === question[resource]) ?? [];
+    lockConfidence(ids);
   }
 
   function saveReviewScore(id: string, value: BankQuestionScore) {
@@ -424,16 +491,42 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
     }
     if (!next) { setActive(undefined); setConfirmSubmit(false); return; }
     const same = current?.attemptId === next.attemptId;
-    const activated = same ? { ...next, savedAt: at } : resumePractice(next, at);
+    const activated = beginQuestionFocus(same ? { ...next, savedAt: at } : resumePractice(next, at), at, inForeground());
     if (!persist(activated)) return;
     if (!same) { setAnswerFor([]); setReportFor([]); setSummary(undefined); setReviewQuestion(undefined); setConfirmSubmit(false); setPaperOpen(false); }
     setFocusedId(undefined);
     setNow(at);
-    const q = rowsById.get(activated.ids[activated.at]);
-    if(q) rememberExactStudy("question",subjectPath+"/question-bank",q.id,`Q${q.ref} · ${q.sitting} · ${q.paperCode}`,owner);
     setActive(activated);
     window.scrollTo({ top: document.getElementById("bank-results")?.offsetTop ?? 0, behavior: "smooth" });
   }
+  // The direct My Desk link names only a locally owned durable attempt.
+  // Reopen its original question ids even if the course's default filters changed.
+  // A stale/deleted link never starts a different practice.
+  useEffect(() => {
+    const requested = resumeAttemptId(new URLSearchParams(window.location.search));
+    if (!requested || openedResume.current === requested || activeRef.current || rows.length === 0) return;
+    openedResume.current = requested;
+    try {
+      const session = getPracticeResume(localStorage,owner,subjectPath,requested);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- restore an external browser session after hydration
+      if (!session) { setStatus("This session isn't saved for your account on this browser."); return; }
+      if (session.submittedAt !== undefined) { setSummary(session); setFocusedId(undefined); setStatus("This session already finished. Its original scorecard is shown."); return; }
+      if (!session.ids.every(id=>rowsById.has(id))) {
+        setStatus("Some original questions are no longer available. Your unfinished session is retained and has not been replaced.");
+        return;
+      }
+      // If a paper was reserved after creating this set, let the student explicitly reveal it.
+      if (session.ids.some(id=>!eligibleIds.has(id))) {
+        setStatus("This session contains a reserved mock question. Reveal it in the bank before resuming.");
+        return;
+      }
+      setFreshRetry(false); setRetryScope(undefined);
+      setPractice(session);
+    } catch { setStatus("This browser couldn't load your saved session."); }
+    // This runs once per direct link, after index rows are available; the active session
+    // then owns its own state, irrespective of changes to filters or URL.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [owner,subjectPath,rows]);
   function move(index: number) {
     if (activeRef.current && !(activeRef.current.mode === "exam" && wallClock() >= (activeRef.current.deadline ?? 0))) {
       setPractice(movePractice(activeRef.current, index, wallClock()));
@@ -467,7 +560,7 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
     const ids = [...new Set(parts.map(q => q.id))];
     setFreshRetry(false); setRetryScope(undefined);
     setPractice({ ids, at: 0, attemptId: `try-${crypto.randomUUID().slice(0, 12)}`,
-      maxMarks: Object.fromEntries(parts.map(q=>[q.id,q.marks])), mode: baseMinutes ? "exam" : "practice", startedAt: at, savedAt: at, elapsedMs: 0, visited: [ids[0]], marks: {},
+      maxMarks: Object.fromEntries(parts.map(q=>[q.id,q.marks])), mode: baseMinutes ? "exam" : "practice", startedAt: at, savedAt: at, elapsedMs: 0, visited: [ids[0]], marks: {}, questionTiming: { byId: {} }, confidence: {},
       prior: Object.fromEntries(parts.map(q => [q.id, previous?.marks[q.id] ?? previous?.prior[q.id] ?? history.find(card => card.marks[q.id])?.marks[q.id] ?? scores[q.id]])),
       retry: Boolean(previous), ...(allowedMinutes ? { allowedMinutes, extraPercent, deadline: at + allowedMinutes * 60_000 } : {}) });
 
@@ -512,7 +605,7 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
   }
 
   // How the student is doing on the questions these filters list.
-  const listScores = matches.flatMap(q => scores[q.id]?.max === q.marks ? [scores[q.id]] : []);
+  const listScores = useMemo(() => matches.flatMap(q => scores[q.id]?.max === q.marks ? [scores[q.id]] : []), [matches,scores]);
   const listAwarded = listScores.reduce((t, v) => t + v.awarded, 0), listMax = listScores.reduce((t, v) => t + v.max, 0);
   const listRetry = listScores.filter(v => v.awarded < v.max).length;
   const listShare = listMax ? Math.round((listAwarded / listMax) * 100) : 0;
@@ -530,7 +623,7 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  const resumable = unfinished.filter(session => session.ids.every(id => rowsById.has(id)));
+  const resumable = unfinished.filter(session => session.ids.every(id => rowsById.has(id) && eligibleIds.has(id)));
   const dateLabel = (at: number) => new Date(at).toLocaleString("en-GB", {dateStyle:"medium", timeStyle:"short"});
   const clock = (ms: number) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
 
@@ -553,7 +646,7 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
           const expired = session.deadline !== undefined && session.deadline <= now;
           return <li key={session.attemptId} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--surface-border)] px-3 py-2">
             <div><p className="text-sm font-semibold">{practiceModeLabel(session.mode)} · {plural(session.ids.length, "question")}</p>
-              <p className="text-xs text-secondary">{dateLabel(session.startedAt)} · Question {session.at + 1} of {session.ids.length}{session.mode === "exam" ? expired ? " · Time expired" : " · Timer continues" : " · Paused"}{!valid && " · Some source questions are no longer available"}</p>
+              <p className="text-xs text-secondary">{dateLabel(session.startedAt)} · Question {session.at + 1} of {session.ids.length}{session.mode === "exam" ? expired ? " · Time expired" : " · Timer continues" : " · Paused"}{!valid && (session.ids.every(id=>rowsById.has(id)) ? " · Includes a reserved mock" : " · Some source questions are no longer available")}</p>
             </div>
             <button type="button" disabled={!valid} className={control} onClick={() => setPractice(session)}>{expired ? "Submit expired exam" : "Resume"}</button>
           </li>;
@@ -690,7 +783,12 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
               Q{q.ref} <span className="font-semibold">{v ? `${v.awarded}/${v.max}` : summary.answered?.includes(q.id) ? "Unmarked" : "Skipped"}</span>{v && summary.prior[q.id]?.max === v.max && <span className="ml-1 text-secondary"> · previous {summary.prior[q.id]?.awarded}/{v.max}</span>}</button></li>;
           })}
         </ul>
+        <PracticeSessionAnalysis key={summary.attemptId} session={summary} rows={rowsById} review={id => { setReviewQuestion(id);setFocusedId(undefined);setAnswerFor([id]);setReportFor([]); }}/>
         <div className="mt-3 flex flex-wrap gap-2">
+          {summary.submittedAt!==undefined && <CompletedPracticeExport key={summary.attemptId} owner={owner} subjectPath={subjectPath}
+            subject={subject} attemptId={summary.attemptId} rows={rowsById}
+            allowedIds={accountStatus==="signed-in" || accountStatus==="off" ? eligibleIds : new Set(display.map(q=>q.id))}
+            className={control}/>}
           {/* eslint-disable-next-line react-hooks/refs -- start reads activeRef only from this click handler */}
           {droppedRows.length > 0 && <button type="button" className={control+" bg-accent/15 text-accent"} onClick={() => start(droppedRows, false, summary)}>
             <RotateCcw className="size-4" aria-hidden="true" /> Retry the {plural(droppedRows.length, "question")} you dropped marks on</button>}
@@ -764,7 +862,7 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
         const bookmarked = parts.every(part => saved.includes(part.id));
         const inSet = parts.every(part => setIds.includes(part.id));
         const details = [...new Set(parts.flatMap(part => part.codes))].flatMap(code => tags.get(code) ?? []);
-        const official = questionPdfPage(q.questionPdf,isWhole ? q.contextPage : q.questionPage);
+        const official = questionPdfPage(q.questionPdf,isWhole ? q.contextPage || q.questionPage : q.questionPage);
         const marks = parts.reduce((t, p) => t + p.marks, 0);
         const images = q.images ? questionImages(parts) : [];
         const recordings = [...new Set(parts.flatMap(part => part.audio ? [part.audio] : []))];
@@ -783,7 +881,7 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
             {details.map(tag => <div key={tag.code} className="min-w-0">
               <p className={styles.topicPath}>{tag.parent}</p>
               <button type="button" className="min-h-9 text-left text-sm font-medium text-accent underline-offset-4 hover:underline aria-pressed:underline"
-                disabled={Boolean(practice || reviewing)} data-qbank-filter aria-pressed={tag.ids.every(id => picked.has(id))} onClick={() => {selectTag(tag);setPractice(undefined);}}>
+                disabled={Boolean(practice || reviewing)} data-qbank-filter aria-pressed={tag.ids.every(id => picked.has(id))} onClick={() => {setFocusedId(undefined);selectTag(tag);setPractice(undefined);}}>
                 {tag.number && <span className="mr-1 text-xs text-secondary">{tag.number}</span>}{tag.title}
               </button>
             </div>)}
@@ -806,6 +904,7 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
               <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-secondary">Recording</p>
               <audio controls preload="none" src={src} className="w-full" aria-label={`Recording for question ${number}`} />
             </div>)}
+            {practice && <QuestionConfidencePicker value={practice.confidence?.[q.id]} locked={Boolean(examLocked || practice.marks[q.id] || practice.confidenceLocked?.includes(q.id))} onChange={value=>rateConfidence(q.id,value)}/>}
             {images.length ? <PaperSheet parts={parts} base={q.images!.base} images={images} label={`Question ${number}`}
               bookmarked={bookmarked} onBookmark={() => bookmark(parts, !bookmarked)} scores={visibleScores} answerScope={answerScope} examMode={examActive} readOnly={Boolean(reviewing || examLocked)} deadline={practice?.deadline}
               lines={!parts.every(part => objectiveBoxMode(part) || (part.format === "multiple-choice" && (part.boxes?.length ?? 0) >= 2))} fresh={freshRetry} onAttemptScore={practice ? saveAttemptScore : reviewing ? saveReviewScore : undefined} />
@@ -817,8 +916,8 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
                   {parts.map(part => <li key={part.id}><DocumentLink className="text-accent hover:underline" href={questionPdfPage(part.questionPdf,part.questionPage)}>Q{part.ref}</DocumentLink>{` · ${part.title} · ${plural(part.marks, "mark")}`}</li>)}
                 </ul> : showPreview && <p className="mt-2 text-sm leading-relaxed text-secondary">{q.preview}</p>}
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <DocumentLink className={control+" text-accent"} href={official}>{isWhole ? "Open whole question" : "Open original question"} {arrow}</DocumentLink>
-                  {!isWhole && q.contextPage<q.questionPage && <DocumentLink className={control} href={questionPdfPage(q.questionPdf,q.contextPage)}>Question context {arrow}</DocumentLink>}
+                  <DocumentLink className={control+" text-accent"} href={official}>{(isWhole ? q.contextPage || q.questionPage : q.questionPage) <= 0 ? "Open original paper" : isWhole ? "Open whole question" : "Open original question"} {arrow}</DocumentLink>
+                  {!isWhole && q.contextPage>0 && q.contextPage<q.questionPage && <DocumentLink className={control} href={questionPdfPage(q.questionPdf,q.contextPage)}>Question context {arrow}</DocumentLink>}
                 </div>
               </div>
               <button type="button" onClick={() => bookmark(parts, !bookmarked)} aria-pressed={bookmarked}
@@ -831,7 +930,7 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
             {!images.length && <QuestionWorkingTools key={owner+":"+answerScope+":"+q.id} id={answerScope ? `${answerScope}:${q.id}` : q.id} readOnly={Boolean(reviewing||examLocked)} examMode={examActive} deadline={practice?.deadline}/>}
             <div className="flex flex-wrap items-center gap-2">
               {!examActive && <button type="button" className={control+" bg-accent/15 text-accent"} aria-expanded={open} aria-controls={`mark-${q.id}`} data-qbank-anchor-control="mark-scheme"
-                onClick={() => {setAnswerFor(open ? answerFor.filter(id=>id!==q.id) : [...answerFor,q.id]);rememberExactStudy("question",subjectPath+"/question-bank",q.id,`Q${q.ref} · ${q.sitting} · ${q.paperCode}`,owner);}}>
+                onClick={() => {if (!open) lockConfidence(parts.map(part=>part.id));setAnswerFor(open ? answerFor.filter(id=>id!==q.id) : [...answerFor,q.id]);if(!practice && !reviewing) rememberExactStudy("question",subjectPath+"/question-bank",q.id,`Q${q.ref} · ${q.sitting} · ${q.paperCode}`,owner);}}>
                 {open ? "Hide mark scheme" : (practice?.retry || freshRetry) ? "Reveal mark scheme" : "Mark scheme"}</button>}
               <button type="button" className={control} aria-pressed={inSet} onClick={() => toggleSet(parts)}>{inSet ? "✓ In your set" : "+ Add to set"}</button>
               {parts.length===1
@@ -848,17 +947,17 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
                 <summary className={control+" cursor-pointer list-none"}>More <ChevronDown className="size-3.5" aria-hidden="true" /></summary>
                 <div className="absolute left-0 z-10 mt-1 grid min-w-56 gap-1 rounded-xl border border-[var(--surface-border)] bg-primary p-2 shadow-lg">
                   <DocumentLink className={control+" justify-start"} href={q.questionPdf}>Original paper {arrow}</DocumentLink>
-                  {!examActive && (!(practice?.retry || freshRetry) || open) && <DocumentLink className={control+" justify-start"} href={q.schemePdf}>Whole mark scheme {arrow}</DocumentLink>}
-                  {!examActive && (!(practice?.retry || freshRetry) || open) && q.examinerPdf && <DocumentLink className={control+" justify-start"} href={q.examinerPdf}>Full examiners’ report {arrow}</DocumentLink>}
+                  {!examActive && (!(practice?.retry || freshRetry) || open) && <DocumentLink className={control+" justify-start"} href={q.schemePdf} onClick={()=>lockPaperConfidence(q,"schemePdf")}>Whole mark scheme {arrow}</DocumentLink>}
+                  {!examActive && (!(practice?.retry || freshRetry) || open) && q.examinerPdf && <DocumentLink className={control+" justify-start"} href={q.examinerPdf} onClick={()=>lockPaperConfidence(q,"examinerPdf")}>Full examiners’ report {arrow}</DocumentLink>}
                 </div>
               </details>
             </div>
             <div id={`mark-${q.id}`} hidden={!open} className="space-y-2">
               {open && <QuestionBankMarkingDesk parts={parts} answerScope={answerScope}>
-                {scheme.length > 0 && <Crops base={q.images!.base} images={scheme} label={`Mark scheme for question ${number}`} full={q.format === "multiple-choice" ? QUESTION_WIDTH : SCHEME_WIDTH} />}
+                {scheme.length > 0 && <Crops parts={parts} base={q.images!.base} images={scheme} label={`Mark scheme for question ${number}`} full={q.format === "multiple-choice" ? QUESTION_WIDTH : SCHEME_WIDTH} />}
                 {(!scheme.length || parts.some(part => !part.images?.scheme?.length)) && <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[var(--surface-border)] p-2 text-sm text-secondary">
                   <span>Check any missing parts against the original mark scheme.</span>
-                  {parts.filter(part => !scheme.length || !part.images?.scheme?.length).map(part => <DocumentLink key={part.id} className={control+" text-accent"} href={questionPdfPage(part.schemePdf,part.schemePage)}>{isWhole ? `Mark scheme for Q${part.ref}` : "Open mark scheme"} {arrow}</DocumentLink>)}
+                  {parts.filter(part => !scheme.length || !part.images?.scheme?.length).map(part => <DocumentLink key={part.id} className={control+" text-accent"} href={questionPdfPage(part.schemePdf,part.schemePage)} onClick={()=>lockPaperConfidence(part,"schemePdf")}>{isWhole ? `Mark scheme for Q${part.ref}` : "Open original mark scheme"} {arrow}</DocumentLink>)}
                 </div>}</QuestionBankMarkingDesk>}
             </div>
             {(!isWhole || open) && parts.map(part => <QuestionBankMarking key={answerScope ? `${answerScope}:${part.id}` : part.id} question={part}
@@ -874,13 +973,13 @@ function OwnedQuestionBankResults({ matches, rows, whole, subjectPath, tags, pic
           </div>
           <div className="min-w-0 sm:col-start-2 lg:col-start-3 lg:row-start-1">
             {!examActive && hasReport && (!(practice?.retry || freshRetry) || open) && <button type="button" className={control+" w-full justify-between lg:w-auto"} aria-expanded={reportOpen} aria-controls={`report-${q.id}`}
-              onClick={() => setReportFor(reportOpen ? reportFor.filter(id => id !== q.id) : [...reportFor, q.id])}>
+              onClick={() => {if (!reportOpen) lockConfidence(parts.map(part=>part.id));setReportFor(reportOpen ? reportFor.filter(id => id !== q.id) : [...reportFor, q.id]);}}>
               {reportOpen ? "Hide examiner’s report" : "Examiner’s report"} <ChevronDown aria-hidden="true" className={`size-3.5 transition-transform ${reportOpen ? "rotate-180" : ""}`} />
             </button>}
             {!examActive && hasReport && (!(practice?.retry || freshRetry) || open) && reportOpen && <div id={`report-${q.id}`} className="mt-2">
               {q.examinerComments ? <ExaminerComments parts={parts} id={`report-${q.id}`} />
                 : <p className="text-sm text-secondary">There are no per-question comments for this paper yet. <DocumentLink className="text-accent hover:underline"
-                  href={q.examinerPdf}>Open the examiners’ report</DocumentLink>.</p>}
+                  href={q.examinerPdf} onClick={()=>lockPaperConfidence(q,"examinerPdf")}>Open the examiners’ report</DocumentLink>.</p>}
             </div>}
           </div>
         </article>;

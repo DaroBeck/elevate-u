@@ -456,3 +456,17 @@ The question bank lets students answer on the paper. Two things make that work:
   `src/lib/questionBankIndexed.ts`): a Foundation and a Higher part in the same sitting
   with the same wording and marks. Wording under 20 characters also needs matching crop
   and mark-scheme sizes. No export step is needed.
+
+## PDF source locators and quality checks
+
+New exports retain physical one-based page locations for the question, its
+context and its mark scheme (0 means unavailable). Older banks can be
+recovered with python3 recover_source_pages.py --subjects biology from
+exact official AQA PDFs, matching printed part number, prompt and marks.
+Unmatched pages remain unknown and links open the original full PDF.
+
+render_crops.py also records an edge-ink signal for possible cropped text or
+figures, reviewed in the Admin Repair Queue. Continued pages and intentionally
+cut frames may trigger this signal. It is never an automatic deletion or
+proof of a faulty crop. The queue also checks duplicate references, repeated
+context, suspect topic tags and missing mark-scheme crops.

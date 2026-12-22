@@ -3,6 +3,11 @@ import Link from "next/link";
 import { requireStaffResourceAdmin } from "@/lib/staffAdminMode.server";
 import { readNativeResourceUsage } from "@/lib/resourceUsage.server";
 import { isDatabaseConfigured, prisma } from "@/lib/prisma";
+import { inspectBankQuality } from "@/lib/questionBankQuality";
+import { bankTopicCodeIndex } from "@/lib/questionBankIndex";
+import { buildBankOutline } from "@/lib/questionBank";
+import { getCourseOverview } from "@/lib/courseOverview";
+import { getBankSpecificationDetails } from "@/lib/questionBankSpecDetails";
 import { getIndexedQuestionRefs, indexedQuestionRoutes } from "@/lib/questionBankIndexed";
 import { getDisplayPastPapers } from "@/lib/pastPapersStore";
 import { archiveSittingKey } from "@/lib/paperPractice";
@@ -61,10 +66,15 @@ export default async function RepairQueue({ searchParams }: { searchParams: Prom
   const pageNumber = typeof filters.page === "string" && /^\d{1,4}$/.test(filters.page) ? Math.max(1, +filters.page) : 1;
   const externalUsage = parseRepairUsage(process.env.STAFF_REPAIR_USAGE_JSON);
   const [reports, checked, nativeUsage] = await Promise.all([recentReports(), checkedSourceFailures(), externalUsage ? null : readNativeResourceUsage()]);
-  const indexed = indexedQuestionRoutes().flatMap(key => {
+  const indexed = (await Promise.all(indexedQuestionRoutes().map(async key => {
     const [level, subject, board] = key.split("/");
-    return indexedRepairs(`/${key}/question-bank`, getIndexedQuestionRefs(level, subject, board));
-  });
+    const rows = getIndexedQuestionRefs(level, subject, board);
+    const path = `/${key}/question-bank`;
+    const details = await getBankSpecificationDetails(level, subject, board);
+    const outlines = buildBankOutline(getCourseOverview(level, subject, board), level, subject, board, details);
+    const knownCodes = new Set(outlines.flatMap(outline => [...bankTopicCodeIndex(outline).keys()]));
+    return [...indexedRepairs(path, rows), ...inspectBankQuality(path, rows, knownCodes)];
+  }))).flat();
   const usage = externalUsage ?? nativeUsage ?? undefined;
   const findings = [...checked, ...indexed, ...reportedRepairs(
     (reports ?? []).slice(0, 400).map(row => ({ ...row, status: row.resourceTriage?.status })), row => Boolean(validatedRoute(row)),
@@ -78,14 +88,14 @@ export default async function RepairQueue({ searchParams }: { searchParams: Prom
     <header>
       <p className="text-xs font-semibold uppercase tracking-wider text-brain">Admin View</p>
       <h1 className="mt-1 text-3xl font-extrabold">Repair queue</h1>
-      <p className="mt-2 max-w-3xl text-sm text-secondary">Review Question Bank crops, topic tags, mark-scheme crops and tier matches, missing inserts and broken links. Check the evidence before making an edit.</p>
+      <p className="mt-2 max-w-3xl text-sm text-secondary">Review Question Bank crops, numbering, context, topic tags, mark schemes and tier matches, missing inserts and broken links. Check the evidence before making an edit.</p>
       <div className="flex flex-wrap gap-x-4"><Link className={action} href={inboxPath}>Open Resource Inbox</Link>
         <Link className={action} href="/staff/resource-coverage#fix-first">See resource coverage</Link></div>
     </header>
     <div className={panel + " space-y-2 text-sm text-secondary"}>
       <p>{usage ? `Ranked by available aggregate page views (${usage.from} to ${usage.through}). No traffic figure is shown for pages without counts.`
         : "No page-view data is available yet. Confirmed issues come first; report counts are not traffic estimates."}</p>
-      <p>Source checks last ran {linkChecks.checkedAt.slice(0, 10)} across {linkChecks.checked} selected links. Insert omissions and visual crop problems are report-led; absence from this queue does not mean the resource is complete.</p>
+      <p>Source checks last ran {linkChecks.checkedAt.slice(0, 10)} across {linkChecks.checked} selected links. Quality checks flag duplicate crops, numbering, possible missing context and unmatched topic tags. Visual signals are suggestions for review, not proof; absence from the queue does not mean a resource is complete.</p>
       {!reports && <p role="status">The Resource Inbox isn’t available. Only catalogue and index checks are shown.</p>}
       {reports && reports.length > 400 && <p>Showing reports from the latest 400 unresolved submissions.</p>}
     </div>

@@ -14,6 +14,10 @@ export function copyrightHolder(board?: string) {
 }
 
 export type PaperStyle = "standard" | "exam";
+export type PaperDocumentKind = "combined" | "all" | "questions" | "booklet" | "scheme";
+export const paperDocumentLabels: Record<PaperDocumentKind, string> = {
+  combined: "Questions and mark scheme", all: "Question paper, answer booklet and mark scheme", questions: "Question paper", booklet: "Blank answer booklet", scheme: "Mark scheme",
+};
 export type PaperPdfOptions = {
   title: string;
   /** A line under the title, such as the filters the questions came from. */
@@ -23,6 +27,8 @@ export type PaperPdfOptions = {
   copyright?: string;
   style: PaperStyle;
   scheme: boolean;
+  /** Omitted for existing callers: scheme selects the original combined/questions-only layout. */
+  documentKind?: PaperDocumentKind;
   minutes: number;
 };
 
@@ -113,6 +119,16 @@ class Writer {
     this.y = A4[1] - TOP;
   }
   room() { return this.y - BOTTOM; }
+  ensure(height: number) { if (height > this.room()) this.newPage(); }
+  paragraph(s: string, size = 10, opts: { bold?: boolean; color?: ReturnType<typeof rgb>; gap?: number } = {}) {
+    for (const row of s.split(/\r?\n/)) {
+      const lines = this.wrap(row, size, WIDTH, opts.bold);
+      for (const line of lines.length ? lines : [" "]) {
+        this.ensure(size * 2);
+        this.text(line, size, opts);
+      }
+    }
+  }
   text(s: string, size: number, opts: { bold?: boolean; color?: ReturnType<typeof rgb>; x?: number; gap?: number } = {}) {
     this.y -= size;
     this.page.drawText(this.clean(s), { x: opts.x ?? MARGIN, y: this.y, size, font: opts.bold ? this.bold : this.font, color: opts.color ?? ink });
@@ -124,7 +140,12 @@ class Writer {
     let line = "";
     for (const word of this.clean(s).split(" ")) {
       const next = line ? `${line} ${word}` : word;
-      if (f.widthOfTextAtSize(next, size) > width && line) { out.push(line); line = word; } else line = next;
+      if (f.widthOfTextAtSize(next, size) <= width) { line = next; continue; }
+      if (line) { out.push(line); line = ""; }
+      for (const char of word) {
+        if (line && f.widthOfTextAtSize(line + char, size) > width) { out.push(line); line = ""; }
+        line += char;
+      }
     }
     if (line) out.push(line);
     return out;
@@ -153,104 +174,308 @@ class Writer {
 export const answerLinesFor = (q: Pick<BankQuestionRef, "format" | "marks" | "answerLines">) =>
   q.format === "multiple-choice" || q.answerLines ? 0 : Math.min(30, Math.max(3, q.marks * 3));
 
-/** Build the PDF and count its pages. `onProgress` gets the share of crops loaded so far (0 to 1). */
+/** Every output uses the same group order and numbering as the selected paper. */
 export async function buildPaperPdf(groups: BankQuestionRef[][], options: PaperPdfOptions, onProgress?: (done: number) => void) {
-  const doc = await PDFDocument.create();
-  doc.setTitle(options.title);
-  doc.setSubject(`${options.subject} · practice paper`);
-  doc.setAuthor("ElevateU");
-  doc.setCreator("ElevateU");
-  doc.setProducer("ElevateU");
-  doc.setKeywords(["ElevateU", options.subject, "practice paper"]);
-  const font = await doc.embedFont(StandardFonts.Helvetica);
-  const bold = await doc.embedFont(StandardFonts.HelveticaBold);
-  const out = new Writer(doc, font, bold);
-
-  // Each question's crops, then its mark scheme's, without repeats (a shared
-  // lead-in is shown once, with the first part that uses it).
-  const seenQ = new Set<string>(), seenS = new Set<string>();
-  const once = (seen: Set<string>, list: BankImage[]) => list.filter(i => !seen.has(i[0]) && Boolean(seen.add(i[0])));
-  const plan = groups.map(parts => ({
-    parts,
-    base: parts[0].images?.base ?? "",
-    // Each part's crops, then the lines to answer it on.
-    questions: parts.flatMap((p): (BankImage | number)[] => {
-      const shown = once(seenQ, [...(p.images?.stem ?? []), ...(p.images?.question ?? [])]);
-      const lines = answerLinesFor(p);
-      return lines ? [...shown, lines] : shown;
-    }),
-    scheme: parts.flatMap(p => once(seenS, p.images?.scheme ?? [])),
-  }));
-  const isImage = (i: BankImage | number): i is BankImage => typeof i !== "number";
-  const all = plan.flatMap(p => [...p.questions.filter(isImage), ...(options.scheme ? p.scheme : [])].map(i => [p.base, i] as const));
-  let loaded = 0;
-  const embedded = new Map<string, Crop>();
-  await Promise.all(all.map(async ([base, [key, w, h]]) => {
-    const image = await doc.embedPng(await loadPng(base, key));
-    embedded.set(key, { image, w: w / ZOOM, h: h / ZOOM });
-    onProgress?.(++loaded / all.length);
-  }));
-  const crop = (i: BankImage) => embedded.get(i[0])!;
+  const kind = options.documentKind ?? (options.scheme ? "combined" : "questions");
+  const hasQuestions = kind === "combined" || kind === "all" || kind === "questions";
+  const hasScheme = kind === "combined" || kind === "all" || kind === "scheme";
+  const out = await makeWriter(options, paperDocumentLabels[kind]);
+  const { doc } = out;
   const marks = marksOf(groups.flat());
 
-  if (options.style === "exam") cover(out, groups.length, marks, options);
-  else {
-    out.newPage();
-    for (const line of out.wrap(options.title, 17, WIDTH, true)) out.text(line, 17, { bold: true, gap: 4 });
-    if (options.details) for (const line of out.wrap(options.details, 10, WIDTH)) out.text(line, 10, { gap: 4 });
-    out.text(`${options.subject} · ${plural(groups.length, "question")} · ${marks} marks · Time allowed: ${duration(options.minutes)}`, 9, { color: grey, gap: 16 });
-  }
-
-  plan.forEach((item, n) => {
-    const firstImage = item.questions.find(isImage);
-    const first = firstImage && crop(firstImage);
-    if (options.style === "exam") {
-      out.newPage();
-      out.text(`Question ${n + 1}`, 12, { bold: true, gap: 3 });
-      out.text(source(item.parts), 8, { color: grey, gap: 12 });
-    } else {
-      // Keep the label with the start of its question.
-      if (first && out.room() < 14 + printedHeight(first)) out.newPage();
-      out.text(source(item.parts), 8, { bold: true, color: grey, gap: 6 });
-    }
-    item.questions.forEach(i => isImage(i) ? out.crop(crop(i)) : out.lines(i));
-    out.y -= options.style === "exam" ? 0 : 14;
+  // A standalone booklet must not load question or mark-scheme images. Likewise
+  // a question-only PDF never preloads or includes the mark scheme.
+  const seenQ = new Set<string>(), seenS = new Set<string>();
+  type Located = { base: string; image: BankImage };
+  const once = (seen: Set<string>, base: string, list: BankImage[]): Located[] => list.flatMap(image => {
+    const key = base + "/" + image[0];
+    if (seen.has(key)) return [];
+    seen.add(key);
+    return [{ base, image }];
   });
+  const plan = groups.map(parts => ({
+    parts: parts.map(p => {
+      const base = p.images?.base ?? "";
+      return { p, questions: hasQuestions ? once(seenQ, base, [...(p.images?.stem ?? []), ...(p.images?.question ?? [])]) : [],
+        scheme: hasScheme ? once(seenS, base, p.images?.scheme ?? []) : [] };
+    }),
+  }));
+  const all = plan.flatMap(group => group.parts.flatMap(p => [...p.questions, ...p.scheme]));
+  let loaded = 0;
+  const embedded = new Map<string, Crop>();
+  await Promise.all(all.map(async ({base, image:[key,w,h]}) => {
+    const image = await doc.embedPng(await loadPng(base,key));
+    embedded.set(base + "/" + key, { image, w: w / ZOOM, h: h / ZOOM });
+    onProgress?.(++loaded / all.length);
+  }));
+  const crop = (item: Located) => embedded.get(item.base + "/" + item.image[0])!;
+  if (!all.length) onProgress?.(1);
 
-  // Pages before this one are the questions ("Turn over" on all but the last).
-  const questionPages = out.pages.length;
-  if (options.scheme) {
-    out.newPage();
-    out.text("Mark scheme", 17, { bold: true, gap: 4 });
-    out.text(`${options.title} · answers with their original question labels`, 9, { color: grey, gap: 14 });
-    plan.forEach(item => {
-      if (!item.scheme.length) return;
-      const first = crop(item.scheme[0]);
-      // Multiple-choice answers are narrow: print them at question size.
-      const mcq = item.parts.every(p => p.format === "multiple-choice");
-      const cap = mcq ? 0.82 : 1;
-      if (out.room() < 14 + printedHeight(first, cap)) out.newPage();
-      out.text(`Mark scheme · ${source(item.parts)}`, 8, { bold: true, color: grey, gap: 5 });
-      item.scheme.forEach(i => out.crop(crop(i), cap));
+  if (hasQuestions) {
+    if (options.style === "exam") cover(out, groups.length, marks, options);
+    else paperIntro(out, options, "Question paper", groups.length, marks);
+    plan.forEach((group, n) => {
+      const parts = group.parts.map(item=>item.p);
+      const firstImage = group.parts.flatMap(item=>item.questions)[0];
+      const first = firstImage && crop(firstImage);
+      if (options.style === "exam") out.newPage();
+      else if (first && out.room() < 30 + printedHeight(first)) out.newPage();
+      out.ensure(36);
+      out.text(`Question ${n+1}`, 12, { bold:true, gap:3 });
+      out.paragraph(source(parts), 8, { color:grey, gap:4 });
+      group.parts.forEach(({p,questions}) => {
+        if (!p.images?.question.length) {
+          out.paragraph(`Source Q${p.ref}: question image unavailable. Open the original question paper: ${p.questionPdf}`, 9, {color:grey});
+        }
+        questions.forEach(i=>out.crop(crop(i)));
+        const lines = answerLinesFor(p);
+        if (lines) out.lines(lines);
+      });
+      out.y -= options.style === "exam" ? 0 : 14;
+    });
+  }
+  const questionPages=hasQuestions ? out.pages.length : 0;
+  if (kind === "booklet" || kind === "all") {
+    paperIntro(out, options, "Blank answer booklet", groups.length, marks);
+    out.paragraph("Use this beside the matching question paper. Each numbered group and original source label matches that paper. This booklet contains no questions or answers.", 10, {color:grey});
+    out.y -= 8;
+    groups.forEach((parts,n) => {
+      if (options.style==="exam" && n>0) out.newPage();
+      out.ensure(80);
+      out.text(`Question ${n+1}`,12,{bold:true});
+      out.paragraph(source(parts),8,{color:grey});
+      for (const p of parts) {
+        out.ensure(64);
+        out.text(`Source Q${p.ref} [${p.marks}]`,10,{bold:true});
+        if (p.format==="multiple-choice") {
+          const count=p.objective?.optionCount;
+          const labels=count && count<=26 && Number.isInteger(count) ? Array.from({length:count},(_,i)=>p.objective?.letters?String.fromCharCode(65+i):String(i+1)).join("     ") : "";
+          if (labels) out.paragraph("Options: " + labels,10,{color:grey});
+          out.text("Your choice(s): ___________________________", 10);
+          out.y-=8;
+        } else out.lines(Math.max(3,p.marks*3));
+      }
+    });
+  }
+  if (hasScheme) {
+    paperIntro(out, options, "Mark scheme", groups.length, marks);
+    out.paragraph("Answers keep their original source question labels. Where a scheme is missing from the index, use the original exam-board document below.",9,{color:grey});
+    out.y-=6;
+    plan.forEach((group,n) => {
+      const parts=group.parts.map(item=>item.p);
+      out.ensure(44);
+      out.text(`Question ${n+1}`,12,{bold:true});
+      out.paragraph(source(parts), 8, {color:grey});
+      const cap=parts.every(p=>p.format==="multiple-choice") ? .82 : 1;
+      group.parts.forEach(({p,scheme}) => {
+        if (!p.images?.scheme.length) out.paragraph(`Source Q${p.ref}: mark scheme image unavailable.${p.schemePdf ? " Original: " + p.schemePdf : " No original mark scheme indexed."}`,9,{color:grey});
+        else if (scheme.length) {
+          out.ensure(18);
+          out.text(`Source Q${p.ref}`,8,{color:grey});
+          scheme.forEach(i=>out.crop(crop(i),cap));
+        } else out.paragraph(`Source Q${p.ref}: shares the mark-scheme extract already shown.`,8,{color:grey});
+      });
       out.y -= 12;
     });
   }
+  return finishPaper(out, options, paperDocumentLabels[kind], questionPages);
+}
 
+async function makeWriter(options: PaperPdfOptions, documentLabel: string) {
+  const doc=await PDFDocument.create();
+  doc.setTitle(`${options.title} · ${documentLabel}`);
+  doc.setSubject(`${options.subject} · ${documentLabel}`);
+  doc.setAuthor("ElevateU");
+  doc.setCreator("ElevateU");
+  doc.setProducer("ElevateU");
+  doc.setKeywords(["ElevateU", options.subject, documentLabel]);
+  return new Writer(doc,await doc.embedFont(StandardFonts.Helvetica),await doc.embedFont(StandardFonts.HelveticaBold));
+}
+function paperIntro(out: Writer, options: PaperPdfOptions, label: string, questions: number, marks: number) {
+  out.newPage();
+  out.paragraph(label, 19, {bold:true, gap:6});
+  out.paragraph(options.title, 13, {bold:true,gap:4});
+  if (options.details) out.paragraph(options.details, 10, {gap:4});
+  out.paragraph(`${options.subject} · ${plural(questions, "question")} · ${marks} marks · Time allowed: ${duration(options.minutes)}`,9,{color:grey,gap:16});
+}
+async function finishPaper(out: Writer, options: PaperPdfOptions, label: string, questionPages = 0) {
+  const {doc,font,bold}=out;
   const total = out.pages.length;
   const logo = await embedLogo(doc);
-  const title = out.clean(options.title);
-  out.pages.forEach((page, i) => {
-    header(page, logo, font, bold, title);
+  const title = out.clean(options.title + " · " + label);
+  out.pages.forEach((page,i)=>{
+    header(page,logo,font,bold,title);
     page.drawLine({ start: { x: MARGIN, y: BOTTOM - 18 }, end: { x: A4[0] - MARGIN, y: BOTTOM - 18 }, thickness: 0.5, color: light });
-    page.drawText(out.clean(`${options.subject} · Questions © ${options.copyright ?? "the exam board"}, reproduced from published past papers.`),
-      { x: MARGIN, y: BOTTOM - 30, size: 7, font, color: grey });
-    page.drawText(`© ${new Date().getFullYear()} ElevateU. The selection, layout, topic tags and difficulty are ElevateU's own. For personal study only: not for resale or redistribution.`,
-      { x: MARGIN, y: BOTTOM - 40, size: 6.5, font, color: grey });
-    const label = options.style === "exam" && i < questionPages - 1 ? `${i + 1}   Turn over` : `${i + 1} / ${total}`;
-    page.drawText(label, { x: A4[0] - MARGIN - bold.widthOfTextAtSize(label, 8), y: BOTTOM - 30, size: 8, font: bold, color: ink });
+    page.drawText(out.clean(`Questions © ${options.copyright ?? "the exam board"} · Published past papers · Personal study only.`),
+      { x:MARGIN,y:BOTTOM-30,size:7,font,color:grey });
+    page.drawText(`© ${new Date().getFullYear()} ElevateU. Selection and layout by ElevateU. Not for resale or redistribution.`,{x:MARGIN,y:BOTTOM-40,size:6.5,font,color:grey});
+    const pageLabel=options.style==="exam" && i<questionPages-1 ? `${i+1}   Turn over` : `${i+1} / ${total}`;
+    page.drawText(pageLabel,{x:A4[0]-MARGIN-bold.widthOfTextAtSize(pageLabel,8),y:BOTTOM-30,size:8,font:bold,color:ink});
   });
-  watermark(out.pages, logo, bold);
-  return { bytes: await doc.save(), pages: total };
+  watermark(out.pages,logo,bold);
+  return {bytes:await doc.save(),pages:total};
+}
+
+/** A snapshot of one submitted part; missing source records must not drop the student's work. */
+export type CompletedPaperPart = {
+  id: string;
+  question?: BankQuestionRef;
+  max?: number;
+  score?: import("./questionBankMarks").BankQuestionScore;
+  response?: Pick<import("../components/topical/paperAnswers").PaperAnswer, "text" | "workingText" | "workingGrid" | "workingMarks" | "boxes" | "choices">;
+  choiceLabel?: string;
+  answered?: boolean;
+  includeQuestion: boolean;
+};
+
+export type CompletedPaperInfo = {
+  submittedAt: number;
+  elapsedMs: number;
+  mode: string;
+  allowedMinutes?: number;
+};
+
+/** Canvas is only necessary for glyphs the standard PDF font cannot encode.
+ * Never silently replace a student's equations or international-language text. */
+async function studentText(out: Writer, raw: string) {
+  const normal = raw.replace(/\r\n?/g,"\n").replace(/\t/g,"    ");
+  if (normal.split("\n").every(line=>out.clean(line)===line)) {
+    out.paragraph(normal,11,{gap:4});
+    return;
+  }
+  const canvas=document.createElement("canvas");
+  const scale=2, size=11*scale, pixelWidth=Math.ceil(WIDTH*scale), lineHeight=30;
+  canvas.width=pixelWidth;
+  const measure=canvas.getContext("2d");
+  if (!measure) throw new Error("Text export needs canvas support.");
+  const font=`${size}px system-ui, sans-serif`;
+  measure.font=font;
+  const lines:string[]=[];
+  for(const paragraph of normal.split("\n")) {
+    let line="";
+    for (const char of paragraph) {
+      if(line && measure.measureText(line+char).width>pixelWidth-8) { lines.push(line); line=""; }
+      line+=char;
+    }
+    lines.push(line);
+  }
+  for(let i=0;i<lines.length;) {
+    const count=Math.max(1,Math.floor((CONTENT_HEIGHT-10)*scale/lineHeight));
+    if(out.room()<lineHeight/scale+8) out.newPage();
+    const fit=Math.max(1,Math.min(count, Math.floor((out.room()-8)*scale/lineHeight)));
+    const pageLines=lines.slice(i,i+fit);
+    canvas.height=pageLines.length*lineHeight;
+    const ctx=canvas.getContext("2d")!;
+    ctx.font=font;ctx.fillStyle="#111827";
+    pageLines.forEach((line,index)=>ctx.fillText(line,2,(index+1)*lineHeight-6));
+    const png=await out.doc.embedPng(canvas.toDataURL("image/png"));
+    out.crop({image:png,w:canvas.width/scale,h:canvas.height/scale});
+    i+=fit;
+  }
+  canvas.width=canvas.height=1;
+}
+
+/** Render the same saved coordinate space and pressure/opacity conventions as ExamMarkup. */
+async function studentDrawing(out: Writer, marks: NonNullable<NonNullable<CompletedPaperPart["response"]>["workingMarks"]>, grid: boolean) {
+  const canvas=document.createElement("canvas");
+  canvas.width=1500;canvas.height=1020;
+  const ctx=canvas.getContext("2d");
+  if(!ctx) throw new Error("Drawing export needs canvas support.");
+  ctx.scale(1.5,1.5);
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,1000,680);
+  ctx.strokeStyle="#d6deed";ctx.lineWidth=1;
+  ctx.strokeRect(.5,.5,999,679);
+  if(grid) {
+    ctx.strokeStyle="#ccdbea";
+    ctx.beginPath();
+    for(let x=20;x<1000;x+=20) {ctx.moveTo(x,0);ctx.lineTo(x,680);}
+    for(let y=20;y<680;y+=20) {ctx.moveTo(0,y);ctx.lineTo(1000,y);}
+    ctx.stroke();
+    ctx.strokeStyle="#94a3b8";ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(500,0);ctx.lineTo(500,680);ctx.moveTo(0,340);ctx.lineTo(1000,340);ctx.stroke();
+  }
+  ctx.beginPath();ctx.rect(0,0,1000,680);ctx.clip();
+  for(const mark of marks) {
+    ctx.fillStyle=mark.color;ctx.strokeStyle=mark.color;
+    if("points" in mark) {
+      ctx.globalAlpha=mark.opacity;ctx.lineCap="round";
+      const points=mark.points;
+      if (points.length===1) {
+        const p=points[0];ctx.beginPath();ctx.arc(p.x,p.y,mark.width*(.45+1.1*p.p)/2,0,Math.PI*2);ctx.fill();
+      }
+      for(let i=1;i<points.length;i++) {
+        const a=points[i-1],b=points[i];ctx.lineWidth=mark.width*(.45+1.1*(a.p+b.p)/2);
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+      }
+    } else {
+      ctx.globalAlpha=1;
+      ctx.font=mark.kind==="math"?"21px Cambria Math, serif":"21px system-ui";
+      mark.text.split("\n").forEach((line,i)=>ctx.fillText(line,mark.x,mark.y+i*23));
+    }
+  }
+  const image=await out.doc.embedPng(canvas.toDataURL("image/png"));
+  canvas.width=canvas.height=1;
+  out.crop({image,w:WIDTH,h:WIDTH*.68});
+}
+
+/** Export submitted answers and their exact indexed question references.
+ * Including original question crops is optional, never includes scheme images,
+ * and a failed crop cannot prevent exporting the student's own work. */
+export async function buildCompletedPracticePdf(parts: CompletedPaperPart[], options: PaperPdfOptions, info: CompletedPaperInfo, onProgress?:(done:number)=>void) {
+  if (!Number.isFinite(info.submittedAt) || !parts.length) throw new Error("Choose a submitted practice first.");
+  const out=await makeWriter(options,"Completed practice paper");
+  const allMax=parts.reduce((n,p)=>n+(p.max??0),0);
+  const marked=parts.filter(p=>p.score&&p.score.max===p.max);
+  const awarded=marked.reduce((n,p)=>n+(p.score?.awarded??0),0);
+  const markedMax=marked.reduce((n,p)=>n+(p.max??0),0);
+  paperIntro(out, options, "Completed practice paper",parts.length,allMax);
+  out.paragraph(`Submitted: ${new Date(info.submittedAt).toLocaleString("en-GB")} · ${info.mode}`,10,{color:grey});
+  const seconds=Math.floor(Math.max(0,info.elapsedMs)/1000);
+  out.paragraph(`Time taken: ${Math.floor(seconds/60)} min ${seconds%60} sec${info.allowedMinutes ? " / "+info.allowedMinutes+" min allowed" : ""}`,10);
+  out.paragraph(markedMax ? `Marked: ${awarded}/${markedMax} · ${marked.length} of ${parts.length} question parts marked` : "No marks recorded yet.", 12,{bold:true});
+  out.paragraph(parts.every(p=>p.max!==undefined) ? `Whole-test maximum: ${allMax}. ${marked.length<parts.length ? "Incomplete marking; do not treat as a final grade." : "All question parts marked."}` : "Whole-test maximum unavailable for at least one original question.",10,{color:grey});
+  out.paragraph("This personal copy contains your submitted responses, saved rough working and current recorded marks. Mark-scheme answers are not embedded.",9,{color:grey});
+  const seen=new Set<string>();
+  let finished=0;
+  for(const entry of parts) {
+    const {question:q,response:r}=entry;
+    out.newPage();
+    out.text(`Part ${finished+1}`,14,{bold:true});
+    if(q) {
+      out.paragraph(source([q]),9,{color:grey});
+      if (q.questionPdf) out.paragraph(`Original question paper: ${q.questionPdf}`,8,{color:grey});
+    } else out.paragraph("Original question unavailable: " + entry.id,9,{color:grey});
+    if(entry.score && entry.score.max===entry.max) out.text(`Recorded score: ${entry.score.awarded}/${entry.score.max} (${entry.score.method==="self" ? "self-marked" : "checked"})`,11,{bold:true});
+    else out.text(`Not marked${entry.max ? " / "+entry.max+" available marks" : ""}`,10,{color:grey});
+    if(entry.includeQuestion && q?.images) {
+      let missing=!q.images.question.length;
+      for(const [key,w,h] of [...q.images.stem,...q.images.question]) {
+        const unique=q.images.base+"/"+key;
+        if(seen.has(unique)) continue;
+        try {
+          const image=await out.doc.embedPng(await loadPng(q.images.base,key));
+          out.crop({image,w:w/ZOOM,h:h/ZOOM});
+          seen.add(unique);
+        } catch { missing=true; }
+      }
+      if(missing) out.paragraph("One or more question images unavailable. Refer to the original question paper above.",9,{color:grey});
+    } else out.paragraph("Question image not included. Refer to the original paper if available.",9,{color:grey});
+    out.ensure(36);
+    out.text("Your submitted response",12,{bold:true});
+    if(entry.choiceLabel) await studentText(out,entry.choiceLabel);
+    if(r?.text?.trim()) await studentText(out,r.text);
+    if(!entry.choiceLabel && !r?.text?.trim()) out.paragraph(entry.answered ? "No stored typed or choice response." : "Unanswered or not recorded.",10,{color:grey});
+    if(r?.workingText?.trim()) {
+      out.ensure(35);out.text("Rough working",11,{bold:true});await studentText(out,r.workingText);
+    }
+    if(r?.workingMarks?.length || r?.workingGrid) {
+      out.ensure(WIDTH*.68+36);
+      out.text(r.workingGrid ? "Saved graph / drawing" : "Saved annotations",11,{bold:true});
+      await studentDrawing(out,r.workingMarks??[],Boolean(r.workingGrid));
+    }
+    onProgress?.(++finished/parts.length);
+  }
+  return finishPaper(out,options,"Completed practice paper");
 }
 
 let logoBytes: Promise<ArrayBuffer> | undefined;
