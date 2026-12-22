@@ -14,6 +14,7 @@ import {
   ibLevelsFor,
   levelLabels,
   slugify,
+  subjectsForLevel,
   type Level,
 } from "@/lib/subjects";
 
@@ -216,6 +217,11 @@ export default async function LevelPage({
     (subject) => subject !== OTHER_SUBJECTS_LABEL && !appliedFamily(subject),
   );
 
+  const curated = ["gcse", "igcse", "as-level", "a-level"].includes(level);
+  const featured = new Set(subjectsForLevel(level));
+  const mainSubjects = curated ? subjects.filter(subject => featured.has(subject)) : subjects;
+  const otherSubjects = curated ? subjects.filter(subject => !featured.has(subject)) : [];
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
       <h1 className="brand-underline text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -239,9 +245,16 @@ export default async function LevelPage({
         <SubjectBoardSelector
           level={level}
           levelHref={`/${level}`}
-          subjects={subjects}
+          subjects={mainSubjects}
         />
       </div>
+      {otherSubjects.length > 0 && (
+        <section id="other-subjects" className="scroll-mt-32 mt-10" aria-labelledby="other-subjects-heading">
+          <h2 id="other-subjects-heading" className="text-xl font-bold text-foreground">Other Subjects (Past Papers only)</h2>
+          <p className="mt-1 mb-5 text-sm text-secondary">Choose a subject and exam board to open its past papers.</p>
+          <SubjectBoardSelector level={level} levelHref={`/${level}`} subjects={otherSubjects} pastPapersOnly />
+        </section>
+      )}
     </div>
   );
 }

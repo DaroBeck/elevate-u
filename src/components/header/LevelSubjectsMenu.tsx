@@ -4,7 +4,6 @@ import { ChevronRight, Search } from "lucide-react";
 import Link from "next/link";
 import { useId, useMemo, useRef, useState } from "react";
 import {
-  allSubjectsForLevel,
   apCategories,
   examBoardsFor,
   ibGroups,
@@ -76,9 +75,7 @@ function buildGroups(level: Level, levelHref: string): MenuGroup[] {
       }),
     }));
   }
-  const subjects = level === "as-level" || level === "a-level"
-    ? allSubjectsForLevel(level).filter(subject => subject !== OTHER_SUBJECTS_LABEL)
-    : subjectsForLevel(level);
+  const subjects = subjectsForLevel(level).filter(subject => subject !== OTHER_SUBJECTS_LABEL);
   return subjects.map((subject) => ({
     key: subject,
     label: subjectDisplayLabel(level, subject),
@@ -104,11 +101,18 @@ export function LevelSubjectsMenu({
   onNavigate?: () => void;
 }) {
   const level = levelHref.slice(1) as Level;
-  const groups = useMemo(() => combinedGcse ? gcseHeaderGroups() : buildGroups(level, levelHref), [combinedGcse, level, levelHref]);
-  const showOtherSubjects = !combinedGcse && level !== "as-level" && level !== "a-level" && levelHasOtherSubjectsEntry(level);
+  const curated = combinedGcse || level === "gcse" || level === "igcse" || level === "as-level" || level === "a-level";
+  const groups = useMemo<MenuGroup[]>(() => combinedGcse ? [
+    ...gcseHeaderGroups(),
+    { key: "other-subjects", label: "Other Subjects (Past Papers only)", entries: [
+      { label: "GCSE", directHref: "/gcse#other-subjects", links: [] },
+      { label: "IGCSE", directHref: "/igcse#other-subjects", links: [] },
+    ] },
+  ] : buildGroups(level, levelHref), [combinedGcse, level, levelHref]);
+  const showOtherSubjects = !combinedGcse && levelHasOtherSubjectsEntry(level);
   const [query, setQuery] = useState("");
   const searchId = useId();
-  const filtered = useMemo(() => filterHeaderGroups(groups, query), [groups, query]);
+  const filtered = useMemo(() => curated ? groups : filterHeaderGroups(groups, query), [curated, groups, query]);
   const [activeKey, setActiveKey] = useState<string | null>(null);
   // Vertical offset (px) of the active row, so the flyout can sit next to it
   // rather than always at the top of the menu.
@@ -147,7 +151,7 @@ export function LevelSubjectsMenu({
   return (
     <div ref={containerRef} className={`relative flex ${stacked ? "w-full flex-col" : ""}`}>
       <div className={`scroll-thin flex max-h-[28rem] flex-col overflow-y-auto pr-1 ${stacked ? "w-full" : "w-72"}`}>
-        <div className="sticky top-0 z-10 bg-primary-light pb-2 pt-1">
+        {!curated && <div className="sticky top-0 z-10 bg-primary-light pb-2 pt-1">
           <label className="sr-only" htmlFor={searchId}>Search {levelLabel} subjects</label>
           <div className="relative">
             <Search aria-hidden="true" className="absolute left-2.5 top-3.5 size-4 text-secondary" />
@@ -156,7 +160,7 @@ export function LevelSubjectsMenu({
               className="min-h-11 w-full rounded-lg border border-white/15 bg-primary pl-8 pr-2 text-base text-foreground placeholder:text-secondary sm:text-sm focus-visible:outline-2 focus-visible:outline-accent" />
           </div>
           <p className="mt-1 px-1 text-xs text-secondary" aria-live="polite">{query.trim() ? `${filtered.length} matching ${filtered.length===1?"group":"groups"}` : ""}</p>
-        </div>
+        </div>}
         <Link
           href={levelHref}
           onClick={closeMenu}
@@ -202,7 +206,7 @@ export function LevelSubjectsMenu({
         })}
         {showOtherSubjects && (
           <Link
-            href={levelHref}
+            href={curated ? levelHref + "#other-subjects" : levelHref}
             onClick={closeMenu}
             className="whitespace-nowrap rounded-md px-2 py-1.5 text-left text-sm text-secondary hover:bg-white/5 hover:text-foreground transition-colors"
           >

@@ -1,12 +1,12 @@
-import { allSubjectsForLevel, examBoardsFor, internationalExamBoardRank, OTHER_SUBJECTS_LABEL, slugify } from "./subjects";
+import { subjectsForLevel, examBoardsFor, internationalExamBoardRank, OTHER_SUBJECTS_LABEL, slugify } from "./subjects";
 
-// One header subject list, with both qualifications' exact routes intact.
+// One curated header subject list, with both qualifications' exact routes intact.
 // Similar but differently named subjects stay separate rather than silently
 // treating two distinct syllabuses as the same one.
 export function gcseHeaderGroups() {
   const subjects = new Map<string, { label: string; entries: { label: string; directHref: string; links: [] }[] }>();
   for (const level of ["gcse", "igcse"] as const) {
-    for (const subject of allSubjectsForLevel(level)) {
+    for (const subject of subjectsForLevel(level)) {
       if (subject === OTHER_SUBJECTS_LABEL) continue;
       const slug = slugify(subject);
       const group = subjects.get(slug) ?? { label: subject, entries: [] };
