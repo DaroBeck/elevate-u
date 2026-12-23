@@ -270,10 +270,12 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
   const today = browserTime === undefined ? new Date(serverTime).toISOString().slice(0,10) : dayKey(now);
   const prefs = useWeekPreferences(userId,weekStart(today));
   // Account-local mistake evidence is used only when that workspace has an explicit owner.
-  const rewardMistakes = studyOwner && (studyOwner === "visitor" ? getStudyAccountScope() === null : getStudyAccountScope() === studyOwner) ? workspace.mistakes : [];
+  const ownedWorkspace = studyOwner && (studyOwner === "visitor" ? getStudyAccountScope() === null : getStudyAccountScope() === studyOwner);
+  const rewardMistakes = ownedWorkspace ? workspace.mistakes : [];
+  const worldSubjects = ownedWorkspace ? subjects : studyOwner === userId && studyOwner !== "visitor" ? accountSubjects : [];
   const rewardEvidence = {owner: studyOwner === userId ? studyOwner : null, rows: ownedTime, entries, mistakes: rewardMistakes, now};
   useAccrueStudyRewards(rewardEvidence);
-  useCaptureGardenEvidence(rewardEvidence.owner, ownedTime, now, subjects, time);
+  useCaptureGardenEvidence(rewardEvidence.owner, ownedTime, now, worldSubjects, time);
   const coursePlan=useCoursePlanRequest(current==="plan"?initialCoursePlan:undefined);
   const plannerRunwaySubjects=coursePlan&&!subjects.some(s=>s.path===coursePlan.course.path)?[...subjects,coursePlan.course]:subjects;
   const {runway, confidence} = useQuickRunway(userId,subjects);
@@ -456,7 +458,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               <DeskShortcuts due={due} bookmarks={bookmarkCount + paperBookmarkCount} />
               {!display.hideStreak && <StreakCard stats={weekStats} />}
               <WeeklyGoals userId={userId} stats={weekStats} />
-              <Garden studiedDays={stats.studiedDays} rows={time} ownedRows={ownedTime} subjects={subjects} now={now} canopy={Boolean(canopyAvailable)} compact />
+              <Garden studiedDays={stats.studiedDays} rows={time} ownedRows={ownedTime} subjects={worldSubjects} now={now} canopy={Boolean(canopyAvailable)} compact />
               <StudyQuests {...rewardEvidence} busy={prefs.busy} compact />
               <StudyCompanion rows={ownedTime} now={now} compact />
               <Link className="hub-shortcut" href={hubLink("room")} scroll={false}><Pictogram icon={LampDesk}/><span className="min-w-0 flex-1"><strong className="block text-sm">My Study Room</strong><span className="text-xs text-secondary">Settle in and focus at your own desk.</span></span><ArrowRight aria-hidden="true" className="size-4 shrink-0"/></Link>
@@ -547,8 +549,8 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               </div>
             </details>
           </>}
-          {current === "garden" && <><HHeading title="Garden" description="Make a little world that grows as you study, at your own pace." /><Garden studiedDays={stats.studiedDays} rows={time} ownedRows={ownedTime} subjects={subjects} now={now} canopy={Boolean(canopyAvailable)} /></>}
-          {current === "room" && <StudyRoom userId={userId} subjects={subjects} entries={entries} />}
+          {current === "garden" && <><HHeading title="Garden" description="Make a little world that grows as you study, at your own pace." /><Garden studiedDays={stats.studiedDays} rows={time} ownedRows={ownedTime} subjects={worldSubjects} now={now} canopy={Boolean(canopyAvailable)} /></>}
+          {current === "room" && <StudyRoom userId={userId} subjects={worldSubjects} entries={entries} />}
           {current === "quests" && <StudyQuests {...rewardEvidence} busy={prefs.busy} />}
           {current === "companion" && <StudyCompanion rows={ownedTime} now={now} />}
           {current === "lab" && <section className="hub-card p-5 sm:p-8"><Pictogram icon={FlaskConical} /><div className="mt-4"><HHeading title="Virtual Lab" description="Coming later: simulated science practicals. There aren’t any experiments to run yet." /></div><Internal view="today">Back to Today</Internal></section>}
