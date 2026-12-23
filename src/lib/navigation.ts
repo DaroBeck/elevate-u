@@ -63,6 +63,7 @@ export const otherDropdown: NavItem[] = [
 // Contents of the hamburger (utility) menu, present at every breakpoint.
 export const studyMenu: NavItem[] = [
   { label: "My Desk", href: deskHref },
+  { label: "Revision Arcade", href: "/arcade" },
   { label: "Library", href: libraryHref },
   { label: "Subjects on my desk", href: deskSubjectsHref },
   { label: "Bookmarks", href: bookmarksHref },

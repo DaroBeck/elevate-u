@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ThemePicker } from "@/components/layout/ThemePicker";
 import dynamic from "next/dynamic";
-import { ArrowDownRight, ArrowRight, BarChart3, Book, Bookmark, ChevronDown, CalendarCheck, CalendarDays, FileText, Flag, FlaskConical, FolderClosed, LibraryBig, Layers, NotebookPen, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Share2, Sprout, Sun, Trees, Trophy, LampDesk, Heart, Sparkles, Gift, type LucideIcon } from "lucide-react";
+import { ArrowDownRight, ArrowRight, BarChart3, Book, Bookmark, ChevronDown, CalendarCheck, CalendarDays, FileText, Flag, FlaskConical, FolderClosed, LibraryBig, Layers, NotebookPen, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Share2, Sprout, Sun, Trees, Trophy, LampDesk, Heart, Sparkles, Gift, Gamepad2, type LucideIcon } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { resumeForCourse } from "@/lib/exactStudyResume";
 import { addToDeskLabel, libraryHref } from "@/lib/deskNavigation";
@@ -71,6 +71,7 @@ const StudyRoom=dynamic(()=>import("./StudyRoom").then(m=>m.StudyRoom));
 const StudyCompanion=dynamic(()=>import("./StudyCompanion").then(m=>m.StudyCompanion));
 const StudyQuests=dynamic(()=>import("./StudyQuests").then(m=>m.StudyQuests));
 const RewardsClub=dynamic(()=>import("@/components/rewards/RewardsClub").then(m=>m.RewardsClub));
+const RevisionArcade=dynamic(()=>import("@/components/arcade/RevisionArcade").then(m=>m.RevisionArcade));
 
 const sections = [
   ["today", "Today", Sun], ["daily", "Daily Challenge", Trophy], ["subjects", "Subjects", FolderClosed],
@@ -79,7 +80,7 @@ const sections = [
   ["mistakes", "Mistake Bank", NotebookPen], ["saved", "Bookmarks", Bookmark], ["notebook", "My Notebook", NotebookPen],
   ["progress", "Progress", BarChart3], ["garden", "Garden", Sprout],
   ["lab", "Lab", FlaskConical], ["canopy", "Canopy", Trees],
-  ["room", "Study Room", LampDesk], ["quests", "Quests & collections", Sparkles], ["companion", "Study companion", Heart], ["rewards", "Rewards club", Gift],
+  ["room", "Study Room", LampDesk], ["quests", "Quests & collections", Sparkles], ["companion", "Study companion", Heart], ["rewards", "Rewards club", Gift], ["arcade","Revision Arcade",Gamepad2],
 ] as const;
 type Section = typeof sections[number][0];
 const hubLink = (part: Section) => part === "today" ? "/hub" : `/hub?view=${part}`;
@@ -94,7 +95,7 @@ function DeskNavigation({ current, subjects }: { current: Section; subjects: Stu
   const revision = [ "practice", "papers", "cards", "saved", "mistakes" ] as Section[];
   return <>
     <nav aria-label="My Desk" className="desk-compact-nav">
-      {rows(["today","plan","progress","notebook","room","canopy","garden"])}
+      {rows(["today","plan","progress","notebook","arcade","room","canopy","garden"])}
     </nav>
     <div className="desk-rail-folders">
       <div className="desk-rail-heading">
@@ -224,7 +225,7 @@ function SubjectLinks({ view, subjects, progress, availability, onAdd }: { view:
   </section>;
 }
 
-export function StudentHub({ accountsEnabled = false, firstName, userId, accountSubjects, view, initialDay, initialReview, initialCoursePlan, serverTime, accountChangeAt, canopyAvailable, canopyDemo, canopyRoom, notebookView, studyWorldPreview = false }: { accountsEnabled?: boolean; firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; initialCoursePlan?: string; serverTime: number; accountChangeAt?: number; canopyAvailable?: boolean; canopyDemo?:boolean; canopyRoom?: string; notebookView?:ReactNode; studyWorldPreview?:boolean }) {
+export function StudentHub({ accountsEnabled = false, firstName, userId, accountSubjects, view, initialDay, initialReview, initialCoursePlan, serverTime, accountChangeAt, canopyAvailable, canopyDemo, canopyRoom, notebookView, studyWorldPreview = false, arcadeInitialGame, duelsAvailable = false }: { accountsEnabled?: boolean; firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; initialCoursePlan?: string; serverTime: number; accountChangeAt?: number; canopyAvailable?: boolean; canopyDemo?:boolean; canopyRoom?: string; notebookView?:ReactNode; studyWorldPreview?:boolean; arcadeInitialGame?:string; duelsAvailable?:boolean }) {
   const current: Section = sections.some(([id]) => id === view) ? view as Section : "today";
   const workspace = useStudy();
   const { collapsed: sidebarCollapsed, toggle: toggleSidebar } = useDeskSidebar(userId);
@@ -338,10 +339,10 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
                 aria-current={current===id?"page":id==="plan"&&current==="exams"?"location":undefined}><Icon size={16} aria-hidden="true" />{id==="plan"?"Plan":label}</Link>
             )}
           </nav>
-          <details className="desk-mobile-more desk-tools" open={["room","quests","companion","rewards","garden","canopy"].includes(current) ? true : undefined}>
+          <details className="desk-mobile-more desk-tools" open={["arcade","room","quests","companion","rewards","garden","canopy"].includes(current) ? true : undefined}>
             <summary>More from My Desk <ChevronDown size={16} aria-hidden="true" /></summary>
             <nav className="desk-compact-nav" aria-label="More from My Desk">
-              {sections.filter(([id])=>["subjects","room","garden","canopy","quests","companion","rewards","practice","papers","cards","saved","mistakes"].includes(id)).map(([id,label,Icon])=>
+              {sections.filter(([id])=>["subjects","arcade","room","garden","canopy","quests","companion","rewards","practice","papers","cards","saved","mistakes"].includes(id)).map(([id,label,Icon])=>
                 <Link key={id} href={hubLink(id)} scroll={false} className="hub-nav"
                   aria-current={current===id?"page":undefined}><Icon size={16} aria-hidden="true" />{id==="subjects"?"My Subjects":label}</Link>
               )}
@@ -557,6 +558,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
           {current === "room" && <StudyRoom userId={userId} subjects={worldSubjects} entries={entries} />}
           {current === "quests" && <StudyQuests {...rewardEvidence} busy={prefs.busy} />}
           {current === "rewards" && <RewardsClub now={now} preview={studyWorldPreview}/>}
+          {current === "arcade" && <RevisionArcade owner={rewardEvidence.owner} subjects={worldSubjects} game={arcadeInitialGame} preview={studyWorldPreview} duelsAvailable={duelsAvailable}/>}
           {current === "companion" && <StudyCompanion rows={ownedTime} now={now} />}
           {current === "lab" && <section className="hub-card p-5 sm:p-8"><Pictogram icon={FlaskConical} /><div className="mt-4"><HHeading title="Virtual Lab" description="Coming later: simulated science practicals. There aren’t any experiments to run yet." /></div><Internal view="today">Back to Today</Internal></section>}
         </>}

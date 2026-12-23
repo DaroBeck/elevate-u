@@ -1,0 +1,36 @@
+.revision-arcade{display:grid;gap:1rem;min-width:0}
+.arcade-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:1rem;padding:clamp(1.25rem,3vw,2.25rem);overflow:hidden;background:radial-gradient(ellipse at 96% 8%,color-mix(in srgb,#bc9ce6 25%,transparent),transparent 62%),var(--surface)}
+.arcade-kicker{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)}
+.arcade-hero h2{font-size:clamp(2rem,4vw,3rem);line-height:1.16;font-weight:700;letter-spacing:-.04em;margin-top:.55rem}
+.arcade-hero p:not(.arcade-kicker){max-width:44ch;color:var(--color-secondary);line-height:1.65;margin-top:.6rem;font-size:.95rem}
+.arcade-pills{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.arcade-pills span{display:flex;align-items:center;gap:.4rem;border:1px solid var(--surface-border);border-radius:30px;padding:.5rem .7rem;font-size:.72rem;font-weight:600;background:var(--hub-soft-surface)}
+.arcade-hero-art{display:grid;grid-template-columns:1fr 1fr;gap:.25rem;align-items:center;transform:rotate(-3deg)}
+.arcade-hero-art .arcade-card-art{width:100%;height:auto;max-height:105px;background:color-mix(in srgb,var(--surface) 70%,#d4bbef);border-radius:1rem;border:1px solid var(--surface-border)}
+.arcade-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.arcade-stat-grid .hub-card{padding:1rem;display:grid;gap:.15rem}
+.arcade-stat-grid p{font-size:.75rem;font-weight:600;color:var(--color-secondary)}
+.arcade-stat-grid strong{font-size:clamp(1.35rem,3vw,2rem);line-height:1.2;font-variant-numeric:tabular-nums}
+.arcade-stat-grid span{font-size:.72rem;color:var(--color-secondary);overflow-wrap:anywhere}
+.arcade-section-heading{font-size:1.2rem;font-weight:700;margin:.25rem 0 -.35rem}
+.arcade-game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.arcade-game-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--surface-border);border-radius:1.25rem;background:var(--surface);color:var(--color-foreground);transition:border-color .18s,transform .18s}
+.arcade-game-card:hover{border-color:var(--color-accent);transform:translateY(-2px)}
+.arcade-game-card:focus-visible{outline:3px solid var(--color-accent);outline-offset:3px}
+.arcade-game-visual{display:flex;align-items:center;justify-content:center;position:relative;min-height:145px;padding:1rem;overflow:hidden;background:color-mix(in srgb,var(--surface) 46%,#dcd0ec)}
+.arcade-rescue .arcade-game-visual{background:color-mix(in srgb,var(--surface) 45%,#c8dfbe)}
+.arcade-boss .arcade-game-visual{background:color-mix(in srgb,var(--surface) 45%,#c4d6e2)}
+.arcade-duels .arcade-game-visual{background:color-mix(in srgb,var(--surface) 45%,#ead6b5)}
+.arcade-game-visual .arcade-card-art{height:118px;width:auto;max-width:100%}
+.arcade-icon{position:absolute;top:.75rem;left:.75rem;display:grid;place-items:center;padding:.6rem;border-radius:.8rem;background:var(--surface);border:1px solid var(--surface-border);color:var(--color-accent)}
+.arcade-type{position:absolute;bottom:.6rem;right:.75rem;border:1px solid var(--surface-border);background:var(--surface);padding:.32rem .55rem;border-radius:1rem;font-size:.7rem;font-weight:600}
+.arcade-card-body{display:flex;flex-direction:column;flex:1;padding:1.15rem;gap:.5rem}
+.arcade-card-body h4{font-weight:700;font-size:1.2rem;line-height:1.3}
+.arcade-card-body p{font-size:.85rem;color:var(--color-secondary);line-height:1.58;flex:1}
+.arcade-card-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;padding-top:.7rem;border-top:1px solid var(--surface-border);margin-top:.5rem}
+.arcade-card-bottom span{font-size:.72rem;color:var(--color-secondary)}
+.arcade-card-bottom strong{display:flex;align-items:center;gap:.4rem;font-size:.83rem;color:var(--color-accent)}
+.arcade-game-nav{display:flex;flex-wrap:wrap;gap:.45rem}
+.arcade-game-nav a[aria-current=page]{border-color:var(--color-accent);background:color-mix(in srgb,var(--color-accent) 14%,var(--surface))}
+@media(max-width:660px){.arcade-hero{grid-template-columns:1fr}.arcade-hero-art{grid-template-columns:repeat(4,1fr);transform:none}.arcade-stat-grid{grid-template-columns:1fr}.arcade-stat-grid .hub-card{grid-template-columns:1fr auto;align-items:center}.arcade-stat-grid span{grid-column:1/-1}.arcade-game-grid{grid-template-columns:1fr}.arcade-game-nav a{flex:1 1 45%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.arcade-game-card{transition:none}.arcade-game-card:hover{transform:none}}
