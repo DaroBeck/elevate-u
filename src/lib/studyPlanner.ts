@@ -1,3 +1,4 @@
+import {canopyDeskRoomHref} from "./canopyDesk";
 import {parsePlanResource} from "./planResourceLinks";
 import {isPlannerColor,type PlannerColor} from "./plannerColors";
 import {parseMistakeReviewHref} from "./paperQuestionRetry";
@@ -25,7 +26,7 @@ function cleanPlannerSource(value:unknown,course?:string,kind?:PlannerResourceKi
   if(typeof value!=="string"||value.length>1400)return;
   const assignment=kind===undefined&&typeof planKey==="string"?/^assignment:([a-zA-Z0-9_-]{1,128})$/.exec(planKey):null;
   if(assignment&&value==="/hub?view=assignments&assignmentId="+assignment[1])return value;
-  const note=kind===undefined?(parseNotebookHref(value)??parseMistakeReviewHref(value)):undefined;
+  const note=kind===undefined?(parseNotebookHref(value)??parseMistakeReviewHref(value)??canopyDeskRoomHref(planKey,value)):undefined;
   if(note)return note;
   const exact=/^(\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]+\/[a-z0-9-]+)\/(full-course(?:\?item=[%a-zA-Z0-9+_.~*-]+)?|flashcards)$/.exec(value);
   if(!exact||(course&&exact[1]!==course))return;

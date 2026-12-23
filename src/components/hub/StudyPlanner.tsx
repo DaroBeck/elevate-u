@@ -17,7 +17,7 @@ import { nextSpacedReview, openSpacedReviews } from "@/lib/spacedReview";
 import {asMinutes,copyWeekPlan,displayDays,monday,moveDay,plannerColors,seriesDays,subjectCalendarColor,type PlannerColor,type CalendarView} from "@/lib/plannerCalendar";
 import {isPlannerColor} from "@/lib/plannerColors";
 import {projectUsualWeek,usualWeekCycleLabel} from "@/lib/usualWeek";
-import {readUsualWeek,useUsualWeek} from "./usualWeekStorage";
+import {useUsualWeek} from "./usualWeekStorage";
 import {UsualWeekEditor} from "./UsualWeekEditor";
 import {PlannerDialog,StudyCalendarGrid} from "./StudyCalendarGrid";
 import {PlanResourcePicker,type PlanStudyResource} from "./PlanResourcePicker";
@@ -33,28 +33,14 @@ import {parseQuickAdd} from "@/lib/quickAdd";
 import {assignmentClosed} from "@/lib/studentAssignments";
 import {readAssignments,subscribeAssignments,emptyAssignmentSnapshot} from "@/lib/studentAssignmentsStorage";
 import {schoolDayBusyBlocks,useSchoolDayBusyBlocks} from "@/lib/schoolDayStorage";
-import {readExternalCalendars,refreshCalendars,useExternalCalendars,visibleExternal} from "./externalCalendars";
+import {refreshCalendars,useExternalCalendars,visibleExternal} from "./externalCalendars";
 import {inboxItemDetails, parseStudyInbox, readStudyInboxSnapshot, removeStudyInboxItem, restoreStudyInboxItem, type StudyInboxItem} from "@/lib/studyInboxStorage";
 
 import { plannedPaperKey, plannedRunHref, plannerChanged as changed, plannerStorageKey as storageKey } from "@/lib/plannedStudy";
 import { preparePlannedStudy, usePlannedStudy } from "./plannedStudyStorage";
 import { quickFocus } from "./FocusTimer";
-const empty:PlannerEntry[]=[];
-function subscribe(listener:()=>void) {
-  window.addEventListener("storage",listener);
-  window.addEventListener(changed,listener);
-  return () => {window.removeEventListener("storage",listener);window.removeEventListener(changed,listener);};
-}
-const cache=new Map<string,{raw:string;entries:PlannerEntry[]}>();
-function snapshot(key:string) {
-  let raw:string;
-  try {raw=localStorage.getItem(key)||"[]";} catch {return empty;}
-  const existing=cache.get(key);
-  if(existing?.raw===raw) return existing.entries;
-  const entries=parsePlanner(raw);
-  cache.set(key,{raw,entries});
-  return entries;
-}
+import {plannerSnapshot as snapshot,subscribePlanner as subscribe,usePlannerEntries} from "./plannerStorage";
+export {usePlannerEntries,addPrepSessions} from "./plannerStorage";
 const fallbackColors:Record<string,PlannerColor>={};
 const colorCache=new Map<string,{raw:string;colors:Record<string,PlannerColor>}>();
 function readColors(key:string){
@@ -67,32 +53,6 @@ function readColors(key:string){
     const colors=Object.fromEntries(Object.entries(value).filter(([path,val])=>path.startsWith("/")&&isPlannerColor(val))) as Record<string,PlannerColor>;
     colorCache.set(key,{raw,colors});return colors;
   }catch{return fallbackColors;}
-}
-export function usePlannerEntries(userId:string) {
-  const key=storageKey(userId);
-  const read=useCallback(()=>snapshot(key),[key]);
-  return useSyncExternalStore(subscribe,read,()=>empty);
-}
-export function addPrepSessions(userId:string, drafts: readonly Omit<PlannerEntry,"id">[], now:number){
-  try {
-    const raw=localStorage.getItem(storageKey(userId))??"[]";
-    if(!Array.isArray(JSON.parse(raw)))return -1;
-    const existing=parsePlanner(raw);
-    const dates=[...new Set(drafts.flatMap(slot=>[moveDay(slot.date,-1),slot.date]))];
-    const routine=projectUsualWeek(readUsualWeek(userId),dates).filter(x=>x.kind!=="free").map(x=>({...x,time:x.start}));
-    const external=readExternalCalendars(userId).flatMap(calendar=>calendar.events.map(e=>({...e,time:e.allDay?"00:00":e.time,duration:e.allDay?Math.max(e.duration,1440):e.duration})));
-    const valid:PlannerEntry[]=[];
-    for(const slot of drafts){
-      if(+new Date(slot.date+"T"+slot.time)<=now || [...existing.filter(e=>e.status!=="skipped"),...valid,...routine,...external,...schoolDayBusyBlocks(userId)].some(block=>slotsOverlap(slot,block)))continue;
-      const [entry]=parsePlanner(JSON.stringify([{...slot,id:crypto.randomUUID()}]));
-      if(entry&&(!slot.sourceHref||entry.sourceHref===slot.sourceHref))valid.push(entry);
-    }
-    if(valid.length){
-      localStorage.setItem(storageKey(userId),JSON.stringify([...existing,...valid]));
-      window.dispatchEvent(new Event(changed));
-    }
-    return valid.length;
-  }catch{return -1;}
 }
 const frame="rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)]";
 const control="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-3 text-sm font-semibold text-foreground hover:bg-[var(--surface-strong)]";

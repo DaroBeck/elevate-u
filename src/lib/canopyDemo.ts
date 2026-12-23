@@ -1,4 +1,4 @@
-import { canopyDurations, canopyReportReasons, cleanCanopyPlanText, freeCanopySeat, transitionTimer, visibleTimer, type CanopyRoom, type TimerAction } from "./canopy";
+import { canopyPreviewDurations, canopyReportReasons, cleanCanopyPlanText, freeCanopySeat, transitionTimer, visibleTimer, type CanopyRoom, type TimerAction } from "./canopy";
 import { canopyGardenMinimumSeconds, canopyGardenWeeklyTarget, initialRoomSettings, parseRoomSettings, parseScheduledStudy, gardenDate, summarizeCanopyLeague, validGardenTarget, type RoomSettings, type ScheduledStudy, type CanopyWorld } from "./canopyWorld";
 import { activityKind, cleanStudyText, runningSeconds, type GroupStudy, type StudyGoal, type StudyLog } from "./canopyStudy";
 
@@ -232,7 +232,7 @@ export async function canopyDemoRequest(suffix:string,init?:RequestInit,owner="v
     }
     if(joined.publicGroup)return forbidden();
     if(action==="schedule") {
-      const session=parseScheduledStudy(p,now);if(!session)return invalid("Choose an upcoming time, a valid duration and a title without contact details.");
+      const session=parseScheduledStudy(p,now,canopyPreviewDurations);if(!session)return invalid("Choose an upcoming time, a valid duration and a title without contact details.");
       const upcoming=(joined.sessions??[]).filter(s=>Date.parse(s.startsAt)+s.minutes*60_000>now);
       if(upcoming.length>=12)return fail("You already have 12 upcoming sessions.",409);
       if(upcoming.some(row=>Date.parse(row.startsAt)<Date.parse(session.startsAt)+session.minutes*60_000&&Date.parse(row.startsAt)+row.minutes*60_000>Date.parse(session.startsAt)))return fail("That session overlaps with another scheduled session.",409);
@@ -333,7 +333,7 @@ export async function canopyDemoRequest(suffix:string,init?:RequestInit,owner="v
       } else return stale();
       return updated();
     }
-    const selected=action==="start"&&canopyDurations.some(n=>n===p.minutes)?Number(p.minutes)*60_000:room.durationMs;
+    const selected=action==="start"&&canopyPreviewDurations.some(n=>n===p.minutes)?Number(p.minutes)*60_000:room.durationMs;
     const from=visibleTimer(room,now);
     const next=transitionTimer({...from,remainingMs:from.status==="ready"?selected:from.remainingMs},action as TimerAction,now,selected);
     if(!next) return stale();

@@ -1,5 +1,6 @@
 "use client";
 
+import {CanopyDesk,CanopyGroupShelf,CanopySessionGoals,CanopyUpcoming} from "./CanopyDesk";
 import {PlantPicture} from "@/components/studyTimer/FocusPlant";
 import { OpenTimerButton } from "@/components/studyTimer/OpenTimerButton";
 import { CanopyBlockedGroups, CanopyPlan, CanopySafety } from "./CanopyCollaboration";
@@ -16,7 +17,7 @@ import { SignInButton, useAuth } from "@clerk/nextjs";
 import Link from "next/link";
 import { Check, Link2, LockKeyhole, Search, Sprout, Trees, Users } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import { canopyDurations, canopyInvitePattern, parseCanopyInvite, remainingTime, visibleTimer, type CanopyDirectoryGroup, type CanopyListItem, type CanopyRoom, type TimerAction } from "@/lib/canopy";
+import { canopyDurations, canopyPreviewDurations, canopyInvitePattern, parseCanopyInvite, remainingTime, visibleTimer, type CanopyDirectoryGroup, type CanopyListItem, type CanopyRoom, type TimerAction } from "@/lib/canopy";
 
 type Result = {left?:boolean; reported?:boolean; groups?:CanopyDirectoryGroup[];error?: string; room?:CanopyRoom; rooms?:CanopyListItem[]; code?:string; serverTime:number};
 const button = "hub-soft min-h-11 justify-center";
@@ -41,13 +42,13 @@ function storage(key:string,value?:string) {
 export function Canopy({ available, demo=false, initialRoom, subjects }: { available:boolean; demo?:boolean; initialRoom?:string; subjects:StudySubject[] }) {
   const owner=useAccountOwner();
   if(demo&&!available) return owner===null?<p className="hub-card p-4">Checking your account…</p>:<CanopyWorkspace key={"browser-demo:"+owner} status="signed-in" demo demoOwner={owner} initialRoom={initialRoom} subjects={subjects} />;
-  if (!available) return <CanopyLanding />;
+  if (!available) return <CanopyLanding subjects={subjects} />;
   return <ClerkCanopy initialRoom={initialRoom} subjects={subjects} />;
 }
 
 // Keep the Hub entry available without mounting room hooks or consuming an invite
 // when account and storage support aren't ready on this deployment.
-function CanopyLanding() {
+function CanopyLanding({subjects}:{subjects:StudySubject[]}) {
   return <section className="space-y-4" aria-labelledby="canopy-title">
     <header className="hub-garden hub-card relative overflow-hidden p-5 sm:p-8">
       <div className="relative z-10 flex flex-wrap items-end justify-between gap-4">
@@ -65,6 +66,7 @@ function CanopyLanding() {
       <div className="hub-card p-4 sm:p-5"><GroupsTab /></div>
       <div className="hub-card p-4 sm:p-5"><h3 className="sr-only">Group board</h3><BoardsTab /></div>
     </div>
+    <CanopyDesk subjects={subjects}/>
     <CanopyRoomKinds/>
     <div className="hub-card p-5">
       <h3 className="font-bold">How Canopy works</h3>
@@ -98,6 +100,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[], demo=fals
   getToken?: (options?: {skipCache?:boolean}) => Promise<string | null>;
 }) {
   const signedIn = status === "signed-in";
+  const owner=useAccountOwner();
   const pendingInviteKey=demo ? "canopy-demo:"+demoOwner+":"+recentInvite : recentInvite;
   const inviteKey=useCallback((roomId:string)=>(demo?"canopy-demo:"+demoOwner+":":"")+"canopy-invite:"+roomId,[demo,demoOwner]);
   const [id,setId]=useState(initialRoom);
@@ -295,6 +298,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[], demo=fals
     {demo&&<p className="hub-card border-amber-500/40 p-4 text-sm" role="note"><strong>Try Canopy on this browser.</strong> Groups, codes, activity and reports here are examples saved on this browser. A friend on another device won’t receive your invite or updates.</p>}
     {status === "loading" ? <p className="hub-card p-5 text-sm" role="status">Checking your sign-in…</p> :
       !signedIn ? <div className="hub-card p-5"><h3 className="font-bold">Sign in to study with friends</h3><p className="mt-1 text-sm text-secondary">Use your ElevateU account to create or join a study group.</p>
+        <CanopyDesk subjects={subjects}/>
         <SignInButton mode="modal" forceRedirectUrl={roomUrl(initialRoom)}><button type="button" className={button+" mt-3 inline-flex"}>Sign in</button></SignInButton>
       </div> :
       <>
@@ -313,6 +317,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[], demo=fals
               </nav>
             </header>
             {(groupView==="board"||groupView==="garden"||groupView==="league")&&<CanopyWorldPanel key={"world:"+room.id} room={room} view={groupView} request={request} demo={demo} onStudy={subject=>{setSuggestedSubject(subject);setGroupView("log");}} onTimer={duration=>{setMinutes(duration);setGroupView("timer");}} onGarden={()=>setGroupView("garden")} onLeague={()=>setGroupView("league")}/>}
+            {groupView==="board" && owner && <div className="hub-card p-4"><CanopySessionGoals key={room.id} owner={owner} scope={"room:"+room.id}/></div>}
             {groupView==="board" && !room.publicGroup && <CanopyPlan key={"plan:"+room.id} room={room} busy={busy} mutate={mutate} />}
             {(groupView==="board"||groupView==="log")&&<CanopyStudy key={"study:"+room.id+":"+(suggestedSubject??"")} room={room.id} view={groupView} subjects={subjects} suggestedSubject={suggestedSubject} privateGroup={!room.publicGroup} demo={demo} request={request} openGroup={openRoom} />}
             {groupView==="timer"&&
@@ -328,7 +333,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[], demo=fals
               <p role="timer" aria-label="Focus time remaining" className="mx-auto my-4 flex h-36 w-36 items-center justify-center rounded-full border-4 border-emerald-400/35 bg-emerald-400/5 text-4xl font-bold tabular-nums">
                 {asTime(remainingTime(timer,now))}
               </p>
-              {room.host && timer.status==="ready" && <label className="mx-auto mb-4 block max-w-44 text-sm">Session length<select className={field} value={minutes??room.durationMs/60000} onChange={e=>setMinutes(Number(e.target.value))}>{canopyDurations.map(n=><option key={n} value={n}>{n} minutes</option>)}</select></label>}
+              {room.host && timer.status==="ready" && <label className="mx-auto mb-4 block max-w-44 text-sm">Session length<select className={field} value={minutes??room.durationMs/60000} onChange={e=>setMinutes(Number(e.target.value))}>{(demo?canopyPreviewDurations:canopyDurations).map(n=><option key={n} value={n}>{n} minutes</option>)}</select></label>}
               {room.host && timer.status!=="finished" ? <div className="flex flex-wrap justify-center gap-2">
                 {timer.status==="ready" && <button className={button} onClick={()=>run("start")} disabled={busy}>Start focus</button>}
                 {timer.status==="running" && <button className={button} onClick={()=>run("pause")} disabled={busy}>Pause</button>}
@@ -398,11 +403,10 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[], demo=fals
               <button type="button" className={button+" text-xs"} disabled={busy||(!g.joined&&g.members>=8)} onClick={()=>g.joined?openRoom(g.id):void mutate({action:"join-public",room:g.id})}>{g.joined?"Open group":g.members>=8?"Group full":"Join group"}</button>
             </li>)}</ul>:!problem&&<p className="mt-4 text-sm text-secondary">No public groups match that search.</p>}
           </section>}
+          {rooms&&<CanopyUpcoming rooms={rooms} request={request} onOpen={openRoom}/>}
+          <CanopyDesk subjects={subjects} rooms={rooms??[]}/>
           <CanopyBlockedGroups request={request} onUnblocked={()=>{setDirectory(undefined);if(entry==="find")void findGroups(query);}} />
-          <section className="hub-card p-5"><h3 className="text-lg font-bold">Your groups</h3>
-            {rooms?.length?<ul className="mt-3 grid gap-2 sm:grid-cols-2">{rooms.map(r=><li key={r.id}><button type="button" onClick={()=>openRoom(r.id)} className="hub-soft min-h-12 w-full justify-between gap-2 text-left text-sm"><strong className="min-w-0 break-words">{r.name}</strong><span className="shrink-0 text-xs text-secondary">{r.status==="running"?<span className="mr-2 font-semibold text-emerald-600">Focusing now</span>:null}{r.publicGroup?"Public":"Invite only"}</span></button></li>)}</ul>
-              :<p className="mt-2 text-sm text-secondary">{rooms?"Groups you create or join will appear here.":"Loading your groups…"}</p>}
-          </section>
+          {owner&&rooms?<CanopyGroupShelf owner={owner} rooms={rooms} onOpen={openRoom}/>:<p className="hub-card p-4 text-sm text-secondary">Loading your groups…</p>}
         </>}
       </>}
   </section>;

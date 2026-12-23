@@ -26,10 +26,10 @@ export function parseRoomSettings(input:Record<string,unknown>):RoomSettings|und
   if(subject===undefined) return;
   return {mode:mode as RoomMode,subject};
 }
-export function parseScheduledStudy(input:Record<string,unknown>,now:number): Omit<ScheduledStudy,"id">|undefined {
+export function parseScheduledStudy(input:Record<string,unknown>,now:number,durations:readonly number[]=canopyDurations): Omit<ScheduledStudy,"id">|undefined {
   const title=cleanCanopyPlanText(input.title,80,2), minutes=input.minutes;
   const startsAt=typeof input.startsAt==="string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(input.startsAt)?Date.parse(input.startsAt):NaN;
-  if(!title || typeof minutes!=="number" || !canopyDurations.some(n=>n===minutes) || !Number.isFinite(startsAt)
+  if(!title || typeof minutes!=="number" || !durations.includes(minutes) || !Number.isFinite(startsAt)
     || startsAt<=now || startsAt>now+60*86_400_000 || new Date(startsAt).toISOString()!==input.startsAt) return;
   return {title,minutes,startsAt:new Date(startsAt).toISOString()};
 }
