@@ -6,7 +6,7 @@ import Link from "next/link";
 import {useAccountOwner} from "@/components/auth/AccountStatus";
 import {useLegacyFocusRun} from "@/components/hub/FocusTimer";
 import {usePlannedStudy} from "@/components/hub/plannedStudyStorage";
-import { useHubActivity } from "@/components/hub/hubActivityStorage";
+import { useOwnedHubActivity } from "@/components/hub/hubActivityStorage";
 import {
   addDays, customSubject, elapsedMs, formatClock, formatDuration, questionsOn, remainingMs, startOfDay, subjectColour, subjectTotals,
   type TimerMode, type TimerSubject,
@@ -24,7 +24,7 @@ export function TimerTab() {
   const timer = useTimer();
   const owner=useAccountOwner(),legacy=useLegacyFocusRun(owner??""),planned=usePlannedStudy(owner??"");
   const busy=Boolean(legacy||planned);
-  const rows = useHubActivity();
+  const rows = useOwnedHubActivity();
   const choices = useSubjectChoices();
   const actions = useTimerActions();
   const session = timer.session;
@@ -32,6 +32,7 @@ export function TimerTab() {
   const now = useNow(Boolean(session));
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState("");
+  const [finishError,setFinishError]=useState("");
   const subject = session?.subject ?? choices[0];
   const mode = modes.find(m => m.id === timer.mode)!;
   const remaining = session ? remainingMs(session, now) : undefined;
@@ -71,18 +72,22 @@ export function TimerTab() {
         <select className="min-h-8 rounded-lg border border-[var(--surface-border)] bg-primary px-2 text-foreground"
           value={timer.mode === "countdown" ? timer.countdownMinutes : timer.focusMinutes}
           onChange={e => actions.setMinutes(timer.mode === "countdown" ? { countdownMinutes: Number(e.target.value) } : { focusMinutes: Number(e.target.value) })}>
-          {(timer.mode === "countdown" ? [10, 15, 20, 30, 45, 60, 90, 120] : [15, 20, 25, 30, 45, 50]).map(n => <option key={n} value={n}>{n}</option>)}
+          {(timer.mode === "countdown" ? [...new Set([5,10,15,20,25,30,45,60,90,120,timer.countdownMinutes])].sort((a,b)=>a-b) : [...new Set([5,10,15,20,25,30,45,50,60,timer.focusMinutes])].sort((a,b)=>a-b)).map(n => <option key={n} value={n}>{n}</option>)}
         </select>
         {timer.mode === "pomodoro" && <>Break<select className="min-h-8 rounded-lg border border-[var(--surface-border)] bg-primary px-2 text-foreground" value={timer.breakMinutes}
           onChange={e => actions.setMinutes({ breakMinutes: Number(e.target.value) })}>{[3, 5, 10, 15].map(n => <option key={n} value={n}>{n}</option>)}</select></>}
       </label>}
+      {!session&&timer.mode==="pomodoro"&&<div className="flex flex-wrap gap-2 justify-center mt-2 text-xs"><label>Long break <select className="min-h-9 rounded-lg border border-[var(--surface-border)] bg-primary" value={timer.longBreakMinutes??15} onChange={e=>actions.setMinutes({longBreakMinutes:Number(e.target.value)})}>{[10,15,20,30].map(n=><option key={n}>{n}</option>)}</select> min</label><label>Every <select className="min-h-9 rounded-lg border border-[var(--surface-border)] bg-primary" value={timer.longBreakEvery??4} onChange={e=>actions.setMinutes({longBreakEvery:Number(e.target.value)})}>{[2,3,4,5,6].map(n=><option key={n}>{n}</option>)}</select> rounds</label></div>}
+      {session?.rounds!==undefined&&<p className="text-xs text-secondary mt-2">{session.rounds} completed rounds</p>}
+      {session?.activity&&<p className="text-sm font-semibold break-words">{session.activity}</p>}{session?.resourceHref&&<Link className="text-xs text-accent underline" href={session.resourceHref}>Open current task</Link>}
+      {finishError&&<p role="alert" className="text-xs text-amber-600">{finishError}</p>}
       <div className="mt-4 grid grid-cols-2 gap-2">
         {session ? <>
           <button type="button" onClick={() => running ? actions.pause() : actions.resume()}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-foreground text-sm font-bold text-primary hover:opacity-90">
             {running ? <><Pause className="size-4" aria-hidden="true" />Pause</> : <><Play className="size-4" aria-hidden="true" />{onBreak ? "Start next block" : "Resume"}</>}
           </button>
-          <button type="button" onClick={() => actions.finish()}
+          <button type="button" onClick={() => {if(!actions.finish())setFinishError("Could not save this session. Try finishing again.");else setFinishError("");}}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--surface-border-strong)] text-sm font-bold hover:bg-[var(--surface-strong)]">
             <Square className="size-3.5 fill-current" aria-hidden="true" />Finish
           </button>
@@ -95,6 +100,7 @@ export function TimerTab() {
     </section>
 
     <section>
+      <Link href="/hub?view=focus" className="hub-link text-sm">Open full study tracker & task-linked timer</Link>
       <div className="flex items-baseline justify-between">
         <h3 className="text-sm font-bold">Today <span className="ml-1 text-lg">{formatDuration(todaySeconds)}</span></h3>
         <p className="text-xs text-secondary">{questionsOn(rows, now)} questions</p>

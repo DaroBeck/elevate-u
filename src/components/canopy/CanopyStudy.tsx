@@ -4,6 +4,10 @@ import { Activity, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Clock, Hea
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { canopyActivities, runningSeconds, studyDestination, studyWeekSummary, type GroupStudy, type StudyWeek, type StudyActivity, type StudyLog } from "@/lib/canopyStudy";
 import { CanopyLeaderboard, formatCanopyTime as format, useNicknames, type SeatNamer } from "./CanopyLeaderboard";
+import {useTimer} from "@/components/studyTimer/studyTimerStore";
+import {usePlannedStudy} from "@/components/hub/plannedStudyStorage";
+import {useLegacyFocusRun} from "@/components/hub/FocusTimer";
+import Link from "next/link";
 import { useAccountOwner } from "@/components/auth/AccountStatus";
 import type { StudySubject } from "@/lib/studyWorkspace";
 
@@ -95,6 +99,9 @@ function WeeklyGoal({data,busy,write,name}:{data:GroupStudy;busy:boolean;write:S
 }
 export function CanopyStudy({room,subjects,view,request,openGroup,suggestedSubject}:Props) {
   const owner=useAccountOwner();
+  const personalTimer=useTimer(),planned=usePlannedStudy(owner??""),legacy=useLegacyFocusRun(owner??"");
+  const personalBusy=Boolean(personalTimer.session||planned||legacy);
+  const [logFilter,setLogFilter]=useState("all"),[subjectFilter,setSubjectFilter]=useState("");
   const [data,setData]=useState<GroupStudy>();
   const [problem,setProblem]=useState("");
   const [notice,setNotice]=useState("");
@@ -183,6 +190,7 @@ export function CanopyStudy({room,subjects,view,request,openGroup,suggestedSubje
   }
   async function save(event:FormEvent) {
     event.preventDefault();
+    if(!manual&&personalBusy){setNotice("Finish your personal focus session before starting a group stopwatch.");return;}
     const success=await write({action:manual?"manual":"start",subject,activity:draft.activity,detail,shared,minutes:Number(minutes)},manual?"Study time logged.":"Stopwatch started.");
     if(success){setDetail("");setShared(false);}
   }
@@ -256,13 +264,14 @@ export function CanopyStudy({room,subjects,view,request,openGroup,suggestedSubje
             <p role="timer" aria-label="Elapsed study time" className="py-2 text-3xl font-bold tabular-nums">{clock(runningSeconds(session,stamp.now))}</p>
             <p className="text-xs text-secondary">{session.runningAt?"Stopwatch running":"Stopwatch paused"} · {session.shared?"Sharing with this group":"Private to you"}</p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <button type="button" className={soft} disabled={busy} onClick={()=>void write({action:session.runningAt?"pause":"resume",id:session.id})}>{session.runningAt?"Pause":"Resume"}</button>
+              <button type="button" className={soft} disabled={busy||!session.runningAt&&personalBusy} onClick={()=>void write({action:session.runningAt?"pause":"resume",id:session.id})}>{session.runningAt?"Pause":"Resume"}</button>
               <button type="button" className={soft} disabled={busy} onClick={()=>void write({action:"finish",id:session.id},"Study time saved.").then(ok=>{if(ok&&data.reflectionAvailable)setReflection({id:session.id,outcome:""});})}>Finish & save</button>
               {destination&&subject===session.subject&&draft.activity===session.activity&&<a className={soft} href={destination}>Open {canopyActivities[session.activity].toLowerCase()}</a>}
             </div>
             {logActions(session)}
           </div>}
           {otherSession && <div className="mt-4 rounded-xl border border-[var(--surface-border)] p-3 text-sm">Your stopwatch is in {otherSession.name}. <button type="button" className="hub-link min-h-10" onClick={()=>openGroup(otherSession.id)}>Open that group</button></div>}
+          <p className="text-xs text-secondary mt-3">Canopy logs belong to this group. Avoid counting the same minutes in both timers. <Link href="/hub?view=focus" className="text-accent underline">Open your personal study tracker</Link>.</p>{personalBusy&&<p role="status" className="text-sm mt-2 text-amber-600">Personal focus is already running or paused. Finish it before starting a group stopwatch.</p>}
           <div className="mt-4 flex flex-wrap gap-2" aria-label="Logging method">
             <button type="button" className={soft} aria-pressed={!manual} disabled={Boolean(session||otherSession)} onClick={()=>setManual(false)}>Stopwatch</button>
             <button type="button" className={soft} aria-pressed={manual} onClick={()=>setManual(true)}>Log past study</button>
@@ -280,7 +289,7 @@ export function CanopyStudy({room,subjects,view,request,openGroup,suggestedSubje
             {manual&&<label className="block text-sm">Minutes studied<input className={input} type="number" min={1} max={720} required value={minutes} onChange={e=>setMinutes(e.target.value)} /></label>}
             <label className="flex items-start gap-2 text-sm"><input className="mt-1" type="checkbox" checked={shared} onChange={e=>setShared(e.target.checked)}/><span>Share subject, activity type and study time with this group. In a private group, a completed stopwatch session of at least five minutes also grows the group garden and can count toward Canopy XP if you separately opted in to the league. Private notes are never shared.</span></label>
             <div className="flex flex-wrap items-center gap-2">
-              <button className={soft} disabled={busy||!subject}>{manual?"Save manual log":"Start stopwatch"}</button>
+              <button className={soft} disabled={busy||!subject||!manual&&personalBusy}>{manual?"Save manual log":"Start stopwatch"}</button>
               {!manual&&destination&&<p className="text-xs text-secondary">You can open the ElevateU resource after starting.</p>}
             </div>
           </form>}
@@ -293,7 +302,7 @@ export function CanopyStudy({room,subjects,view,request,openGroup,suggestedSubje
           <h3 className="flex items-center gap-2 text-lg font-bold"><BookOpen className="size-5" aria-hidden="true"/> My log</h3>
           <p className="mt-1 text-sm text-secondary">Your latest entries in this group. Manual entries are labelled.</p>
           {!data.mine.length?<p className="mt-5 text-sm text-secondary"><Sprout className="mb-2 size-5" aria-hidden="true"/> Your study log is empty.</p>:
-            <ul className="mt-4 space-y-2">{data.mine.map(entry=><li key={entry.id} className="rounded-xl border border-[var(--surface-border)] p-3 text-sm">
+            <><div className="grid sm:grid-cols-2 gap-2 mt-3"><label className="text-xs">Log type<select className={input} value={logFilter} onChange={e=>setLogFilter(e.target.value)}><option value="all">All</option><option value="timer">Stopwatch</option><option value="manual">Manual</option></select></label><label className="text-xs">Subject<select className={input} value={subjectFilter} onChange={e=>setSubjectFilter(e.target.value)}><option value="">All subjects</option>{[...new Set(data.mine.map(e=>e.subject))].sort().map(s=><option key={s}>{s}</option>)}</select></label></div><ul className="mt-4 space-y-2">{data.mine.filter(e=>(logFilter==="all"||e.source===logFilter)&&(!subjectFilter||subjectFilter===e.subject)).map(entry=><li key={entry.id} className="rounded-xl border border-[var(--surface-border)] p-3 text-sm">
               <p className="break-words font-semibold">{entry.subject} · {format(entry.seconds)}</p>
               <p className="text-xs text-secondary">{canopyActivities[entry.activity]} · {entry.source==="manual"?"Manual log":"Stopwatch"}</p>
               {entry.detail&&<p className="mt-2 break-words text-xs"><LockKeyhole className="mr-1 inline size-3" aria-hidden="true"/><strong>{entry.source==="timer"?"Intention: ":"Study note: "}</strong>{entry.detail}</p>}
@@ -301,7 +310,7 @@ export function CanopyStudy({room,subjects,view,request,openGroup,suggestedSubje
               {entry.completedAt&&<time className="text-xs text-secondary" dateTime={entry.completedAt}>{when.format(new Date(entry.completedAt))}</time>}
               <p className="mt-1 text-xs text-secondary">{entry.shared?"Shared with this group":"Private to you"}</p>
               {logActions(entry)}
-            </li>)}</ul>}
+            </li>)}</ul></>}
         </section>
       </div></>}
   </div>;

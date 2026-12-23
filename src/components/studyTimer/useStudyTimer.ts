@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { saveHubActivity, useHubActivity } from "@/components/hub/hubActivityStorage";
 import { useStudy } from "@/components/study/studyStorage";
 import {quickFocus} from "@/components/hub/FocusTimer";
+import {readPlannedStudy} from "@/components/hub/plannedStudyStorage";
 import { finishSession, pauseSession, questionsOn, resumeSession, startSession, tick, type TimerState, type TimerSubject } from "@/lib/studyTimer";
 import { examBoardsFor, levelLabels, resolveSubjectForLevel, type Level } from "@/lib/subjects";
 import { getTimer, setTimer, setTimerUi, showSummary, useTimer } from "./studyTimerStore";
@@ -48,7 +49,7 @@ export function useSubjectChoices(): TimerSubject[] {
     add(page);
     timer.recent.forEach(add);
     subjects.forEach(s => add({ key: s.path, name: s.name, detail: [s.board, s.level].filter(Boolean).join(" ") }));
-    return [...out.values()].slice(0, 8);
+    return [...out.values()];
   }, [page, timer.recent, subjects]);
 }
 
@@ -61,25 +62,26 @@ export function useTimerActions() {
   const commit = (next: TimerState) => setTimer(next, owner);
   const finish = (show = true) => {
     const result = finishSession(getTimer(owner), Date.now(), questionsToday());
-    if (result.activity) saveHubActivity(result.activity, owner);
+    if (result.activity&&!saveHubActivity(result.activity, owner)) return false;
     commit(result.state);
     if (show && result.summary) showSummary(result.summary, owner);
+    return true;
   };
   return {
-    start(subject: TimerSubject, activity?:string, resourceHref?:string) {
-      if(!owner||quickFocus(owner,25,false)==="busy")return;
+    start(subject: TimerSubject, activity?:string, resourceHref?:string,taskId?:string) {
+      if(!owner||readPlannedStudy(owner)||quickFocus(owner,25,false)==="busy")return;
       const current = getTimer(owner);
       if (current.session) {
-        if (current.session.subject.key === subject.key) { commit(resumeSession(current, Date.now())); return; }
-        finish(false);
+        if (current.session.subject.key === subject.key&&(!taskId||current.session.taskId===taskId)) { commit(resumeSession(current, Date.now())); return; }
+        if(!finish(false))return;
       }
-      commit(startSession(getTimer(owner), subject, Date.now(), questionsToday(), newId(),activity,resourceHref));
+      commit(startSession(getTimer(owner), subject, Date.now(), questionsToday(), newId(),activity,resourceHref,taskId));
     },
     pause() { commit(pauseSession(getTimer(owner), Date.now())); },
     resume() { commit(resumeSession(getTimer(owner), Date.now())); },
     finish,
     setMode(mode: TimerState["mode"]) { const t = getTimer(owner); if (!t.session) commit({ ...t, mode }); },
-    setMinutes(patch: Partial<Pick<TimerState, "countdownMinutes" | "focusMinutes" | "breakMinutes">>) { commit({ ...getTimer(owner), ...patch }); },
+    setMinutes(patch: Partial<Pick<TimerState, "countdownMinutes" | "focusMinutes" | "breakMinutes" | "longBreakMinutes" | "longBreakEvery">>) { commit({ ...getTimer(owner), ...patch }); },
     open(tab?: "timer" | "groups" | "boards" | "insights") { setTimerUi({ open: true, ...(tab ? { tab } : {}) }); },
   };
 }
@@ -97,7 +99,7 @@ export function useTimerTicker() {
     if (!due) return;
     if (due === "finish") {
       const result = finishSession(state, now, questionsOn(rows, now));
-      if (result.activity) saveHubActivity(result.activity, owner);
+      if (result.activity&&!saveHubActivity(result.activity, owner))return;
       setTimer(result.state, owner);
       if (result.summary) showSummary(result.summary, owner);
       chime();

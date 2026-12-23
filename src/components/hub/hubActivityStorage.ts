@@ -63,9 +63,12 @@ export function saveHubActivity(row: HubActivity, owner: string | null) {
   if (!owner) return false;
   try {
     const key = ownedActivityKey(owner);
-    const old = snapshot(key);
+    const raw=localStorage.getItem(key),old=snapshot(key);
+    if(raw!==null){const original=JSON.parse(raw);if(!Array.isArray(original)||original.length!==old.length)return false;}
     if (old.some(item => item.id === row.id)) return true;
-    localStorage.setItem(key, JSON.stringify([row, ...old].slice(0, 1000)));
+    if(old.length>=2500)return false;
+    const next=JSON.stringify([row,...old]);if(next.length>2_000_000||localStorage.getItem(key)!==raw)return false;
+    localStorage.setItem(key,next);
     window.dispatchEvent(new Event(event));
     return true;
   } catch { return false; }

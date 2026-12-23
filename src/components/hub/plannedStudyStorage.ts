@@ -59,7 +59,8 @@ export function preparePlannedStudy(owner: string, block: PlannerEntry, subject:
     const run: PlannedRun = {
       id: crypto.randomUUID(), block, examDates: [...new Set(examDates)].slice(0, 360), remainingMs,
       deadline: plannedPaperKey(block) ? null : now + remainingMs,
-      details: cleanFocusDetails({subject, subjectKey:block.subjectKey, activity:plannedPaperKey(block) ? "Past paper" : block.title}),
+      ...(plannedPaperKey(block)?{}:{intervals:[]}),
+      details: cleanFocusDetails({subject, subjectKey:block.subjectKey, activity:plannedPaperKey(block) ? "Past paper" : block.title,taskId:block.planKey?.startsWith("assignment:")?block.planKey.slice(11):undefined}),
     };
     if (writeRun(owner, run)) return {ok:true as const, run};
   } catch { /* Device storage or crypto may be unavailable. */ }
@@ -126,8 +127,8 @@ export function finishPlannedStudy(owner: string, id: string, receipt: PlannedRe
   if (!run.receipt && !writeRun(owner, {...run, receipt: savedReceipt})) return "storage";
   const paper = Boolean(plannedPaperKey(run.block));
   if (savedReceipt.seconds > 0 && !saveHubActivity({
-    ...savedReceipt, id: "plan:" + id, kind: paper ? "paper" : "focus",
-    ...(paper ? {paperDetails: run.details} : {details: run.details}),
+    endedAt:savedReceipt.endedAt,seconds:savedReceipt.seconds,id: "plan:" + id, kind: paper ? "paper" : "focus",
+    ...(paper ? {paperDetails: run.details} : {details:run.details?{...run.details,...(savedReceipt.intervals?{intervals:savedReceipt.intervals}:{})}:undefined}),
   }, owner)) return "storage";
 
   try {

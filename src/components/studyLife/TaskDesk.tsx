@@ -1,5 +1,9 @@
 "use client";
 import Link from "next/link";
+import {useOwnedHubActivity} from "@/components/hub/hubActivityStorage";
+import {useFocusLog} from "@/lib/focusLogStorage";
+import {studyRecords,taskEffort} from "@/lib/focusTracking";
+import {formatStudyTime} from "@/lib/hubActivity";
 import {useSearchParams} from "next/navigation";
 import {useCallback,useEffect,useMemo,useRef,useState,useSyncExternalStore,type FormEvent} from "react";
 import {ArrowRight,CalendarDays,Check,ClipboardList,Clock,Flag,Inbox,LayoutGrid,List,Plus,Search,Star,Target,Trash2,Undo2,X} from "lucide-react";
@@ -128,6 +132,7 @@ function TaskTimeline({rows,entries,today,onOpen}:{rows:readonly StudentAssignme
 export function TaskDesk(props:Props){
  const {owner,subjects,today,now,examDates}=props,identity=useAccountOwner(),rows=useTasks(owner),entries=usePlannerEntries(owner);
  const {state,valid}=useTaskDesk(owner);
+ const focusRows=useOwnedHubActivity(),focusLog=useFocusLog(owner),focusRecords=useMemo(()=>studyRecords(focusRows,focusLog?.entries??[]),[focusRows,focusLog]);
  const params=useSearchParams(),initialId=params.get("taskId"),captureRequested=params.get("capture")==="1";
  const [filter,setFilter]=useState<TaskFilter>({...defaultTaskFilter}),[layoutOverride,setLayoutOverride]=useState<TaskLayout>(),[selection,setSelection]=useState({query:initialId,id:initialId}),[editing,setEditing]=useState<"new"|"edit"|null>(null),[capture,setCapture]=useState(""),[captureDraft,setCaptureDraft]=useState<QuickTaskDraft>(),[message,setMessage]=useState(""),[schedule,setSchedule]=useState(false);
  const [visibleLimit,setVisibleLimit]=useState(100);
@@ -211,6 +216,7 @@ export function TaskDesk(props:Props){
     </section>
     {selectedRow&&!editing&&<section id="task-detail" aria-label="Selected task" className={styles.editor+" space-y-3 scroll-mt-28"}><div className="flex flex-wrap justify-between gap-2"><div><p className={styles.eyebrow}>Selected task</p><h3 className="text-lg font-bold">{selectedRow.title}</h3><p className="text-xs text-secondary">{assignmentKinds[selectedRow.kind]} · {assignmentStatuses[selectedRow.status]} · {duration(selectedRow.estimateMinutes)}</p></div><button className={btn} onClick={()=>setSelected(null)}><X size={15}/>Close</button></div>
      <div className="grid grid-cols-2 gap-2"><div className={styles.detail}><h4 className="font-semibold text-sm">Work date</h4><p className="text-sm">{format(selectedRow.task?.workDate)}{selectedRow.task?.workTime?" · "+selectedRow.task.workTime:""}</p><button className={btn+" mt-2"} onClick={()=>update(selectedRow,{task:{...selectedRow.task,workDate:taskDateAfter(today,1)}},"Work date moved to tomorrow. Hard deadline unchanged.")}>Move to tomorrow</button></div><div className={styles.detail}><h4 className="font-semibold text-sm">Hard deadline</h4><p className="text-sm">{format(selectedRow.dueDate)}{selectedRow.dueTime?" · "+selectedRow.dueTime:""}</p><p className="text-xs text-secondary mt-2">Only edit when the actual cutoff changes.</p></div></div>
+     <TaskEffortCard task={selectedRow} records={focusRecords}/>
      {selectedRow.instructions&&<p className="whitespace-pre-wrap break-words text-sm">{selectedRow.instructions}</p>}
      {!!selectedRow.subtasks.length&&<div className={styles.detail}><h4 className="font-semibold">Checklist</h4>{selectedRow.subtasks.map(s=><label className="flex gap-2 items-center min-h-10 text-sm" key={s.id}><input type="checkbox" checked={s.done} onChange={e=>update(selectedRow,{subtasks:selectedRow.subtasks.map(x=>x.id===s.id?{...x,done:e.target.checked}:x)},"Checklist updated.")}/>{s.label}</label>)}</div>}
      <div className="flex flex-wrap gap-2"><button className={btn} onClick={()=>{setEditing("edit");setSchedule(false);}}>Edit task</button>{!assignmentClosed(selectedRow)&&<><button className={btn} onClick={()=>setSchedule(s=>!s)}>Schedule work block</button><Link className={btn+" "+styles.primary} href={"/hub?view=focus&assignmentId="+encodeURIComponent(selectedRow.id)}><Clock size={16}/>Start studying</Link></>}<Link className={btn} href={assignmentHref(selectedRow.id)}><ClipboardList size={16}/>Full workspace: files, notes & feedback</Link></div>
@@ -223,3 +229,5 @@ export function TaskDesk(props:Props){
   <p className="text-xs text-secondary">Tasks, lists, saved views and reminders stay private to this browser profile. There is no live Todoist/TickTick account connection or external sharing.</p>
  </div>;
 }
+
+function TaskEffortCard({task,records}:{task:StudentAssignment;records:ReturnType<typeof studyRecords>}){const e=taskEffort(task,records);return <div className={styles.detail}><h4 className="font-semibold text-sm">Actual study effort</h4><p className="text-xs text-secondary">{formatStudyTime(e.timed)} tracked · {formatStudyTime(e.manual)} personal log · {formatStudyTime(e.estimate)} estimated · {e.rounds} completed Pomodoros</p><progress className="w-full" aria-label="Measured time versus estimated work" max={Math.max(1,e.estimate)} value={Math.min(e.estimate,e.timed)}/><Link className="hub-link text-xs" href="/hub?view=focus">Open study tracker</Link></div>;}

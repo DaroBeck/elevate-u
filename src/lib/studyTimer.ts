@@ -4,6 +4,7 @@
 
 import { dayKey, type HubActivity } from "./hubActivity";
 import {focusResourceHref} from "./focusResource";
+import {addInterval,cleanIntervals,type FocusInterval} from "./focusTracking";
 
 export type TimerMode = "stopwatch" | "countdown" | "pomodoro";
 export type TimerTab = "timer" | "groups" | "boards" | "insights";
@@ -23,6 +24,8 @@ export type TimerSession = {
   /** Optional actual task selected at the focus launchpad. */
   activity?: string;
   resourceHref?:string;
+  taskId?:string;
+  intervals?:FocusInterval[];
   /** Countdown and Pomodoro: the focus time this run is aiming for. */
   targetMs?: number;
   phase?: PomodoroPhase;
@@ -36,13 +39,15 @@ export type TimerState = {
   countdownMinutes: number;
   focusMinutes: number;
   breakMinutes: number;
+  longBreakMinutes?:number;
+  longBreakEvery?:number;
   session: TimerSession | null;
   recent: TimerSubject[];
 };
 
 export type TimerUi = { open: boolean; tab: TimerTab; docked: boolean; x: number; y: number };
 
-export const defaultTimer: TimerState = { mode: "stopwatch", countdownMinutes: 30, focusMinutes: 25, breakMinutes: 5, session: null, recent: [] };
+export const defaultTimer: TimerState = { mode: "stopwatch", countdownMinutes: 30, focusMinutes: 25, breakMinutes: 5, longBreakMinutes:15,longBreakEvery:4, session: null, recent: [] };
 export const defaultTimerUi: TimerUi = { open: false, tab: "timer", docked: false, x: -1, y: -1 };
 
 const minute = 60_000;
@@ -71,7 +76,7 @@ export function parseTimer(raw: string | null): TimerState {
     const value = JSON.parse(raw);
     if (!value || typeof value !== "object") return defaultTimer;
     const mode: TimerMode = value.mode === "countdown" || value.mode === "pomodoro" ? value.mode : "stopwatch";
-    const recent = Array.isArray(value.recent) ? value.recent.map(cleanSubject).filter(Boolean).slice(0, 8) as TimerSubject[] : [];
+    const recent = Array.isArray(value.recent) ? value.recent.map(cleanSubject).filter(Boolean).slice(0, 64) as TimerSubject[] : [];
     let session: TimerSession | null = null;
     const s = value.session;
     const subject = cleanSubject(s?.subject);
@@ -83,6 +88,8 @@ export function parseTimer(raw: string | null): TimerState {
         questionsAtStart: int(s.questionsAtStart, 0, 10_000, 0),
         ...(cleanText(s.activity) ? {activity:cleanText(s.activity)} : {}),
         ...(focusResourceHref(s.resourceHref)?{resourceHref:focusResourceHref(s.resourceHref)}:{}),
+        ...(typeof s.taskId==="string"&&/^[a-zA-Z0-9:_-]{1,100}$/.test(s.taskId)?{taskId:s.taskId}:{}),
+        ...(cleanIntervals(s.intervals)?{intervals:cleanIntervals(s.intervals)}:{}),
         ...(time(s.targetMs) && s.targetMs <= 12 * 60 * minute ? { targetMs: s.targetMs } : {}),
         ...(s.phase === "focus" || s.phase === "break" ? { phase: s.phase } : {}),
         ...(time(s.breakEndsAt) ? { breakEndsAt: s.breakEndsAt } : {}),
@@ -94,6 +101,7 @@ export function parseTimer(raw: string | null): TimerState {
       countdownMinutes: int(value.countdownMinutes, 1, 600, 30),
       focusMinutes: int(value.focusMinutes, 5, 120, 25),
       breakMinutes: int(value.breakMinutes, 1, 60, 5),
+      longBreakMinutes:int(value.longBreakMinutes,1,60,15),longBreakEvery:int(value.longBreakEvery,2,8,4),
       session, recent,
     };
   } catch { return defaultTimer; }
@@ -120,15 +128,16 @@ export function remainingMs(session: TimerSession, now: number) {
 export function isRunning(state: TimerState) { return Boolean(state.session?.runningSince); }
 
 function remember(recent: TimerSubject[], subject: TimerSubject) {
-  return [subject, ...recent.filter(item => item.key !== subject.key)].slice(0, 8);
+  return [subject, ...recent.filter(item => item.key !== subject.key)].slice(0, 64);
 }
 
-export function startSession(state: TimerState, subject: TimerSubject, now: number, questionsToday: number, id: string, activity?:string, resourceHref?:string): TimerState {
+export function startSession(state: TimerState, subject: TimerSubject, now: number, questionsToday: number, id: string, activity?:string, resourceHref?:string, taskId?:string): TimerState {
   if (state.session) return state;
   const targetMs = state.mode === "countdown" ? state.countdownMinutes * minute : state.mode === "pomodoro" ? state.focusMinutes * minute : undefined;
   return {
     ...state, recent: remember(state.recent, subject),
-    session: { id, subject, startedAt: now, runningSince: now, accumulatedMs: 0, questionsAtStart: questionsToday,
+    session: { id, subject, startedAt: now, runningSince: now, accumulatedMs: 0, questionsAtStart: questionsToday, intervals:[],
+      ...(taskId&&/^[a-zA-Z0-9:_-]{1,100}$/.test(taskId)?{taskId}:{}),
       ...(cleanText(activity)?{activity:cleanText(activity)}:{}),
       ...(focusResourceHref(resourceHref)?{resourceHref:focusResourceHref(resourceHref)}:{}),
       ...(targetMs ? { targetMs } : {}), ...(state.mode === "pomodoro" ? { phase: "focus" as const, rounds: 0 } : {}) },
@@ -138,7 +147,9 @@ export function startSession(state: TimerState, subject: TimerSubject, now: numb
 export function pauseSession(state: TimerState, now: number): TimerState {
   const s = state.session;
   if (!s?.runningSince) return state;
-  return { ...state, session: { ...s, runningSince: null, accumulatedMs: elapsedMs(s, now) } };
+  const banked=Math.min(elapsedMs(s,now),s.targetMs??108_000_000);
+  const end=s.runningSince+Math.max(0,banked-s.accumulatedMs);
+  return { ...state, session: { ...s, runningSince: null, accumulatedMs: banked, intervals:addInterval(s.intervals,s.runningSince,end) } };
 }
 
 export function resumeSession(state: TimerState, now: number): TimerState {
@@ -167,24 +178,26 @@ export function tick(state: TimerState, now: number): { state: TimerState; due?:
     return { state: { ...state, session: { ...s, breakEndsAt: undefined } }, due: "break-over" };
   }
   if (!s.runningSince || s.targetMs === undefined || elapsedMs(s, now) < s.targetMs) return { state };
-  const banked = { ...s, runningSince: null, accumulatedMs: s.targetMs };
+  const banked = { ...s, runningSince: null, accumulatedMs: s.targetMs, intervals:addInterval(s.intervals,s.runningSince,s.runningSince+Math.max(0,s.targetMs-s.accumulatedMs)) };
   if (state.mode === "pomodoro") {
-    return { state: { ...state, session: { ...banked, phase: "break", rounds: (s.rounds ?? 0) + 1, breakEndsAt: now + state.breakMinutes * minute } }, due: "break" };
+    return { state: { ...state, session: { ...banked, phase: "break", rounds: (s.rounds ?? 0) + 1, breakEndsAt: now + (((s.rounds??0)+1)%(state.longBreakEvery??4)===0?(state.longBreakMinutes??15):state.breakMinutes) * minute } }, due: "break" };
   }
   return { state: { ...state, session: banked }, due: "finish" };
 }
 
-export type SessionSummary = { id: string; subject: TimerSubject; activity?:string; seconds: number; questions: number; startedAt: number; endedAt: number };
+export type SessionSummary = { id: string; subject: TimerSubject; activity?:string; seconds: number; questions: number; rounds?:number; taskId?:string; startedAt: number; endedAt: number };
 
 export function finishSession(state: TimerState, now: number, questionsToday?: number): { state: TimerState; summary?: SessionSummary; activity?: HubActivity } {
   const s = state.session;
   if (!s) return { state };
-  const seconds = Math.min(108_000, Math.round(elapsedMs(s, now) / 1000));
-  const summary: SessionSummary = { id: s.id, subject: s.subject, ...(s.activity?{activity:s.activity}:{}), seconds, startedAt: s.startedAt, endedAt: now,
+  const ms=Math.min(108_000_000,elapsedMs(s,now),s.targetMs??Infinity);
+  const seconds=Math.round(ms/1000);
+  const intervals=s.runningSince?addInterval(s.intervals,s.runningSince,s.runningSince+Math.max(0,ms-s.accumulatedMs)):s.intervals;
+  const summary: SessionSummary = { id: s.id, subject: s.subject, ...(s.activity?{activity:s.activity}:{}), seconds, startedAt: s.startedAt, endedAt: now, rounds:s.rounds,taskId:s.taskId,
     questions: questionsToday === undefined ? 0 : Math.max(0, questionsToday - s.questionsAtStart) };
   const activity: HubActivity | undefined = seconds >= 30 ? {
     id: s.id, kind: "focus", endedAt: now, seconds,
-    details: { subject: s.subject.name, activity: s.activity || "Study timer", ...(s.subject.key.startsWith("/") ? { subjectKey: s.subject.key } : {}) },
+    details: { subject: s.subject.name, activity: s.activity || "Study timer", subjectKey:s.subject.key, ...(s.taskId?{taskId:s.taskId}:{}), ...(intervals?{intervals}:{}),rounds:s.rounds??0,mode:state.mode },
   } : undefined;
   return { state: { ...state, session: null }, summary, activity };
 }

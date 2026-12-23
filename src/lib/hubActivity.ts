@@ -9,11 +9,11 @@ export function dayKey(ms: number) {
 }
 
 export function parseActivities(raw: string | null): HubActivity[] {
-  if (!raw || raw.length > 700_000) return [];
+  if (!raw || raw.length > 2_000_000) return [];
   try {
     const rows: unknown = JSON.parse(raw);
     if (!Array.isArray(rows)) return [];
-    return rows.slice(0, 1000).filter((row): row is HubActivity => row &&
+    return rows.slice(0, 2500).filter((row): row is HubActivity => row &&
       typeof row.id === "string" && row.id.length > 0 && row.id.length <= 300 &&
       Number.isFinite(row.endedAt) && row.endedAt > 0 &&
       Number.isInteger(row.seconds) && row.seconds >= 0 && row.seconds <= 108000 &&

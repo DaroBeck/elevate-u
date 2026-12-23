@@ -4,7 +4,7 @@ import type { HubFirstStep } from "./hubFirstStep";
 import {assignmentClosed,assignmentHref,assignmentPlanKey,sortedAssignments,type StudentAssignment} from "./studentAssignments";
 import { customSubject, type TimerSubject } from "./studyTimer";
 
-export type LaunchChoice = { id:string; title:string; minutes:number; detail:string; subject:TimerSubject; href?:string; block?:PlannerEntry };
+export type LaunchChoice = { id:string; title:string; minutes:number; detail:string; subject:TimerSubject; href?:string; taskId?:string; block?:PlannerEntry };
 const general=customSubject("Independent study")!;
 const exactSubject=(subject:StudySubject):TimerSubject=>({key:subject.path,name:subject.name,detail:[subject.board,subject.level].filter(Boolean).join(" · ")});
 export {focusResourceHref} from "./focusResource";
@@ -24,7 +24,7 @@ export function focusLaunchChoices(input:{entries:readonly PlannerEntry[];subjec
   const chosenAssignments=[...new Map([...(explicit?[explicit]:[]),...assignmentChoices.slice(0,3)].map(a=>[a.id,a])).values()];
   for(const assignment of chosenAssignments){
     const subject=subjects.find(s=>s.path===assignment.subjectPath);
-    choices.push({id:"assignment:"+assignment.id,title:assignment.title,minutes:Math.max(5,Math.min(input.busy?10:45,assignment.remainingMinutes??assignment.estimateMinutes)),detail:assignment.dueDate?"Assignment · Due "+assignment.dueDate:"Assignment · No deadline",subject:subject?exactSubject(subject):general,href:assignmentHref(assignment.id)});
+    choices.push({id:"assignment:"+assignment.id,title:assignment.title,minutes:Math.max(5,Math.min(input.busy?10:45,assignment.remainingMinutes??assignment.estimateMinutes)),detail:assignment.dueDate?"Assignment · Due "+assignment.dueDate:"Assignment · No deadline",subject:subject?exactSubject(subject):general,href:assignmentHref(assignment.id),taskId:assignment.id});
   }
   const step=input.step;
   if(step?.kind==="open"&&step.href!=="/hub?view=exams"&&step.href!=="/hub?view=plan"){
