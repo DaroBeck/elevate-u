@@ -12,7 +12,7 @@ test("school assessment storage isolates owners, preserves invalid history and p
  try{
    const draft={...emptyAssessmentDraft("2026-11-11"),title:"Class test",subject:"Biology",marks:{earned:6,available:10}};
    const saved=saveSchoolAssessment("alice",draft,undefined,100);
-   assert.equal(saved.ok,true);if(!saved.ok)throw Error(saved.message);
+   if(!saved.ok)throw Error(saved.message);
    assert.equal(readSchoolAssessments("alice").length,1);
    assert.equal(readSchoolAssessments("bob").length,0);
    assert.equal(readSchoolAssessments("alice")[0].title,"Class test");
