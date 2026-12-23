@@ -1,21 +1,23 @@
 "use client";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { ArrowLeft,ArrowRight,BookOpen,Brain,Gamepad2,Leaf,Mountain,Swords,Target,Users } from "lucide-react";
-import { useMemo } from "react";
+import { ArrowLeft,ArrowRight,BookOpen,Brain,Gamepad2,Leaf,Mountain,Swords,Target,Users,Compass,Medal,Clock,CheckCircle,Lock,Search,ChevronDown } from "lucide-react";
+import { useMemo,useState } from "react";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import { arcadePilotCourses,getArcadeQuestions } from "@/lib/arcadeQuestions";
 import { useArcadeStats } from "./ArcadeStatsStore";
 import { useRescueProfile } from "./topicRescueStorage";
 import { useBossTrails } from "./bossTrailStorage";
 import { rescueStats } from "@/lib/topicRescue";
+import { arcadePassport,recentArcadeActivity } from "@/lib/arcadePassport";
+import { buildSubjectTrails } from "@/lib/bossTrails";
 import "./revision-arcade.css";
 const Recall=dynamic(()=>import("./RecallArcade").then(m=>m.RecallArcade));
 const Rescue=dynamic(()=>import("./TopicRescue").then(m=>m.TopicRescue));
 const Boss=dynamic(()=>import("./BossTrails").then(m=>m.BossTrails));
 const Duels=dynamic(()=>import("./RevisionDuels").then(m=>m.RevisionDuels));
 export const arcadeGames=[
-  {id:"recall",title:"Recall Arcade",description:"Turn your own flashcards into five different games. Every missed card goes back to your review queue.",short:"Flashcards · 3–10 min",icon:Brain,style:"recall"},
+  {id:"recall",title:"Recall Arcade",description:"Turn your own flashcards into seven different games. Every missed card goes back to your review queue.",short:"Flashcards · 3–10 min",icon:Brain,style:"recall"},
   {id:"rescue",title:"Topic Rescue",description:"Bring a little garden back to life by tackling topics you want to revisit, one answer at a time.",short:"Topic practice · 3–7 questions",icon:Leaf,style:"rescue"},
   {id:"boss",title:"Boss Battles & Subject Trails",description:"Climb through progressively harder checkpoints. Show the method where a question needs it, then take on the final boss.",short:"Method and challenge · your pace",icon:Mountain,style:"boss"},
   {id:"duels",title:"Revision Duels",description:"Challenge a classmate or work together. Same course, same questions, accuracy over speed.",short:"Private match · 2 players",icon:Swords,style:"duels"},
@@ -41,14 +43,33 @@ function GameArt({game}:{game:ArcadeGame}){
 }
 function Lobby({owner,subjects,duelsAvailable}:{owner:string;subjects:readonly StudySubject[];duelsAvailable:boolean}){
   const {stats}=useArcadeStats(owner);
-  const rescue=rescueStats(useRescueProfile(owner));
+  const rescueProfile=useRescueProfile(owner);
+  const rescue=rescueStats(rescueProfile);
   const trails=useBossTrails(owner);
   const finished=trails.filter(t=>t.completedAt).length;
   const hits=trails.reduce((sum,trail)=>sum+trail.solved.length,0);
   const supported=subjects.filter(s=>getArcadeQuestions(s.path).length>0).length;
+  const [courseScope,setCourseScope]=useState<"all"|"mine">("all");
+  const [courseQuery,setCourseQuery]=useState("");
+  const [showPassport,setShowPassport]=useState(true);
+  const [showCoverage,setShowCoverage]=useState(false);
+  const passport=arcadePassport(stats,rescueProfile,trails);
+  const recent=recentArcadeActivity(stats,rescueProfile,trails);
+  const courseRows=useMemo(()=>[...new Map([...arcadePilotCourses,...subjects.filter(s=>getArcadeQuestions(s.path).length)].map(s=>[s.path,s])).values()].map(course=>{
+    const questions=getArcadeQuestions(course.path);
+    const courseTrails=buildSubjectTrails(course.path,questions);
+    return {...course,questionCount:questions.length,fullTrails:courseTrails.filter(t=>t.full).length};
+  }),[subjects]);
+  const filteredCourses=courseRows.filter(course=>(courseScope==="all"||subjects.some(s=>s.path===course.path))&&[course.name,course.board,course.level].join(" ").toLowerCase().includes(courseQuery.trim().toLowerCase()));
+  const totalTrailCheckpoints=hits;
+  const reviewCount=rescue.review+rescue.followUp;
+  const recommended=reviewCount?"rescue":totalTrailCheckpoints&&!finished?"boss":stats.rounds===0?"recall":"boss";
+  const recommendation=arcadeGames.find(game=>game.id===recommended)!;
+  const recReason=reviewCount?reviewCount+" questions to revisit":totalTrailCheckpoints&&!finished?"Continue where you left off":stats.rounds===0?"Make your first round from your cards":"Try a new challenge";
+  const savedName=(path:string)=>courseRows.find(c=>c.path===path)?.name;
   return <>
     <section className="arcade-hero hub-card" aria-labelledby="arcade-heading">
-      <div><p className="arcade-kicker"><Gamepad2 size={18}/> Your revision playground</p><h2 id="arcade-heading">Revision Arcade</h2><p>One more question, one more little victory. Practise your own flashcards, restore a garden, tackle a boss trail or challenge a friend.</p><div className="arcade-pills"><span><Target size={15}/> Accuracy, not speed</span><span><BookOpen size={15}/> Explanations on every retry</span><span><Users size={15}/> Solo & private play</span></div></div>
+      <div><p className="arcade-kicker"><Gamepad2 size={18}/> Your revision playground</p><h2 id="arcade-heading">Revision Arcade</h2><p>One more question, one more little victory. Practise your own flashcards, restore a garden, tackle a boss trail or challenge a friend.</p><div className="arcade-pills"><span><Target size={15}/> Accuracy, not speed</span><span><BookOpen size={15}/> Helpful explanations and retries</span><span><Users size={15}/> Solo & private play</span></div></div>
       <div className="arcade-hero-art" aria-hidden><GameArt game="recall"/><GameArt game="rescue"/><GameArt game="boss"/><GameArt game="duels"/></div>
     </section>
     <section className="arcade-stat-grid" aria-label="Your private arcade progress">
@@ -56,13 +77,31 @@ function Lobby({owner,subjects,duelsAvailable}:{owner:string;subjects:readonly S
       <div className="hub-card"><p>Rescue questions</p><strong>{rescue.solved}</strong><span>{rescue.rank.name}</span></div>
       <div className="hub-card"><p>Trail checkpoints</p><strong>{hits}</strong><span>{finished} completed trail{finished===1?"":"s"}</span></div>
     </section>
-    <h3 className="arcade-section-heading">Choose a game</h3>
+    <section className="arcade-start hub-card" aria-label="Find your next revision game">
+      <div className="arcade-start-symbol"><Compass size={28}/></div><div><p className="arcade-kicker">Your next adventure</p><h3>{recommendation.title}</h3><p>{recReason}. There’s no countdown or daily requirement.</p></div>
+      <Link className="hub-soft arcade-start-action" href={arcadeHref(recommendation.id)}>Start here <ArrowRight size={17}/></Link>
+    </section>
+        <h3 className="arcade-section-heading">Choose a game</h3>
     <div className="arcade-game-grid">
       {arcadeGames.map(game=><Link href={arcadeHref(game.id)} className={"arcade-game-card arcade-"+game.style} key={game.id}>
         <div className="arcade-game-visual"><span className="arcade-icon"><game.icon size={21}/></span><GameArt game={game.id}/><span className="arcade-type">{game.short}</span></div>
         <div className="arcade-card-body"><h4>{game.title}</h4><p>{game.description}</p><div className="arcade-card-bottom"><span>{game.id==="recall"?stats.rounds? "Play again":"Your cards":game.id==="rescue"?rescue.solved?"Return to your garden":"Solo game":game.id==="boss"?finished?"Continue your trails":"Solo challenge":duelsAvailable?"Private invitations":"Same-device play"}</span><strong>Open game <ArrowRight size={16}/></strong></div></div>
       </Link>)}
     </div>
+    <section className="arcade-passport hub-card" aria-label="Arcade passport">
+      <button type="button" className="arcade-disclosure" onClick={()=>setShowPassport(!showPassport)} aria-expanded={showPassport}><span className="arcade-disclosure-label"><Medal size={23}/><span><strong>Arcade passport</strong><small>{passport.earned} of {passport.stamps.length} stamps collected</small></span></span><ChevronDown size={18} className={showPassport?"arcade-turn":""}/></button>
+      {showPassport&&<><div className="arcade-passport-track" role="progressbar" aria-label="Passport stamps" aria-valuenow={passport.earned} aria-valuemin={0} aria-valuemax={passport.stamps.length}><i style={{width:passport.earned/passport.stamps.length*100+"%"}}/></div>
+      <div className="arcade-stamp-grid">{passport.stamps.map(stamp=><Link className={"arcade-stamp "+(stamp.current>=stamp.target?"earned":"")} href={arcadeHref(stamp.game)} key={stamp.id}><span className="arcade-stamp-art" aria-hidden>{stamp.icon}</span><span><strong>{stamp.title}</strong><small>{stamp.description}</small><span className="arcade-stamp-progress">{stamp.current>=stamp.target?<><CheckCircle size={13}/> Collected</>:<><Lock size={13}/> {Math.min(stamp.current,stamp.target)}/{stamp.target}</>}</span></span></Link>)}</div><p className="arcade-private-note">Your passport is a private collection, not a leaderboard or a currency. It never expires.</p></>}
+    </section>
+    <section className="hub-card arcade-journal" aria-label="Recent arcade activity">
+      <h3><Clock size={19}/> Your adventure journal</h3>
+      {!recent.length?<p className="arcade-private-note">Your completed rounds and checkpoints will appear here as you play.</p>:<ol>{recent.map((item,index)=><li key={item.game+item.at+index}><Link href={arcadeHref(item.game)}><strong>{item.title}</strong><span>{item.detail}{item.coursePath&&savedName(item.coursePath)?" · "+savedName(item.coursePath):""}</span></Link><time dateTime={new Date(item.at).toISOString()}>{new Date(item.at).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Europe/London"})}</time></li>)}</ol>}
+    </section>
+    <section className="hub-card arcade-coverage" aria-label="Available arcade courses">
+      <button type="button" className="arcade-disclosure" onClick={()=>setShowCoverage(!showCoverage)} aria-expanded={showCoverage}><span className="arcade-disclosure-label"><BookOpen size={23}/><span><strong>Explore the course collection</strong><small>{courseRows.length} starter or saved courses with original questions</small></span></span><ChevronDown size={18} className={showCoverage?"arcade-turn":""}/></button>
+      {showCoverage&&<><div className="arcade-course-filters"><label><Search size={16}/><input type="search" value={courseQuery} onChange={e=>setCourseQuery(e.target.value)} placeholder="Find a course or exam board" aria-label="Search arcade courses"/></label><div className="arcade-scope"><button type="button" aria-pressed={courseScope==="all"} onClick={()=>setCourseScope("all")}>All courses</button><button type="button" aria-pressed={courseScope==="mine"} onClick={()=>setCourseScope("mine")}>My subjects</button></div></div>
+      <ul className="arcade-course-list">{filteredCourses.map(course=><li key={course.path}><span><strong>{course.name}</strong><small>{course.level} · {course.board}</small></span><span className="arcade-course-count">{course.questionCount} questions</span><span className="arcade-course-count">{course.fullTrails} boss trails</span><Link className="hub-link" href={course.path}>Course <ArrowRight size={14}/></Link></li>)}</ul>{!filteredCourses.length&&<p className="arcade-private-note">No courses match. Try all courses or add a subject from the Library.</p>}<p className="arcade-private-note">These counts are actual original questions and completed difficulty sets, not whole-specification coverage.</p></>}
+    </section>
     <section className="hub-card p-4 sm:p-5"><h3 className="font-bold">Your library of games</h3><p className="mt-1 text-sm text-secondary">{supported?supported+" of your saved subjects have original practice questions ready.":"You can try a starter course before adding a subject."} Recall Arcade works from original flashcards you have saved yourself. New topic trails and questions can be added over time. The starter questions are independent ElevateU practice, not official exam papers; arcade scores are not exam grades or public league XP.</p><div className="mt-3 flex gap-4 flex-wrap"><Link href="/flashcards" className="hub-link">My flashcards <ArrowRight size={15}/></Link><Link href="/hub?view=subjects" className="hub-link">My subjects <ArrowRight size={15}/></Link></div></section>
   </>;
 }

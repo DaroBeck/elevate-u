@@ -7,12 +7,15 @@ export type ArcadeMethod={prompt:string;choices:string[];correctIndex:number;exp
 export type ArcadeQuestion={id:string;topic:string;difficulty:1|2|3;prompt:string;choices:string[];correctIndex:number;explanation:string;method?:ArcadeMethod};
 export const arcadePilotCourses:StudySubject[]=[
   {path:"/gcse/mathematics/aqa",name:"Mathematics",board:"AQA",level:"GCSE"},
+  {path:"/gcse/mathematics/edexcel",name:"Mathematics",board:"Edexcel",level:"GCSE"},
+  {path:"/gcse/mathematics/ocr",name:"Mathematics",board:"OCR",level:"GCSE"},
   {path:"/gcse/biology/aqa",name:"Biology",board:"AQA",level:"GCSE"},
   {path:"/gcse/chemistry/aqa",name:"Chemistry",board:"AQA",level:"GCSE"},
   {path:"/gcse/physics/aqa",name:"Physics",board:"AQA",level:"GCSE"},
   {path:"/a-level/mathematics/ocr-b",name:"Mathematics B (MEI)",board:"OCR",level:"A Level"},
   {path:"/a-level/biology/ocr-a",name:"Biology A",board:"OCR",level:"A Level"},
   {path:"/a-level/chemistry/edexcel",name:"Chemistry",board:"Edexcel",level:"A Level"},
+  {path:"/a-level/physics/aqa",name:"Physics",board:"AQA",level:"A Level"},
   {path:"/igcse/mathematics/edexcel-a",name:"Mathematics A",board:"Edexcel",level:"IGCSE"},
   {path:"/level-3/additional-maths/ocr",name:"Additional Maths (FSMQ)",board:"OCR",level:"Level 3"},
 ];
@@ -34,7 +37,7 @@ function choosePacks(level:string,slug:string):readonly TrailPack[]{
   // only broadly common, independently authored material is offered here. AS
   // trails deliberately avoid Year 13-only material.
   const senior=advanced.has(level),school=["gcse","igcse","o-level","national-5"].includes(level);
-  if(mathSubjects.has(slug))return senior?advancedMaths:school?foundationMaths:level==="level-3"&&slug.includes("additional")?[...foundationMaths,...advancedMaths.filter(p=>p.id!=="exponentials")]:level==="level-2"&&slug.includes("further")?[...foundationMaths,advancedMaths[0]]:[];
+  if(mathSubjects.has(slug))return senior?advancedMaths:school?foundationMaths:level==="level-3"&&slug.includes("additional")?[...foundationMaths,...advancedMaths.filter(p=>["differentiation","integration","quadratics"].includes(p.id))]:level==="level-2"&&slug.includes("further")?[...foundationMaths,advancedMaths[0]]:[];
   if(slug==="biology")return senior?advancedBiology:school?foundationBiology:[];
   if(slug==="chemistry")return senior?advancedChemistry:school?foundationChemistry:[];
   if(slug==="physics")return senior?advancedPhysics:school?foundationPhysics:[];

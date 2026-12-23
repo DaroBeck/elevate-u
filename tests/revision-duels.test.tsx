@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { duelView, duelRow, duelReview, duelStatus, validDuelAnswers, selectDuelQuestions, parseDuelInvite, type DuelPlayer, type DuelSnapshot } from "../src/lib/revisionDuels";
+import { duelView, duelRow, duelReview, duelStatus, duelTopicSummary, reviewMatches, eligibleDuelQuestions, validDuelAnswers, selectDuelQuestions, parseDuelInvite, type DuelPlayer, type DuelSnapshot } from "../src/lib/revisionDuels";
 import { localDuelTransport } from "../src/lib/revisionDuelDemo";
 import type { ArcadeQuestion } from "../src/lib/arcadeQuestions";
 import { RevisionDuels } from "../src/components/arcade/RevisionDuels";
@@ -64,6 +64,32 @@ test("only a complete bounded integer answer list can be marked",()=>{
   assert.equal(duelReview(snapshot,{seat:1,submitted:true,answers:[0,1,8]},{seat:2,submitted:true,answers:[0,1,2]}),undefined);
 });
 
+test("exact topic and length selection never widens the scope or repeats excluded questions",()=>{
+  const extra=questions.map((question,i)=>({...question,id:"other-"+i,topic:"Cell division"}));
+  const pool=[...questions,...extra,questions[0]];
+  assert.equal(eligibleDuelQuestions(pool,"mixed",{topic:"Cell structure"}).length,9);
+  assert.equal(selectDuelQuestions(pool,"mixed",()=>.3,{topic:"Cell structure",length:8}).length,8);
+  assert.deepEqual(selectDuelQuestions(pool,"warmup",()=>.3,{topic:"Cell structure",length:5}),[]);
+  assert.deepEqual(selectDuelQuestions(pool,"mixed",()=>.3,{topic:"Not a real topic",length:3}),[]);
+  const fresh=selectDuelQuestions(pool,"mixed",()=>.3,{topic:"Cell division",length:3,excludeIds:extra.slice(0,6).map(q=>q.id)});
+  assert.deepEqual(new Set(fresh.map(q=>q.id)),new Set(extra.slice(6).map(q=>q.id)));
+  assert.ok(fresh.every(q=>q.topic==="Cell division"));
+});
+
+test("cooperative topic totals and review filters correctly distinguish both, one and neither",()=>{
+  const mixed={...snapshot,questions:snapshot.questions.map((q,i)=>({...q,topic:i===2?"Tissues":"Cells"}))};
+  const first:DuelPlayer={seat:1,submitted:true,answers:[0,1,0]};
+  const second:DuelPlayer={seat:2,submitted:true,answers:[0,0,0]};
+  const review=duelReview(mixed,first,second)!;
+  assert.deepEqual(duelTopicSummary(review),[
+    {topic:"Tissues",total:1,bothCorrect:0,oneCorrect:0,bothMissed:1},
+    {topic:"Cells",total:2,bothCorrect:1,oneCorrect:1,bothMissed:0},
+  ]);
+  assert.equal(review.questions.filter(q=>reviewMatches(q,"either")).length,2);
+  assert.equal(review.questions.filter(q=>reviewMatches(q,"bothMissed")).length,1);
+  assert.equal(review.questions.filter(q=>reviewMatches(q,"bothCorrect")).length,1);
+});
+
 test("explicit browser pass-and-play supports cooperative and duel results without inventing remote players",async()=>{
   const storage=new Map<string,string>();
   Object.defineProperty(globalThis,"window",{value:{localStorage:{getItem:(key:string)=>storage.get(key)??null,setItem:(key:string,value:string)=>storage.set(key,value)}},configurable:true});
@@ -116,4 +142,41 @@ test("unconfigured remote landing clearly offers only local play",()=>{
   assert.match(html,/Play on this device/);
   assert.match(html,/No fictional opponent/);
   assert.doesNotMatch(html,/Open private matches/);
+});
+
+test("same-device rematches require two submissions and preserve the exact old and new sets",async()=>{
+  const storage=new Map<string,string>();
+  Object.defineProperty(globalThis,"window",{value:{localStorage:{getItem:(key:string)=>storage.get(key)??null,setItem:(key:string,value:string)=>storage.set(key,value)}},configurable:true});
+  const transport=localDuelTransport("rematch-owner",path=>path===course?questions:[]);
+  const stranger=localDuelTransport("stranger",path=>path===course?questions:[]);
+  const post=async(body:Record<string,unknown>,request=transport)=>{const response=await request("",{method:"POST",body:JSON.stringify(body)});return {status:response.status,data:await response.json()};};
+  assert.equal((await post({action:"create",coursePath:course,mode:"cooperative",difficulty:"mixed",topic:"Wrong topic",length:3})).status,400);
+  assert.equal((await post({action:"create",coursePath:course,mode:"cooperative",difficulty:"mixed",topic:"Cell structure",length:9})).status,400);
+  const initial=await post({action:"create",coursePath:course,mode:"cooperative",difficulty:"mixed",topic:"Cell structure",length:3});
+  const match=initial.data.match;
+  assert.equal(match.questions.length,3);
+  assert.equal(match.topic,"Cell structure");
+  assert.equal((await post({action:"rematch",match:match.id,kind:"retry"})).status,409);
+  assert.equal((await post({action:"rematch",match:match.id,kind:"fresh"},stranger)).status,404);
+  const answers=match.questions.map((q:{id:string})=>questions.find(x=>x.id===q.id)!.correctIndex);
+  await post({action:"submit",match:match.id,answers});
+  await post({action:"switch-seat",match:match.id});
+  await post({action:"submit",match:match.id,answers:answers.map((a:number,i:number)=>i===0?(a+1)%4:a)});
+  const retry=await post({action:"rematch",match:match.id,kind:"retry"});
+  assert.equal(retry.status,201);
+  assert.equal(retry.data.match.roundKind,"retry");
+  assert.deepEqual(retry.data.match.questions,[match.questions[0]]);
+  assert.equal(retry.data.match.review,undefined);
+  assert.equal(retry.data.match.seat,1);
+  // Even a one-question retry survives storage round-tripping.
+  assert.equal((await transport("?match="+retry.data.match.id)).status,200);
+  const replay=await post({action:"rematch",match:match.id,kind:"replay"});
+  assert.deepEqual(replay.data.match.questions,match.questions);
+  const fresh=await post({action:"rematch",match:match.id,kind:"fresh"});
+  assert.equal(fresh.status,201);
+  assert.equal(fresh.data.match.questions.length,match.questions.length);
+  assert.ok(fresh.data.match.questions.every((q:{id:string})=>!match.questions.some((old:{id:string})=>old.id===q.id)));
+  const old=await (await transport("?match="+match.id)).json();
+  assert.equal(old.match.review.teamBoth,2);
+  assert.equal(old.match.review.total,3);
 });

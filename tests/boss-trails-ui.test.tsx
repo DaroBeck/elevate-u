@@ -27,5 +27,9 @@ test("real course picker shows authored topic, exact level/board and honest cove
   assert.match(html,/Full boss trail/);
   assert.match(html,/Practice only · limited question coverage/);
   assert.match(html,/Begin trail/);
+  assert.match(html,/In progress/);
+  assert.match(html,/Boss routes/);
+  assert.match(html,/Find a topic/);
+  assert.match(html,/checkpoints to revisit/);
   assert.match(html,/Only topics with all three authored levels/);
 });

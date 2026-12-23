@@ -22,3 +22,17 @@
 .feedback p{overflow-wrap:anywhere}
 @media(max-width:420px){.choice{padding:.65rem;gap:.4rem}.rankBadge{width:100%;grid-template-columns:2.5rem 1fr;justify-items:start;text-align:left}.rankBadge span{grid-row:span 2}.repairList{grid-template-columns:repeat(2,minmax(0,1fr))}.repairList li{font-size:.62rem}}
 @media(prefers-reduced-motion:reduce){.repair{transition:none}}
+.habitatGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.5rem}
+.habitatCard{display:flex;flex-direction:column;gap:.35rem;align-items:flex-start;min-width:0;padding:.75rem;border-radius:.85rem;border:1px solid var(--surface-border);background:var(--surface);text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.habitatCard[aria-pressed="true"]{border-color:var(--color-accent);box-shadow:inset 0 0 0 1px var(--color-accent);background:color-mix(in srgb,var(--color-accent) 9%,var(--surface))}
+.habitatCard strong{font-size:.85rem;line-height:1.2}.habitatIcon{font-size:1.6rem;display:grid;place-items:center;width:100%;min-height:3rem;border-radius:.6rem;background:#dce4c4}.habitatCard[data-world="woodland"] .habitatIcon{background:#79b5a0}.habitatCard[data-world="twilight"] .habitatIcon{background:#616187}
+.habitatStatus{margin-top:auto;padding-top:.25rem;font-size:.7rem;font-weight:600;line-height:1.2}
+.scene[data-habitat="woodland"] .sceneCaption{background:color-mix(in srgb,#61a986 20%,var(--surface))}.scene[data-habitat="twilight"] .sceneCaption{background:color-mix(in srgb,#8481bf 23%,var(--surface))}
+.hint{border-radius:.75rem;border:1px solid color-mix(in srgb,#d6b58a 80%,var(--surface-border));background:color-mix(in srgb,#d6b58a 12%,var(--surface));padding:.75rem;margin-top:.8rem}
+@media(max-width:580px){.habitatGrid{grid-template-columns:1fr}.habitatCard{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.35rem .65rem}.habitatIcon{grid-row:span 3;height:100%;min-height:3rem}.habitatStatus{padding-top:0}}
+.habitatJournal{margin-top:1.1rem;border:1px solid var(--surface-border);border-radius:.9rem;padding:.8rem;background:color-mix(in srgb,var(--hub-mint,#bfdac1) 12%,var(--surface))}
+.habitatJournal ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin-top:.7rem}
+.habitatJournal li{display:grid;justify-items:center;gap:.25rem;text-align:center;border:1px dashed var(--surface-border);border-radius:.7rem;padding:.5rem;font-size:.7rem;color:var(--secondary);min-width:0;overflow-wrap:anywhere}
+.habitatJournal li strong{font-size:.75rem;color:var(--foreground)}.habitatJournal li[data-found="true"]{border-style:solid;background:color-mix(in srgb,#b7d8b0 18%,var(--surface));border-color:#7ba87d}.journalIcon{font-size:1.5rem}.habitatJournal li[data-found="false"] .journalIcon{opacity:.45;filter:grayscale(1)}
+@media(max-width:580px){.habitatJournal ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:581px) and (max-width:1350px){.habitatGrid{grid-template-columns:1fr}.habitatCard{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.35rem .65rem}.habitatIcon{grid-row:span 3;height:100%;min-height:3rem}.habitatStatus{padding-top:0}}

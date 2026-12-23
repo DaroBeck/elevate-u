@@ -8,11 +8,15 @@ export const arcadeModes = [
   { id:"sorting", title:"Sorting studio", description:"Group explicitly categorised cards or arrange a sequence you wrote.", icon:"≡", minimum:1 },
   { id:"missing", title:"Missing words", description:"Complete a sentence from your own flashcard answers.", icon:"✎", minimum:1 },
   { id:"labels", title:"Label lab", description:"Name a structure from your own clue or diagram.", icon:"◎", minimum:1 },
+  { id:"reverse", title:"Reverse challenge", description:"Start from the answer and recover the original question.", icon:"⇄", minimum:2 },
+  { id:"self", title:"Recall journal", description:"Write or think of your answer, reveal the card, then check your own wording.", icon:"✷", minimum:1 },
 ] as const;
 export type ArcadeMode=typeof arcadeModes[number]["id"];
 export type ArcadeDifficulty="relaxed"|"standard"|"stretch";
 export type ArcadeCard={key:string;noteId:string;noteTitle:string;courses:string[];card:NotebookRecallCard};
-export type ArcadeQuestion={key:string;source:ArcadeCard;kind:"choice"|"word"|"category"|"sequence"|"label";prompt:string;expected:string;options?:string[];ordered?:string[];originalAnswer:string};
+export type ArcadeQuestion={key:string;source:ArcadeCard;kind:"choice"|"word"|"category"|"sequence"|"label"|"self";prompt:string;expected:string;options?:string[];ordered?:string[];originalAnswer:string};
+export type ArcadeRoundPriority="shuffle"|"due"|"needs-recall";
+export type ArcadeRoundOptions={priority?:ArcadeRoundPriority;now?:number;focusKeys?:ReadonlySet<string>};
 export type ArcadeRound={mode:ArcadeMode;questions:ArcadeQuestion[];pairs?:{question:ArcadeCard;display:string}[];answers?:{key:string;display:string}[]};
 const normalize=(text:string)=>text.normalize("NFKC").trim().replace(/\s+/gu," ").toLocaleLowerCase();
 const normalizeWord=(text:string)=>normalize(text).replace(/^[\p{P}\s]+|[\p{P}\s]+$/gu,"");
@@ -91,24 +95,49 @@ function cloze(card:NotebookRecallCard,random:()=>number){
   return {prompt:card.answer.slice(0,index)+"_____"+card.answer.slice(index+selected[0].length),expected:selected[0]};
 }
 function simpleCards(cards:readonly ArcadeCard[]){return uniqueCards(cards.filter(item=>item.card.prompt.length<=300&&item.card.answer.length<=500&&!category(item.card)&&!sequence(item.card)&&!label(item.card)));}
+function reverseCards(cards:readonly ArcadeCard[]){return simpleCards(unambiguous(cards,item=>item.card.answer,item=>item.card.prompt));}
 export function arcadeAvailability(cards:readonly ArcadeCard[],mode:ArcadeMode){
-  if(mode==="memory"||mode==="matching"){const n=simpleCards(cards).length;return n>=2?n:0;}
+  if(mode==="memory"||mode==="matching"||mode==="reverse"){const n=(mode==="reverse"?reverseCards(cards):simpleCards(cards)).length;return n>=2?n:0;}
+  if(mode==="self")return unambiguous(cards,item=>item.card.prompt,item=>item.card.answer).length;
   if(mode==="missing")return cards.filter(item=>!category(item.card)&&!sequence(item.card)&&!label(item.card)&&wordChoices(item.card.answer).length).length;
   if(mode==="labels")return labelCards(cards).length;
   const categories=categoryCards(cards);
   return sequenceCards(cards).length+(uniqueText(categories.map(item=>item.expected)).length>=2?categories.length:0);
 }
-export function buildArcadeRound(cards:readonly ArcadeCard[],mode:ArcadeMode,difficulty:ArcadeDifficulty,size:number,random=Math.random):ArcadeRound{
+/** Prefer current review needs. The underlying deck and its review dates are never mutated. */
+export function prioritizeArcadeCards(cards:readonly ArcadeCard[],priority:ArcadeRoundPriority,now:number){
+  if(priority==="shuffle")return [...cards];
+  const need=(item:ArcadeCard)=>item.card.lastRating==="again"?0:item.card.lastRating==="hard"?1:item.card.attempts===0?2:3;
+  return [...cards].sort((a,b)=>{
+    if(priority==="needs-recall")return need(a)-need(b)||Number(a.card.dueAt>now)-Number(b.card.dueAt>now)||a.card.dueAt-b.card.dueAt;
+    return Number(a.card.dueAt>now)-Number(b.card.dueAt>now)||(a.card.dueAt<=now&&b.card.dueAt<=now?a.card.dueAt-b.card.dueAt:0);
+  });
+}
+/** Select only missed cards whose original wording still exists; never replay a changed/deleted card. */
+export function arcadeReplayKeys(questions:readonly ArcadeQuestion[],first:Readonly<Record<string,string>>,current:readonly ArcadeCard[]){
+  const map=new Map(current.map(item=>[item.key,item]));
+  return new Set(questions.filter(q=>{
+    const existing=map.get(q.key)?.card,old=q.source.card;
+    return first[q.key]==="missed"&&existing?.personal===true&&existing.prompt===old.prompt&&existing.answer===old.answer&&existing.createdAt===old.createdAt;
+  }).map(q=>q.key));
+}
+export function buildArcadeRound(cards:readonly ArcadeCard[],mode:ArcadeMode,difficulty:ArcadeDifficulty,size:number,random=Math.random,settings:ArcadeRoundOptions={}):ArcadeRound{
   const limit=Math.min(Math.max(1,Math.trunc(size)||1),mode==="memory"?8:12);
   const optionCount=difficulty==="relaxed"?2:difficulty==="stretch"?5:4;
   const questions:ArcadeQuestion[]=[];
-  const sourceCards=shuffled(cards,random);
-  if(mode==="memory"||mode==="matching"){
-    const options=simpleCards(sourceCards);
+  const sourceCards=prioritizeArcadeCards(shuffled(cards,random),settings.priority??"shuffle",settings.now??Date.now());
+  const focused=(item:ArcadeCard)=>!settings.focusKeys||settings.focusKeys.has(item.key);
+  if(mode==="self"){
+    const items=unambiguous(sourceCards,item=>item.card.prompt,item=>item.card.answer).filter(focused).slice(0,limit);
+    return {mode,questions:items.map(source=>({key:source.key,source,kind:"self",prompt:source.card.prompt,expected:source.card.answer,originalAnswer:source.card.answer}))};
+  }
+  if(mode==="memory"||mode==="matching"||mode==="reverse"){
+    const options=mode==="reverse"?reverseCards(sourceCards):simpleCards(sourceCards);
     if(options.length<2)return {mode,questions};
-    for(const source of options.slice(0,limit)){
-      const distractors=shuffled(options.filter(item=>item.key!==source.key).map(item=>item.card.answer),random).slice(0,optionCount-1);
-      questions.push({key:source.key,source,kind:"choice",prompt:source.card.prompt,expected:source.card.answer,options:shuffled([source.card.answer,...distractors],random),originalAnswer:source.card.answer});
+    for(const source of options.filter(focused).slice(0,limit)){
+      const reverse=mode==="reverse",expected=reverse?source.card.prompt:source.card.answer;
+      const distractors=shuffled(options.filter(item=>item.key!==source.key).map(item=>reverse?item.card.prompt:item.card.answer),random).slice(0,optionCount-1);
+      questions.push({key:source.key,source,kind:"choice",prompt:reverse?source.card.answer:source.card.prompt,expected,options:shuffled([expected,...distractors],random),originalAnswer:source.card.answer});
     }
     if(mode==="memory"&&questions.length>=2)return {mode,questions,pairs:shuffled(questions.map(q=>({question:q.source,display:q.prompt})),random),answers:shuffled(questions.map(q=>({key:q.key,display:q.expected})),random)};
     return {mode,questions:mode==="memory"?[]:questions};
@@ -121,6 +150,7 @@ export function buildArcadeRound(cards:readonly ArcadeCard[],mode:ArcadeMode,dif
   const labels=uniqueText(labelledCards.map(item=>item.name));
   for(const source of sourceCards){
     if(questions.length>=limit)break;
+    if(!focused(source))continue;
     const card=source.card;
     if(mode==="sorting"){
       const cat=categoriesByKey.get(source.key),order=sequencesByKey.get(source.key);

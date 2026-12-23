@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { initialNotebookState, createNotebookNote, updateNotebookNote } from "../src/lib/notebook";
 import { addNotebookRecall, type NotebookRecallCard } from "../src/lib/notebookRecall";
-import { arcadeAnswerMatches, arcadeAvailability, arcadeCards, buildArcadeRound, filterArcadeCards, scheduleArcadeMiss } from "../src/lib/recallArcade";
+import { arcadeAnswerMatches, arcadeAvailability, arcadeCards, arcadeReplayKeys, buildArcadeRound, filterArcadeCards, prioritizeArcadeCards, scheduleArcadeMiss } from "../src/lib/recallArcade";
 import { arcadeRecordRound, arcadeStatsKey, emptyArcadeStats, parseArcadeStats } from "../src/lib/recallArcadeStats";
 
 const now=Date.UTC(2026,11,23,12);
@@ -72,4 +72,45 @@ test("contradictory label, category and order clues are excluded rather than mar
   assert.equal(arcadeAvailability(cards,"labels"),1);
   assert.equal(buildArcadeRound(cards,"labels","standard",8,random).questions[0].expected,"C");
   assert.equal(arcadeAvailability(cards,"sorting"),0);
+});
+
+test("adaptive card priority favours due or unfamiliar cards without changing source state",()=>{
+  const cards=arcadeCards(notes).map((item,index)=>({...item,card:{...item.card,attempts:index===2?0:3,dueAt:index===0?now+86400000:index===1?now-86400000:now+3600000,...(index===0?{lastRating:"again" as const}:index===1?{lastRating:"remembered" as const}:{})}}));
+  const snapshot=JSON.stringify(cards);
+  assert.equal(prioritizeArcadeCards(cards,"due",now)[0].key,cards[1].key);
+  assert.deepEqual(prioritizeArcadeCards(cards,"needs-recall",now).map(q=>q.key),[cards[0].key,cards[2].key,cards[1].key]);
+  const round=buildArcadeRound(cards,"matching","standard",1,random,{priority:"due",now});
+  assert.equal(round.questions[0].key,cards[1].key);
+  assert.equal(JSON.stringify(cards),snapshot);
+});
+
+test("reverse challenge starts from actual answers and omits ambiguous matching clues",()=>{
+  const cards=arcadeCards(notebook([["What colour?","Blue"],["What pigment?","Blue"],["What organelle?","Nucleus"],["What process?","Diffusion"]]));
+  assert.equal(arcadeAvailability(cards,"reverse"),2);
+  const round=buildArcadeRound(cards,"reverse","standard",6,random);
+  assert.deepEqual(new Set(round.questions.map(q=>q.prompt)),new Set(["Nucleus","Diffusion"]));
+  assert.ok(round.questions.every(q=>q.expected===q.source.card.prompt && q.options?.includes(q.expected)));
+});
+
+test("recall journal uses original personal wording and leaves judgement to the student",()=>{
+  const cards=arcadeCards(notes);
+  const round=buildArcadeRound(cards,"self","standard",6,random);
+  assert.equal(round.questions.length,3);
+  assert.ok(round.questions.every(q=>q.kind==="self"&&!q.options&&q.prompt===q.source.card.prompt&&q.expected===q.source.card.answer));
+  assert.equal(arcadeAvailability(cards.slice(0,1),"self"),1);
+});
+
+test("focused replay only serves unchanged missed cards, using other real cards as distractors",()=>{
+  const cards=arcadeCards(notes), first=buildArcadeRound(cards,"matching","standard",6,random);
+  const missed=first.questions[0],correct=first.questions[1],skipped=first.questions[2];
+  const results={[missed.key]:"missed",[correct.key]:"correct",[skipped.key]:"skipped"};
+  const changed=cards.map(item=>item.key===missed.key?{...item,card:{...item.card,dueAt:now+1000,attempts:1}}:item);
+  const keys=arcadeReplayKeys(first.questions,results,changed);
+  assert.deepEqual([...keys],[missed.key]);
+  const replay=buildArcadeRound(changed,"matching","stretch",1,random,{focusKeys:keys});
+  assert.equal(replay.questions.length,1);
+  assert.equal(replay.questions[0].key,missed.key);
+  assert.ok(replay.questions[0].options?.length===3);
+  assert.equal(arcadeReplayKeys(first.questions,results,changed.filter(item=>item.key!==missed.key)).size,0);
+  assert.equal(arcadeReplayKeys(first.questions,results,changed.map(item=>item.key===missed.key?{...item,card:{...item.card,answer:"Changed"}}:item)).size,0);
 });

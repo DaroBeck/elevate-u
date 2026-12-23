@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {actOnRescueRound,beginRescueRound,emptyRescue,parseRescueProfile,rescueChoiceOrder,rescueCourse,rescueQuestions,rescueRecommendations,rescueStats,rescueStorageKey,rescueSummary,type RescueProfile} from "../src/lib/topicRescue";
+import {actOnRescueRound,beginRescueRound,emptyRescue,parseRescueProfile,rescueChoiceOrder,rescueCourse,rescueQuestions,rescueRecommendations,rescueStats,rescueStorageKey,rescueSummary,rescueHabitatStats,missionRescueQuestions,type RescueProfile} from "../src/lib/topicRescue";
 import {arcadePilotCourses,getArcadeQuestions,type ArcadeQuestion} from "../src/lib/arcadeQuestions";
 const path="/gcse/biology/aqa", path2="/gcse/mathematics/edexcel";
 const q:ArcadeQuestion={id:"cell-1",topic:"Cell biology",difficulty:1,prompt:"Which is correct?",choices:["A","B","C","D"],correctIndex:1,explanation:"B is correct."};
@@ -54,4 +54,51 @@ test("malformed saved records are ignored and pilot catalog contains valid ready
   assert.deepEqual(parseRescueProfile("nope"),emptyRescue);
   assert.deepEqual(parseRescueProfile(JSON.stringify({courses:{"https://evil.invalid":{rounds:2}}})),emptyRescue);
   for(const course of arcadePilotCourses){const questions=getArcadeQuestions(course.path); assert.ok(questions.length>=3,course.path);assert.equal(rescueQuestions(questions,"All topics","mixed").length,questions.length,course.path);}
+});
+
+
+test("supported answers count as restored but stay in a separate corrections mission until independently recalled",()=>{
+  const opts={topic:q.topic,length:1,difficulty:"mixed" as const,roundId:"woodland-hint",now:1000,habitat:"woodland" as const,mission:"discovery" as const};
+  let p=beginRescueRound(emptyRescue,path,qs,opts);
+  p=actOnRescueRound(p,path,expected(p),{kind:"hint"});
+  assert.equal(rescueCourse(p,path).round?.steps[0].usedHint,true);
+  assert.equal(actOnRescueRound(p,path,expected(p),{kind:"hint"}),p);
+  p=parseRescueProfile(JSON.stringify(p));
+  p=answer(p,1);assert.equal(rescueStats(p).followUp,1);assert.equal(rescueStats(p).review,0);
+  assert.equal(rescueSummary(rescueCourse(p,path).round!).firstTry,0);
+  assert.equal(rescueSummary(rescueCourse(p,path).round!).corrected,1);
+  assert.deepEqual(missionRescueQuestions(qs,rescueCourse(p,path),"All topics","mixed","corrections").map(q=>q.id),[q.id]);
+  assert.deepEqual(missionRescueQuestions(qs,rescueCourse(p,path),"All topics","mixed","discovery").map(q=>q.id),[q2.id,q3.id]);
+  assert.match(rescueRecommendations(path,qs,rescueCourse(p,path),{})[0].reason,/support/);
+  p=actOnRescueRound(p,path,expected(p),{kind:"continue",now:3000});
+  p=beginRescueRound(p,path,qs,{...opts,roundId:"review-round",now:4000,mission:"corrections"});
+  p=answer(p,1);assert.equal(rescueStats(p).followUp,0);assert.equal(rescueStats(p).solved,1);
+  p=actOnRescueRound(p,path,expected(p),{kind:"continue",now:5000});
+  assert.deepEqual(rescueHabitatStats(p,"woodland"),{restored:1,completed:2});
+  assert.deepEqual(rescueHabitatStats(p,"meadow"),{restored:0,completed:0});
+  assert.deepEqual(parseRescueProfile(JSON.stringify(p)),p);
+});
+
+test("habitats accumulate unique credited questions and a full rescue only when every question is restored",()=>{
+  const opts={topic:"All topics",length:3,difficulty:"mixed" as const,roundId:"moon-round",now:1000,habitat:"twilight" as const};
+  let p=beginRescueRound(emptyRescue,path,qs,opts);
+  p=answer(p,1);p=actOnRescueRound(p,path,expected(p),{kind:"end",now:5000});
+  assert.deepEqual(rescueHabitatStats(p,"twilight"),{restored:1,completed:0});
+  assert.equal(beginRescueRound(p,path,qs,{...opts,mission:"corrections"}),p);
+  const prior=rescueCourse(p,path).round!.steps[0].questionId;
+  p=beginRescueRound(p,path,qs,{...opts,roundId:"moon-discovery",mission:"discovery"});
+  assert.equal(rescueCourse(p,path).round!.steps.some(s=>s.questionId===prior),false);
+  assert.equal(rescueCourse(p,path).round!.steps.length,2);
+  for(let i=0;i<2;i++){p=answer(p,1);p=actOnRescueRound(p,path,expected(p),{kind:"continue",now:5000});}
+  assert.deepEqual(rescueHabitatStats(p,"twilight"),{restored:3,completed:1});
+  assert.deepEqual(parseRescueProfile(JSON.stringify(p)),p);
+});
+
+test("legacy rescues remain readable and invalid habitat records cannot fabricate restored questions",()=>{
+  const legacy={courses:{[path]:{questions:{[q.id]:{attempts:1,misses:0,lastOutcome:"correct",lastAt:2000,firstSolvedAt:2000}},rounds:1,habitats:{woodland:{questionIds:[q.id,q.id,"fake"],completed:1},bad:{questionIds:[q.id],completed:10}}}},lastCourse:path};
+  const parsed=parseRescueProfile(JSON.stringify(legacy));
+  assert.deepEqual(rescueHabitatStats(parsed,"woodland"),{restored:1,completed:1});
+  assert.equal(rescueStats(parsed).solved,1);
+  const old={...legacy,courses:{[path]:{questions:legacy.courses[path].questions,rounds:1}}};
+  assert.deepEqual(parseRescueProfile(JSON.stringify(old)),old);
 });

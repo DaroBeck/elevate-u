@@ -113,3 +113,87 @@ export const advancedPhysics:TrailPack[]=[
     ["A body travels from rest with constant acceleration 3 m/s² for 4 s. Find its displacement.","24 m",["12 m","48 m","6 m"],"s=ut+½at²=0+½×3×16=24 m."],
     ["A 0.20 kg ball moving at 10 m/s reverses direction to 6 m/s in 0.040 s. What is the magnitude of mean resultant force?","80 N",["20 N","50 N","30 N"],"Taking initial direction positive, change in momentum=0.20(−6−10)=−3.2 kg m/s. Magnitude of mean force=3.2/0.040=80 N.",["Which signed velocity change is correct?","−16 m/s",["−4 m/s","+4 m/s","+16 m/s"],"The final velocity is −6 m/s; subtract +10 m/s."]]),
 ];
+
+// Additional independent practice trails. Each item is deliberately scoped to
+// common core concepts, with worked explanations and a separate method checkpoint
+// where a calculation has an identifiable intermediate step.
+foundationMaths.push(
+  pack("ratios","Ratio and proportion",
+    ["Share £45 in the ratio 2:3. What is the smaller share?","£18",["£15","£27","£30"],"There are five parts; each is £9. Two parts are £18.",["How many equal parts are there?","5",["2","3","6"],"Add the terms of the ratio."]],
+    ["A recipe for 4 people uses 300 g flour. How much is needed for 10 people?","750 g",["600 g","120 g","900 g"],"300 ÷ 4 = 75 g per person; 75 × 10 = 750 g.",["Which scaling factor applies?","10/4",["4/10","10−4","10+4"],"Divide the new number of people by the original number."]],
+    ["A map scale is 1:25 000. A route on the map measures 7.2 cm. What is the real distance in kilometres?","1.8 km",["18 km","0.18 km","180 km"],"7.2 × 25 000 = 180 000 cm = 1800 m = 1.8 km.",["Which represents the real distance in centimetres?","7.2 × 25 000",["7.2 ÷ 25 000","25 000 ÷ 7.2","7.2 × 250"],"Every centimetre on the map represents 25 000 centimetres."]]),
+  pack("statistics","Statistics and data",
+    ["Find the median of 3, 9, 4, 7, 11.","7",["4","6.8","9"],"Order the values 3, 4, 7, 9, 11. The third value is the median."],
+    ["Four numbers have mean 12. Three are 7, 10 and 15. Find the fourth.","16",["12","20","15"],"The total is 4 × 12 = 48. Subtract 7+10+15 = 32 to obtain 16.",["What is the sum of all four numbers?","48",["12","32","3"],"The mean multiplied by the number of values gives the total."]],
+    ["Group A has 12 pupils with mean score 8. Group B has 8 pupils with mean score 13. What is the combined mean?","10",["10.5","11","12"],"Total score = 12×8+8×13 = 200. Divide by 20 pupils to obtain 10.",["Which expression finds the total score?","12×8 + 8×13",["8 + 13","(8+13)×10","12+8+13"],"Weight each mean by the number of observations."]])
+);
+advancedMaths.push(
+  pack("quadratics","Quadratic functions",
+    ["Which is the discriminant of x² − 6x + 5 = 0?","16",["−16","36","56"],"b² − 4ac = 36 − 20 = 16."],
+    ["Write x² − 8x + 11 in completed-square form.","(x − 4)² − 5",["(x − 4)² + 11","(x − 8)² − 5","(x + 4)² − 5"],"Expanding (x−4)² produces x²−8x+16; subtract 5.",["Which square gives the correct x coefficient?","(x − 4)²",["(x − 8)²","(x + 4)²","(x − 2)²"],"Half the coefficient of x is −4."]],
+    ["For what values of k does x² + kx + 9 = 0 have two distinct real roots?","k < −6 or k > 6",["−6 < k < 6","k = ±6","k > 0"],"Discriminant k²−36 > 0, so |k|>6.",["What discriminant condition gives two distinct real roots?","k² − 36 > 0",["k² − 36 = 0","k² − 36 < 0","k − 36 > 0"],"A positive discriminant gives two distinct real roots."]]),
+  pack("sequences","Sequences and series",
+    ["Find the common difference of 5, 8, 11, 14, …","3",["5","8","11"],"Subtract any term from the next: 8−5=3."],
+    ["Find the 10th term of an arithmetic sequence with first term 7 and common difference 4.","43",["47","40","36"],"u₁₀ = 7 + (10−1)×4 = 43.",["How many increments follow the first term?","9",["10","4","11"],"The first term has zero increments, so the tenth has nine."]],
+    ["The first term of a geometric series is 3 and common ratio 2. Find the sum of its first five terms.","93",["48","96","63"],"Sum = 3(2⁵−1)/(2−1) = 93.",["Which terms should be summed?","3, 6, 12, 24, 48",["3, 5, 7, 9, 11","2, 4, 8, 16, 32","6, 12, 24, 48, 96"],"Multiply each preceding term by the common ratio of two."]])
+);
+foundationBiology.push(
+  pack("inheritance-core","Inheritance and variation",
+    ["Which cell structure contains most of a typical human cell's genetic material?","Nucleus",["Ribosome","Cell membrane","Golgi apparatus"],"Nuclear chromosomes contain most human cellular DNA."],
+    ["In a simple monohybrid cross Aa × aa, what proportion of offspring are expected to be heterozygous?","1/2",["1/4","3/4","1"],"Gametes from Aa carry A or a; aa produces a gametes. Half the expected genotypes are Aa."],
+    ["Two heterozygous parents carry a fully recessive allele. What is the expected probability of two independent offspring both showing the recessive phenotype?","1/16",["1/4","1/8","1/2"],"Each Aa × Aa cross gives aa with probability 1/4. Multiply independent probabilities: 1/4 × 1/4 = 1/16."]),
+  pack("ecology-core","Ecology",
+    ["What is a producer in a typical terrestrial food chain?","A green plant",["A fox","A mushroom","An earthworm"],"Green plants produce organic molecules by photosynthesis."],
+    ["Why is less energy usually available to the next trophic level?","Energy is transferred to the surroundings during respiration and some biomass is not eaten",["All energy is destroyed by decomposers","Producers do not respire","Energy is recycled completely"],"Respiration transfers energy to the surroundings; uneaten and undigested biomass also limits transfer."],
+    ["A field of 200 m² has a mean of 4 daisies per 0.25 m² quadrat. Estimate the population.","3200",["800","200","50"],"4 ÷ 0.25 = 16 daisies per m². Multiply by 200 = 3200.",["Which is the estimated density per m²?","16",["4","1","0.0625"],"Divide the mean count by quadrat area."]])
+);
+advancedBiology.push(
+  pack("water-core","Water and biological molecules",
+    ["What bond forms between amino acids during condensation?","Peptide bond",["Glycosidic bond","Hydrogen bond","Phosphodiester bond"],"A peptide bond links the amino and carboxyl groups with loss of water."],
+    ["Why do water molecules exhibit cohesion?","Hydrogen bonds form between neighbouring water molecules",["Covalent bonds form between entire molecules","Water molecules are nonpolar","Water contains ionic sodium"],"Polar water molecules attract one another through hydrogen bonding."],
+    ["Why does evaporative cooling remove heat from the skin?","Higher-energy water molecules escape, taking energy with them",["Water releases energy when vaporising","Evaporation increases the average kinetic energy of remaining water","Water forms glucose during evaporation"],"Vaporisation requires energy to overcome intermolecular attractions, removing heat from the skin."]),
+  pack("gas-exchange","Gas exchange",
+    ["What is the main gas exchanged from alveolar air into blood during normal breathing?","Oxygen",["Carbon dioxide","Nitrogen only","Methane"],"Oxygen diffuses from alveoli into blood down its partial-pressure gradient."],
+    ["Why does a thin alveolar epithelium increase diffusion rate?","It reduces the diffusion distance",["It eliminates the concentration gradient","It makes every molecule larger","It stops ventilation"],"For a given area and gradient, diffusion rate increases as diffusion distance decreases."],
+    ["A membrane's surface area doubles while thickness halves. If all other factors remain constant, by what factor does the predicted diffusion rate change?","4",["2","1","1/4"],"Diffusion rate is proportional to area divided by thickness, so 2/(1/2)=4.",["Which proportional relationship is relevant?","Rate ∝ area / thickness",["Rate ∝ area × thickness","Rate ∝ thickness / area","Rate ∝ thickness²"],"Fick's law relates diffusion rate positively to area and inversely to distance."]])
+);
+foundationChemistry.push(
+  pack("atomic-structure","Atomic structure and periodicity",
+    ["How many protons does an atom of atomic number 17 contain?","17",["18","35","0"],"Atomic number is the number of protons."],
+    ["What is the electron arrangement in a neutral magnesium atom with atomic number 12?","2, 8, 2",["2, 8, 8","2, 6, 4","2, 10"],"There are 12 electrons: two in the first shell, eight in the second, two in the third."],
+    ["An element has 75% isotope of mass 35 and 25% isotope of mass 37. Find its relative atomic mass.","35.5",["36","35.25","37"],"Weighted mean = 35×0.75 + 37×0.25 = 35.5.",["Which expression gives the weighted mean?","35×0.75 + 37×0.25",["(35+37)/2","35+37","35×0.25 + 37×0.75"],"Multiply each isotope mass by its fractional abundance."]]),
+  pack("acids-core","Acids and salts",
+    ["Which ion is produced in aqueous acidic solutions?","H⁺",["OH⁻","Na⁺ only","Cl⁻ only"],"Aqueous acids produce hydrogen ions."],
+    ["What are the products of hydrochloric acid reacting with magnesium oxide?","Magnesium chloride and water",["Magnesium and chlorine","Magnesium hydroxide and hydrogen","Magnesium chloride and hydrogen"],"Acid + metal oxide → salt + water. MgO + 2HCl → MgCl₂ + H₂O."],
+    ["A student has 20 cm³ of 0.10 mol/dm³ HCl. How much NaOH of the same concentration is required for complete neutralisation?","20 cm³",["10 cm³","40 cm³","2 cm³"],"HCl and NaOH react in a 1:1 ratio; equal concentrations require equal volumes."])
+);
+advancedChemistry.push(
+  pack("redox-core","Redox reactions",
+    ["What happens to the oxidation state of an atom when it is oxidised?","It increases",["It decreases","It always becomes zero","It cannot change"],"Oxidation is loss of electrons and an increase in oxidation state."],
+    ["What is the oxidation state of sulfur in SO₄²⁻?","+6",["−2","+4","−6"],"Let sulfur have oxidation state x. x + 4(−2)=−2, hence x=+6."],
+    ["In the reaction Fe²⁺ + Ce⁴⁺ → Fe³⁺ + Ce³⁺, which species is the oxidising agent?","Ce⁴⁺",["Fe²⁺","Fe³⁺","Ce³⁺"],"Ce⁴⁺ is reduced by gaining an electron; it oxidises Fe²⁺ to Fe³⁺."]),
+  pack("kinetics-core","Reaction kinetics",
+    ["What does the gradient of a concentration–time graph represent?","Rate of concentration change",["Activation energy","Equilibrium constant","Temperature"],"The derivative of concentration with respect to time is its rate of change."],
+    ["Why does raising temperature usually increase reaction rate?","A larger fraction of particles has at least the activation energy",["All particles gain the same energy","Activation energy rises","Concentration always doubles"],"The energy distribution shifts so more collisions have sufficient energy."],
+    ["A reactant concentration falls from 0.80 to 0.56 mol dm⁻³ in 12 s. Find the average rate of disappearance.","0.020 mol dm⁻³ s⁻¹",["0.24 mol dm⁻³ s⁻¹","0.047 mol dm⁻³ s⁻¹","0.67 mol dm⁻³ s⁻¹"],"Decrease = 0.24 mol dm⁻³; divide by 12 s.",["Which concentration change should be used?","0.80 − 0.56",["0.80 + 0.56","0.56 ÷ 0.80","0.80 × 0.56"],"Rate of disappearance is the magnitude of the decrease per unit time."]])
+);
+foundationPhysics.push(
+  pack("energy-core","Energy transfers",
+    ["Which energy store increases when an object is lifted?","Gravitational potential",["Chemical","Nuclear","Electrostatic only"],"Raising an object's height increases its gravitational potential energy."],
+    ["Find the kinetic energy of a 2 kg object travelling at 5 m/s.","25 J",["10 J","50 J","5 J"],"Eₖ = ½mv² = ½×2×25 = 25 J.",["Which equation applies?","Eₖ = ½mv²",["Eₖ = mv","Eₖ = mgh","Eₖ = ½mv"],"Kinetic energy depends on the square of the speed."]],
+    ["A motor takes in 400 J and transfers 280 J usefully. Find efficiency as a percentage.","70%",["30%","143%","72%"],"Efficiency = useful energy out / total energy in ×100 = 280/400 ×100 = 70%.",["Which ratio should be used?","280/400",["400/280","120/400","280/120"],"Compare useful output to total input."]]),
+  pack("wave-core","Waves",
+    ["What is the SI unit of frequency?","Hertz",["Metre","Watt","Joule"],"Frequency is the number of cycles per second, measured in hertz."],
+    ["A wave has frequency 12 Hz and wavelength 0.50 m. Find its speed.","6.0 m/s",["24 m/s","12.5 m/s","0.042 m/s"],"v = fλ = 12 × 0.50 = 6.0 m/s."],
+    ["A wave's speed stays constant and frequency triples. What happens to its wavelength?","It becomes one third as large",["It triples","It becomes nine times as large","It does not change"],"λ = v/f, so wavelength is inversely proportional to frequency at fixed speed."])
+);
+advancedPhysics.push(
+  pack("circuits-core","Electric circuits",
+    ["Which SI unit measures electrical resistance?","Ohm",["Coulomb","Volt","Ampere"],"Resistance is measured in ohms."],
+    ["Two resistors of 4 Ω and 6 Ω are in series across a 5 V supply. Calculate the current.","0.50 A",["2.0 A","1.25 A","0.20 A"],"Total resistance = 10 Ω; I = V/R = 5/10 = 0.50 A.",["What is the total series resistance?","10 Ω",["2 Ω","24 Ω","2.4 Ω"],"Series resistances add."]],
+    ["Two resistors of 6 Ω and 3 Ω are connected in parallel across 12 V. Find the total current.","6 A",["2 A","4 A","18 A"],"Branch currents are 12/6=2 A and 12/3=4 A; total =6 A.",["Which currents enter the junction sum?","2 A and 4 A",["6 A and 3 A","12 A and 12 A","0.5 A and 0.25 A"],"Each parallel branch has the full 12 V across it."]]),
+  pack("wave-interference","Wave interference",
+    ["What condition produces constructive interference for equal-frequency coherent waves?","Phase difference 0 or an integer multiple of 2π",["Phase difference π only","Any random phase difference","Different frequencies only"],"In-phase displacements add to produce constructive interference."],
+    ["Two coherent waves emitted in phase, of wavelength 0.60 m, arrive with path difference 0.30 m. What kind of interference occurs?","Destructive",["Constructive","No superposition","Refraction only"],"The path difference is half a wavelength; the waves are in antiphase if emitted in phase."],
+    ["Double slits are separated by 0.50 mm; the screen is 2.0 m away. Light wavelength is 600 nm. Estimate the fringe spacing.","2.4 mm",["0.24 mm","0.60 mm","24 mm"],"Using w = λD/s: (600×10⁻⁹×2)/(0.50×10⁻³) = 2.4×10⁻³ m.",["Which expression applies in the small-angle approximation?","λD/s",["λs/D","sD/λ","λ/(sD)"],"Fringe spacing increases with wavelength and screen distance, and decreases with slit separation."]])
+);
