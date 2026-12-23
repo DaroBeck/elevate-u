@@ -19,7 +19,7 @@ export function schoolDateRange(start:string,count:number):string[]{
   if(!schoolDateValid(start)||count<1||count>366)return [];
   return Array.from({length:count},(_,i)=>{const d=new Date(start+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+i);return d.toISOString().slice(0,10);});
 }
-export type SchoolDayItem={id:string;kind:"Homework"|"Lesson"|"Activity"|"Study"|"School exam"|"Board exam"|"Calendar"|"Reminder"|"Free period";title:string;date:string;time?:string;duration?:number;detail?:string;href?:string;subjectHref?:string;onlineHref?:string;done?:boolean;personalEventId?:string};
+export type SchoolDayItem={id:string;kind:"Homework"|"Lesson"|"Activity"|"Study"|"School exam"|"Board exam"|"Calendar"|"Reminder"|"Free period";title:string;date:string;time?:string;duration?:number;detail?:string;href?:string;subjectHref?:string;onlineHref?:string;done?:boolean;personalEventId?:string;templateId?:string;originalDate?:string;changed?:boolean};
 export function sortSchoolDay(items:readonly SchoolDayItem[]){
   return [...items].sort((a,b)=>(a.date+(a.time??"23:59")).localeCompare(b.date+(b.time??"23:59"))||a.title.localeCompare(b.title));
 }

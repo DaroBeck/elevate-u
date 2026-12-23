@@ -85,7 +85,7 @@ function DayLane({day,blocks,nowMinute,onCreate,onEdit,onUsual,onAdjust,onInboxD
     {nowMinute!==undefined&&<div className="planner-now" aria-hidden="true" style={{top:nowMinute/1440*100+"%"}}/>}
     {layoutCalendarBlocks(blocks).map(({entry:b,lane,columns})=>{
       const clipped=Math.min(1440-asMinutes(b.time),b.duration);
-      const name=(b.external?b.external.calendarName+": ":b.usual?b.usual.kind==="free"?"Free period: ":"Usual week: ":"")+b.title+(b.external?.location?" ("+b.external.location+")":"");
+      const name=(b.external?b.external.calendarName+": ":b.usual?b.usual.changed?"Moved timetable occurrence: ":b.usual.kind==="free"?"Free period: ":"Usual week: ":"")+b.title+(b.external?.location?" ("+b.external.location+")":"");
       const blockLabel=name+", "+longDay(day)+", "+b.time+" to "+endTime(b.time,b.duration);
       const title=name+" · "+b.time+"–"+endTime(b.time,b.duration);
       const style={top:asMinutes(b.time)/1440*100+"%",height:clipped/1440*100+"%",left:`calc(${lane/columns*100}% + 2px)`,width:`calc(${100/columns}% - 4px)`};

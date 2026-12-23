@@ -90,3 +90,19 @@ test("class date bounds and safe metadata survive storage and date projection",a
   const bad=cleanUsualWeekSlot({...school,startDate:"2027-02-01",endDate:"2027-01-04"});
   assert.ok(bad);assert.equal(bad?.startDate,undefined);assert.equal(bad?.endDate,undefined);
 });
+
+import {setUsualWeekException,restoreUsualWeekOccurrence,originalUsualOccurrence} from "../src/lib/usualWeek";
+test("a cancelled or moved class affects exactly one occurrence and the actual conflict projection",()=>{
+  const timetable:UsualWeek={mode:"weekly",anchor:"",slots:[{id:"lesson1",title:"Biology",day:0,start:"09:00",duration:50,kind:"lesson",color:"mint",week:"both"}]};
+  const jan4="2027-01-04",jan5="2027-01-05",jan11="2027-01-11";
+  const cancelled=setUsualWeekException(timetable,{templateId:"lesson1",date:jan4,kind:"cancelled"})!;
+  assert.equal(projectUsualWeek(cancelled,[jan4,jan11]).length,1);
+  const moved=setUsualWeekException(cancelled,{templateId:"lesson1",date:jan4,kind:"moved",toDate:jan5,start:"14:00",duration:45})!;
+  assert.equal(projectUsualWeek(moved,[jan4]).length,0);
+  const actual=projectUsualWeek(parseUsualWeek(JSON.stringify(moved)),[jan5]);
+  assert.equal(actual[0].originalDate,jan4);assert.equal(actual[0].start,"14:00");assert.equal(actual[0].duration,45);
+  assert.equal(projectUsualWeek(restoreUsualWeekOccurrence(moved,"lesson1",jan4),[jan4,jan5]).length,1);
+  assert.equal(originalUsualOccurrence(timetable,"lesson1",jan5),undefined);
+  assert.equal(setUsualWeekException(timetable,{templateId:"lesson1",date:jan4,kind:"moved",toDate:jan5,start:"23:45",duration:45}),undefined);
+  assert.equal(projectUsualWeek({...moved,slots:[]},[jan5]).length,0);
+});

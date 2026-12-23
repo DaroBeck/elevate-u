@@ -1,6 +1,6 @@
 export const schoolKinds = ["homework","class","extracurricular","exam","reminder"] as const;
 export type SchoolKind = typeof schoolKinds[number];
-export type SchoolDraft = {kind:SchoolKind;title:string;date:string;time?:string;duration?:number;subjectPath?:string};
+export type SchoolDraft = {kind:SchoolKind;title:string;date:string;time?:string;duration?:number;subjectPath?:string;repeat?:"weekly";repeatCount?:number};
 export type SchoolAgendaItem = SchoolDraft & {id:string;done?:boolean};
 const days=["sun","mon","tue","wed","thu","fri","sat"];
 const pad=(n:number)=>String(n).padStart(2,"0");
@@ -17,6 +17,8 @@ export function parseSchoolLine(input:string,today:string):SchoolDraft|undefined
   const role=tag?.[1].toLowerCase()??inferred??"reminder";
   const kind=(role==="club"?"extracurricular":role) as SchoolKind;
   if(tag)text=text.slice(tag[0].length);
+  const weekly=/\b(?:every\s+(?:sun(?:day)?|mon(?:day)?|tue(?:sday)?|wed(?:nesday)?|thu(?:rsday)?|fri(?:day)?|sat(?:urday)?)|weekly)\b/i.test(text)&&["class","extracurricular","homework"].includes(kind);
+  if(weekly)text=text.replace(/\bevery\s+(?=sun|mon|tue|wed|thu|fri|sat)/i,"").replace(/\bweekly\b/i," ");
   let date="",time:string|undefined,duration:number|undefined;
   const iso=text.match(/\b20\d{2}-\d{2}-\d{2}\b/);
   const relative=text.match(/\b(next\s+)?(today|tomorrow|sun(?:day)?|mon(?:day)?|tue(?:sday)?|wed(?:nesday)?|thu(?:rsday)?|fri(?:day)?|sat(?:urday)?)\b/i);
@@ -41,7 +43,7 @@ export function parseSchoolLine(input:string,today:string):SchoolDraft|undefined
     text=text.replace(length[0]," ");
   }
   const title=text.replace(/\s+(?:due|on|at|for|next)\s*$/i,"").replace(/\s+/g," ").trim();
-  return {kind,title,date,time,duration};
+  return {kind,title,date,time,duration,...(weekly?{repeat:"weekly" as const,...(kind==="homework"?{repeatCount:4}:{})}:{})};
 }
 
 export function schoolDraftValid(item:SchoolDraft,today:string) {
@@ -51,7 +53,8 @@ export function schoolDraftValid(item:SchoolDraft,today:string) {
     &&(!item.time||/^([01]\d|2[0-3]):[0-5]\d$/.test(item.time))&&
     (item.duration===undefined||Number.isInteger(item.duration)&&item.duration>=5&&item.duration<=480)
     &&(!["class","extracurricular"].includes(item.kind)||!!item.time&&item.duration!==undefined)
-    &&(!item.time||!item.duration||minutes(item.time)+item.duration<=1440);
+    &&(!item.time||!item.duration||minutes(item.time)+item.duration<=1440)
+    &&(!item.repeat||item.repeat==="weekly"&&["class","extracurricular","homework"].includes(item.kind)&&(item.kind!=="homework"||Number.isInteger(item.repeatCount)&&item.repeatCount!>=1&&item.repeatCount!<=24));
 }
 const minutes=(time:string)=>{const [h,m]=time.split(":").map(Number);return h*60+m;};
 export function schoolDaySummary(agenda:readonly SchoolAgendaItem[],today:string,now:number,occupied:readonly {date:string;time:string;duration:number}[]=[]) {

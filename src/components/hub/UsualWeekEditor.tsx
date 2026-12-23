@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { CalendarRange, Pencil, Plus, X, MapPin, UserRound, CalendarDays, Clock3, ExternalLink } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from "react";
 import {
@@ -128,7 +129,7 @@ export function UsualWeekEditor({ timetable, onSave, referenceDate, subjects = [
 
   return <section className={styles.editor} aria-label="My usual week">
     <header className={styles.heading}>
-      <div><h3><CalendarRange size={19} aria-hidden="true" /> My school timetable</h3><p>Build your recurring school week, clubs and commitments. Your planner follows school terms, holidays and the rotation below.</p></div>
+      <div><h3><CalendarRange size={19} aria-hidden="true" /> My school timetable</h3><p>Build your recurring school week, clubs and commitments. Your planner follows school terms, holidays and the rotation below.</p><Link className="hub-link" href="/hub?view=school-day">Move or cancel a single occurrence in the School Planner</Link></div>
       <button type="button" className="hub-soft min-h-11" onClick={() => begin()}><Plus size={16} aria-hidden="true" /> Add timetable block</button>
     </header>
     <div className={styles.options}>

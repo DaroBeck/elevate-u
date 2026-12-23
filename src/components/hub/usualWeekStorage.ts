@@ -39,7 +39,7 @@ export function useUsualWeek(userId: string) {
       if(snapshot(key)!==timetable)return false;
       const clean = parseUsualWeek(JSON.stringify(next));
       if (clean.slots.length !== next.slots.length || clean.mode !== next.mode || clean.cycleLength!==next.cycleLength ||
-        (clean.terms?.length??0)!==(next.terms?.length??0)||(clean.holidays?.length??0)!==(next.holidays?.length??0)) return false;
+        (clean.terms?.length??0)!==(next.terms?.length??0)||(clean.holidays?.length??0)!==(next.holidays?.length??0)||(clean.exceptions?.length??0)!==(next.exceptions?.length??0)) return false;
       if(window.localStorage.getItem(key)!==raw)return false;
       window.localStorage.setItem(key, JSON.stringify(clean));
       window.dispatchEvent(new Event(changed));

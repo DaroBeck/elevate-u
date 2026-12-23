@@ -4,17 +4,11 @@ import {useSearchParams} from "next/navigation";
 import {BookOpen,CalendarDays,Check,Clock3,FileText,Link2,Paperclip,Plus,Search,Trash2,ExternalLink,ChevronRight,CheckCircle2,Sparkles} from "lucide-react";
 import {useCallback,useEffect,useMemo,useState,useSyncExternalStore,type FormEvent} from "react";
 import type {StudySubject} from "@/lib/studyWorkspace";
-import {assignmentStatuses,assignmentProgress,assignmentSubmissionStates,repeatAssignmentDates,assignmentPriorities,assignmentKinds,assignmentClosed,assignmentHref,assignmentPlanKey,assignmentViewMatches,sortedAssignments,assignmentWorkload,safeAssignmentLink,type AssignmentPlanResult,type AssignmentSort,type AssignmentSubmission,type AssignmentStatus,type AssignmentKind,type AssignmentPriority,type AssignmentView,type StudentAssignment} from "@/lib/studentAssignments";
+import {assignmentStatuses,assignmentProgress,assignmentSubmissionStates,repeatAssignmentDates,assignmentPriorities,assignmentKinds,assignmentClosed,assignmentHref,assignmentPlanKey,assignmentViewMatches,sortedAssignments,safeAssignmentLink,type AssignmentPlanResult,type AssignmentSort,type AssignmentSubmission,type AssignmentStatus,type AssignmentKind,type AssignmentPriority,type AssignmentView,type StudentAssignment} from "@/lib/studentAssignments";
 import {addAssignment,addAssignmentSeries,assignmentStorageReadable,emptyAssignmentSnapshot,readAssignments,removeAssignment,subscribeAssignments,updateAssignment} from "@/lib/studentAssignmentsStorage";
-import { dateKey,dayAt,parsePlanner,type PlannerEntry } from "@/lib/studyPlanner";
-import { plannerStorageKey } from "@/lib/plannedStudy";
+import { dateKey,dayAt,type PlannerEntry } from "@/lib/studyPlanner";
 import { usePlannerEntries,addPrepSessions } from "@/components/hub/StudyPlanner";
-import { readPlanPreferences } from "@/components/hub/PlanPreferences";
-import { readWeekPreferences } from "@/components/hub/WeekPreferences";
-import { readUsualWeek } from "@/components/hub/usualWeekStorage";
-import { readExternalCalendars } from "@/components/hub/externalCalendars";
-import {schoolDayBusyBlocks} from "@/lib/schoolDayStorage";
-import { projectUsualWeek } from "@/lib/usualWeek";
+import {readSchoolWorkload,schoolWorkloadSignature,type SchoolWorkloadSettings} from "@/lib/schoolWorkload";
 import { weekStart } from "@/lib/hubWeek";
 import { useAccountOwner } from "@/components/auth/AccountStatus";
 import { useNow } from "@/components/studyTimer/useStudyTimer";
@@ -30,25 +24,11 @@ const field=(value?:string)=>value??"";
 const activeStatuses=Object.entries(assignmentStatuses) as [AssignmentStatus,string][];
 const viewTabs:readonly {id:AssignmentView;label:string}[]=[{id:"todo",label:"To-do"},{id:"all",label:"All"},{id:"upcoming",label:"Upcoming"},{id:"past",label:"Past"},{id:"today",label:"Due today"},{id:"week",label:"This week"},{id:"overdue",label:"Overdue"},{id:"no-date",label:"No deadline"},{id:"completed",label:"Submitted & completed"}];
 const noDates:readonly string[]=[];
-type Settings={blockMinutes:25|45|60;dailyMinutes:number;horizonDays:number};
+type Settings=SchoolWorkloadSettings;
 const defaults:Settings={blockMinutes:45,dailyMinutes:120,horizonDays:28};
 type Preview={plan:AssignmentPlanResult;ids:string[];settings:Settings;signature:string};
-const sig=(rows:readonly Omit<PlannerEntry,"id">[])=>JSON.stringify(rows.map(r=>[r.planKey,r.title,r.date,r.time,r.duration,r.subjectKey??"",r.sourceHref??""]));
-
-function readPlan(owner:string,items:StudentAssignment[],settings:Settings,examDates:readonly string[],now=Date.now()){
-  const raw=localStorage.getItem(plannerStorageKey(owner));
-  if(raw!==null&&!Array.isArray(JSON.parse(raw)))throw new Error("The planner cannot be read safely.");
-  const entries=parsePlanner(raw??"[]");
-  if(raw&&JSON.parse(raw).length!==entries.length)throw new Error("Some existing calendar entries cannot be read safely. No assignment blocks were scheduled.");
-  const today=dateKey(new Date(now));
-  const dates=Array.from({length:settings.horizonDays+1},(_,i)=>addDay(today,i-1));
-  const usual=projectUsualWeek(readUsualWeek(owner),dates);
-  const external=readExternalCalendars(owner).flatMap(calendar=>calendar.events.map(e=>({...e,time:e.allDay?"00:00":e.time,duration:e.allDay?Math.max(1440,e.duration):e.duration})));
-  const busy=[...schoolDayBusyBlocks(owner),...usual.filter(e=>e.kind!=="free").map(e=>({date:e.date,time:e.start,duration:e.duration})),...external.map(e=>({date:e.date,time:e.time,duration:e.duration}))];
-  const busyDays=dates.filter(date=>readWeekPreferences(owner,weekStart(date)).busy);
-  const pausedSubjects=Object.fromEntries(dates.map(date=>[date,readWeekPreferences(owner,weekStart(date)).paused]));
-  return assignmentWorkload(items,{...settings,now,entries,busy,free:usual.filter(e=>e.kind==="free").map(e=>({...e,time:e.start})),examDates,busyDays,pausedSubjects,availability:readPlanPreferences(owner).availability});
-}
+const sig=schoolWorkloadSignature;
+const readPlan=readSchoolWorkload;
 
 function safeLabel(s?:StudySubject){return s?s.name+" · "+s.level+" · "+s.board:"General";}
 function HomeworkBadge({row,today,now}:{row:StudentAssignment;today:string;now:number}){

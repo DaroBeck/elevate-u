@@ -15,8 +15,9 @@ export type UsualWeekSlot = {
   kind: UsualWeekKind; color: UsualWeekColor; week: UsualWeekLetter | "both"; subjectPath?: string;
   teacher?:string;room?:string;link?:string;startDate?:string;endDate?:string;termOnly?:boolean;
 };
-export type UsualWeek = { mode: "weekly" | "alternating"; anchor: string; slots: UsualWeekSlot[]; cycleLength?:number; terms?:AcademicDateRange[]; holidays?:AcademicDateRange[] };
-export type UsualWeekEvent = Omit<UsualWeekSlot, "day" | "week"> & { date: string; templateId: string };
+export type UsualWeekException={templateId:string;date:string;kind:"cancelled"|"moved";reason?:string;toDate?:string;start?:string;duration?:number};
+export type UsualWeek = { mode: "weekly" | "alternating"; anchor: string; slots: UsualWeekSlot[]; cycleLength?:number; terms?:AcademicDateRange[]; holidays?:AcademicDateRange[]; exceptions?:UsualWeekException[] };
+export type UsualWeekEvent = Omit<UsualWeekSlot, "day" | "week"> & { date: string; templateId: string; originalDate?:string; changed?:boolean };
 export const emptyUsualWeek: UsualWeek = { mode: "weekly", anchor: "", slots: [] };
 export const usualWeekLimit = 400;
 export const academicTermLimit=64;
@@ -116,6 +117,39 @@ export function cleanUsualWeekSlot(value: unknown): UsualWeekSlot | undefined {
     ...(typeof value.termOnly==="boolean"&&{termOnly:value.termOnly}) };
 }
 
+export const usualWeekExceptionLimit=500;
+export function cleanUsualWeekException(value:unknown):UsualWeekException|undefined{
+  if(!isRecord(value)||typeof value.templateId!=="string"||!/^[a-z0-9_-]{1,72}$/i.test(value.templateId)||!isAcademicDate(value.date)||!["cancelled","moved"].includes(String(value.kind)))return;
+  const reason=optionalText(value.reason,150)||undefined;
+  if(value.kind==="cancelled")return {templateId:value.templateId,date:value.date,kind:"cancelled",reason};
+  if(!isAcademicDate(value.toDate)||typeof value.start!=="string"||!Number.isFinite(usualTimeMinutes(value.start))||typeof value.duration!=="number"||!Number.isInteger(value.duration)||value.duration<5||value.duration>960||usualTimeMinutes(value.start)+value.duration>1440)return;
+  return {templateId:value.templateId,date:value.date,kind:"moved",reason,toDate:value.toDate,start:value.start,duration:value.duration};
+}
+function cleanUsualWeekExceptions(value:unknown):UsualWeekException[]{
+  if(!Array.isArray(value))return [];
+  const rows=new Map<string,UsualWeekException>();
+  for(const item of value.slice(0,usualWeekExceptionLimit)){const e=cleanUsualWeekException(item);if(e)rows.set(e.templateId+":"+e.date,e);}
+  return [...rows.values()].sort((a,b)=>a.date.localeCompare(b.date)||a.templateId.localeCompare(b.templateId));
+}
+function occurrenceForSlot(timetable:UsualWeek,slot:UsualWeekSlot,date:string,week:UsualWeekLetter|undefined,dayIndex:number):UsualWeekEvent|undefined{
+  if(!week||slot.day!==dayIndex||(slot.week!=="both"&&slot.week!==week)||slot.startDate&&date<slot.startDate||slot.endDate&&date>slot.endDate||usualWeekTermOnly(slot)&&schoolClosureForDate(timetable,date))return;
+  const {id,day,week:_week,...rest}=slot;
+  void day;void _week;
+  return {...rest,date,templateId:id,id:"usual-"+id+"-"+date};
+}
+export function originalUsualOccurrence(timetable:UsualWeek,templateId:string,date:string):UsualWeekEvent|undefined{
+  if(!isAcademicDate(date))return;const slot=timetable.slots.find(s=>s.id===templateId);return slot?occurrenceForSlot(timetable,slot,date,usualWeekCycleLabel(timetable,date),usualWeekDayIndex(date)):undefined;
+}
+export function setUsualWeekException(timetable:UsualWeek,change:UsualWeekException):UsualWeek|undefined{
+  const row=cleanUsualWeekException(change);
+  if(!row||!originalUsualOccurrence(timetable,row.templateId,row.date))return;
+  const next=(timetable.exceptions??[]).filter(e=>e.templateId!==row.templateId||e.date!==row.date);
+  if(next.length>=usualWeekExceptionLimit)return;
+  return {...timetable,exceptions:[...next,row]};
+}
+export function restoreUsualWeekOccurrence(timetable:UsualWeek,templateId:string,date:string):UsualWeek{
+  return {...timetable,exceptions:(timetable.exceptions??[]).filter(e=>e.templateId!==templateId||e.date!==date)};
+}
 export function parseUsualWeek(raw: string | null): UsualWeek {
   if (!raw || raw.length > 1_000_000) return emptyUsualWeek;
   try {
@@ -133,7 +167,8 @@ export function parseUsualWeek(raw: string | null): UsualWeek {
     return { mode: data.mode === "alternating" && anchor ? "alternating" : "weekly", anchor, slots,
       ...(typeof data.cycleLength==="number"&&Number.isInteger(data.cycleLength)&&data.cycleLength>=2&&data.cycleLength<=usualWeekLabels.length&&{cycleLength:data.cycleLength}),
       ...(Array.isArray(data.terms)&&{terms:cleanAcademicDates(data.terms,academicTermLimit)}),
-      ...(Array.isArray(data.holidays)&&{holidays:cleanAcademicDates(data.holidays,academicHolidayLimit)}) };
+      ...(Array.isArray(data.holidays)&&{holidays:cleanAcademicDates(data.holidays,academicHolidayLimit)}),
+      ...(Array.isArray(data.exceptions)&&{exceptions:cleanUsualWeekExceptions(data.exceptions)}) };
   } catch {
     return emptyUsualWeek;
   }
@@ -145,18 +180,21 @@ export function visibleUsualWeekSlots(timetable: UsualWeek, week: UsualWeekLette
 }
 
 export function projectUsualWeek(timetable: UsualWeek, dates: readonly string[]): UsualWeekEvent[] {
-  const schedule: UsualWeekEvent[] = [];
-  for (const date of new Set(dates)) {
-    const dayIndex = usualWeekDayIndex(date);
-    if (!Number.isFinite(dayIndex)) continue;
-    const week = usualWeekCycleLabel(timetable,date);
-    if (!week) continue;
-    for (const { id, day, week: slotWeek, ...slot } of timetable.slots) {
-      if (day !== dayIndex || (slotWeek !== "both" && slotWeek !== week)) continue;
-      if(slot.startDate&&date<slot.startDate||slot.endDate&&date>slot.endDate)continue;
-      if(usualWeekTermOnly({id,day,week:slotWeek,...slot})&&schoolClosureForDate(timetable,date))continue;
-      schedule.push({ ...slot, date, templateId: id, id: `usual-${id}-${date}` });
+  const schedule: UsualWeekEvent[] = [],requested=new Set(dates);
+  const changes=new Map((timetable.exceptions??[]).map(e=>[e.templateId+":"+e.date,e]));
+  for (const date of requested) {
+    if(!isAcademicDate(date))continue;const week=usualWeekCycleLabel(timetable,date),dayIndex=usualWeekDayIndex(date);
+    for (const slot of timetable.slots) {
+      const original=occurrenceForSlot(timetable,slot,date,week,dayIndex);
+      if(original&&!changes.has(slot.id+":"+date))schedule.push(original);
     }
+  }
+  // A moved class is an explicit one-off, even when the destination is outside
+  // a term or the next rotation. If its source no longer exists, do not invent it.
+  for(const exception of changes.values()){
+    if(exception.kind!=="moved"||!exception.toDate||!requested.has(exception.toDate)||!exception.start||!exception.duration)continue;
+    const original=originalUsualOccurrence(timetable,exception.templateId,exception.date);
+    if(original)schedule.push({...original,date:exception.toDate,start:exception.start,duration:exception.duration,originalDate:exception.date,changed:true});
   }
   return schedule.sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start) || a.title.localeCompare(b.title));
 }
