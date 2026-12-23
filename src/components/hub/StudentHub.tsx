@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ThemePicker } from "@/components/layout/ThemePicker";
 import dynamic from "next/dynamic";
-import { ArrowDownRight, ArrowRight, BarChart3, Book, Bookmark, ChevronDown, CalendarCheck, CalendarDays, FileText, Flag, FlaskConical, FolderClosed, LibraryBig, Layers, NotebookPen, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Share2, Sprout, Sun, Trees, Trophy, LampDesk, Heart, Sparkles, type LucideIcon } from "lucide-react";
+import { ArrowDownRight, ArrowRight, BarChart3, Book, Bookmark, ChevronDown, CalendarCheck, CalendarDays, FileText, Flag, FlaskConical, FolderClosed, LibraryBig, Layers, NotebookPen, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Share2, Sprout, Sun, Trees, Trophy, LampDesk, Heart, Sparkles, Gift, type LucideIcon } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { resumeForCourse } from "@/lib/exactStudyResume";
 import { addToDeskLabel, libraryHref } from "@/lib/deskNavigation";
@@ -60,6 +60,7 @@ import { useAccountOwner } from "@/components/auth/AccountStatus";
 import { getStudyAccountScope } from "@/lib/accountStudyScope";
 import { useAccrueStudyRewards } from "./studyRewardsStorage";
 import { useCaptureGardenEvidence } from "./gardenWorldStorage";
+import { useCaptureCompanionEvidence } from "./studyCompanionStorage";
 import { dayAt, type PlannerEntry } from "@/lib/studyPlanner";
 import { useDeskSidebar } from "./useDeskSidebar";
 import { QuickNoteCapture } from "@/components/notebook/QuickNoteCapture";
@@ -69,6 +70,7 @@ const DailyChallenge=dynamic(()=>import("./DailyChallenge").then(m=>m.DailyChall
 const StudyRoom=dynamic(()=>import("./StudyRoom").then(m=>m.StudyRoom));
 const StudyCompanion=dynamic(()=>import("./StudyCompanion").then(m=>m.StudyCompanion));
 const StudyQuests=dynamic(()=>import("./StudyQuests").then(m=>m.StudyQuests));
+const RewardsClub=dynamic(()=>import("@/components/rewards/RewardsClub").then(m=>m.RewardsClub));
 
 const sections = [
   ["today", "Today", Sun], ["daily", "Daily Challenge", Trophy], ["subjects", "Subjects", FolderClosed],
@@ -77,7 +79,7 @@ const sections = [
   ["mistakes", "Mistake Bank", NotebookPen], ["saved", "Bookmarks", Bookmark], ["notebook", "My Notebook", NotebookPen],
   ["progress", "Progress", BarChart3], ["garden", "Garden", Sprout],
   ["lab", "Lab", FlaskConical], ["canopy", "Canopy", Trees],
-  ["room", "Study Room", LampDesk], ["quests", "Quests & collections", Sparkles], ["companion", "Study companion", Heart],
+  ["room", "Study Room", LampDesk], ["quests", "Quests & collections", Sparkles], ["companion", "Study companion", Heart], ["rewards", "Rewards club", Gift],
 ] as const;
 type Section = typeof sections[number][0];
 const hubLink = (part: Section) => part === "today" ? "/hub" : `/hub?view=${part}`;
@@ -107,9 +109,9 @@ function DeskNavigation({ current, subjects }: { current: Section; subjects: Stu
         {subjects.length>6 && <li><Link className="hub-link min-h-11" href={hubLink("subjects")} scroll={false}>See all {subjects.length}</Link></li>}
       </ul>}
     </div>
-    <details className="desk-tools" key={"motivation:"+current} open={["quests","companion"].includes(current) ? true : undefined}>
+    <details className="desk-tools" key={"motivation:"+current} open={["quests","companion","rewards"].includes(current) ? true : undefined}>
       <summary>Study life <ChevronDown size={16} aria-hidden="true" /></summary>
-      <nav aria-label="Study life" className="desk-compact-nav">{rows(["quests","companion"])}</nav>
+      <nav aria-label="Study life" className="desk-compact-nav">{rows(["quests","companion","rewards"])}</nav>
     </details>
     <details className="desk-tools" key={current} open={revision.includes(current) ? true : undefined}>
       <summary>Revision shortcuts <ChevronDown size={16} aria-hidden="true" /></summary>
@@ -222,7 +224,7 @@ function SubjectLinks({ view, subjects, progress, availability, onAdd }: { view:
   </section>;
 }
 
-export function StudentHub({ accountsEnabled = false, firstName, userId, accountSubjects, view, initialDay, initialReview, initialCoursePlan, serverTime, accountChangeAt, canopyAvailable, canopyDemo, canopyRoom, notebookView }: { accountsEnabled?: boolean; firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; initialCoursePlan?: string; serverTime: number; accountChangeAt?: number; canopyAvailable?: boolean; canopyDemo?:boolean; canopyRoom?: string; notebookView?:ReactNode }) {
+export function StudentHub({ accountsEnabled = false, firstName, userId, accountSubjects, view, initialDay, initialReview, initialCoursePlan, serverTime, accountChangeAt, canopyAvailable, canopyDemo, canopyRoom, notebookView, studyWorldPreview = false }: { accountsEnabled?: boolean; firstName?: string; userId: string; accountSubjects: StudySubject[]; view?: string; initialDay?: string; initialReview?: string; initialCoursePlan?: string; serverTime: number; accountChangeAt?: number; canopyAvailable?: boolean; canopyDemo?:boolean; canopyRoom?: string; notebookView?:ReactNode; studyWorldPreview?:boolean }) {
   const current: Section = sections.some(([id]) => id === view) ? view as Section : "today";
   const workspace = useStudy();
   const { collapsed: sidebarCollapsed, toggle: toggleSidebar } = useDeskSidebar(userId);
@@ -276,6 +278,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
   const rewardEvidence = {owner: studyOwner === userId ? studyOwner : null, rows: ownedTime, entries, mistakes: rewardMistakes, now};
   useAccrueStudyRewards(rewardEvidence);
   useCaptureGardenEvidence(rewardEvidence.owner, ownedTime, now, worldSubjects, time);
+  useCaptureCompanionEvidence(rewardEvidence.owner, ownedTime, now);
   const coursePlan=useCoursePlanRequest(current==="plan"?initialCoursePlan:undefined);
   const plannerRunwaySubjects=coursePlan&&!subjects.some(s=>s.path===coursePlan.course.path)?[...subjects,coursePlan.course]:subjects;
   const {runway, confidence} = useQuickRunway(userId,subjects);
@@ -335,10 +338,10 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
                 aria-current={current===id?"page":id==="plan"&&current==="exams"?"location":undefined}><Icon size={16} aria-hidden="true" />{id==="plan"?"Plan":label}</Link>
             )}
           </nav>
-          <details className="desk-mobile-more desk-tools" open={["room","quests","companion","garden","canopy"].includes(current) ? true : undefined}>
+          <details className="desk-mobile-more desk-tools" open={["room","quests","companion","rewards","garden","canopy"].includes(current) ? true : undefined}>
             <summary>More from My Desk <ChevronDown size={16} aria-hidden="true" /></summary>
             <nav className="desk-compact-nav" aria-label="More from My Desk">
-              {sections.filter(([id])=>["subjects","room","garden","canopy","quests","companion","practice","papers","cards","saved","mistakes"].includes(id)).map(([id,label,Icon])=>
+              {sections.filter(([id])=>["subjects","room","garden","canopy","quests","companion","rewards","practice","papers","cards","saved","mistakes"].includes(id)).map(([id,label,Icon])=>
                 <Link key={id} href={hubLink(id)} scroll={false} className="hub-nav"
                   aria-current={current===id?"page":undefined}><Icon size={16} aria-hidden="true" />{id==="subjects"?"My Subjects":label}</Link>
               )}
@@ -538,6 +541,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
               <p className="mt-2 text-xs text-secondary">{stats.studiedDays} recorded {stats.studiedDays === 1 ? "study day" : "study days"} on this browser.</p>
             </section>}
             <ProgressCanopyLeaderboard available={Boolean(canopyAvailable)} demoRequest={canopyDemo?readDemoCanopyLeaderboard:undefined}/>
+            <section className="hub-card mt-4 p-4 sm:p-5" aria-label="Study World progress"><div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="flex items-center gap-2 font-bold"><Trophy size={19} className="text-accent"/>Study World progression</h3><p className="mt-1 text-sm text-secondary">XP, achievements and gifts are separate from your academic marks.</p></div><Link href="/hub?view=rewards" className="hub-soft">Rewards club <ArrowRight size={16}/></Link></div><div className="mt-3 flex flex-wrap gap-3"><Link href="/leaderboard?board=study" className="hub-link">Study League <ArrowRight size={16}/></Link><Link href="/hub?view=canopy" className="hub-link">Private Canopy XP league <ArrowRight size={16}/></Link></div></section>
             <div id="share-progress" className="progress-anchor mt-4">{userId === "visitor" && accountsEnabled ? <ShareProgressLocked /> : <ShareProgress stats={stats} subjects={subjects} progress={paperProgress} firstName={firstName} />}</div>
             <details id="progress-settings" className="progress-anchor mt-6 border-t border-[var(--surface-border)] pt-2">
               <summary className="flex min-h-11 cursor-pointer items-center gap-2 font-bold">Settings and your data <ChevronDown size={16} className="ml-auto text-accent" aria-hidden /></summary>
@@ -552,6 +556,7 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
           {current === "garden" && <><HHeading title="Garden" description="Make a little world that grows as you study, at your own pace." /><Garden studiedDays={stats.studiedDays} rows={time} ownedRows={ownedTime} subjects={worldSubjects} now={now} canopy={Boolean(canopyAvailable)} /></>}
           {current === "room" && <StudyRoom userId={userId} subjects={worldSubjects} entries={entries} />}
           {current === "quests" && <StudyQuests {...rewardEvidence} busy={prefs.busy} />}
+          {current === "rewards" && <RewardsClub now={now} preview={studyWorldPreview}/>}
           {current === "companion" && <StudyCompanion rows={ownedTime} now={now} />}
           {current === "lab" && <section className="hub-card p-5 sm:p-8"><Pictogram icon={FlaskConical} /><div className="mt-4"><HHeading title="Virtual Lab" description="Coming later: simulated science practicals. There aren’t any experiments to run yet." /></div><Internal view="today">Back to Today</Internal></section>}
         </>}

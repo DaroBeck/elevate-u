@@ -118,3 +118,110 @@ test("personal records remain cumulative when oldest rows roll out of bounded ac
   assert.equal(sameDay.records.questions,8);
   assert.equal(sameDay.records.papers,2);
 });
+
+test("XP derives from validated quest and milestone receipts, never from duration itself",async()=>{
+  const {studyXP,studyXPReceipts}=await import("../src/lib/studyRewards");
+  const ledger=accrueStudyRewards(EMPTY_REWARDS,evidence({rows:[focus("f","2026-12-23",600)]}));
+  const xp=studyXP(ledger,base);
+  assert.equal(xp.questXP,10);
+  assert.equal(xp.milestoneXP,25);
+  assert.equal(xp.lifetime,35);
+  assert.equal(xp.monthly,35);
+  assert.equal(xp.monthlyQuestXP,10);
+  const duplicate={...ledger,grants:[ledger.grants[0],ledger.grants[0]]};
+  assert.deepEqual(studyXP(duplicate,base),xp);
+  assert.equal(studyXPReceipts(duplicate,base).length,2);
+  const repeated=accrueStudyRewards(ledger,evidence({rows:[focus("f","2026-12-23"),focus("long","2026-12-23",60000)]}));
+  assert.ok(studyXP(repeated,base).questXP<=25,"more time can complete one spotlight, never linear XP per hour");
+  assert.equal(accrueStudyRewards(repeated,evidence({rows:[focus("f","2026-12-23"),focus("long","2026-12-23",60000)]})),repeated);
+});
+
+test("preserves pre-expansion receipts and does not award newly introduced daily goals for earlier study",async()=>{
+  const {studyXP}=await import("../src/lib/studyRewards");
+  const original=accrueStudyRewards(EMPTY_REWARDS,evidence({rows:[focus("f","2026-12-23")]}));
+  const oldRecord={...original};delete oldRecord.expandedAt;delete oldRecord.questStyle;
+  const old=parseStudyRewards(JSON.stringify(oldRecord));
+  const tomorrow=time("2026-12-24");
+  const expanded=accrueStudyRewards(old,evidence({now:tomorrow,rows:[focus("f","2026-12-23"),paper("p","2026-12-23")]}));
+  assert.ok(expanded.grants.some(row=>row.id===original.grants[0].id&&row.item===original.grants[0].item));
+  assert.ok(!expanded.grants.some(row=>row.id==="daily:2026-12-23:paper-day"));
+  assert.ok(studyXP(expanded,tomorrow).lifetime>=studyXP(original,base).lifetime);
+});
+
+test("spotlight choice can change before earning; earned route remains stable with one receipt per window",async()=>{
+  const {chooseQuestStyle,studyXP}=await import("../src/lib/studyRewards");
+  const empty=accrueStudyRewards(EMPTY_REWARDS,evidence());
+  const planStyle=chooseQuestStyle(empty,"planner");
+  const ev=evidence({entries:[plan("one","2026-12-23","2026-12-23")],rows:[paper("first","2026-12-23"),marks("2026-12-23",8)]});
+  const earned=accrueStudyRewards(planStyle,ev);
+  const daily=earned.grants.filter(row=>row.id==="daily:2026-12-23:spotlight");
+  assert.equal(daily.length,1);
+  assert.equal(daily[0].style,"planner");
+  const switched=accrueStudyRewards(chooseQuestStyle(earned,"papers"),ev);
+  assert.equal(switched.grants.filter(row=>row.id==="daily:2026-12-23:spotlight").length,1);
+  const progress=currentQuests(switched,ev).find(q=>q.grantId===daily[0].id);
+  assert.equal(progress?.style,"planner");
+  assert.equal(progress?.earned,true);
+  assert.equal(studyXP(earned,base).lifetime,studyXP(switched,base).lifetime);
+  const parsed=parseStudyRewards(JSON.stringify(switched));
+  assert.equal(parsed.questStyle,"papers");
+  assert.equal(parsed.grants.find(row=>row.id===daily[0].id)?.style,"planner");
+});
+
+test("monthly and seasonal goals aggregate actual local dates; one grant per canonical period",async()=>{
+  const {rewardMonth,rewardSeasonStart,studyXP}=await import("../src/lib/studyRewards");
+  assert.equal(rewardMonth("2027-01-31"),"2027-01-01");
+  assert.equal(rewardSeasonStart("2027-01-01"),"2026-12-01");
+  assert.equal(rewardSeasonStart("2027-03-01"),"2027-03-01");
+  const rows=Array.from({length:20},(_,i)=>focus("day"+i,`2026-12-${String(i+1).padStart(2,"0")}`));
+  const now=time("2026-12-23");
+  const ledger=accrueStudyRewards(EMPTY_REWARDS,evidence({now,rows}));
+  assert.ok(ledger.grants.some(r=>r.id==="monthly:2026-12-01:monthly-days"));
+  assert.ok(ledger.grants.some(r=>r.id==="seasonal:2026-12-01:seasonal-days"));
+  assert.equal(ledger.grants.filter(r=>r.id==="seasonal:2026-12-01:seasonal-days").length,1);
+  const xp=studyXP(ledger,now);
+  assert.ok(xp.questXP>xp.monthlyQuestXP,"seasonal grants do not enter monthly league XP");
+});
+
+test("late week receipt remains attributed to its period month, not the date of a return",async()=>{
+  const {studyXP}=await import("../src/lib/studyRewards");
+  const earlier=accrueStudyRewards(EMPTY_REWARDS,evidence({now:time("2026-12-28")}));
+  const rows=["2026-12-28","2026-12-29","2026-12-30"].map((day,i)=>focus("f"+i,day));
+  const now=time("2027-01-01");
+  const ledger=accrueStudyRewards(earlier,evidence({now,rows}));
+  const xp=studyXP(ledger,now);
+  assert.ok(xp.monthly>0);
+  assert.equal(xp.monthlyQuestXP,0);
+});
+
+test("XP level thresholds increase continuously with exact boundary progress",async()=>{
+  const {xpLevel}=await import("../src/lib/studyRewards");
+  assert.equal(xpLevel(0).level,1);assert.equal(xpLevel(99).level,1);
+  assert.equal(xpLevel(100).level,2);assert.equal(xpLevel(100).levelProgress,0);
+  assert.equal(xpLevel(224).level,2);assert.equal(xpLevel(225).level,3);
+  for(let n=0;n<200;n++){
+    const threshold=100*n+25*n*(n-1)/2;
+    const level=xpLevel(threshold);
+    assert.equal(level.level,n+1);assert.equal(level.levelStart,threshold);assert.equal(level.levelProgress,0);
+    assert.ok(level.nextLevelAt>threshold);
+  }
+});
+
+test("all new cosmetic gifts are represented in obtainable quest pools; malformed spotlight cannot award",async()=>{
+  const {QUESTS,studyXP}=await import("../src/lib/studyRewards");
+  const pools=new Set(QUESTS.flatMap(q=>[...q.rewards]));
+  assert.deepEqual([...pools].sort(),Object.keys(REWARD_ITEMS).sort());
+  const original=accrueStudyRewards(EMPTY_REWARDS,evidence({rows:[focus("f","2026-12-23",1200)]}));
+  const spot=original.grants.find(grant=>grant.id.endsWith(":spotlight"))!;
+  assert.ok(spot);
+  const malformed={...original,grants:original.grants.map(grant=>grant===spot?{...grant,style:"not-a-style"}:grant)};
+  assert.ok(!parseStudyRewards(JSON.stringify(malformed)).grants.some(grant=>grant.id===spot.id));
+  const good=studyXP(original,base),parsed=studyXP(parseStudyRewards(JSON.stringify(malformed)),base);
+  assert.equal(good.questXP-parsed.questXP,15);
+});
+
+test("trivial paper sessions don't award paper quests",()=>{
+  const ledger=accrueStudyRewards(EMPTY_REWARDS,evidence({rows:[{...paper("p","2026-12-23"),seconds:1}]}));
+  assert.equal(ledger.records.papers,0);
+  assert.equal(ledger.grants.some(grant=>grant.id.endsWith(":paper-day")),false);
+});

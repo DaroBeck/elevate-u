@@ -65,3 +65,55 @@
 }
 @media (prefers-reduced-motion:reduce) {.study-room-chip,.study-room-palette {transition:none;}}
 .study-room-primary:disabled {opacity:.55;cursor:not-allowed;}
+
+/* The room studio is a collection of layouts, not a wall of unrelated buttons. */
+.room-studio {border-radius:1rem;}
+.room-studio-nav {display:flex;gap:.4rem;flex-wrap:wrap;border-bottom:1px solid var(--surface-border);padding:.8rem 0;}
+.room-studio-nav .study-room-chip {display:inline-flex;align-items:center;gap:.35rem;}
+.room-tab-count {font-size:.66rem;background:var(--surface-strong);border-radius:99px;padding:.18rem .35rem;}
+.room-studio-block {margin-top:1rem;}
+.room-preset-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-top:.75rem;}
+.room-preset-card {min-width:0;overflow:hidden;border:1px solid var(--surface-border);border-radius:.75rem;background:var(--surface);}
+.room-preset-art {display:grid;width:100%;text-align:left;min-width:0;border-radius:.7rem;overflow:hidden;}
+.room-preset-art .study-room-art {width:100%;min-width:0;aspect-ratio:840/440;display:block;}
+.room-preset-art span {padding:.6rem .7rem;font-weight:650;font-size:.8rem;overflow-wrap:anywhere;}
+.room-preset-card:hover {border-color:var(--color-accent);}
+.room-preset-actions {padding:.35rem;display:flex;gap:.35rem;flex-wrap:wrap;border-top:1px solid var(--surface-border);}
+.room-preset-actions .hub-soft {flex:1;font-size:.72rem;}
+.room-inline-form {display:flex;align-items:center;gap:.4rem;min-width:0;flex-wrap:wrap;}
+.room-inline-form input {min-width:0;flex:1;min-height:44px;border:1px solid var(--surface-border-strong);border-radius:.55rem;padding:.55rem .65rem;background:var(--surface);color:inherit;font-size:.8rem;}
+.room-create-preset {margin-top:.65rem;}
+.room-inline-form .hub-soft:disabled {opacity:.55;cursor:not-allowed;}
+.room-keepsake-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.75rem;}
+.room-keepsake-card {display:flex;gap:.65rem;align-items:center;min-height:72px;text-align:left;border:1px solid var(--surface-border-strong);border-radius:.7rem;padding:.65rem;min-width:0;background:var(--surface);}
+.room-keepsake-card strong,.room-keepsake-card small {display:block;overflow-wrap:anywhere;}
+.room-keepsake-card strong {font-size:.8rem;}
+.room-keepsake-card small {font-size:.68rem;color:var(--color-secondary);margin-top:.2rem;}
+.room-keepsake-icon {font-size:1.5rem;min-width:1.7rem;text-align:center;}
+.room-keepsake-card[aria-pressed=true] {border-color:var(--color-accent);box-shadow:inset 0 0 0 1px var(--color-accent);}
+.room-keepsake-card:disabled {opacity:.7;cursor:not-allowed;}
+.room-keepsake-card > svg {margin-left:auto;flex-shrink:0;}
+.room-ritual {grid-column:1/-1;}
+.room-ritual-count {font-size:.75rem;font-weight:650;background:var(--surface-strong);border-radius:99px;padding:.4rem .6rem;align-self:start;}
+.room-ritual-items {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.8rem 0;}
+.room-ritual-items label {display:flex;align-items:center;gap:.55rem;min-height:48px;padding:.55rem;border:1px solid var(--surface-border);border-radius:.65rem;background:var(--surface);font-size:.8rem;font-weight:600;}
+.room-ritual-items input {width:19px;height:19px;accent-color:var(--color-accent);flex-shrink:0;}
+.room-ritual-items label:has(input:checked){border-color:var(--color-accent);}
+.room-ritual-foot {display:flex;align-items:end;gap:.65rem;flex-wrap:wrap;}
+.room-ritual-foot .study-room-field {min-width:160px;}
+.room-ritual-foot p {flex:1;min-width:120px;padding-bottom:.25rem;}
+.room-goal-suggestions {display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem;}
+.room-goal-suggestions .study-room-chip {font-size:.72rem;}
+.room-rest-prompt {display:flex;gap:.55rem;padding:.75rem;border:1px solid var(--surface-border-strong);border-radius:.75rem;background:var(--surface-strong);margin:.65rem 0;}
+.room-rest-prompt > svg {flex-shrink:0;color:var(--color-accent);}
+.room-rest-prompt strong {font-size:.82rem;}
+.room-rest-prompt p {font-size:.72rem;margin-top:.2rem;}
+@media(min-width:900px){
+  .room-preset-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .room-keepsake-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media(max-width:620px){
+  .room-ritual-items {grid-template-columns:minmax(0,1fr);}
+  .room-keepsake-grid {grid-template-columns:minmax(0,1fr);}
+}
+@media(max-width:360px){.room-preset-grid {grid-template-columns:minmax(0,1fr);}}

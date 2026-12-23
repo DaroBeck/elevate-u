@@ -1,11 +1,11 @@
 import { canopyDurations, canopyReportReasons, cleanCanopyPlanText, freeCanopySeat, transitionTimer, visibleTimer, type CanopyRoom, type TimerAction } from "./canopy";
-import { canopyGardenMinimumSeconds, initialRoomSettings, parseRoomSettings, parseScheduledStudy, gardenDate, type RoomSettings, type ScheduledStudy, type CanopyWorld } from "./canopyWorld";
+import { canopyGardenMinimumSeconds, canopyGardenWeeklyTarget, initialRoomSettings, parseRoomSettings, parseScheduledStudy, gardenDate, summarizeCanopyLeague, validGardenTarget, type RoomSettings, type ScheduledStudy, type CanopyWorld } from "./canopyWorld";
 import { activityKind, cleanStudyText, runningSeconds, type GroupStudy, type StudyGoal, type StudyLog } from "./canopyStudy";
 
 const KEY = "elevateu:canopy-preview:v1";
 export const CANOPY_SAMPLE_INVITE = "000000000000000000000002";
 const SAMPLE_PRIVATE = "00000000-0000-4000-8000-000000000002";
-type Room = CanopyRoom & { code:string; sample?:true; goal:StudyGoal|null; untimed?:true; startedAt?:number; elapsedMs?:number; space?:RoomSettings; sessions?:ScheduledStudy[] };
+type Room = CanopyRoom & { code:string; sample?:true; goal:StudyGoal|null; untimed?:true; startedAt?:number; elapsedMs?:number; space?:RoomSettings; sessions?:ScheduledStudy[]; leagueSince?:number; gardenTarget?:number; rsvp?:string[] };
 type LocalLog = StudyLog & {room:string};
 type State = { rooms:Room[]; logs:LocalLog[]; blocked:string[]; reports:Record<string,string>; custom:string[]; cheers:string[] };
 const initialClock = {status:"ready" as const, remainingMs:1_500_000, deadline:null, durationMs:1_500_000};
@@ -119,11 +119,7 @@ function studyMutation(state:State,room:Room,p:Record<string,unknown>,now:number
     const minutes=p.minutes;
     if(action==="manual"&&(typeof minutes!=="number"||!Number.isInteger(minutes)||minutes<1||minutes>720)) return invalid("Enter between 1 minute and 12 hours.");
     if(action==="start"&&state.logs.some(l=>!l.completedAt)) return fail("Finish or discard your current stopwatch before starting another.",409);
-    if(state.logs.length>=500) {
-      const previous=state.logs.findIndex(l=>l.completedAt);
-      if(previous<0) return fail("The preview is full.",409);
-      state.logs.splice(previous,1);
-    }
+    if(state.logs.length>=500) return fail("This browser demonstration has reached its study-log limit. Remove a log you no longer need before adding another.",409);
     const seconds=action==="manual"?Number(minutes)*60:0;
     state.logs.push({id:crypto.randomUUID(),room:room.id,subject,detail,activity,shared:p.shared===true,source:action==="manual"?"manual":"timer",seconds,startedAt:stamp(now-seconds*1000),runningAt:action==="start"?stamp(now):null,completedAt:action==="manual"?stamp(now):null});
     return;
@@ -170,11 +166,15 @@ export async function canopyDemoRequest(suffix:string,init?:RequestInit,owner="v
   if (!init?.method||init.method==="GET") {
     if(path==="/world") {
       const room=member(params.get("room")); if(!room) return missing();
-      const garden=room.publicGroup?null:state.logs.filter(log=>log.room===room.id&&log.shared&&log.source==="timer"&&log.seconds>=canopyGardenMinimumSeconds&&log.completedAt)
-        .map(log=>({seat:room.members.find(m=>m.you)!.seat,you:true,day:gardenDate(Date.parse(log.completedAt!))}));
+      const qualifying=state.logs.filter(log=>log.room===room.id&&log.shared&&log.source==="timer"&&log.seconds>=canopyGardenMinimumSeconds&&log.completedAt);
+      const asDay=(log:LocalLog)=>({seat:room.members.find(m=>m.you)!.seat,you:true,day:gardenDate(Date.parse(log.completedAt!))});
+      const garden=room.publicGroup?null:qualifying.map(asDay);
+      const optedIn=room.leagueSince!==undefined;
+      const league=room.publicGroup?null:summarizeCanopyLeague(optedIn?qualifying.filter(log=>Date.parse(log.completedAt!)>room.leagueSince!).map(asDay):[],now,optedIn,optedIn?1:0);
       const world:CanopyWorld={settings:room.space??initialRoomSettings,
-        sessions:room.publicGroup?null:(room.sessions??[]).filter(session=>Date.parse(session.startsAt)+session.minutes*60_000>now).sort((a,b)=>a.startsAt.localeCompare(b.startsAt)),
-        garden,serverTime:now};
+        sessions:room.publicGroup?null:(room.sessions??[]).filter(session=>Date.parse(session.startsAt)+session.minutes*60_000>now).sort((a,b)=>a.startsAt.localeCompare(b.startsAt))
+          .map(session=>({...session,attendance:{going:room.rsvp?.includes(session.id)??false,count:room.rsvp?.includes(session.id)?1:0}})),
+        garden,gardenTarget:room.publicGroup?null:room.gardenTarget??canopyGardenWeeklyTarget,league,serverTime:now};
       return reply(world);
     }
     if(path==="/study") {
@@ -204,7 +204,28 @@ export async function canopyDemoRequest(suffix:string,init?:RequestInit,owner="v
   const {action}=p, joined=member(p.room);
   if (path==="/world") {
     if(!joined) return missing();
+    if(action==="league-opt-in") {
+      if(joined.publicGroup)return forbidden();
+      if(typeof p.enabled!=="boolean")return invalid("Choose whether to participate.");
+      if(p.enabled)joined.leagueSince??=now;
+      else delete joined.leagueSince;
+      return saved({saved:true});
+    }
+    if(action==="rsvp") {
+      if(joined.publicGroup)return forbidden();
+      if(typeof p.going!=="boolean"||typeof p.id!=="string")return invalid("Choose a session and RSVP.");
+      const session=joined.sessions?.find(s=>s.id===p.id&&Date.parse(s.startsAt)+s.minutes*60_000>now);
+      if(!session)return missing();
+      const going=new Set(joined.rsvp??[]);
+      if(p.going)going.add(session.id);else going.delete(session.id);
+      joined.rsvp=[...going];return saved({saved:true});
+    }
     if(!joined.host) return forbidden();
+    if(action==="garden-goal") {
+      if(joined.publicGroup)return forbidden();
+      if(!validGardenTarget(p.target))return invalid("Choose a weekly planting target.");
+      joined.gardenTarget=p.target;return saved({saved:true});
+    }
     if(action==="settings") {
       const settings=parseRoomSettings(p); if(!settings)return invalid("Choose a room type and safe subject label.");
       joined.space=settings;return saved({saved:true});
@@ -215,11 +236,12 @@ export async function canopyDemoRequest(suffix:string,init?:RequestInit,owner="v
       const upcoming=(joined.sessions??[]).filter(s=>Date.parse(s.startsAt)+s.minutes*60_000>now);
       if(upcoming.length>=12)return fail("You already have 12 upcoming sessions.",409);
       if(upcoming.some(row=>Date.parse(row.startsAt)<Date.parse(session.startsAt)+session.minutes*60_000&&Date.parse(row.startsAt)+row.minutes*60_000>Date.parse(session.startsAt)))return fail("That session overlaps with another scheduled session.",409);
+      joined.rsvp=(joined.rsvp??[]).filter(id=>upcoming.some(s=>s.id===id));
       joined.sessions=[...upcoming,{...session,id:crypto.randomUUID()}];return saved({saved:true});
     }
     if(action==="cancel") {
       if(!joined.sessions?.some(s=>s.id===p.id))return missing();
-      joined.sessions=joined.sessions.filter(s=>s.id!==p.id);return saved({saved:true});
+      joined.sessions=joined.sessions.filter(s=>s.id!==p.id);joined.rsvp=(joined.rsvp??[]).filter(id=>id!==p.id);return saved({saved:true});
     }
     return invalid();
   }
@@ -253,10 +275,11 @@ export async function canopyDemoRequest(suffix:string,init?:RequestInit,owner="v
   const updated=()=>saved({room:clientRoom(room,now)});
   if(action==="leave"||action==="block-group") {
     if(room.host&&(action==="block-group"||p.confirmClose!==true)) return forbidden();
+    delete room.leagueSince;delete room.rsvp;
     if(room.host) state.rooms=state.rooms.filter(r=>r.id!==room.id);
     else room.members=room.members.filter(m=>!m.you);
     if(action==="block-group"&&!state.blocked.includes(room.id)) state.blocked.push(room.id);
-    state.logs=state.logs.filter(l=>l.room!==room.id || (!!l.completedAt&&!room.host));
+    state.logs=state.logs.filter(l=>l.room!==room.id);
     return saved({left:true});
   }
   if(action==="report-group") {

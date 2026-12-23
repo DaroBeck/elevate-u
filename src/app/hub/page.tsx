@@ -38,7 +38,7 @@ export default async function HubPage({searchParams}: {searchParams: Promise<Rec
   const updatedAt = user?.publicMetadata?.subjectsUpdatedAt;
   const status = subjectChangeStatus(typeof updatedAt === "number" ? updatedAt : undefined);
   const referenceCourse=params.view==="notebook"?notebookRevisionCoursePath(params.revisionCourse):undefined;
-  return <StudentHub accountsEnabled={isClerkConfigured} canopyAvailable={realCanopy&&!canopyDemo} canopyDemo={canopyDemo} canopyRoom={typeof params.room === "string" && canopyIdPattern.test(params.room) ? params.room : undefined} userId={user?.id ?? "visitor"} firstName={user?.firstName || user?.username || undefined} accountSubjects={accountSubjects}
+  return <StudentHub studyWorldPreview={isPreview} accountsEnabled={isClerkConfigured} canopyAvailable={realCanopy&&!canopyDemo} canopyDemo={canopyDemo} canopyRoom={typeof params.room === "string" && canopyIdPattern.test(params.room) ? params.room : undefined} userId={user?.id ?? "visitor"} firstName={user?.firstName || user?.username || undefined} accountSubjects={accountSubjects}
     notebookView={params.view==="notebook"?<NotebookDeskEntry scope={user?.id??"visitor"} accountSubjects={accountSubjects}
       initialNoteId={isNotebookId(params.noteId)?params.noteId:undefined}
       attachmentLink={isNotebookId(params.noteId)&&isNotebookId(params.attachment)}

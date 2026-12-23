@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { dayKey } from "@/lib/hubActivity";
-import { accrueStudyRewards, awardTargetMedal, EMPTY_REWARDS, parseStudyRewards, type RewardEvidence, type StudyRewardLedger } from "@/lib/studyRewards";
+import { accrueStudyRewards, awardTargetMedal, chooseQuestStyle, EMPTY_REWARDS, parseStudyRewards, type QuestStyle, type RewardEvidence, type StudyRewardLedger } from "@/lib/studyRewards";
 
 export const rewardsStoragePrefix="elevateu:study-rewards:v1:";
 export const rewardsStorageKey=(owner:string)=>rewardsStoragePrefix+encodeURIComponent(owner);
@@ -51,6 +51,9 @@ function mutateLedger(owner:string,update:(current:StudyRewardLedger)=>StudyRewa
   if(typeof navigator!=="undefined" && navigator.locks) {
     void navigator.locks.request(rewardsStorageKey(owner),()=>commit()).catch(()=>commit());
   } else commit();
+}
+export function chooseStudyQuestStyle(owner:string,style:QuestStyle,evidence:RewardEvidence){
+  mutateLedger(owner,current=>accrueStudyRewards(chooseQuestStyle(current,style),evidence));
 }
 export function recordTargetMedal(owner:string,now:number) {
   mutateLedger(owner,current=>awardTargetMedal(current,now));

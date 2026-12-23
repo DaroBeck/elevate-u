@@ -1,11 +1,12 @@
 "use client";
 
-import { BookOpen, CalendarDays, Check, Clock3, Flower2, Leaf, LockKeyhole, Sprout, Trees } from "lucide-react";
+import { BookOpen, CalendarDays, Check, Clock3, Flower2, Leaf, LockKeyhole, Sprout, Trees, Trophy, Users } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { CanopyXPLeague } from "./CanopyXPLeague";
 import { useAccountOwner } from "@/components/auth/AccountStatus";
 import { plantGroveTree, useGrove } from "@/components/hub/groveStorage";
 import { canopyDurations, type CanopyRoom } from "@/lib/canopy";
-import { canopyGardenMilestones, canopyGardenWeeklyTarget, gardenDate, gardenDayTimestamp, gardenDaysTogether, initialRoomSettings, roomModes, summarizeCanopyGarden, type CanopyWorld, type RoomMode } from "@/lib/canopyWorld";
+import { canopyGardenMilestones, canopyGardenWeeklyTarget, canopyGardenTargets, canopyXPPerDay, canopyCalendarEvent, gardenDate, gardenDayTimestamp, gardenDaysTogether, initialRoomSettings, roomModes, summarizeCanopyGarden, type CanopyWorld, type RoomMode } from "@/lib/canopyWorld";
 
 const button="hub-soft min-h-11 justify-center";
 const field="mt-1.5 min-h-11 w-full rounded-xl border border-[var(--surface-border)] bg-primary-light px-3 text-sm";
@@ -68,10 +69,18 @@ function GardenScene({count}:{count:number}) {
     <g transform="translate(495 220)"><path d="M0 3Q20 0 32 9L30 15H2Z" fill="#d7b168"/><path d="M4 15L1 24M27 15L30 24" stroke="#715d4a" strokeWidth="3"/></g>
   </svg>;
 }
-export function CanopySharedGarden({data,demo,onStudy}:{data:CanopyWorld;demo:boolean;onStudy:()=>void}) {
+export function CanopySharedGarden({data,demo,onStudy,host=false,busy=false,onTarget}:{data:CanopyWorld;demo:boolean;onStudy:()=>void;host?:boolean;busy?:boolean;onTarget?:(target:number)=>Promise<boolean>}) {
+  const [targetDraft,setTargetDraft]=useState<number>();
   if(data.garden===null)return <p className="hub-card p-5">Shared gardens are only available within invite-only groups.</p>;
   const stats=summarizeCanopyGarden(data.garden,data.serverTime);
+  const target=data.gardenTarget??canopyGardenWeeklyTarget;
   const next=canopyGardenMilestones.find(m=>m.count>stats.total);
+  const badges=[
+    {label:"Study buddies",caption:"Study together on 1 day",value:stats.togetherDays,goal:1},
+    {label:"Helping hands",caption:"3 contributing members",value:stats.contributors,goal:3},
+    {label:"The regulars",caption:"3 days together",value:stats.togetherDays,goal:3},
+    {label:"Garden club",caption:"Study in 4 different weeks",value:stats.weeksWithActivity,goal:4},
+  ];
   return <section className="hub-card min-w-0 overflow-hidden p-4 sm:p-6" aria-label="Shared Canopy garden">
     <div className="flex flex-wrap items-start justify-between gap-2">
       <div><p className="text-xs font-bold uppercase tracking-widest text-secondary">Your little patch of Canopy</p><h3 className="mt-1 text-2xl font-bold">Group garden</h3><p className="mt-1 text-sm text-secondary">Every shared, completed study day adds something to this garden.</p></div>
@@ -85,18 +94,34 @@ export function CanopySharedGarden({data,demo,onStudy}:{data:CanopyWorld;demo:bo
     </div>
     <div className="mt-4 rounded-xl border border-[var(--surface-border)] p-4">
       <h4 className="flex items-center gap-2 font-bold"><Flower2 className="size-5 text-emerald-500"/>Weekly planting challenge</h4>
-      <p className="mt-1 text-sm text-secondary">{stats.weekly} of {canopyGardenWeeklyTarget} shared study days this week{stats.weekly>=canopyGardenWeeklyTarget?" · Challenge complete!":""}</p>
-      <progress className="mt-2 block h-3 w-full accent-emerald-600" max={canopyGardenWeeklyTarget} value={Math.min(stats.weekly,canopyGardenWeeklyTarget)} aria-label="Weekly planting challenge progress"/>
-      <p className="mt-2 text-xs text-secondary">A new planting challenge each Monday. The garden keeps all its growth when you take a break.</p>
+      <p className="mt-1 text-sm text-secondary">{stats.weekly} of {target} shared member-days this week{stats.weekly>=target?" · Challenge complete!":""}</p>
+      <progress className="mt-2 block h-3 w-full accent-emerald-600" max={target} value={Math.min(stats.weekly,target)} aria-label="Weekly planting challenge progress"/>
+      <p className="mt-2 text-xs text-secondary">One contribution per person per day. A new planting challenge each Monday. The garden keeps all its growth when you take a break.</p>
+      {host&&data.gardenTarget!=null&&onTarget&&<form className="mt-3 flex flex-wrap items-end gap-2" onSubmit={event=>{event.preventDefault();void onTarget(targetDraft??target).then(ok=>{if(ok)setTargetDraft(undefined);});}}>
+        <label className="flex-1 text-sm">Set a realistic group target<select className={field} value={targetDraft??target} onChange={event=>setTargetDraft(Number(event.target.value))}>{canopyGardenTargets.map(n=><option key={n} value={n}>{n} member-days per week</option>)}</select></label>
+        <button type="submit" className={button} disabled={busy||(targetDraft??target)===target}>Save target</button>
+      </form>}
+      <div className="mt-4 grid grid-cols-2 gap-2 text-sm">
+        <div className="rounded-lg border border-[var(--surface-border)] p-3"><p className="text-xs text-secondary">Days studied together this week</p><p className="text-xl font-bold tabular-nums">{stats.weeklyTogether}</p></div>
+        <div className="rounded-lg border border-[var(--surface-border)] p-3"><p className="text-xs text-secondary">Contributing group members</p><p className="text-xl font-bold tabular-nums">{stats.contributors}</p></div>
+      </div>
     </div>
     <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5" aria-label="Shared garden milestones">
       {canopyGardenMilestones.map(m=><li key={m.count} className={`rounded-xl border p-3 text-sm ${stats.total>=m.count?"border-emerald-500/40 bg-emerald-500/10":"border-[var(--surface-border)]"}`}><Sprout className={`mb-1 size-5 ${stats.total>=m.count?"text-emerald-500":"text-secondary/70"}`} aria-hidden="true"/><p className="font-semibold">{m.label}</p><p className="text-xs text-secondary">{stats.total>=m.count?"Unlocked":`${m.count} days`}</p></li>)}
     </ul>
+    <div className="mt-5 border-t border-[var(--surface-border)] pt-4">
+      <h4 className="flex items-center gap-2 font-bold"><Trophy className="size-5 text-amber-500" aria-hidden="true"/> Group achievements</h4>
+      <p className="mt-1 text-sm text-secondary">These celebrate helping each other and showing up across different days, rather than long hours.</p>
+      <ul className="mt-3 grid gap-2 sm:grid-cols-2">{badges.map(badge=><li key={badge.label} className={"rounded-xl border p-3 text-sm "+(badge.value>=badge.goal?"border-amber-500/30 bg-amber-500/5":"border-[var(--surface-border)]")}>
+        <div className="flex items-center justify-between gap-2"><strong>{badge.label}</strong>{badge.value>=badge.goal?<Check className="size-4 text-emerald-500" aria-label="Achieved"/>:<span className="text-xs tabular-nums text-secondary">{Math.min(badge.value,badge.goal)}/{badge.goal}</span>}</div><p className="mt-1 text-xs text-secondary">{badge.caption}</p>
+        <progress className="mt-2 block h-2 w-full accent-amber-500" max={badge.goal} value={Math.min(badge.value,badge.goal)} aria-label={badge.label+" progress"}/>
+      </li>)}</ul>
+    </div>
     <div className="mt-4 flex flex-wrap items-center justify-between gap-2"><p className="text-sm">{stats.contributedToday?<><Check className="mr-1 inline size-4 text-emerald-500"/>Your planting for today is complete.</>:"One small study session is enough to help the garden today."}</p><button type="button" className={button} onClick={onStudy}>Track my study</button></div>
     <p className="mt-2 text-xs leading-relaxed text-secondary">Only completed, opt-in shared stopwatch logs of at least 5 minutes count, once per member per UK day. Unshared, removed or corrected manual logs are not counted; no personal notes are shared. {demo?"This is a browser-only demonstration: sample buddies don’t create real contributions.":"Only current group members’ shared logs contribute."} There is no penalty for missing a day.</p>
   </section>;
 }
-export function CanopyWorldPanel({room,view,request,demo,onStudy,onTimer,onGarden}:{room:CanopyRoom;view:"board"|"garden";request:Request;demo:boolean;onStudy:(subject?:string)=>void;onTimer:(minutes?:number)=>void;onGarden:()=>void}) {
+export function CanopyWorldPanel({room,view,request,demo,onStudy,onTimer,onGarden,onLeague}:{room:CanopyRoom;view:"board"|"garden"|"league";request:Request;demo:boolean;onStudy:(subject?:string)=>void;onTimer:(minutes?:number)=>void;onGarden:()=>void;onLeague:()=>void}) {
   const [data,setData]=useState<CanopyWorld>();
   const owner=useAccountOwner();
   const grove=useGrove();
@@ -158,7 +183,7 @@ export function CanopyWorldPanel({room,view,request,demo,onStudy,onTimer,onGarde
   return <div className="space-y-3">
     {error&&<div className="hub-card p-3 text-sm" role="alert">{error} <button type="button" className="hub-link min-h-11" onClick={()=>void refresh()}>Retry</button></div>}
     {status&&<p role="status" className="text-sm font-semibold">{status}</p>}
-    {!data?(!error&&<p className="hub-card p-4 text-sm text-secondary" role="status">Loading your room and garden…</p>): view==="garden"?<CanopySharedGarden data={data} demo={demo} onStudy={()=>onStudy()}/>:<>
+    {!data?(!error&&<p className="hub-card p-4 text-sm text-secondary" role="status">Loading your room and garden…</p>): view==="garden"?<CanopySharedGarden data={data} demo={demo} host={room.host} busy={busy} onTarget={target=>write({action:"garden-goal",target},"Weekly planting target saved.")} onStudy={()=>onStudy()}/>:view==="league"?<CanopyXPLeague room={room.id} league={data.league} demo={demo} busy={busy} onToggle={enabled=>write({action:"league-opt-in",enabled},enabled?"You opted in to the Canopy XP league.":"Your league position has been hidden.")} onStudy={()=>onStudy()}/>:<>
       <section className="hub-card p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3"><div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-emerald-500/10"><Icon className="size-6 text-emerald-500" aria-hidden="true"/></div><div className="min-w-0"><p className="text-xs font-bold uppercase tracking-widest text-secondary">Study room</p><h4 className="mt-1 break-words text-lg font-bold">{roomModes[settings.mode].label}{settings.subject?` · ${settings.subject}`:""}</h4><p className="mt-1 max-w-xl text-sm text-secondary">{roomModes[settings.mode].description}</p></div></div>
@@ -174,9 +199,15 @@ export function CanopyWorldPanel({room,view,request,demo,onStudy,onTimer,onGarde
         </form>}
         <div className="mt-4 flex flex-wrap gap-2"><button type="button" className={button} onClick={()=>onStudy(settings.mode==="subject"?settings.subject:undefined)}>{settings.mode==="pomodoro"?"Track my own focus":"Set intention & start studying"}</button>{(settings.mode!=="quiet"||room.status==="running"||room.status==="paused")&&<button type="button" className={button} onClick={()=>onTimer(settings.mode==="pomodoro"?25:undefined)}><Clock3 className="size-4"/> {room.status==="running"?"Join running timer":room.status==="paused"?"Open paused timer":"Shared timer"}</button>} {!room.publicGroup&&<button className={button} type="button" onClick={onGarden}><Trees className="size-4"/> Group garden</button>}</div>
       </section>
+      {!room.publicGroup&&<section className="hub-card p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex min-w-0 gap-3"><div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-amber-500/10"><Trophy className="size-6 text-amber-500" aria-hidden="true"/></div><div><h4 className="font-bold">Canopy XP league</h4><p className="mt-1 text-sm text-secondary">{data.league?.optedIn?(data.league.earnedToday?"Daily XP earned. Enjoy your study or take a break.":"Earn "+canopyXPPerDay+" XP on one qualifying shared study day."): "Optional points for showing up, not studying the longest."}</p></div></div>
+          <button className={button} type="button" onClick={onLeague}>{data.league?.optedIn?"See standings":"Explore group XP"}</button>
+        </div>
+      </section>}
       {!room.publicGroup&&<section className="hub-card p-4 sm:p-5" aria-label="Upcoming group sessions">
-        <div className="flex flex-wrap items-start justify-between gap-2"><div><h4 className="flex items-center gap-2 text-lg font-bold"><CalendarDays className="size-5"/> Upcoming group sessions</h4><p className="mt-1 text-sm text-secondary">Arrange a study date so friends can open the room together. Times are shown in your local timezone.</p></div>{room.host&&data.sessions&&!schedule&&<button type="button" className={button} onClick={()=>setSchedule(true)}>Schedule a session</button>}</div>
-        {data.sessions===null?<p className="mt-3 text-sm text-secondary">Scheduling storage isn’t enabled on this preview yet.</p>:data.sessions.length===0?<p className="mt-3 rounded-xl border border-dashed border-[var(--surface-border)] p-3 text-sm text-secondary">Nothing scheduled yet. Keep the room open for drop-in study.</p>:<ul className="mt-3 space-y-2">{data.sessions.map(item=><li key={item.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--surface-border)] p-3"><div className="min-w-0"><p className="break-words font-semibold">{item.title}</p><p className="text-xs text-secondary"><time dateTime={item.startsAt}>{dateFormat.format(new Date(item.startsAt))}</time> · {item.minutes} min</p></div><div className="flex flex-wrap gap-2"><button type="button" className={button} onClick={()=>onTimer(item.minutes)}>{room.host?"Open timer":"Join study room"}</button>{room.host&&<button type="button" className="hub-link min-h-11 px-2 text-sm" disabled={busy} onClick={()=>void write({action:"cancel",id:item.id},"Session cancelled.")}>Cancel session</button>}</div></li>)}</ul>}
+        <div className="flex flex-wrap items-start justify-between gap-2"><div><h4 className="flex items-center gap-2 text-lg font-bold"><CalendarDays className="size-5"/> Upcoming group sessions</h4><p className="mt-1 text-sm text-secondary">Arrange a study date and count yourself in. Only RSVP counts are shared; no attendance penalty. Times are shown in your local timezone.</p></div>{room.host&&data.sessions&&!schedule&&<button type="button" className={button} onClick={()=>setSchedule(true)}>Schedule a session</button>}</div>
+        {data.sessions===null?<p className="mt-3 text-sm text-secondary">Scheduling storage isn’t enabled on this preview yet.</p>:data.sessions.length===0?<p className="mt-3 rounded-xl border border-dashed border-[var(--surface-border)] p-3 text-sm text-secondary">Nothing scheduled yet. Keep the room open for drop-in study.</p>:<ul className="mt-3 space-y-2">{data.sessions.map(item=><li key={item.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--surface-border)] p-3"><div className="min-w-0"><p className="break-words font-semibold">{item.title}</p><p className="text-xs text-secondary"><time dateTime={item.startsAt}>{dateFormat.format(new Date(item.startsAt))}</time> · {item.minutes} min</p>{item.attendance&&<p className="mt-1 flex items-center gap-1 text-xs text-secondary"><Users className="size-3" aria-hidden="true"/>{item.attendance.count} {item.attendance.count===1?"member":"members"} planning to join{item.attendance.going?" · including you":""}</p>}</div><div className="flex flex-wrap gap-2">{item.attendance&&<button type="button" className={button} aria-pressed={item.attendance.going} disabled={busy} onClick={()=>void write({action:"rsvp",id:item.id,going:!item.attendance!.going},item.attendance!.going?"RSVP removed.":"You marked yourself as planning to join.")}>{item.attendance.going?"Going ✓":"Count me in"}</button>}<button type="button" className={button} onClick={()=>onTimer(item.minutes)}>{room.host?"Open timer":"Join study room"}</button><a className={button} download="canopy-study-session.ics" href={"data:text/calendar;charset=utf-8,"+encodeURIComponent(canopyCalendarEvent(item,data.serverTime))}>Add to calendar</a>{room.host&&<button type="button" className="hub-link min-h-11 px-2 text-sm" disabled={busy} onClick={()=>void write({action:"cancel",id:item.id},"Session cancelled.")}>Cancel session</button>}</div></li>)}</ul>}
         {schedule&&<form onSubmit={saveSession} className="mt-4 grid gap-3 rounded-xl border border-[var(--surface-border)] p-3 sm:grid-cols-2">
           <label className="text-sm sm:col-span-2">Session title<input className={field} required minLength={2} maxLength={80} placeholder="Biology review" value={title} onChange={e=>setTitle(e.target.value)}/></label>
           <label className="min-w-0 text-sm">Start (your local time)<input className={field+" min-w-0"} type="datetime-local" required value={startsAt} onChange={e=>setStartsAt(e.target.value)}/></label>

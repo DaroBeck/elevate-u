@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Armchair, ArrowUpRight, Headphones, LampDesk, Maximize2, Minimize2, Pause, Play, RotateCcw, Square, Volume2, VolumeX } from "lucide-react";
+import { Armchair, ArrowUpRight, CheckCircle2, Coffee, Headphones, Maximize2, Minimize2, Pause, Play, Square, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useAccountOwner } from "@/components/auth/AccountStatus";
 import { getTimer, useTimer, useSummary } from "@/components/studyTimer/studyTimerStore";
 import { subjectForPath, useNow, useTimerActions } from "@/components/studyTimer/useStudyTimer";
 import { customSubject, elapsedMs, formatClock, remainingMs, type TimerMode, type TimerSubject } from "@/lib/studyTimer";
-import { defaultRoom, roomPlanChoices, roomPlants, roomShelves, roomSounds, roomStyles, roomWindows, type RoomPreferences } from "@/lib/studyRoom";
+import { collectibleUnlocked, roomBreakReminder, roomPlanChoices, roomSounds, roomStyles, roomWindows, type RoomPreferences } from "@/lib/studyRoom";
 import type { PlannerEntry } from "@/lib/studyPlanner";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import { quickFocus, useLegacyFocusRun } from "./FocusTimer";
@@ -15,6 +15,8 @@ import { usePlannedStudy } from "./plannedStudyStorage";
 import { createRoomAmbience } from "./roomAmbience";
 import { StudyRoomScene } from "./StudyRoomScene";
 import { useRoomPreferences } from "./studyRoomStorage";
+import { StudyRoomStudio } from "./StudyRoomStudio";
+import { useStudyRewards } from "./studyRewardsStorage";
 import "./study-room.css";
 
 const general = customSubject("Independent study")!;
@@ -22,15 +24,6 @@ const modes: {label: string; value: TimerMode}[] = [
   {label:"Stopwatch",value:"stopwatch"}, {label:"Countdown",value:"countdown"}, {label:"Pomodoro",value:"pomodoro"},
 ];
 const emptyEntries: readonly PlannerEntry[] = [];
-
-function Options<T extends string>({label, value, choices, update}: {
-  label: string; value: T; choices: [T,string][]; update:(value:T)=>void;
-}) {
-  return <fieldset className="study-room-option"><legend>{label}</legend><div className="study-room-chips">
-    {choices.map(([key,name])=><button key={key} type="button" className="study-room-chip" aria-pressed={key===value} onClick={()=>update(key)}>{name}</button>)}
-  </div></fieldset>;
-}
-function options<T extends Record<string,string>>(value:T) { return Object.entries(value) as [keyof T & string,string][]; }
 
 /** The room only controls the site-wide timer, never a second running clock. */
 export function StudyRoom(props: {userId:string; subjects:readonly StudySubject[]; entries?:readonly PlannerEntry[]}) {
@@ -41,6 +34,10 @@ export function StudyRoom(props: {userId:string; subjects:readonly StudySubject[
 function Room({userId, subjects, entries=emptyEntries}:{userId:string;subjects:readonly StudySubject[]; entries?:readonly PlannerEntry[]}) {
   const {preferences:room, update} = useRoomPreferences(userId);
   const [error,setError] = useState("");
+  const {medals}=useStudyRewards(userId);
+  const sceneRoom=collectibleUnlocked(room.collectible,medals)?room:{...room,collectible:"none" as const};
+  const [prep,setPrep]=useState<readonly string[]>([]);
+  const [acknowledged,setAcknowledged]=useState<{session:string;interval:number;milestone:number}|null>(null);
   const edit = (patch: Partial<RoomPreferences>) => { if (!update(patch)) setError("Your room changes could not be saved. Check browser storage."); else setError(""); };
   const timer = useTimer();
   const timerOwner = useAccountOwner();
@@ -62,6 +59,12 @@ function Room({userId, subjects, entries=emptyEntries}:{userId:string;subjects:r
   const time = session ? session.phase==="break" ? Math.max(0,(session.breakEndsAt ?? now)-now) : remainingMs(session,now) ?? elapsedMs(session,now)
     : timer.mode==="countdown" ? timer.countdownMinutes*60_000 : timer.mode==="pomodoro" ? timer.focusMinutes*60_000 : 0;
   const task=plan?.title ?? room.task.trim();
+  const ack=acknowledged?.session===session?.id&&acknowledged?.interval===room.breakEvery?acknowledged?.milestone??0:0;
+  const reminder=session?.runningSince&&session.phase!=="break"&&timer.mode!=="pomodoro"?roomBreakReminder(elapsedMs(session,now),room.breakEvery,ack):0;
+  function acknowledgeBreak(pause=false){
+    if(session)setAcknowledged({session:session.id,interval:room.breakEvery,milestone:reminder});
+    if(pause)actions.pause();
+  }
   const full=useRef<HTMLDialogElement>(null);
   const focusButton=useRef<HTMLButtonElement>(null);
   // The standard session summary sits outside the immersive top layer.
@@ -76,7 +79,7 @@ function Room({userId, subjects, entries=emptyEntries}:{userId:string;subjects:r
       setError("A study session is already active. Finish it before starting another.");
       return;
     }
-    actions.start(selected);
+    setError("");actions.start(selected);
   }
 
   const soundRef=useRef<Awaited<ReturnType<typeof createRoomAmbience>>|null>(null);
@@ -120,6 +123,7 @@ function Room({userId, subjects, entries=emptyEntries}:{userId:string;subjects:r
       </div>
     </div>
     <p className="study-room-goal"><span className="text-xs text-secondary">Room goal</span><strong>{task || "One thing at a time."}</strong></p>
+    {reminder>0&&<div className="room-rest-prompt" role="status"><Coffee size={19}/><div><strong>Time for a small break?</strong><p>You can look away, stretch, or get some water. Your plants and rewards are safe.</p><div className="flex flex-wrap gap-1 mt-2"><button type="button" className="hub-soft" onClick={()=>acknowledgeBreak(true)}>Pause now</button><button type="button" className="hub-soft" onClick={()=>acknowledgeBreak()}>Keep going for now</button></div></div></div>}
     {!session&&!occupied&&<div className="study-room-switches" role="group" aria-label="Timer format">
       {modes.map(mode=><button type="button" key={mode.value} aria-pressed={timer.mode===mode.value} className="study-room-chip" onClick={()=>actions.setMode(mode.value)}>{mode.label}</button>)}
     </div>}
@@ -148,10 +152,15 @@ function Room({userId, subjects, entries=emptyEntries}:{userId:string;subjects:r
       <button ref={focusButton} type="button" className="hub-soft" onClick={()=>{try{full.current?.showModal();}catch{setError("Full-screen focus is unavailable in this browser.");}}}><Maximize2 size={17}/>Full-screen focus</button>
     </header>
     <div className="study-room-main hub-card">
-      <div className="study-room-scene-wrap"><StudyRoomScene room={room} now={Math.floor(now/60_000)*60_000}/><span className="study-room-scene-label">{roomStyles[room.style].label} · {roomWindows[room.window]}</span></div>
+      <div className="study-room-scene-wrap"><StudyRoomScene room={sceneRoom} now={Math.floor(now/60_000)*60_000}/><span className="study-room-scene-label">{roomStyles[room.style].label} · {roomWindows[room.window]}</span></div>
       {timerControls()}
     </div>
     <div className="study-room-config">
+      <section className="hub-card study-room-panel room-ritual">
+        <div className="flex flex-wrap gap-2 justify-between"><div><div className="study-room-kicker"><CheckCircle2 size={16}/>Optional focus ritual</div><h3 className="font-bold">Ease into studying</h3><p className="text-xs text-secondary">A few small steps before you begin. Don’t wait for everything to be perfect.</p></div><span className="room-ritual-count">{prep.length}/3 ready</span></div>
+        <div className="room-ritual-items">{([["goal","Pick one achievable goal"],["resources","Get the resources you need"],["distractions","Set distracting tabs aside"]] as const).map(([key,label])=><label key={key}><input type="checkbox" checked={prep.includes(key)} onChange={e=>setPrep(current=>e.target.checked?[...current,key]:current.filter(x=>x!==key))}/><span>{label}</span></label>)}</div>
+        <div className="room-ritual-foot"><label className="study-room-field"><span>Gentle break reminder</span><select value={room.breakEvery} onChange={e=>{edit({breakEvery:Number(e.target.value) as RoomPreferences["breakEvery"]});setAcknowledged(null);}}><option value={0}>Off</option>{[20,30,45,60].map(value=><option key={value} value={value}>Every {value} focus minutes</option>)}</select></label><p className="text-xs text-secondary">Optional and on this page only. Pomodoro already has break prompts.</p><button type="button" className="hub-soft" onClick={()=>setPrep([])}>Reset ritual</button></div>
+      </section>
       <section className="hub-card study-room-panel">
         <h3 className="font-bold">What are you working on?</h3>
         <p className="mt-1 text-xs text-secondary">Set a goal for this room or choose a task from your plan. Finishing the timer logs your time, not the task’s completion.</p>
@@ -160,6 +169,7 @@ function Room({userId, subjects, entries=emptyEntries}:{userId:string;subjects:r
           {planChoices.map(entry=><option value={entry.id} key={entry.id}>{entry.date} · {entry.time} · {entry.title}</option>)}
         </select></label>
         {!plan&&<label className="study-room-field mt-2"><span>My goal for this session</span><input type="text" placeholder="e.g. Practice integration" value={room.task} onChange={e=>edit({task:e.target.value})} maxLength={140}/></label>}
+        {!plan&&<div className="room-goal-suggestions">{["Learn one topic","Review mistakes","Finish practice questions","Make a summary"].map(goal=><button className="study-room-chip" key={goal} type="button" onClick={()=>edit({task:goal})}>{goal}</button>)}</div>}
         <label className="study-room-field mt-3"><span>Track time for</span><select value={session?.subject.key??selected.key} disabled={Boolean(session||planSubject)} onChange={e=>edit({subjectKey:e.target.value})}>
           {session && !subjectChoices.has(session.subject.key)&&<option value={session.subject.key}>{session.subject.name}</option>}
           {[...subjectChoices.values()].map(subject=><option key={subject.key} value={subject.key}>{subject.name}{subject.detail?" · "+subject.detail:""}</option>)}
@@ -172,23 +182,14 @@ function Room({userId, subjects, entries=emptyEntries}:{userId:string;subjects:r
         <p className="mt-1 text-xs text-secondary">Gentle sounds made in your browser. Audio starts only when you press play and stops when you leave.</p>
         {soundControls()}
       </section>
-      <section className="hub-card study-room-panel study-room-decor">
-        <div className="flex flex-wrap justify-between items-center gap-2"><h3 className="flex items-center gap-2 font-bold"><LampDesk className="text-accent" size={18}/>Decorate your room</h3><button className="hub-soft" type="button" onClick={()=>{stopSound();edit({...defaultRoom,task:room.task,planId:room.planId,subjectKey:room.subjectKey});}}><RotateCcw size={15}/>Reset decor</button></div>
-        <div className="study-room-option"><p className="font-semibold text-xs text-secondary">Room palette</p><div className="study-room-palettes">{Object.entries(roomStyles).map(([key,p])=><button type="button" key={key} aria-pressed={room.style===key} className="study-room-palette" onClick={()=>edit({style:key as RoomPreferences["style"]})}><span className="study-room-swatch" style={{background:p.wall}}><span style={{background:p.trim}}/><span style={{background:p.wood}}/><span style={{background:p.lamp}}/></span><span>{p.label}</span></button>)}</div></div>
-        <div className="study-room-decor-grid">
-          <Options label="Window" choices={options(roomWindows)} value={room.window} update={window=>edit({window})}/>
-          <Options label="Bookshelf" choices={options(roomShelves)} value={room.shelf} update={shelf=>edit({shelf})}/>
-          <Options label="Desk plant" choices={options(roomPlants)} value={room.plant} update={plant=>edit({plant})}/>
-          <fieldset className="study-room-option"><legend>Little details</legend><div className="study-room-chips"><button type="button" className="study-room-chip" aria-pressed={room.lamp} onClick={()=>edit({lamp:!room.lamp})}>Lamp {room.lamp?"on":"off"}</button><button className="study-room-chip" type="button" aria-pressed={room.clock} onClick={()=>edit({clock:!room.clock})}>{room.clock?"Clock":"Wall print"}</button></div></fieldset>
-        </div>
-      </section>
+      <StudyRoomStudio owner={userId} room={room} medals={medals} edit={edit} stopSound={stopSound}/>
     </div>
     {error&&<p role="status" className="rounded-lg border border-rose-500/30 p-3 text-sm">{error}</p>}
-    <p className="text-xs text-secondary">Your room and goals are saved for this profile on this device. Study time is tracked by your existing study timer. Take breaks whenever you need them.</p>
+    <p className="text-xs text-secondary">Your rooms, layout settings and goals are saved for this profile on this device. Study time is tracked by your existing study timer. Take breaks whenever you need them.</p>
     <dialog ref={full} className="study-room-full" aria-label="Full-screen study room" onClose={()=>focusButton.current?.focus()}>
       <div className="study-room-full-wrap">
         <header className="study-room-full-head"><span className="study-room-kicker"><Armchair size={18}/>My Study Room</span><button type="button" autoFocus className="hub-soft" onClick={leave}><Minimize2 size={17}/>Exit full screen</button></header>
-        <div className="study-room-full-art"><StudyRoomScene room={room} now={Math.floor(now/60_000)*60_000}/></div>
+        <div className="study-room-full-art"><StudyRoomScene room={sceneRoom} now={Math.floor(now/60_000)*60_000}/></div>
         {timerControls(true)}
         {soundControls(true)}
         <p className="text-xs text-secondary text-center">A pause is always okay. Your timer keeps working if you leave the room.</p>

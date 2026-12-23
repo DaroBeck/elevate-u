@@ -49,6 +49,7 @@ export default async function StaffOverviewPage() {
               ["/staff/resource-coverage", "Resource Coverage", "Fix first: missing files, broken links and verified release gaps."],
               ["/staff/resource-coverage/catalogue", "Course Coverage Catalogue", "What’s listed and what needs checking across all qualifications."],
               ["/staff/resource-changes", "Resource Changes", "Find recent fixes and reviewed reports."],
+              ["/staff/rewards", "Rewards programme", "Plan and review draft monthly prizes without opening entries."],
               ...(isPreviewDeployment() ? [["/staff/canopy-reports", "Canopy Reports", "Review private safety reports by group and reason."]] : []),
             ].map(([href, label, detail]) => (
               <Link key={href} href={href} className="rounded-2xl border border-white/10 bg-white/5 p-4 hover:border-accent/60">

@@ -54,3 +54,46 @@ test("invalid storage is safe, calendar dates and duplicate days are validated",
   assert.equal(state.name,"Pip");
   assert.equal(state.hidden,true);
 });
+
+test("older wardrobe state is migrated into layered outfit without losing growth",async()=>{
+  const { companionOutfit, unequipCompanion }=await import("../src/lib/studyCompanion");
+  const days=Array.from({length:20},(_,i)=>`2026-12-${String(i+1).padStart(2,"0")}`);
+  const legacy=parseCompanion(JSON.stringify({species:"moss",name:"Fern",hidden:false,accessory:"scarf",days}));
+  assert.deepEqual(companionOutfit(legacy),["scarf"]);
+  const layered=equipCompanion(equipCompanion(legacy,"glasses"),"crown");
+  assert.deepEqual(companionOutfit(layered),["crown","glasses","scarf"]);
+  assert.deepEqual(companionOutfit(equipCompanion(layered,"bow")),["crown","glasses","bow"]);
+  assert.deepEqual(companionOutfit(unequipCompanion(layered,"face")),["crown","scarf"]);
+  assert.deepEqual(companionOutfit(equipCompanion(layered,"none")),[]);
+  assert.deepEqual(parseCompanion(JSON.stringify(layered)).outfit,["crown","glasses","scarf"]);
+  assert.equal(layered.days.length,20);
+});
+
+test("new companions and habitats cannot be selected before earning milestone",async()=>{
+  const { chooseCompanionHabitat }=await import("../src/lib/studyCompanion");
+  const one=adoptCompanion(emptyCompanion,"moss","Fern",["2026-12-01"]);
+  assert.equal(adoptCompanion(one,"aurora","Fern",[]),one);
+  assert.equal(chooseCompanionHabitat(one,"snow"),one);
+  const seven=growCompanion(one,Array.from({length:7},(_,i)=>`2026-12-0${i+1}`));
+  const friend=adoptCompanion(seven,"slate","Fern",[]);
+  assert.equal(friend.species,"slate");
+  assert.equal(chooseCompanionHabitat(friend,"shore").habitat,"shore");
+  assert.equal(parseCompanion(JSON.stringify({...one,habitat:"snow"})).habitat,"meadow");
+  assert.equal(companionProgress(seven).species.length,5);
+});
+
+test("method-specific collections reflect real study and preserve earlier method evidence",async()=>{
+  const { companionStudyEvidence, companionDiscoveries, discoveryProgress }=await import("../src/lib/studyCompanion");
+  const evidence=companionStudyEvidence([focus(1,"a"),focus(1,"b",3600),focus(2,"blank",0),questions(3,2),paper(4),paper(4),paper(8)],at(5));
+  assert.deepEqual(evidence.methods,{focus:["2026-12-01"],questions:["2026-12-03"],paper:["2026-12-04"]});
+  const state=adoptCompanion(emptyCompanion,"moss","",evidence.days,evidence.methods);
+  const after=growCompanion(state,[],{});
+  assert.equal(after,state);
+  const p=companionProgress(after);
+  const practice=p.sets.find(item=>item.id==="practice")!;
+  assert.equal(practice.found,3);
+  const paperSeal=companionDiscoveries.find(item=>item.id==="paper-seal")!;
+  assert.deepEqual(discoveryProgress(state,paperSeal),{current:1,target:5,unlocked:false,label:"5 past paper days"});
+  const parsed=parseCompanion(JSON.stringify({...state,methods:{...state.methods,focus:["2026-12-01","2099-12-01"]}}));
+  assert.deepEqual(parsed.methods?.focus,["2026-12-01"]);
+});

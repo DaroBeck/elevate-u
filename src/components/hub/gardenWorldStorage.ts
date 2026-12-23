@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { initialWorld, gardenWorldStorageKey, parseGardenWorld, gardenEvidence, gardenForestHistory, type GardenWorld } from "@/lib/gardenWorld";
+import { initialWorld, gardenWorldStorageKey, parseGardenWorld, gardenEvidence, gardenForestHistory, retainGardenInventory, type GardenWorld } from "@/lib/gardenWorld";
 
+import { rewardInventory } from "@/lib/studyRewards";
+import { useStudyRewards } from "./studyRewardsStorage";
 import type { HubActivity } from "@/lib/hubActivity";
 import type { StudySubject } from "@/lib/studyWorkspace";
 
@@ -45,7 +47,8 @@ export function saveGardenWorld(owner: string | null, next: (old: GardenWorld) =
 
 /** Observe owned study progress from any Student Hub page, not just the Garden. */
 export function useCaptureGardenEvidence(owner: string | null, rows: readonly HubActivity[], now: number, subjects: readonly StudySubject[], historyRows: readonly HubActivity[] = rows) {
+  const ledger = useStudyRewards(owner);
   useEffect(() => {
-    if (owner) saveGardenWorld(owner, old => ({ ...old, evidence: gardenEvidence(old.evidence, rows, now, subjects), forest: gardenForestHistory(old.forest, historyRows, now) }));
-  }, [owner, rows, now, subjects, historyRows]);
+    if (owner) saveGardenWorld(owner, old => retainGardenInventory({ ...old, evidence: gardenEvidence(old.evidence, rows, now, subjects), forest: gardenForestHistory(old.forest, historyRows, now) }, rewardInventory(ledger)));
+  }, [owner, rows, now, subjects, historyRows, ledger]);
 }

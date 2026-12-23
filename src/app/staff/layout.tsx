@@ -33,6 +33,7 @@ const staffNavGroups: { heading: string | null; items: { href: string; label: st
     items: [
       { href: "/staff/users", label: "Users" },
       { href: "/staff/leaderboard", label: "XP & Leaderboard" },
+      { href: "/staff/rewards", label: "Rewards programme", adminOnly: true },
       { href: "/staff/chat", label: "Live Chat" },
       { href: "/dashboard/staff/suggestions", label: "Suggestions" },
     ],

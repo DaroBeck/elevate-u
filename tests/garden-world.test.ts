@@ -54,3 +54,55 @@ test("completed session trees survive history truncation and duplicate activity"
   const parsed=parseGardenWorld(JSON.stringify({...initialWorld,forest}));
   assert.deepEqual(parsed.forest,forest);
 });
+
+test("version one worlds migrate without losing existing placements or old expeditions",async()=>{
+  const {gardenPlotSize,ownedGardenInventory}=await import("../src/lib/gardenWorld");
+  const evidence=gardenEvidence(initialWorld.evidence,rows(14),at(15));
+  const parsed=parseGardenWorld(JSON.stringify({evidence,biome:"courtyard",layouts:{home:{"0":"seed-lavender","1":"decor-lantern","24":"decor-path"},courtyard:{"3":"seed-sakura"}}}));
+  assert.equal(parsed.biome,"courtyard");assert.equal(parsed.time,"morning");assert.equal(gardenPlotSize(parsed.evidence),35);
+  assert.equal(parsed.layouts.home?.[24],"decor-path");assert.equal(parsed.layouts.courtyard?.[3],"seed-sakura");
+  assert.ok(ownedGardenInventory(parsed)["decor-lantern"]>=1);
+});
+test("expanded garden retains older plots, and swaps and undo don't consume an extra item",async()=>{
+  const {gardenPlotSize,replaceGardenLayout}=await import("../src/lib/gardenWorld");
+  const e=gardenEvidence(initialWorld.evidence,rows(45),at(46));
+  const world={...initialWorld,evidence:e};assert.equal(gardenPlotSize(e),45);
+  const before=world.layouts.home!;
+  const swapped=changeGardenTile(world,"home",16,{kind:"swap",source:17});
+  assert.equal(swapped.layouts.home?.[16],"decor-bench");assert.equal(swapped.layouts.home?.[17],"decor-pond");
+  assert.deepEqual(availableGardenInventory(swapped),availableGardenInventory(world));
+  const undone=replaceGardenLayout(swapped,"home",swapped.layouts.home!,before);
+  assert.deepEqual(undone.layouts.home,before);
+  const placed=changeGardenTile(undone,"home",44,{kind:"place",item:"seed-daisy"});
+  assert.equal(placed.layouts.home?.[44],"seed-daisy"); assert.equal(placed.layouts.home?.[24],before[24]);
+  assert.equal(changeGardenTile(placed,"home",45,{kind:"place",item:"seed-daisy"}),placed);
+  assert.equal(replaceGardenLayout(placed,"home",swapped.layouts.home!,before),placed);
+});
+test("presets only fill empty spots and use existing stock; undo cannot create missing items",async()=>{
+  const {gardenPresets,previewGardenPreset,replaceGardenLayout}=await import("../src/lib/gardenWorld");
+  const before=initialWorld.layouts.home!, preset=previewGardenPreset(initialWorld,"home",gardenPresets[0]);
+  assert.equal(preset.added,3);for(const [key,id] of Object.entries(before))assert.equal(preset.layout[key],id);
+  const placed=replaceGardenLayout(initialWorld,"home",before,preset.layout);
+  assert.equal(availableGardenInventory(placed)["decor-path"],0);
+  assert.equal(previewGardenPreset(placed,"home",gardenPresets[0]).added,0);
+  assert.equal(replaceGardenLayout(placed,"home",preset.layout,{...preset.layout,"24":"decor-path"}),placed);
+});
+test("discovered sets award one non-repeating bonus and a previously placed collectible is always recoverable",async()=>{
+  const {ownedGardenInventory,retainGardenInventory}=await import("../src/lib/gardenWorld");
+  const e=gardenEvidence(initialWorld.evidence,rows(3),at(4));
+  const world={...initialWorld,evidence:e};const retained=retainGardenInventory(world);
+  assert.equal(ownedGardenInventory(retained)["decor-gazebo"],1);
+  assert.equal(ownedGardenInventory(retainGardenInventory(retained))["decor-gazebo"],1);
+  const old=parseGardenWorld(JSON.stringify({evidence:initialWorld.evidence,layouts:{home:{"3":"decor-lantern"}}}));
+  const returned=changeGardenTile(old,"home",3,{kind:"remove"});
+  assert.equal(availableGardenInventory(returned)["decor-lantern"],1);
+  const again=changeGardenTile(returned,"home",7,{kind:"place",item:"decor-lantern"});
+  assert.equal(again.layouts.home?.[7],"decor-lantern");
+});
+test("all new expedition landscapes unlock by real non-consecutive study days and every collectible has a route to earn it",async()=>{
+  const {gardenBiomes,gardenWorldItems,gardenPlotSize}=await import("../src/lib/gardenWorld");
+  const early=gardenEvidence(initialWorld.evidence,rows(34),at(35));assert.equal(canVisit("woodland",early),false);
+  const evidence=gardenEvidence(initialWorld.evidence,rows(180),at(181));
+  assert.equal(gardenPlotSize(evidence),45);assert.equal(gardenBiomes.every(id=>canVisit(id,evidence)),true);
+  const stock=gardenInventory(evidence);assert.deepEqual(gardenWorldItems.filter(item=>!stock[item.id]).map(item=>item.id),[]);
+});

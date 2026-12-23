@@ -100,7 +100,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[], demo=fals
   const pendingInviteKey=demo ? "canopy-demo:"+demoOwner+":"+recentInvite : recentInvite;
   const inviteKey=useCallback((roomId:string)=>(demo?"canopy-demo:"+demoOwner+":":"")+"canopy-invite:"+roomId,[demo,demoOwner]);
   const [id,setId]=useState(initialRoom);
-  const [groupView,setGroupView]=useState<"board"|"log"|"timer"|"garden"|"members"|"safety">("board");
+  const [groupView,setGroupView]=useState<"board"|"log"|"timer"|"garden"|"league"|"members"|"safety">("board");
   const [room,setRoom]=useState<CanopyRoom>();
   const [suggestedSubject,setSuggestedSubject]=useState<string>();
   const [rooms,setRooms]=useState<CanopyListItem[]>();
@@ -308,10 +308,10 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[], demo=fals
               <h3 className="mt-1 break-words text-2xl font-bold">{room.name}</h3>
               <p className="mt-1 flex items-center gap-1.5 text-sm text-secondary"><Trees className="size-4 text-emerald-500" aria-hidden="true"/>{roomTrees ? `${roomTrees} previously earned ${roomTrees===1?"tree":"trees"} in your grove` : "Grow together through genuine shared study"} · <Link className="hub-link text-sm" href="/hub?view=garden" scroll={false}>See your grove</Link></p>
               <nav className="mt-3 flex flex-wrap gap-2" aria-label="Study group sections">
-                {([["board","Activity"],["log","My study"],["timer","Shared timer"],["garden","Group garden"],["members","Members & invite"],["safety","Safety & exit"]] as const).filter(([key])=>key!=="garden"||!room.publicGroup).map(([key,title])=><button type="button" key={key} className={button+(groupView===key?" border-emerald-500/60 bg-emerald-500/10":"")} aria-pressed={groupView===key} onClick={()=>setGroupView(key)}>{title}</button>)}
+                {([["board","Activity"],["log","My study"],["timer","Shared timer"],["garden","Group garden"],["league","Canopy XP"],["members","Members & invite"],["safety","Safety & exit"]] as const).filter(([key])=>!room.publicGroup||(key!=="garden"&&key!=="league")).map(([key,title])=><button type="button" key={key} className={button+(groupView===key?" border-emerald-500/60 bg-emerald-500/10":"")} aria-pressed={groupView===key} onClick={()=>setGroupView(key)}>{title}</button>)}
               </nav>
             </header>
-            {(groupView==="board"||groupView==="garden")&&<CanopyWorldPanel key={"world:"+room.id} room={room} view={groupView} request={request} demo={demo} onStudy={subject=>{setSuggestedSubject(subject);setGroupView("log");}} onTimer={duration=>{setMinutes(duration);setGroupView("timer");}} onGarden={()=>setGroupView("garden")}/>}
+            {(groupView==="board"||groupView==="garden"||groupView==="league")&&<CanopyWorldPanel key={"world:"+room.id} room={room} view={groupView} request={request} demo={demo} onStudy={subject=>{setSuggestedSubject(subject);setGroupView("log");}} onTimer={duration=>{setMinutes(duration);setGroupView("timer");}} onGarden={()=>setGroupView("garden")} onLeague={()=>setGroupView("league")}/>}
             {groupView==="board" && !room.publicGroup && <CanopyPlan key={"plan:"+room.id} room={room} busy={busy} mutate={mutate} />}
             {(groupView==="board"||groupView==="log")&&<CanopyStudy key={"study:"+room.id+":"+(suggestedSubject??"")} room={room.id} view={groupView} subjects={subjects} suggestedSubject={suggestedSubject} request={request} openGroup={openRoom} />}
             {groupView==="timer"&&
