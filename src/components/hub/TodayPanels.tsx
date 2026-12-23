@@ -6,6 +6,9 @@ import type { PlannerEntry } from "@/lib/studyPlanner";
 import type { StudySubject } from "@/lib/studyWorkspace";
 import { elapsedMs, formatClock, remainingMs } from "@/lib/studyTimer";
 import { bookmarksHref, mistakeBankHref } from "@/lib/deskNavigation";
+import {useAccountOwner} from "@/components/auth/AccountStatus";
+import {useLegacyFocusRun} from "./FocusTimer";
+import {usePlannedStudy} from "./plannedStudyStorage";
 import { useTimer } from "@/components/studyTimer/studyTimerStore";
 import { useNow, useTimerActions } from "@/components/studyTimer/useStudyTimer";
 
@@ -51,6 +54,8 @@ export function TodayAgenda({ entries, today, now, subjectLabel }: { entries: Pl
 /** Starts the header study timer for a subject on the desk. */
 export function TodayTimer({ subjects }: { subjects: readonly StudySubject[] }) {
   const timer = useTimer();
+  const owner=useAccountOwner(),legacy=useLegacyFocusRun(owner??""),planned=usePlannedStudy(owner??"");
+  const busy=Boolean(legacy||planned);
   const actions = useTimerActions();
   const session = timer.session;
   const now = useNow(Boolean(session?.runningSince));
@@ -68,7 +73,7 @@ export function TodayTimer({ subjects }: { subjects: readonly StudySubject[] }) 
           : <button type="button" className="hub-soft" onClick={actions.resume}><Play className="size-4" aria-hidden="true" />Resume</button>}
         <button type="button" className="hub-soft" onClick={() => actions.finish()}><Square className="size-3.5" aria-hidden="true" />Finish</button>
       </div>
-    </div> : <div className="mt-2">
+    </div> : busy?<p className="text-sm text-secondary mt-2">Another focus session is active. <Link className="hub-link" href="/hub?view=focus">Open focus controls</Link></p>: <div className="mt-2">
       <p className="text-xs text-secondary">Time counts towards your streak, garden and Canopy boards.</p>
       <div className="mt-2 flex flex-wrap gap-1.5">
         {subjects.slice(0, 4).map(s => <button key={s.path} type="button" className="hub-soft text-xs" onClick={() => { actions.start({ key: s.path, name: s.name, detail: [s.board, s.level].filter(Boolean).join(" ") }); }}>

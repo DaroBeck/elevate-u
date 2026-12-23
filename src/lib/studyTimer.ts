@@ -3,6 +3,7 @@
 // components/studyTimer/studyTimerStore.ts for storage and React hooks.
 
 import { dayKey, type HubActivity } from "./hubActivity";
+import {focusResourceHref} from "./focusResource";
 
 export type TimerMode = "stopwatch" | "countdown" | "pomodoro";
 export type TimerTab = "timer" | "groups" | "boards" | "insights";
@@ -19,6 +20,9 @@ export type TimerSession = {
   accumulatedMs: number;
   /** Questions marked today when the session began. */
   questionsAtStart: number;
+  /** Optional actual task selected at the focus launchpad. */
+  activity?: string;
+  resourceHref?:string;
   /** Countdown and Pomodoro: the focus time this run is aiming for. */
   targetMs?: number;
   phase?: PomodoroPhase;
@@ -77,6 +81,8 @@ export function parseTimer(raw: string | null): TimerState {
         runningSince: time(s.runningSince) ?? null,
         accumulatedMs: int(s.accumulatedMs, 0, 24 * 60 * minute, 0),
         questionsAtStart: int(s.questionsAtStart, 0, 10_000, 0),
+        ...(cleanText(s.activity) ? {activity:cleanText(s.activity)} : {}),
+        ...(focusResourceHref(s.resourceHref)?{resourceHref:focusResourceHref(s.resourceHref)}:{}),
         ...(time(s.targetMs) && s.targetMs <= 12 * 60 * minute ? { targetMs: s.targetMs } : {}),
         ...(s.phase === "focus" || s.phase === "break" ? { phase: s.phase } : {}),
         ...(time(s.breakEndsAt) ? { breakEndsAt: s.breakEndsAt } : {}),
@@ -117,12 +123,14 @@ function remember(recent: TimerSubject[], subject: TimerSubject) {
   return [subject, ...recent.filter(item => item.key !== subject.key)].slice(0, 8);
 }
 
-export function startSession(state: TimerState, subject: TimerSubject, now: number, questionsToday: number, id: string): TimerState {
+export function startSession(state: TimerState, subject: TimerSubject, now: number, questionsToday: number, id: string, activity?:string, resourceHref?:string): TimerState {
   if (state.session) return state;
   const targetMs = state.mode === "countdown" ? state.countdownMinutes * minute : state.mode === "pomodoro" ? state.focusMinutes * minute : undefined;
   return {
     ...state, recent: remember(state.recent, subject),
     session: { id, subject, startedAt: now, runningSince: now, accumulatedMs: 0, questionsAtStart: questionsToday,
+      ...(cleanText(activity)?{activity:cleanText(activity)}:{}),
+      ...(focusResourceHref(resourceHref)?{resourceHref:focusResourceHref(resourceHref)}:{}),
       ...(targetMs ? { targetMs } : {}), ...(state.mode === "pomodoro" ? { phase: "focus" as const, rounds: 0 } : {}) },
   };
 }
@@ -166,17 +174,17 @@ export function tick(state: TimerState, now: number): { state: TimerState; due?:
   return { state: { ...state, session: banked }, due: "finish" };
 }
 
-export type SessionSummary = { id: string; subject: TimerSubject; seconds: number; questions: number; startedAt: number; endedAt: number };
+export type SessionSummary = { id: string; subject: TimerSubject; activity?:string; seconds: number; questions: number; startedAt: number; endedAt: number };
 
 export function finishSession(state: TimerState, now: number, questionsToday?: number): { state: TimerState; summary?: SessionSummary; activity?: HubActivity } {
   const s = state.session;
   if (!s) return { state };
   const seconds = Math.min(108_000, Math.round(elapsedMs(s, now) / 1000));
-  const summary: SessionSummary = { id: s.id, subject: s.subject, seconds, startedAt: s.startedAt, endedAt: now,
+  const summary: SessionSummary = { id: s.id, subject: s.subject, ...(s.activity?{activity:s.activity}:{}), seconds, startedAt: s.startedAt, endedAt: now,
     questions: questionsToday === undefined ? 0 : Math.max(0, questionsToday - s.questionsAtStart) };
   const activity: HubActivity | undefined = seconds >= 30 ? {
     id: s.id, kind: "focus", endedAt: now, seconds,
-    details: { subject: s.subject.name, activity: "Study timer", ...(s.subject.key.startsWith("/") ? { subjectKey: s.subject.key } : {}) },
+    details: { subject: s.subject.name, activity: s.activity || "Study timer", ...(s.subject.key.startsWith("/") ? { subjectKey: s.subject.key } : {}) },
   } : undefined;
   return { state: { ...state, session: null }, summary, activity };
 }

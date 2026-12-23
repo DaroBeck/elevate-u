@@ -21,8 +21,10 @@ export function parseNotebookHref(value: unknown): string | undefined {
   if (typeof value !== "string" || value.length > 180) return;
   return /^\/hub\?view=notebook&noteId=[a-zA-Z0-9_-]{1,128}$/.test(value) ? value : undefined;
 }
-function cleanPlannerSource(value:unknown,course?:string,kind?:PlannerResourceKind):string|undefined {
+function cleanPlannerSource(value:unknown,course?:string,kind?:PlannerResourceKind,planKey?:string):string|undefined {
   if(typeof value!=="string"||value.length>1400)return;
+  const assignment=kind===undefined&&typeof planKey==="string"?/^assignment:([a-zA-Z0-9_-]{1,128})$/.exec(planKey):null;
+  if(assignment&&value==="/hub?view=assignments&assignmentId="+assignment[1])return value;
   const note=kind===undefined?(parseNotebookHref(value)??parseMistakeReviewHref(value)):undefined;
   if(note)return note;
   const exact=/^(\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]+\/[a-z0-9-]+)\/(full-course(?:\?item=[%a-zA-Z0-9+_.~*-]+)?|flashcards)$/.exec(value);
@@ -51,7 +53,7 @@ export function parsePlanner(raw:string):PlannerEntry[] {
       if (typeof v.planKey === "string" && v.planKey.length<=691 && !/[\u0000-\u001f]/.test(v.planKey))item.planKey=v.planKey;
       if(isPlannerColor(v.color))item.color=v.color;
       const linked=parsePlanResource({kind:v.resourceKind,label:v.title,href:v.sourceHref},item.subjectKey);
-      const href=linked?.href ?? (v.resourceKind!=="topic"&&v.resourceKind!=="paper" ? cleanPlannerSource(v.sourceHref,item.subjectKey,v.resourceKind) : undefined);
+      const href=linked?.href ?? (v.resourceKind!=="topic"&&v.resourceKind!=="paper" ? cleanPlannerSource(v.sourceHref,item.subjectKey,v.resourceKind,item.planKey) : undefined);
       if(href) {
         item.sourceHref=href;
         if(v.resourceKind==="topic"||v.resourceKind==="paper"||v.resourceKind==="cards"||v.resourceKind==="collection")item.resourceKind=v.resourceKind;

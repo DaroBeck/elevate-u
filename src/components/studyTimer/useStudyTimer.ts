@@ -5,6 +5,7 @@ import { useAccountOwner } from "@/components/auth/AccountStatus";
 import { useEffect, useMemo, useState } from "react";
 import { saveHubActivity, useHubActivity } from "@/components/hub/hubActivityStorage";
 import { useStudy } from "@/components/study/studyStorage";
+import {quickFocus} from "@/components/hub/FocusTimer";
 import { finishSession, pauseSession, questionsOn, resumeSession, startSession, tick, type TimerState, type TimerSubject } from "@/lib/studyTimer";
 import { examBoardsFor, levelLabels, resolveSubjectForLevel, type Level } from "@/lib/subjects";
 import { getTimer, setTimer, setTimerUi, showSummary, useTimer } from "./studyTimerStore";
@@ -65,13 +66,14 @@ export function useTimerActions() {
     if (show && result.summary) showSummary(result.summary, owner);
   };
   return {
-    start(subject: TimerSubject) {
+    start(subject: TimerSubject, activity?:string, resourceHref?:string) {
+      if(!owner||quickFocus(owner,25,false)==="busy")return;
       const current = getTimer(owner);
       if (current.session) {
         if (current.session.subject.key === subject.key) { commit(resumeSession(current, Date.now())); return; }
         finish(false);
       }
-      commit(startSession(getTimer(owner), subject, Date.now(), questionsToday(), newId()));
+      commit(startSession(getTimer(owner), subject, Date.now(), questionsToday(), newId(),activity,resourceHref));
     },
     pause() { commit(pauseSession(getTimer(owner), Date.now())); },
     resume() { commit(resumeSession(getTimer(owner), Date.now())); },

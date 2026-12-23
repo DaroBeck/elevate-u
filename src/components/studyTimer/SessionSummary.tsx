@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { CheckCircle2, Target, X } from "lucide-react";
+import { CheckCircle2, Target, X, NotebookPen } from "lucide-react";
 import { useEffect, useMemo, useRef } from "react";
+import {useOwnedHubActivity} from "@/components/hub/hubActivityStorage";
 import { useQuestionScores } from "@/components/topical/questionScores";
 import { formatDuration, subjectColour } from "@/lib/studyTimer";
 import { showSummary, useSummary } from "./studyTimerStore";
@@ -11,6 +12,7 @@ import { showSummary, useSummary } from "./studyTimerStore";
 export function SessionSummary() {
   const summary = useSummary();
   const scores = useQuestionScores();
+  const logged=useOwnedHubActivity();
   const done = useRef<HTMLButtonElement>(null);
   const close = () => showSummary(undefined);
 
@@ -42,7 +44,7 @@ export function SessionSummary() {
         <button type="button" onClick={close} aria-label="Close" className="absolute right-3 top-3 grid size-8 place-items-center rounded-full hover:bg-[var(--surface-strong)]"><X className="size-4" aria-hidden="true" /></button>
         <CheckCircle2 className="mx-auto size-10 text-[#2bb673]" aria-hidden="true" />
         <h2 id="session-summary-title" className="mt-2 text-3xl font-extrabold tabular-nums">{summary.seconds < 60 ? `${summary.seconds}s` : formatDuration(summary.seconds)} studied</h2>
-        <p className="mt-1 text-sm text-secondary">{summary.subject.name}{summary.subject.detail ? ` · ${summary.subject.detail}` : ""}</p>
+        <p className="mt-1 text-sm text-secondary">{summary.subject.name}{summary.subject.detail ? ` · ${summary.subject.detail}` : ""}</p>{summary.activity&&<p className="mt-1 text-sm font-semibold break-words">{summary.activity}</p>}
       </div>
       <dl className="grid grid-cols-2 border-y border-[var(--surface-border)] text-center">
         <div className="border-r border-[var(--surface-border)] p-4"><dd className="text-2xl font-extrabold tabular-nums">{summary.questions}</dd><dt className="text-xs text-secondary">question{summary.questions === 1 ? "" : "s"} done</dt></div>
@@ -55,6 +57,7 @@ export function SessionSummary() {
           <span className="min-w-0 flex-1"><span className="block text-xs text-secondary">Work on next</span><strong className="block truncate text-sm">{summary.subject.name} questions</strong></span>
           <span className="rounded-full bg-[var(--site-action)] px-3 py-1 text-xs font-semibold text-white">Practise</span>
         </Link>}
+        {logged.some(row=>row.id===summary.id)&&<Link href={"/hub?view=journal&session="+encodeURIComponent(summary.id)} onClick={close} className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--surface-border)] p-2 font-semibold text-sm"><NotebookPen size={17}/>Reflect in study journal</Link>}
         <button ref={done} type="button" onClick={close} className="min-h-11 w-full rounded-full border border-[var(--surface-border-strong)] font-semibold hover:bg-[var(--surface)]">Done</button>
       </div>
     </div>

@@ -115,6 +115,7 @@ function OwnedDock({owner}: {owner:string}) {
         else setOutcome({message:"Couldn’t dismiss this on this device.",id:pending.id});
       }}>Leave planned</button>
       <Link href={plannedRunPlanHref(pending)} className={action}>View block</Link>
+      {pending.receipt.seconds>0&&<Link href={"/hub?view=journal&session="+encodeURIComponent("plan:"+pending.id)} className={action}>Reflect in journal</Link>}
     </div> : outcome && <div className="flex flex-wrap items-center gap-2" role="status">
       <CircleCheck size={18} aria-hidden className="shrink-0 text-accent"/>
       <p className="min-w-0 flex-1 text-sm font-medium">{outcome.message}</p>

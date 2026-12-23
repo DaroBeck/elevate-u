@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
+import {getTimer} from "@/components/studyTimer/studyTimerStore";
 import { cleanFocusDetails } from "@/lib/focusDetails";
 import { weekStart } from "@/lib/hubWeek";
 import {
@@ -51,6 +52,7 @@ function writeRun(owner: string, run?: PlannedRun) {
 export function preparePlannedStudy(owner: string, block: PlannerEntry, subject: string, examDates: readonly string[], now = Date.now()) {
   const existing = readPlannedStudy(owner);
   if (existing) return existing.block.id === block.id && !existing.receipt ? {ok:true as const, run:existing} : {ok:false as const, reason:"busy" as const};
+  if (getTimer(owner).session) return {ok:false as const,reason:"busy" as const};
   if (block.status === "done" || block.status === "skipped") return {ok:false as const, reason:"unavailable" as const};
   try {
     const remainingMs = block.duration * 60_000;

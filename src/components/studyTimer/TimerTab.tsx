@@ -2,6 +2,10 @@
 
 import { Pause, Play, Plus, Square } from "lucide-react";
 import { useState } from "react";
+import Link from "next/link";
+import {useAccountOwner} from "@/components/auth/AccountStatus";
+import {useLegacyFocusRun} from "@/components/hub/FocusTimer";
+import {usePlannedStudy} from "@/components/hub/plannedStudyStorage";
 import { useHubActivity } from "@/components/hub/hubActivityStorage";
 import {
   addDays, customSubject, elapsedMs, formatClock, formatDuration, questionsOn, remainingMs, startOfDay, subjectColour, subjectTotals,
@@ -18,6 +22,8 @@ const modes: { id: TimerMode; label: string; note: string }[] = [
 
 export function TimerTab() {
   const timer = useTimer();
+  const owner=useAccountOwner(),legacy=useLegacyFocusRun(owner??""),planned=usePlannedStudy(owner??"");
+  const busy=Boolean(legacy||planned);
   const rows = useHubActivity();
   const choices = useSubjectChoices();
   const actions = useTimerActions();
@@ -80,11 +86,12 @@ export function TimerTab() {
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--surface-border-strong)] text-sm font-bold hover:bg-[var(--surface-strong)]">
             <Square className="size-3.5 fill-current" aria-hidden="true" />Finish
           </button>
-        </> : <button type="button" disabled={!subject} onClick={() => subject && actions.start(subject)}
+        </> : <button type="button" disabled={!subject||busy} onClick={() => subject && actions.start(subject)}
           className="col-span-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-foreground text-sm font-bold text-primary hover:opacity-90 disabled:opacity-50">
-          <Play className="size-4" aria-hidden="true" />{subject ? `Start ${subject.name}` : "Pick a subject below"}
+          <Play className="size-4" aria-hidden="true" />{busy?"Another focus session is active":subject ? `Start ${subject.name}` : "Pick a subject below"}
         </button>}
       </div>
+      {busy&&!session&&<p className="mt-2 text-xs text-secondary">Finish your current session first. <Link href="/hub?view=focus" className="text-accent underline">Open focus controls</Link></p>}
     </section>
 
     <section>
@@ -101,7 +108,7 @@ export function TimerTab() {
           const live = current && running;
           const colour = subjectColour(item.key, order);
           return <li key={item.key} className={`flex items-center gap-3 rounded-xl px-2 py-2 ${current ? "bg-[var(--surface-strong)]" : "hover:bg-[var(--surface)]"}`}>
-            <button type="button" onClick={() => live ? actions.pause() : actions.start(item)} aria-label={live ? `Pause ${item.name}` : `Study ${item.name}`}
+            <button type="button" disabled={busy&&!live} onClick={() => live ? actions.pause() : actions.start(item)} aria-label={live ? `Pause ${item.name}` : `Study ${item.name}`}
               className="grid size-9 shrink-0 place-items-center rounded-full" style={{ background: colour + (live ? "" : "26"), color: live ? "#fff" : colour }}>
               {live ? <Pause className="size-4" aria-hidden="true" /> : <Play className="ml-0.5 size-4" aria-hidden="true" />}
             </button>
@@ -113,7 +120,7 @@ export function TimerTab() {
           </li>;
         })}
       </ul>
-      {adding ? <form className="mt-2 flex gap-2" onSubmit={e => { e.preventDefault(); const s = customSubject(name); if (s) { actions.start(s); setName(""); setAdding(false); } }}>
+      {adding ? <form className="mt-2 flex gap-2" onSubmit={e => { e.preventDefault(); const s = customSubject(name); if (s&&!busy) { actions.start(s); setName(""); setAdding(false); } }}>
         <label className="sr-only" htmlFor="timer-custom-subject">Subject name</label>
         <input id="timer-custom-subject" autoFocus value={name} onChange={e => setName(e.target.value)} maxLength={40} placeholder="e.g. Homework"
           className="min-h-10 min-w-0 flex-1 rounded-xl border border-[var(--surface-border)] bg-primary px-3 text-sm" />
