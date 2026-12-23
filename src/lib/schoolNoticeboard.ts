@@ -128,6 +128,12 @@ export function boardItems(state:NoticeboardState, input:{
     rows.push(derived("assignment",{kind:"reminder",title:titleText(a.title,120),body:"Open assignment deadline. The underlying deadline is not changed when you snooze or dismiss this reminder."+(exact!==undefined?" The saved exact deadline instant is shown in your browser’s timezone.":""),sourceLabel:"My Assignments · due date",date,time,targetAt:exact,subjectPath:subjectPath(a.subjectPath),
       reminderAt:exact!==undefined?exact-1440*60000:reminderInstant(date,time,1440),createdAt:a.createdAt,href:assignmentHref(a.id)},[a.id,exact??date,exact===undefined?time:undefined]));
   }
+  if(prefs.assignmentAlerts)for(const a of input.assignments??[]){
+    const work=a.task;
+    if(assignmentClosed(a)||!work?.workDate||work.reminderLead===undefined||!validAssignmentDate(work.workDate)||work.workDate<recent||work.workDate>horizon)continue;
+    const time=validAssignmentTime(work.workTime)?work.workTime:undefined;
+    rows.push(derived("assignment",{kind:"reminder",title:titleText(a.title,120),body:"Your intended work date, not the hard deadline. Moving it does not change your hand-in deadline.",sourceLabel:"Task Desk · planned work",date:work.workDate,time,subjectPath:subjectPath(a.subjectPath),reminderAt:reminderInstant(work.workDate,time,work.reminderLead),createdAt:a.createdAt,href:"/hub?view=tasks&taskId="+encodeURIComponent(a.id)},[a.id,"work-date",work.workDate,time,work.reminderLead]));
+  }
   if(prefs.assessmentAlerts)for(const a of input.assessments??[]){
     if(assessmentRecordState(a,today)==="completed")continue;
     const internal=internalExamType(a.type)&&assessmentRecordState(a,today)==="scheduled";

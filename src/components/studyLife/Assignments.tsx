@@ -245,6 +245,8 @@ function AssignmentsOwner({owner,subjects,examDates}:{owner:string;subjects:read
   const [pick,setPick]=useState<{query:string|null;id:string|null}>({query:initial,id:initial});
   const selection=pick.query===initial?pick.id:initial;
   const setSelection=(id:string|null)=>setPick({query:initial,id});
+  const [scope,setScope]=useState<"school"|"personal"|"all">(initial?"all":"school");
+  const scoped=useMemo(()=>rows.filter(r=>scope==="all"||(scope==="personal"?r.kind==="personal":r.kind!=="personal")),[rows,scope]);
   const [query,setQuery]=useState("");
   const [view,setView]=useState<AssignmentView>("todo");
   const [subjectFilter,setSubjectFilter]=useState("");
@@ -259,14 +261,14 @@ function AssignmentsOwner({owner,subjects,examDates}:{owner:string;subjects:read
   const today=dateKey(new Date(now));
   const selected=rows.find(row=>row.id===selection);
   const effectiveSelection=selected;
-  const dueToday=rows.filter(r=>assignmentViewMatches(r,"today",today,addDay(weekStart(today),6),now)).length;
-  const dueWeek=rows.filter(r=>assignmentViewMatches(r,"week",today,addDay(weekStart(today),6),now)).length;
-  const overdue=rows.filter(r=>assignmentViewMatches(r,"overdue",today,addDay(weekStart(today),6),now)).length;
-  const completed=rows.filter(assignmentClosed).length;
-  const sorted=useMemo(()=>sortedAssignments(rows,today,sort),[rows,today,sort]);
+  const dueToday=scoped.filter(r=>assignmentViewMatches(r,"today",today,addDay(weekStart(today),6),now)).length;
+  const dueWeek=scoped.filter(r=>assignmentViewMatches(r,"week",today,addDay(weekStart(today),6),now)).length;
+  const overdue=scoped.filter(r=>assignmentViewMatches(r,"overdue",today,addDay(weekStart(today),6),now)).length;
+  const completed=scoped.filter(assignmentClosed).length;
+  const sorted=useMemo(()=>sortedAssignments(scoped,today,sort),[scoped,today,sort]);
   const filtered=sorted.filter(r=>assignmentViewMatches(r,view,today,addDay(weekStart(today),6),now)&&(!subjectFilter||(subjectFilter==="general"?!r.subjectPath:r.subjectPath===subjectFilter))&&(!query.trim()||[r.title,r.instructions,r.source,subjects.find(s=>s.path===r.subjectPath)?.name].filter(Boolean).join(" ").toLowerCase().includes(query.trim().toLowerCase())));
   function showPreview(onlySelected:boolean){
-    const candidates=onlySelected&&selected?[selected]:rows.filter(row=>!assignmentClosed(row));
+    const candidates=onlySelected&&selected?[selected]:scoped.filter(row=>!assignmentClosed(row));
     try{const plan=readPlan(owner,candidates,settings,examDates);setPreview({plan,ids:candidates.map(a=>a.id),settings,signature:sig(plan.drafts)});setExcluded(new Set());setShowPlan(true);setMessage("A suggested schedule is ready to review. Nothing has been added yet.");requestAnimationFrame(()=>document.getElementById("assignment-plan-preview")?.scrollIntoView({behavior:"smooth",block:"start"}));}
     catch(e){setMessage(e instanceof Error?e.message:"Your planner could not be read safely.");}
   }
@@ -283,7 +285,7 @@ function AssignmentsOwner({owner,subjects,examDates}:{owner:string;subjects:read
       setMessage(count===chosen.length?count+" work block"+(count===1?"":"s")+" added to your existing study calendar.":count>=0?count+" of "+chosen.length+" reviewed blocks were added; others now conflict. Generate a fresh preview.":"Could not add your blocks. No schedule was changed.");
     }catch{setMessage("Could not validate your current calendar. Nothing was scheduled.");}
   }
-  function onSaved(row:StudentAssignment){setSelection(row.id);setEditing(null);setMessage("Assignment saved.");if(assignmentClosed(row))setView("completed");else setView("todo");}
+  function onSaved(row:StudentAssignment){if(row.kind==="personal"&&scope==="school")setScope("all");else if(row.kind!=="personal"&&scope==="personal")setScope("all");setSelection(row.id);setEditing(null);setMessage("Assignment saved.");if(assignmentClosed(row))setView("completed");else setView("todo");}
   if(identity!==owner)return <p role="status" className="assignment-card">Waiting for your private study space…</p>;
   return <div className="assignment-page">
     <section className="assignment-hero"><div><p className="assignment-eyebrow">My Desk / school work</p><h2>Assignments & Homework</h2><p>Collect deadlines, break big work into realistic steps and keep your drafts, resources and feedback together.</p></div><button className={button+" primary"} type="button" onClick={()=>{setEditing("new");setMessage("");}}><Plus size={20}/>New assignment</button></section>
@@ -304,7 +306,7 @@ function AssignmentsOwner({owner,subjects,examDates}:{owner:string;subjects:read
     {editing&&<EditAssignment key={editing+":"+(selected?.id??"new")} owner={owner} subjects={subjects} row={editing==="existing"?selected:undefined} template={editing==="duplicate"?selected:undefined} onSaved={onSaved} onClose={()=>setEditing(null)}/>}
     <div className="assignment-content-grid">
       <section className="assignment-card assignment-list" aria-label="Assignment list"><div className="assignment-section-heading"><h3>Homework desk</h3><span className="assignment-count">{filtered.length}</span></div>
-        <nav className="assignment-tabs" aria-label="Assignment filters">{viewTabs.map(tab=><button type="button" key={tab.id} aria-pressed={view===tab.id} onClick={()=>setView(tab.id)}>{tab.label}</button>)}</nav>
+        <label className="assignment-field">Type of work<select value={scope} onChange={e=>setScope(e.target.value as typeof scope)}><option value="school">School work</option><option value="personal">Personal tasks</option><option value="all">All tasks</option></select></label><nav className="assignment-tabs" aria-label="Assignment filters">{viewTabs.map(tab=><button type="button" key={tab.id} aria-pressed={view===tab.id} onClick={()=>setView(tab.id)}>{tab.label}</button>)}</nav>
         <label className="assignment-search"><Search size={17}/><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search assignments" aria-label="Search assignments"/></label>
         <label className="assignment-field">Filter by subject<select value={subjectFilter} onChange={e=>setSubjectFilter(e.target.value)}><option value="">All subjects</option><option value="general">General</option>{subjects.map(s=><option value={s.path} key={s.path}>{safeLabel(s)}</option>)}</select></label>
         <label className="assignment-field">Sort by<select value={sort} onChange={e=>setSort(e.target.value as AssignmentSort)}><option value="deadline">Deadline</option><option value="priority">Priority</option><option value="recent">Recently updated</option><option value="title">Name</option><option value="progress">Least progress</option></select></label>

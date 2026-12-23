@@ -19,12 +19,12 @@ export function schoolDateRange(start:string,count:number):string[]{
   if(!schoolDateValid(start)||count<1||count>366)return [];
   return Array.from({length:count},(_,i)=>{const d=new Date(start+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+i);return d.toISOString().slice(0,10);});
 }
-export type SchoolDayItem={id:string;kind:"Homework"|"Lesson"|"Activity"|"Study"|"School exam"|"Board exam"|"Calendar"|"Reminder"|"Free period";title:string;date:string;time?:string;duration?:number;detail?:string;href?:string;subjectHref?:string;onlineHref?:string;done?:boolean;personalEventId?:string;templateId?:string;originalDate?:string;changed?:boolean};
+export type SchoolDayItem={id:string;kind:"Homework"|"Work date"|"Lesson"|"Activity"|"Study"|"School exam"|"Board exam"|"Calendar"|"Reminder"|"Free period";title:string;date:string;time?:string;duration?:number;detail?:string;href?:string;subjectHref?:string;onlineHref?:string;done?:boolean;personalEventId?:string;templateId?:string;originalDate?:string;changed?:boolean};
 export function sortSchoolDay(items:readonly SchoolDayItem[]){
   return [...items].sort((a,b)=>(a.date+(a.time??"23:59")).localeCompare(b.date+(b.time??"23:59"))||a.title.localeCompare(b.title));
 }
 export function schoolDayClashes(items:readonly SchoolDayItem[]){
-  const timed=items.filter(x=>x.time&&x.duration&&x.kind!=="Homework"&&x.kind!=="Reminder"&&x.kind!=="Free period"&&!x.done);
+  const timed=items.filter(x=>x.time&&x.duration&&x.kind!=="Homework"&&x.kind!=="Work date"&&x.kind!=="Reminder"&&x.kind!=="Free period"&&!x.done);
   const minute=(x:string)=>Number(x.slice(0,2))*60+Number(x.slice(3));
   const ids=new Set<string>();
   for(let i=0;i<timed.length;i++)for(let j=i+1;j<timed.length;j++){const a=timed[i],b=timed[j];if(a.date===b.date&&minute(a.time!)<minute(b.time!)+b.duration!&&minute(b.time!)<minute(a.time!)+a.duration!){ids.add(a.id);ids.add(b.id);}}

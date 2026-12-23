@@ -1,5 +1,6 @@
 import { dateKey, dayAt, type PlannerEntry } from "./studyPlanner";
 import type { Availability } from "./realisticPlan";
+import {cleanTaskMeta,type TaskMeta} from "./taskDeskMeta";
 import { planCoursePattern } from "./planResourceLinks";
 
 export const assignmentStatuses = {
@@ -9,7 +10,7 @@ export const assignmentStatuses = {
 export type AssignmentStatus=keyof typeof assignmentStatuses;
 export const assignmentPriorities={low:"Low",normal:"Normal",high:"High"} as const;
 export type AssignmentPriority=keyof typeof assignmentPriorities;
-export const assignmentKinds={homework:"Homework",worksheet:"Worksheet",coursework:"Coursework",examPrep:"Exam preparation",testPrep:"Test preparation",quiz:"Quiz",presentation:"Presentation",practical:"Practical / lab",research:"Research",groupwork:"Group project",admin:"School admin",essay:"Essay",project:"Project",reading:"Reading",revision:"Revision",other:"Other"} as const;
+export const assignmentKinds={homework:"Homework",worksheet:"Worksheet",coursework:"Coursework",examPrep:"Exam preparation",testPrep:"Test preparation",quiz:"Quiz",presentation:"Presentation",practical:"Practical / lab",research:"Research",groupwork:"Group project",admin:"School admin",personal:"Personal task",essay:"Essay",project:"Project",reading:"Reading",revision:"Revision",other:"Other"} as const;
 export type AssignmentKind=keyof typeof assignmentKinds;
 export type AssignmentSubtask={id:string;label:string;done:boolean};
 export type AssignmentLink={id:string;label:string;href:string};
@@ -20,13 +21,13 @@ export type StudentAssignment={
   id:string;title:string;subjectPath?:string;dueDate?:string;dueTime?:string;dueAt?:number;estimateMinutes:number;remainingMinutes?:number;
   priority:AssignmentPriority;kind:AssignmentKind;status:AssignmentStatus;
   progressPercent?:number;submissionState?:AssignmentSubmission;receiptLink?:string;receiptNote?:string;examContext?:string;
-  history?:AssignmentLogEntry[];seriesId?:string;
+  history?:AssignmentLogEntry[];seriesId?:string;task?:TaskMeta;completedAt?:number;
   instructions:string;draft:string;feedback:string;finalWork:string;submissionLink?:string;notebookId?:string;
   subtasks:AssignmentSubtask[];links:AssignmentLink[];
   source?:string;externalId?:string;createdAt:number;updatedAt:number;submittedAt?:number;
 };
 export type SchoolAssignmentDraft={externalId:string;source:string;title:string;dueDate?:string;dueTime?:string;dueAt?:number;subjectPath?:string;instructions?:string;link?:string;estimateMinutes?:number};
-export const assignmentLimit=350;
+export const assignmentLimit=1500;
 const idPattern=/^[a-zA-Z0-9_-]{1,128}$/;
 export const validAssignmentId=(id:unknown):id is string=>typeof id==="string"&&idPattern.test(id);
 export const assignmentPlanKey=(id:string)=>"assignment:"+id;
@@ -70,7 +71,8 @@ export function cleanAssignment(value:unknown):StudentAssignment|undefined{
   const kind=typeof value.kind==="string"&&Object.hasOwn(assignmentKinds,value.kind)?value.kind as AssignmentKind:"homework";
   const status=typeof value.status==="string"&&Object.hasOwn(assignmentStatuses,value.status)?value.status as AssignmentStatus:"not-started";
   return {id:value.id,title,subjectPath,dueDate,dueTime,dueAt,estimateMinutes:mins(value.estimateMinutes)??60,remainingMinutes:mins(value.remainingMinutes,0),
-    priority,kind,status,
+    priority,kind,status,task:cleanTaskMeta(value.task),
+    completedAt:stamp(value.completedAt)?value.completedAt:undefined,
     progressPercent:typeof value.progressPercent==="number"&&Number.isInteger(value.progressPercent)&&value.progressPercent>=0&&value.progressPercent<=100?value.progressPercent:undefined,
     submissionState:typeof value.submissionState==="string"&&Object.hasOwn(assignmentSubmissionStates,value.submissionState)?value.submissionState as AssignmentSubmission:status==="submitted"?"submitted":status==="returned"?"returned":undefined,
     receiptLink:safeAssignmentLink(value.receiptLink),receiptNote:bodyText(value.receiptNote,4000),examContext:idText(value.examContext,160)||undefined,
@@ -142,7 +144,7 @@ export function assignmentWorkload(items:readonly StudentAssignment[],options:As
   const reserved:Busy[]=[...options.entries.filter(e=>e.status!=="skipped"),...(options.busy??[])];
   const reservedStudy=options.entries.filter(e=>e.status!=="skipped");
   const priority={high:0,normal:1,low:2};
-  const ordered=[...items].sort((a,b)=>assignmentDeadline(a)-assignmentDeadline(b)||priority[a.priority]-priority[b.priority]||a.id.localeCompare(b.id));
+  const ordered=[...items].sort((a,b)=>assignmentDeadline(a)-assignmentDeadline(b)||Number(b.task?.urgent===true)-Number(a.task?.urgent===true)||priority[a.priority]-priority[b.priority]||a.id.localeCompare(b.id));
   for(const a of ordered){
     const matching=options.entries.filter(e=>e.planKey===assignmentPlanKey(a.id));
     const completed=matching.filter(e=>e.status==="done").reduce((sum,e)=>sum+e.duration,0);

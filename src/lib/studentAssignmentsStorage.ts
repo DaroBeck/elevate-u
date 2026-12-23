@@ -1,4 +1,4 @@
-import { assignmentLimit,cleanAssignment,makeAssignment,parseAssignments,safeAssignmentLink,repeatAssignmentDates,type SchoolAssignmentDraft,type StudentAssignment } from "./studentAssignments";
+import { assignmentLimit,assignmentClosed,cleanAssignment,makeAssignment,parseAssignments,safeAssignmentLink,repeatAssignmentDates,type SchoolAssignmentDraft,type StudentAssignment } from "./studentAssignments";
 export type {SchoolAssignmentDraft,StudentAssignment} from "./studentAssignments";
 const prefix="elevateu:student-assignments:v1:";
 export const assignmentsChanged="elevateu:student-assignments";
@@ -57,6 +57,8 @@ export function updateAssignment(owner:string,id:string,patch:Partial<StudentAss
   const merged={...old,...patch,id,createdAt:old.createdAt,updatedAt:Math.max(now,old.updatedAt+1)};
   if((patch.status==="submitted"||patch.submissionState==="submitted"||patch.submissionState==="returned")&&!old.submittedAt)merged.submittedAt=now;
   if(patch.submissionState==="notSubmitted"||patch.submissionState==="unrecorded")merged.submittedAt=undefined;
+  if(!assignmentClosed(old)&&assignmentClosed(merged))merged.completedAt=now;
+  if(assignmentClosed(old)&&!assignmentClosed(merged))merged.completedAt=undefined;
   const row=cleanAssignment(merged);
   if(!row||merged.dueDate&&!row.dueDate||merged.submissionLink&&!row.submissionLink)return {ok:false,error:"Check the assignment details and link format."};
   return write(owner,current.rows.map(a=>a.id===id?row:a),current.raw,override)?{ok:true,assignment:row}:{ok:false,error:"Could not save. Previous information is still intact."};
@@ -99,8 +101,35 @@ export function addAssignmentSeries(owner:string,input:Partial<StudentAssignment
   const seriesId=newId();
   const created:StudentAssignment[]=[];
   for(const dueDate of dates){
-    const a=makeAssignment({...input,dueDate,dueAt:undefined,seriesId,source:undefined,externalId:undefined,status:"not-started",submissionState:undefined,progressPercent:undefined,submittedAt:undefined,receiptLink:undefined,receiptNote:undefined,draft:"",finalWork:"",feedback:"",history:[],notebookId:undefined,remainingMinutes:undefined,subtasks:input.subtasks?.map(t=>({...t,done:false}))},newId(),now);
+    const a=makeAssignment({...input,dueDate,dueAt:undefined,seriesId,source:undefined,externalId:undefined,status:"not-started",submissionState:undefined,progressPercent:undefined,submittedAt:undefined,completedAt:undefined,receiptLink:undefined,receiptNote:undefined,draft:"",finalWork:"",feedback:"",history:[],notebookId:undefined,remainingMinutes:undefined,subtasks:input.subtasks?.map(t=>({...t,done:false}))},newId(),now);
     if(!a)return {ok:false,error:"Could not create the repeat series. Nothing was added."};created.push(a);
   }
   return write(owner,[...current.rows,...created],current.raw,override)?{ok:true,assignment:created[0]}:{ok:false,error:"Could not save the repeat series. Nothing was added."};
+}
+
+/** Repeat an intended work date, never manufacture recurring hard deadlines. */
+export function addTaskWorkSeries(owner:string,input:Partial<StudentAssignment>,frequency:"daily"|"weekly"|"fortnightly"|"monthly",count:number,override?:Store,now=Date.now(),newId=()=>crypto.randomUUID()):AssignmentResult{
+ const current=read(owner,override),dates=input.task?.workDate?repeatAssignmentDates(input.task.workDate,frequency,count):[];
+ if(current.corrupt||input.dueDate||input.dueAt!==undefined||!dates.length||dates.length!==count||current.rows.length+dates.length>assignmentLimit)return {ok:false,error:"Choose a repeated work date without a hard deadline. Check the number of occurrences."};
+ const seriesId=newId(),created:StudentAssignment[]=[];
+ for(const workDate of dates){
+   const a=makeAssignment({...input,task:{...input.task,workDate},seriesId,dueDate:undefined,dueTime:undefined,dueAt:undefined,source:undefined,externalId:undefined,status:"not-started",submissionState:undefined,progressPercent:undefined,submittedAt:undefined,completedAt:undefined,receiptLink:undefined,receiptNote:undefined,draft:"",finalWork:"",feedback:"",history:[],notebookId:undefined,remainingMinutes:undefined,subtasks:input.subtasks?.map(t=>({...t,done:false}))},newId(),now);
+   if(!a||a.task?.workDate!==workDate)return {ok:false,error:"Could not validate the series. Nothing was added."};created.push(a);
+ }
+ return write(owner,[...current.rows,...created],current.raw,override)?{ok:true,assignment:created[0]}:{ok:false,error:"Could not save the series. Nothing was added."};
+}
+/** Apply a task-desk bulk action atomically, preserving school hand-in data and timestamps. */
+export function updateTaskBatch(owner:string,updates:readonly {id:string;revision:number;patch:{task?:StudentAssignment["task"];status?:"not-started"|"working"|"completed"}}[],override?:Store,now=Date.now()){
+ const current=read(owner,override);
+ if(current.corrupt||!updates.length||new Set(updates.map(u=>u.id)).size!==updates.length)return false;
+ const map=new Map(updates.map(u=>[u.id,u]));
+ if(updates.some(u=>!current.rows.some(r=>r.id===u.id&&r.updatedAt===u.revision&&(!u.patch.status||r.status!=="submitted"&&r.status!=="returned"))))return false;
+ const next=current.rows.map(a=>{const u=map.get(a.id);if(!u)return a;
+  const value={...a,...u.patch,updatedAt:Math.max(now,a.updatedAt+1)};
+  if(!assignmentClosed(a)&&assignmentClosed(value))value.completedAt=now;
+  if(assignmentClosed(a)&&!assignmentClosed(value))value.completedAt=undefined;
+  return cleanAssignment(value);
+ });
+ if(next.some(a=>!a))return false;
+ return write(owner,next as StudentAssignment[],current.raw,override);
 }

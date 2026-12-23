@@ -7,7 +7,7 @@ import {emptyAssignmentSnapshot,readAssignments,subscribeAssignments} from "@/li
 import type {StudySubject} from "@/lib/studyWorkspace";
 export function AssignmentDeskCard({owner,today,subjects}:{owner:string;today:string;subjects:readonly StudySubject[]}){
   const rows=useSyncExternalStore(subscribeAssignments,useCallback(()=>readAssignments(owner),[owner]),emptyAssignmentSnapshot);
-  const active=sortedAssignments(rows.filter(row=>!assignmentClosed(row)),today);
+  const active=sortedAssignments(rows.filter(row=>row.kind!=="personal"&&!assignmentClosed(row)),today);
   const overdue=active.filter(row=>row.dueDate&&row.dueDate<today).length;
   const due=active.filter(row=>row.dueDate===today).length;
   return <section className="hub-card p-4 sm:p-5" aria-label="Assignments on your desk">
