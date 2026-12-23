@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { headerSearchMatches } from "@/lib/headerMenuSearch";
-import { otherQualificationMenus } from "@/lib/otherQualificationMenu";
+import { groupedOtherCourses, otherQualificationMenus } from "@/lib/otherQualificationMenu";
 import { ThemePicker } from "@/components/layout/ThemePicker";
 import { headerLevelMenus, otherDropdown, secondaryMenu, studyMenu } from "@/lib/navigation";
 import { AuthControls } from "./AuthControls";
@@ -75,7 +75,7 @@ export function MobileMenu({
         <label className="sr-only" htmlFor="mobile-other-search">Search other qualifications</label>
         <input id="mobile-other-search" type="search" value={otherQuery} onChange={event=>{setOtherQuery(event.target.value);setOpenQualification(null);}} placeholder="Search qualifications" className="mb-2 min-h-11 w-full rounded-lg border border-white/15 bg-primary px-3 text-base focus-visible:outline-2 focus-visible:outline-accent"/>
         <ul className="grid grid-cols-2 gap-1">
-          {otherDropdown.filter(item=>headerSearchMatches(otherQuery,item.label)||otherQualificationMenus[item.href]?.some(course=>headerSearchMatches(otherQuery,item.label,course.label))).map((item) => {
+          {otherDropdown.filter(item=>headerSearchMatches(otherQuery,item.label)||otherQualificationMenus[item.href]?.some(course=>headerSearchMatches(otherQuery,item.label,course.group??"",course.label))).map((item) => {
             const courses = otherQualificationMenus[item.href];
             if (!courses) return (
               <li key={item.href}>
@@ -98,13 +98,17 @@ export function MobileMenu({
                 </button>
                 <ul id={panelId} hidden={!expanded} className="ml-2 border-l border-white/10 pl-2">
                   <li><Link href={item.href} onClick={onClose} className="flex min-h-11 items-center rounded-md px-2 text-sm font-semibold text-foreground hover:bg-white/5">Browse all qualifications</Link></li>
-                  {courses.filter(course=>headerSearchMatches(otherQuery,item.label,course.label)).map(course => (
-                    <li key={course.href}>
-                      <Link href={course.href} onClick={onClose} className="flex min-h-11 items-center rounded-md px-2 text-sm text-secondary hover:bg-white/5 hover:text-foreground">
-                        {course.label}
-                      </Link>
+                  {groupedOtherCourses(item.href, courses.filter(course=>headerSearchMatches(otherQuery,item.label,course.group??"",course.label))).map(group => (
+                    <li key={group.label || "all"} className={group.label ? "mt-2 border-t border-[var(--surface-border)] pt-1.5" : ""}>
+                      {group.label && <p className="px-2 text-xs font-semibold text-foreground">{group.label}</p>}
+                      <ul>{group.entries.map(course => <li key={course.href}>
+                        <Link href={course.href} onClick={onClose} className="flex min-h-11 items-center rounded-md px-2 text-sm text-secondary hover:bg-white/5 hover:text-foreground">
+                          {course.displayLabel ?? course.label}
+                        </Link>
+                      </li>)}</ul>
                     </li>
                   ))}
+                  {item.href === "/t-levels" && <li><Link href="/t-levels#legacy-cohorts" onClick={onClose} className="flex min-h-11 items-center px-2 text-sm font-semibold text-accent">Older T Level cohorts →</Link></li>}
                 </ul>
               </li>
             );

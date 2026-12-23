@@ -4,9 +4,7 @@ import { ChevronRight, Search } from "lucide-react";
 import Link from "next/link";
 import { useId, useMemo, useRef, useState } from "react";
 import {
-  apCategories,
   examBoardsFor,
-  ibGroups,
   ibLevelsFor,
   levelHasOtherSubjectsEntry,
   OTHER_SUBJECTS_LABEL,
@@ -19,11 +17,12 @@ import { isScottishLevel, sqaBoard, sqaCategoriesFor } from "@/lib/sqaCourses";
 import { useNavDropdownClose } from "./NavDropdown";
 import { filterHeaderGroups } from "@/lib/headerMenuSearch";
 import { gcseHeaderGroups } from "@/lib/gcseHeaderMenu";
+import { apBrowseGroups, ibBrowseGroups } from "@/lib/qualificationBrowseGroups";
 
 type MenuLink = { label: string; href: string };
 // An entry in the flyout: either a direct link (label + links=[]/directHref)
 // or a subject with a small set of sub-links (e.g. IB's SL/HL).
-type MenuEntry = { label: string; directHref?: string; links: MenuLink[] };
+type MenuEntry = { label: string; directHref?: string; links: MenuLink[]; section?: string };
 type MenuGroup = { key: string; label: string; entries: MenuEntry[] };
 
 // The menu is two-pane: a list of groups and a side flyout of the active
@@ -34,11 +33,11 @@ type MenuGroup = { key: string; label: string; entries: MenuEntry[] };
 //     (or a direct link for DP Core components).
 function buildGroups(level: Level, levelHref: string): MenuGroup[] {
   if (level === "ap") {
-    return apCategories.map((category) => ({
+    return apBrowseGroups.map((category) => ({
       key: category.name,
       label: category.name,
       entries: category.subjects.map((subject) => ({
-        label: subject,
+        label: subject.replace(/^AP /, "") + (subject === "AP Networking" ? " · Upcoming" : ""),
         directHref: `/ap/${slugify(subject)}/collegeboard`,
         links: [],
       })),
@@ -56,23 +55,23 @@ function buildGroups(level: Level, levelHref: string): MenuGroup[] {
     }));
   }
   if (level === "ib") {
-    return ibGroups.map((group) => ({
-      key: group.name,
+    return ibBrowseGroups().map((group) => ({
+      key: group.key,
       label: group.name,
-      entries: group.subjects.map((subject) => {
-        const boards = ibLevelsFor(subject.name);
-        const slug = slugify(subject.name);
+      entries: group.sections.flatMap(section => section.subjects.map(subject => {
+        const boards = ibLevelsFor(subject);
+        const slug = slugify(subject);
         if (boards.length === 1 && boards[0].code === "core") {
-          return { label: subject.name, directHref: `/ib/${slug}/core`, links: [] };
+          return { label: subject, directHref: `/ib/${slug}/core`, links: [], section: section.label };
         }
         return {
-          label: subject.name,
-          links: boards.map((board) => ({
+          label: subject, section: section.label,
+          links: boards.map(board => ({
             label: board.name,
             href: `/ib/${slug}/${board.code}`,
           })),
         };
-      }),
+      })),
     }));
   }
   const subjects = subjectsForLevel(level).filter(subject => subject !== OTHER_SUBJECTS_LABEL);
@@ -148,6 +147,42 @@ export function LevelSubjectsMenu({
     setActiveKey(key);
   }
 
+  function firstFlyoutControl() {
+    return Array.from(flyoutRef.current?.querySelectorAll<HTMLElement>("a, summary") ?? []).find(element => element.getClientRects().length > 0);
+  }
+
+  function renderEntries(entries: MenuEntry[]) {
+    return entries.map((entry) =>
+            entry.directHref ? (
+              <Link
+                key={entry.directHref}
+                href={entry.directHref}
+                onClick={closeMenu}
+                className="block rounded-md px-2 py-1.5 text-sm text-secondary hover:bg-white/5 hover:text-foreground transition-colors"
+              >
+                {entry.label}
+              </Link>
+            ) : (
+              <div key={entry.label} className="flex items-center justify-between gap-2 rounded-md px-2 py-2">
+                <p className="text-sm text-foreground">{entry.label}</p>
+                <div className="flex shrink-0 flex-wrap gap-1.5">
+                  {entry.links.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      aria-label={`${entry.label} ${link.label}`}
+                      onClick={closeMenu}
+                      className="rounded-md border border-white/15 px-2 py-0.5 text-xs font-semibold text-secondary hover:border-accent hover:text-accent transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ),
+    );
+  }
+
   return (
     <div ref={containerRef} className={`relative flex ${stacked ? "w-full flex-col" : ""}`}>
       <div className={`scroll-thin flex max-h-[28rem] flex-col overflow-y-auto pr-1 ${stacked ? "w-full" : "w-72"}`}>
@@ -186,7 +221,7 @@ export function LevelSubjectsMenu({
                 const show = !isActive;
                 groupTrigger.current = e.currentTarget;
                 toggleGroup(group.key, e.currentTarget);
-                if (show && (stacked || e.detail === 0)) requestAnimationFrame(() => flyoutRef.current?.querySelector("a")?.focus());
+                if (show && (stacked || e.detail === 0)) requestAnimationFrame(() => firstFlyoutControl()?.focus());
               }}
               onKeyDown={e => { if (e.key === "Escape" && isActive) { e.preventDefault(); e.stopPropagation(); setActiveKey(null); } }}
               aria-expanded={isActive}
@@ -219,7 +254,7 @@ export function LevelSubjectsMenu({
         <div
           ref={flyoutRef}
           onKeyDown={e => {
-            const first = e.currentTarget.querySelector("a");
+            const first = firstFlyoutControl();
             if (e.key !== "Escape" && !(e.key === "Tab" && e.shiftKey && e.target === first)) return;
             e.preventDefault();
             e.stopPropagation();
@@ -232,34 +267,13 @@ export function LevelSubjectsMenu({
           <p className="mb-1 px-2 py-1 text-xs font-semibold uppercase leading-snug tracking-wider text-secondary">
             {activeGroup.label}
           </p>
-          {activeGroup.entries.map((entry) =>
-            entry.directHref ? (
-              <Link
-                key={entry.directHref}
-                href={entry.directHref}
-                onClick={closeMenu}
-                className="block rounded-md px-2 py-1.5 text-sm text-secondary hover:bg-white/5 hover:text-foreground transition-colors"
-              >
-                {entry.label}
-              </Link>
-            ) : (
-              <div key={entry.label} className="px-2 py-1.5">
-                <p className="text-sm text-foreground">{entry.label}</p>
-                <div className="mt-1 flex flex-wrap gap-1.5">
-                  {entry.links.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={closeMenu}
-                      className="rounded-md border border-white/15 px-2 py-0.5 text-xs font-semibold text-secondary hover:border-accent hover:text-accent transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ),
-          )}
+          {renderEntries(activeGroup.entries.filter(entry => !entry.section))}
+          {[...new Set(activeGroup.entries.flatMap(entry => entry.section ? [entry.section] : []))].map(section => (
+            <details key={section} open={query.trim() ? true : undefined} className="mt-2 rounded-lg border border-[var(--surface-border)]">
+              <summary className="cursor-pointer px-2 py-2 text-sm font-semibold text-foreground">{section} <span className="text-xs font-normal text-secondary">({activeGroup.entries.filter(entry => entry.section === section).length})</span></summary>
+              <div className="divide-y divide-[var(--surface-border)]">{renderEntries(activeGroup.entries.filter(entry => entry.section === section))}</div>
+            </details>
+          ))}
         </div>
       )}
     </div>

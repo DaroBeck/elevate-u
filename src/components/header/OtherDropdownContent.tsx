@@ -4,7 +4,7 @@ import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { headerSearchMatches } from "@/lib/headerMenuSearch";
-import { otherQualificationMenus } from "@/lib/otherQualificationMenu";
+import { groupedOtherCourses, otherQualificationMenus } from "@/lib/otherQualificationMenu";
 import { otherDropdown } from "@/lib/navigation";
 import { LockedLink } from "./LockedLink";
 import { useNavDropdownClose } from "./NavDropdown";
@@ -12,12 +12,12 @@ import { useNavDropdownClose } from "./NavDropdown";
 export function OtherDropdownContent() {
   const [query,setQuery] = useState("");
   const searchId=useId();
-  const visible=otherDropdown.filter(item=>headerSearchMatches(query,item.label)||otherQualificationMenus[item.href]?.some(course=>headerSearchMatches(query,item.label,course.label)));
+  const visible=otherDropdown.filter(item=>headerSearchMatches(query,item.label)||otherQualificationMenus[item.href]?.some(course=>headerSearchMatches(query,item.label,course.group??"",course.label)));
   const [activeHref, setActiveHref] = useState<string | null>(null);
   const nested = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const activeLabel=otherDropdown.find(item=>item.href===activeHref)?.label??"";
-  const activeItems = activeHref ? otherQualificationMenus[activeHref]?.filter(item=>headerSearchMatches(query,activeLabel,item.label)) : undefined;
+  const activeItems = activeHref ? otherQualificationMenus[activeHref]?.filter(item=>headerSearchMatches(query,activeLabel,item.group??"",item.label)) : undefined;
   const closeMenu = useNavDropdownClose();
 
   return (
@@ -79,16 +79,16 @@ export function OtherDropdownContent() {
           >
             Browse all qualifications
           </Link>
-          {activeItems.map((sub) => (
-            <Link
-              key={sub.href}
-              href={sub.href}
-              onClick={closeMenu}
-              className="block rounded-md px-2 py-1.5 text-sm text-secondary hover:bg-white/5 hover:text-foreground transition-colors"
-            >
-              {sub.label}
-            </Link>
+          {groupedOtherCourses(activeHref, activeItems).map(group => (
+            <div key={group.label || "all"} className={group.label ? "mt-2 border-t border-[var(--surface-border)] pt-1.5" : ""}>
+              {group.label && <p className="px-2 pb-1 text-xs font-semibold text-foreground">{group.label}</p>}
+              {group.entries.map(sub => <Link key={sub.href} href={sub.href} onClick={closeMenu}
+                className="block rounded-md px-2 py-1.5 text-sm text-secondary hover:bg-white/5 hover:text-foreground transition-colors">
+                {sub.displayLabel ?? sub.label}
+              </Link>)}
+            </div>
           ))}
+          {activeHref === "/t-levels" && <Link href="/t-levels#legacy-cohorts" onClick={closeMenu} className="mt-2 block rounded-md border-t border-[var(--surface-border)] px-2 py-2 text-xs font-semibold text-accent hover:underline">Older T Level cohorts →</Link>}
         </div>
       )}
     </div>

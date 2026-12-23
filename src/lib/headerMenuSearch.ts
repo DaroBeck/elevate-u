@@ -9,20 +9,20 @@ export function normaliseHeaderSearch(value: string) {
     .replace(/[^a-z0-9]+/g, " ").trim();
 }
 type Link = {label:string; href:string};
-type Entry = {label:string; directHref?:string; links:Link[]};
+type Entry = {label:string; directHref?:string; links:Link[]; section?:string};
 type Group = {key:string; label:string; entries:Entry[]};
 export function headerSearchMatches(query:string, ...fields:string[]) {
   const tokens = normaliseHeaderSearch(query).split(" ").filter(Boolean);
   const haystack = normaliseHeaderSearch(fields.join(" "));
   return tokens.every(token => haystack.includes(token));
 }
-export function filterHeaderGroups(groups:Group[], query:string) {
+export function filterHeaderGroups<T extends Group>(groups:T[], query:string) {
   if (!normaliseHeaderSearch(query)) return groups;
   return groups.flatMap(group => {
     if (headerSearchMatches(query, group.label)) return [group];
     const entries = group.entries.flatMap(entry => {
-      if(headerSearchMatches(query, group.label, entry.label, entry.directHref ?? "")) return [entry];
-      const links = entry.links.filter(link=>headerSearchMatches(query, group.label, entry.label, link.label, link.href));
+      if(headerSearchMatches(query, group.label, entry.section ?? "", entry.label, entry.directHref ?? "")) return [entry];
+      const links = entry.links.filter(link=>headerSearchMatches(query, group.label, entry.section ?? "", entry.label, link.label, link.href));
       return links.length ? [{...entry, links}] : [];
     });
     return entries.length ? [{...group, entries}] : [];
