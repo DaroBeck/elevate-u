@@ -117,7 +117,7 @@ export function CanopySharedGarden({data,demo,onStudy,host=false,busy=false,onTa
         <progress className="mt-2 block h-2 w-full accent-amber-500" max={badge.goal} value={Math.min(badge.value,badge.goal)} aria-label={badge.label+" progress"}/>
       </li>)}</ul>
     </div>
-    <div className="mt-4 flex flex-wrap items-center justify-between gap-2"><p className="text-sm">{stats.contributedToday?<><Check className="mr-1 inline size-4 text-emerald-500"/>Your planting for today is complete.</>:"One small study session is enough to help the garden today."}</p><button type="button" className={button} onClick={onStudy}>Track my study</button></div>
+    <div className="mt-4 flex flex-wrap items-center justify-between gap-2"><p className="text-sm">{stats.contributedToday?<><Check className="mr-1 inline size-4 text-emerald-500"/>Your planting for today is complete.</>:"One small study session is enough to help the garden today."}</p><button type="button" className={button} onClick={onStudy}><Sprout size={16} aria-hidden/>Plant together</button></div>
     <p className="mt-2 text-xs leading-relaxed text-secondary">Only completed, opt-in shared stopwatch logs of at least 5 minutes count, once per member per UK day. Unshared, removed or corrected manual logs are not counted; no personal notes are shared. {demo?"This is a browser-only demonstration: sample buddies don’t create real contributions.":"Only current group members’ shared logs contribute."} There is no penalty for missing a day.</p>
   </section>;
 }

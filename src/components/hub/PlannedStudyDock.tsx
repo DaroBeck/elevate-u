@@ -1,6 +1,7 @@
 "use client";
 
-import { useAccountOwner } from "@/components/auth/AccountStatus";
+import {forestSpecies} from "@/lib/focusPlant";
+import {useAccountOwner} from "@/components/auth/AccountStatus";
 import { CalendarCheck2, CircleCheck, Pause, Play, Square, Timer, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -80,6 +81,7 @@ function OwnedDock({owner}: {owner:string}) {
       </div>
       {!minimized && <>
         <p className="mt-1 text-xs text-secondary">{run.receipt ? "This session is finished. Save again to log time to Progress." : paper ? "Your paper opens with its practice timer. Closing the paper pauses a running countdown." : run.deadline === null ? "Paused. This time doesn’t count toward Progress." : [run.details?.subject,"Finishing logs the time studied. Marking the block done is optional."].filter(Boolean).join(" · ")}</p>
+        {run.planting&&!paper&&<div className="mt-1 flex flex-wrap items-center gap-2 text-xs"><span>{forestSpecies[run.planting.species]} · {Math.floor(100*(1-Math.min(run.planting.goalMs,remaining)/run.planting.goalMs))}% grown</span><progress aria-label="Planned focus tree growth" className="flex-1 accent-emerald-600" value={Math.max(0,run.planting.goalMs-remaining)} max={run.planting.goalMs}/></div>}
         {finish ? <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={finish==="discard"?"Confirm discard":"Confirm finish"}>
           <p className="w-full text-sm">{finish==="discard"?"Leave this block unfinished and don’t save the timer?":"Finish this block now and save only the time you’ve studied?"}</p>
           <button type="button" className={button} onClick={()=>finish==="discard"?discard(run):complete(run)}>{finish==="discard"?"Discard session":"Finish and log"}</button>
@@ -115,6 +117,7 @@ function OwnedDock({owner}: {owner:string}) {
         else setOutcome({message:"Couldn’t dismiss this on this device.",id:pending.id});
       }}>Leave planned</button>
       <Link href={plannedRunPlanHref(pending)} className={action}>View block</Link>
+      {pending.planting&&pending.receipt.seconds*1000>=pending.planting.goalMs&&<Link href="/hub?view=garden#garden-forest" className={action}>{forestSpecies[pending.planting.species]} planted</Link>}
       {pending.receipt.seconds>0&&<Link href={"/hub?view=journal&session="+encodeURIComponent("plan:"+pending.id)} className={action}>Reflect in journal</Link>}
     </div> : outcome && <div className="flex flex-wrap items-center gap-2" role="status">
       <CircleCheck size={18} aria-hidden className="shrink-0 text-accent"/>

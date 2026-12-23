@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef } from "react";
 import {useOwnedHubActivity} from "@/components/hub/hubActivityStorage";
 import { useQuestionScores } from "@/components/topical/questionScores";
 import { formatDuration, subjectColour } from "@/lib/studyTimer";
+import {PlantReceiptCard} from "./FocusPlant";
 import { showSummary, useSummary } from "./studyTimerStore";
 
 /** What you got done, shown when you press stop. */
@@ -51,6 +52,7 @@ export function SessionSummary() {
         <div className="p-4"><dd className="text-2xl font-extrabold tabular-nums">{marks.max ? `${marks.awarded}/${marks.max}` : "–"}</dd><dt className="text-xs text-secondary">{marks.max ? `marks · ${pct}%` : "marks"}</dt></div>
       </dl>
       <div className="space-y-3 p-5">
+        {summary.planting&&<PlantReceiptCard species={summary.planting.species} grown={summary.planting.result==="grown"} saved={logged.some(row=>row.id===summary.id&&row.details?.planting?.result==="grown")} onOpen={close}/>}
         <p className="text-sm text-secondary">{tip}</p>
         {course && <Link href={`${course}/question-bank`} onClick={close} className="flex items-center gap-3 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-3 hover:border-[var(--surface-border-strong)]">
           <span className="grid size-9 place-items-center rounded-xl bg-[var(--surface-strong)]"><Target className="size-4 text-accent" aria-hidden="true" /></span>

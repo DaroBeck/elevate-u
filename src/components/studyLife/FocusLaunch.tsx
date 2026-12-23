@@ -11,6 +11,10 @@ import {customSubject,elapsedMs,formatClock,remainingMs,type TimerMode} from "@/
 import {pausePlannedClock,plannedFocusReceipt,plannedPaperKey,plannedRemaining,plannedRunHref,plannerStorageKey,resumePlannedClock} from "@/lib/plannedStudy";
 import {parsePlanner,type PlannerEntry} from "@/lib/studyPlanner";
 import type {StudySubject} from "@/lib/studyWorkspace";
+import {MindfulPause} from "@/components/studyTimer/MindfulPause";
+import {PlantPicker,GrowingPlant} from "@/components/studyTimer/FocusPlant";
+import {validSpecies} from "@/lib/focusPlant";
+import {speciesFor} from "@/lib/forest";
 import {FocusDashboard} from "./FocusDashboard";
 import {getTimer,useSummary,useTimer} from "@/components/studyTimer/studyTimerStore";
 import {useNow,useTimerActions} from "@/components/studyTimer/useStudyTimer";
@@ -23,6 +27,11 @@ export function FocusLaunch({owner,subjects,entries,paused,examDates,now,today,s
   const params=useSearchParams(),requested=params.get("assignmentId")??undefined;
   const choices=useMemo(()=>focusLaunchChoices({subjects,entries,paused,now,today,step,busy,assignments,selectedAssignmentId:requested}),[subjects,entries,paused,now,today,step,busy,assignments,requested]);
   const [picked,setPicked]=useState<{query:string|undefined;id:string}>({query:requested,id:""}),[goal,setGoal]=useState(""),[subject,setSubject]=useState(""),[minutes,setMinutes]=useState<number>(),[error,setError]=useState(""),[notice,setNotice]=useState(""),[mode,setMode]=useState<TimerMode>("countdown"),[shortBreak,setShortBreak]=useState(5),[longBreak,setLongBreak]=useState(15),[longEvery,setLongEvery]=useState(4),[externalSubject,setExternalSubject]=useState(""),[guard,setGuard]=useState(false);
+  const seedQuery=params.get("seed");
+  const requestedSeed=seedQuery!==null&&validSpecies(Number(seedQuery))?Number(seedQuery):undefined;
+  const [seedState,setSeedState]=useState<{query:string|null;seed:number|undefined}>({query:seedQuery,seed:requestedSeed}),[seedGoal,setSeedGoal]=useState(10);
+  const seed=seedState.query===seedQuery?seedState.seed:requestedSeed;
+  const setSeed=(value:number|undefined)=>setSeedState({query:seedQuery,seed:value});
   const selection=picked.query===requested?picked.id:"";
   const setSelection=(id:string)=>setPicked({query:requested,id});
   const selected=choices.find(c=>c.id===selection)??(requested?choices.find(c=>c.id==="assignment:"+requested||c.block?.planKey==="assignment:"+requested):undefined)??choices[0];
@@ -51,14 +60,14 @@ export function FocusLaunch({owner,subjects,entries,paused,examDates,now,today,s
       if(selected.block){
         const current=parsePlanner(localStorage.getItem(plannerStorageKey(owner))??"[]").find(block=>block.id===selected.block?.id);
         if(!current||current.status==="done"||current.status==="skipped"||JSON.stringify(current)!==JSON.stringify(selected.block)){setError("This calendar block has changed. Select the current block again.");return;}
-        const result=preparePlannedStudy(owner,current,selected.subject.name,examDates);
+        const result=preparePlannedStudy(owner,current,selected.subject.name,examDates,Date.now(),seed);
         if(!result.ok){setError("Couldn’t start this planned session. Check your storage and existing timer.");return;}
         const href=plannedRunHref(result.run);
         if(plannedPaperKey(current)&&href){router.push(href);return;}
       }else{
         if(mode!=="stopwatch"&&(!Number.isInteger(duration)||duration<5||duration>120)){setError("Choose a duration between 5 and 120 minutes.");return;}
         if(selected.id==="custom"&&subject==="external"&&!customSubject(externalSubject)){setError("Enter a subject or activity name.");return;}
-        actions.setMode(mode);actions.setMinutes({countdownMinutes:duration,focusMinutes:duration,breakMinutes:shortBreak,longBreakMinutes:longBreak,longBreakEvery:longEvery});actions.start(chosenSubject,task,focusResourceHref(selected.href),selected.taskId);
+        actions.setMode(mode);actions.setMinutes({countdownMinutes:duration,focusMinutes:duration,breakMinutes:shortBreak,longBreakMinutes:longBreak,longBreakEvery:longEvery});actions.start(chosenSubject,task,focusResourceHref(selected.href),selected.taskId,{species:seed,goalMinutes:seedGoal});
         if(!getTimer(owner).session){setError("The timer could not be saved in this browser.");return;}
       }
       openFocus();
@@ -80,6 +89,8 @@ export function FocusLaunch({owner,subjects,entries,paused,examDates,now,today,s
   const runningControls=<div className="space-y-3">
     <div className="text-sm text-secondary">{onBreak?"Break":activePaused?"Paused":"Focusing"} · {planned?"Planned block":timer.mode==="pomodoro"?"Pomodoro":timer.mode==="stopwatch"?"Stopwatch":"Countdown"}{timer.session?.rounds!==undefined?" · "+timer.session.rounds+" round(s) completed":""}</div>
     <h3 className="text-xl font-bold break-words">{activeTitle??"Your study task"}</h3>
+    {planned?.planting&&!plannedPaper&&<GrowingPlant plant={planned.planting} activeMs={planned.block.duration*60000-activeClock} paused={activePaused}/>}
+    {timer.session?.planting&&!planned&&<GrowingPlant plant={timer.session.planting} activeMs={elapsedMs(timer.session,wallTime)} paused={activePaused} onBreak={onBreak}/>}
     {!plannedPaper&&<p role="timer" aria-label="Focus time remaining" className="font-mono text-5xl sm:text-7xl tabular-nums tracking-tight font-bold">{formatClock(activeClock)}</p>}
     <div className="flex flex-wrap gap-2 justify-center">
       {plannedPaper&&activeResource?<Link className="hub-primary" href={activeResource} onClick={close}>Open paper timer <ArrowRight size={16}/></Link>:<>
@@ -102,10 +113,12 @@ export function FocusLaunch({owner,subjects,entries,paused,examDates,now,today,s
       {selected.id==="custom"&&<div className="grid gap-3 sm:grid-cols-2"><label className="text-sm font-semibold">Subject<select className="mt-1 min-h-11 w-full border border-[var(--surface-border)] bg-[var(--surface)] rounded-lg p-2" value={subject||chosenSubject.key} onChange={e=>setSubject(e.target.value)}>{subjects.filter(s=>!paused.includes(s.path)).map(s=><option key={s.path} value={s.path}>{s.name} · {s.level} · {s.board}</option>)}{timer.recent.filter(s=>s.key.startsWith("custom:")&&s.key!=="custom:independent-study").map(s=><option key={s.key} value={s.key}>{s.name}</option>)}<option value="custom:independent-study">Independent study</option><option value="external">Add custom study subject</option></select></label><label className="text-sm font-semibold">My task<input maxLength={72} className="mt-1 min-h-11 w-full border border-[var(--surface-border)] bg-[var(--surface)] rounded-lg p-2" placeholder="e.g. Draft an essay" value={goal} onChange={e=>setGoal(e.target.value)}/></label>{subject==="external"&&<label className="text-sm font-semibold">Custom subject<input maxLength={40} className="mt-1 min-h-11 w-full border border-[var(--surface-border)] bg-[var(--surface)] rounded-lg p-2" value={externalSubject} onChange={e=>setExternalSubject(e.target.value)} placeholder="UCAT, music practice, school club…"/></label>}</div>}
       {!selected.block&&<div className="space-y-2"><p className="text-sm font-semibold">Timer mode</p><div role="group" aria-label="Timer mode" className="flex flex-wrap gap-2">{(["stopwatch","countdown","pomodoro"] as const).map(m=><button type="button" key={m} aria-pressed={mode===m} className={"hub-soft "+(mode===m?"border-accent bg-accent/10":"")} onClick={()=>setMode(m)}>{m==="stopwatch"?"Stopwatch":m==="countdown"?"Countdown":"Pomodoro"}</button>)}</div>{mode==="stopwatch"&&<p className="text-xs text-secondary">Count up until you finish. Your pauses are excluded.</p>}{mode==="pomodoro"&&<div className="grid gap-2 sm:grid-cols-3">{([["Short break",shortBreak,setShortBreak,[3,5,10,15]],["Long break",longBreak,setLongBreak,[10,15,20,30]],["Long break every",longEvery,setLongEvery,[2,3,4,5,6]]] as const).map(([label,value,set,options])=><label key={label} className="text-sm font-semibold">{label}<select className="mt-1 min-h-10 w-full rounded-lg border border-[var(--surface-border)] bg-[var(--surface)] p-2" value={value} onChange={e=>set(Number(e.target.value))}>{options.map(n=><option key={n} value={n}>{n}{label==="Long break every"?" rounds":" min"}</option>)}</select></label>)}</div>}</div>}
       {!selected.block&&mode!=="stopwatch"&&<div className="space-y-2"><p className="text-sm font-semibold">{mode==="pomodoro"?"Focus interval":"Time for this session"}</p><div className="flex flex-wrap gap-2" role="group" aria-label="Focus duration">{[...new Set([5,10,15,25,45,60,selected.minutes])].sort((a,b)=>a-b).map(m=><button type="button" key={m} className={"hub-soft "+(duration===m?"border-accent bg-accent/10":"")} aria-pressed={duration===m} onClick={()=>setMinutes(m)}>{m} min</button>)}</div><label className="text-sm flex items-center gap-2">Custom minutes<input type="number" min={5} max={120} className="hub-soft w-24" value={duration} onChange={e=>setMinutes(Number(e.target.value))}/></label></div>}
+      {(!selected.block||!plannedPaperKey(selected.block)&&selected.block.duration>=5)&&<PlantPicker species={seed} automatic={speciesFor(chosenSubject.name)} onChange={setSeed} goalMinutes={seedGoal} onGoalChange={setSeedGoal} stopwatch={!selected.block&&mode==="stopwatch"}/>}
       {!selected.block&&<label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={guard} onChange={e=>setGuard(e.target.checked)}/><span>Focus guard: pause if I leave this tab during full-screen focus.<small className="block text-xs text-secondary">Optional. Turn off when using other apps or PDFs. This website cannot block device apps.</small></span></label>}
       <div className="flex flex-wrap items-center gap-2"><button ref={openButton} className="hub-primary" type="button" onClick={start}><Play size={17}/>Start studying</button><Link href="/hub?view=plan" className="hub-soft"><CalendarDays size={17}/>Open plan</Link></div>
       {error&&<p role="status" className="text-sm text-secondary">{error}</p>}
     </div>}
+    {!running&&!oldSession&&<MindfulPause/>}
     {notice&&<p className="hub-card p-4 flex items-center gap-2 text-sm" role="status"><CheckCircle size={18}/>{notice}</p>}
     <FocusDashboard owner={owner} subjects={subjects} assignments={assignments} now={now}/>
     <div className="hub-card p-4 flex flex-wrap justify-between items-center gap-2"><div><h3 className="font-bold">Take a moment to reflect</h3><p className="text-sm text-secondary">Your next step belongs in your study journal, not in another timer.</p></div><Link href="/hub?view=journal" className="hub-soft"><NotebookPen size={16}/>Study journal</Link></div>

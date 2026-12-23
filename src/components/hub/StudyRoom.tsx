@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Armchair, ArrowUpRight, CheckCircle2, Coffee, Headphones, Maximize2, Minimize2, Pause, Play, Square, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useAccountOwner } from "@/components/auth/AccountStatus";
+import {GrowingPlant,PlantPicker} from "@/components/studyTimer/FocusPlant";
+import {speciesFor} from "@/lib/forest";
 import { getTimer, useTimer, useSummary } from "@/components/studyTimer/studyTimerStore";
 import { subjectForPath, useNow, useTimerActions } from "@/components/studyTimer/useStudyTimer";
 import { customSubject, elapsedMs, formatClock, remainingMs, type TimerMode, type TimerSubject } from "@/lib/studyTimer";
@@ -33,6 +35,7 @@ export function StudyRoom(props: {userId:string; subjects:readonly StudySubject[
 
 function Room({userId, subjects, entries=emptyEntries}:{userId:string;subjects:readonly StudySubject[]; entries?:readonly PlannerEntry[]}) {
   const {preferences:room, update} = useRoomPreferences(userId);
+  const [seed,setSeed]=useState<number>(),[seedGoal,setSeedGoal]=useState(10);
   const [error,setError] = useState("");
   const {medals}=useStudyRewards(userId);
   const sceneRoom=collectibleUnlocked(room.collectible,medals)?room:{...room,collectible:"none" as const};
@@ -79,7 +82,7 @@ function Room({userId, subjects, entries=emptyEntries}:{userId:string;subjects:r
       setError("A study session is already active. Finish it before starting another.");
       return;
     }
-    setError("");actions.start(selected);
+    setError("");actions.start(selected,task||undefined,plan?.sourceHref,plan?.planKey?.startsWith("assignment:")?plan.planKey.slice(11):undefined,{species:seed,goalMinutes:seedGoal});
   }
 
   const soundRef=useRef<Awaited<ReturnType<typeof createRoomAmbience>>|null>(null);
@@ -122,6 +125,7 @@ function Room({userId, subjects, entries=emptyEntries}:{userId:string;subjects:r
         <p className="text-xs text-secondary">{session?.subject.detail ?? selected.detail ?? "Personal focus"}</p>
       </div>
     </div>
+    {session?.planting&&<GrowingPlant compact plant={session.planting} activeMs={elapsedMs(session,now)} paused={!session.runningSince} onBreak={session.phase==="break"}/>}
     <p className="study-room-goal"><span className="text-xs text-secondary">Room goal</span><strong>{task || "One thing at a time."}</strong></p>
     {reminder>0&&<div className="room-rest-prompt" role="status"><Coffee size={19}/><div><strong>Time for a small break?</strong><p>You can look away, stretch, or get some water. Your plants and rewards are safe.</p><div className="flex flex-wrap gap-1 mt-2"><button type="button" className="hub-soft" onClick={()=>acknowledgeBreak(true)}>Pause now</button><button type="button" className="hub-soft" onClick={()=>acknowledgeBreak()}>Keep going for now</button></div></div></div>}
     {!session&&!occupied&&<div className="study-room-switches" role="group" aria-label="Timer format">
@@ -133,6 +137,7 @@ function Room({userId, subjects, entries=emptyEntries}:{userId:string;subjects:r
       </select></label>
       {timer.mode==="pomodoro"&&<label className="study-room-field"><span>Break</span><select value={timer.breakMinutes} onChange={e=>actions.setMinutes({breakMinutes:Number(e.target.value)})}>{[...new Set([3,5,10,15,timer.breakMinutes])].sort((a,b)=>a-b).map(m=><option key={m} value={m}>{m} min</option>)}</select></label>}
     </div>}
+    {!session&&!occupied&&<PlantPicker compact species={seed} automatic={speciesFor(selected.name)} onChange={setSeed} goalMinutes={seedGoal} onGoalChange={setSeedGoal} stopwatch={timer.mode==="stopwatch"}/>}
     <div className="study-room-timer-actions">
       {session ? <>
         <button className="study-room-primary" type="button" onClick={session.runningSince?actions.pause:actions.resume}>{session.runningSince?<Pause size={18}/>:<Play size={18}/>} {session.runningSince?"Pause":session.phase==="break"?"Next focus block":"Resume"}</button>

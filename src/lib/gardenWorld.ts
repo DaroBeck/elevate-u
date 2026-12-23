@@ -1,6 +1,6 @@
 import { dayKey, type HubActivity } from "./hubActivity";
 import type { StudySubject } from "./studyWorkspace";
-import { forestTrees, speciesFor, treeSize, type ForestTree } from "./forest";
+import { forestTrees, cleanTree, type ForestTree } from "./forest";
 
 export const plotSize = 25;
 export const maxPlotSize = 45;
@@ -85,10 +85,7 @@ export function parseGardenWorld(raw: string | null): GardenWorld {
       for (const [key, item] of Object.entries(tiles)) if (/^(?:[0-9]|[1-4][0-9])$/.test(key) && Number(key) < gardenPlotSize(evidence) && isItem(item)) layouts[biome]![key] = item;
     }
     if (!layouts.home) layouts.home = initialWorld.layouts.home;
-    const trees: ForestTree[] = Array.isArray(row.forest) ? row.forest.flatMap((item: Partial<ForestTree>): ForestTree[] => {
-      if (!item || typeof item.id !== "string" || item.id.length > 300 || typeof item.at !== "number" || !Number.isFinite(item.at) || item.at <=0 || typeof item.minutes !== "number" || !Number.isFinite(item.minutes) || item.minutes < 10 || item.minutes > 1800 || typeof item.subject !== "string" || item.subject.length > 210) return [];
-      return [{id:item.id,at:item.at,minutes:item.minutes,size:treeSize(item.minutes),subject:item.subject,species:speciesFor(item.subject)}];
-    }) : [];
+    const trees: ForestTree[] = Array.isArray(row.forest) ? row.forest.map(cleanTree).filter((tree:ForestTree|undefined):tree is ForestTree=>Boolean(tree)) : [];
     const forest = [...new Map(trees.map(tree=>[tree.id, tree])).values()].sort((a,b)=>a.at-b.at);
     const retainedInventory: GardenInventory = {};
     for (const item of gardenWorldItems) {

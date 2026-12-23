@@ -2,6 +2,8 @@
 // survives page changes and reloads. Pure helpers only; see
 // components/studyTimer/studyTimerStore.ts for storage and React hooks.
 
+import {cleanPlanting,plantingReceipt,validSpecies,type Planting,type PlantReceipt} from "./focusPlant";
+import {speciesFor} from "./forest";
 import { dayKey, type HubActivity } from "./hubActivity";
 import {focusResourceHref} from "./focusResource";
 import {addInterval,cleanIntervals,type FocusInterval} from "./focusTracking";
@@ -26,6 +28,7 @@ export type TimerSession = {
   resourceHref?:string;
   taskId?:string;
   intervals?:FocusInterval[];
+  planting?:Planting;
   /** Countdown and Pomodoro: the focus time this run is aiming for. */
   targetMs?: number;
   phase?: PomodoroPhase;
@@ -89,6 +92,7 @@ export function parseTimer(raw: string | null): TimerState {
         ...(cleanText(s.activity) ? {activity:cleanText(s.activity)} : {}),
         ...(focusResourceHref(s.resourceHref)?{resourceHref:focusResourceHref(s.resourceHref)}:{}),
         ...(typeof s.taskId==="string"&&/^[a-zA-Z0-9:_-]{1,100}$/.test(s.taskId)?{taskId:s.taskId}:{}),
+        ...(cleanPlanting(s.planting)?{planting:cleanPlanting(s.planting)}:{}),
         ...(cleanIntervals(s.intervals)?{intervals:cleanIntervals(s.intervals)}:{}),
         ...(time(s.targetMs) && s.targetMs <= 12 * 60 * minute ? { targetMs: s.targetMs } : {}),
         ...(s.phase === "focus" || s.phase === "break" ? { phase: s.phase } : {}),
@@ -131,12 +135,15 @@ function remember(recent: TimerSubject[], subject: TimerSubject) {
   return [subject, ...recent.filter(item => item.key !== subject.key)].slice(0, 64);
 }
 
-export function startSession(state: TimerState, subject: TimerSubject, now: number, questionsToday: number, id: string, activity?:string, resourceHref?:string, taskId?:string): TimerState {
+export function startSession(state: TimerState, subject: TimerSubject, now: number, questionsToday: number, id: string, activity?:string, resourceHref?:string, taskId?:string, plantChoice?:{species?:number;goalMinutes?:number}): TimerState {
   if (state.session) return state;
   const targetMs = state.mode === "countdown" ? state.countdownMinutes * minute : state.mode === "pomodoro" ? state.focusMinutes * minute : undefined;
+  const chosen=validSpecies(plantChoice?.species)?plantChoice.species:speciesFor(subject.name);
+  const goal=targetMs??(Number.isInteger(plantChoice?.goalMinutes)&&plantChoice!.goalMinutes!>=5&&plantChoice!.goalMinutes!<=120?plantChoice!.goalMinutes!*minute:10*minute);
+  const planting=cleanPlanting({species:chosen,goalMs:goal});
   return {
     ...state, recent: remember(state.recent, subject),
-    session: { id, subject, startedAt: now, runningSince: now, accumulatedMs: 0, questionsAtStart: questionsToday, intervals:[],
+    session: { id, subject, startedAt: now, runningSince: now, accumulatedMs: 0, questionsAtStart: questionsToday, intervals:[],...(planting?{planting}:{}),
       ...(taskId&&/^[a-zA-Z0-9:_-]{1,100}$/.test(taskId)?{taskId}:{}),
       ...(cleanText(activity)?{activity:cleanText(activity)}:{}),
       ...(focusResourceHref(resourceHref)?{resourceHref:focusResourceHref(resourceHref)}:{}),
@@ -185,7 +192,7 @@ export function tick(state: TimerState, now: number): { state: TimerState; due?:
   return { state: { ...state, session: banked }, due: "finish" };
 }
 
-export type SessionSummary = { id: string; subject: TimerSubject; activity?:string; seconds: number; questions: number; rounds?:number; taskId?:string; startedAt: number; endedAt: number };
+export type SessionSummary = { id: string; subject: TimerSubject; activity?:string; seconds: number; questions: number; rounds?:number; taskId?:string; planting?:PlantReceipt; startedAt: number; endedAt: number };
 
 export function finishSession(state: TimerState, now: number, questionsToday?: number): { state: TimerState; summary?: SessionSummary; activity?: HubActivity } {
   const s = state.session;
@@ -193,11 +200,12 @@ export function finishSession(state: TimerState, now: number, questionsToday?: n
   const ms=Math.min(108_000_000,elapsedMs(s,now),s.targetMs??Infinity);
   const seconds=Math.round(ms/1000);
   const intervals=s.runningSince?addInterval(s.intervals,s.runningSince,s.runningSince+Math.max(0,ms-s.accumulatedMs)):s.intervals;
-  const summary: SessionSummary = { id: s.id, subject: s.subject, ...(s.activity?{activity:s.activity}:{}), seconds, startedAt: s.startedAt, endedAt: now, rounds:s.rounds,taskId:s.taskId,
+  const planting=s.planting?plantingReceipt(s.planting,ms):undefined;
+  const summary: SessionSummary = { id: s.id, subject: s.subject, ...(s.activity?{activity:s.activity}:{}), seconds, startedAt: s.startedAt, endedAt: now, rounds:s.rounds,taskId:s.taskId,...(planting?{planting}:{}),
     questions: questionsToday === undefined ? 0 : Math.max(0, questionsToday - s.questionsAtStart) };
   const activity: HubActivity | undefined = seconds >= 30 ? {
     id: s.id, kind: "focus", endedAt: now, seconds,
-    details: { subject: s.subject.name, activity: s.activity || "Study timer", subjectKey:s.subject.key, ...(s.taskId?{taskId:s.taskId}:{}), ...(intervals?{intervals}:{}),rounds:s.rounds??0,mode:state.mode },
+    details: { subject: s.subject.name, activity: s.activity || "Study timer", subjectKey:s.subject.key, ...(s.taskId?{taskId:s.taskId}:{}), ...(intervals?{intervals}:{}),rounds:s.rounds??0,mode:state.mode,...(planting?{planting}:{}) },
   } : undefined;
   return { state: { ...state, session: null }, summary, activity };
 }

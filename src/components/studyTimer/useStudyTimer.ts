@@ -68,14 +68,14 @@ export function useTimerActions() {
     return true;
   };
   return {
-    start(subject: TimerSubject, activity?:string, resourceHref?:string,taskId?:string) {
+    start(subject: TimerSubject, activity?:string, resourceHref?:string,taskId?:string,plantChoice?:{species?:number;goalMinutes?:number}) {
       if(!owner||readPlannedStudy(owner)||quickFocus(owner,25,false)==="busy")return;
       const current = getTimer(owner);
       if (current.session) {
         if (current.session.subject.key === subject.key&&(!taskId||current.session.taskId===taskId)) { commit(resumeSession(current, Date.now())); return; }
         if(!finish(false))return;
       }
-      commit(startSession(getTimer(owner), subject, Date.now(), questionsToday(), newId(),activity,resourceHref,taskId));
+      commit(startSession(getTimer(owner), subject, Date.now(), questionsToday(), newId(),activity,resourceHref,taskId,plantChoice));
     },
     pause() { commit(pauseSession(getTimer(owner), Date.now())); },
     resume() { commit(resumeSession(getTimer(owner), Date.now())); },

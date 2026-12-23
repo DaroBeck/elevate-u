@@ -1,5 +1,6 @@
 // Exact elapsed intervals are only available for newly timed sessions. Older
 // sessions retain their recorded duration without inventing start/pause times.
+import type {PlantReceipt} from "./focusPlant";
 import type { HubActivity } from "./hubActivity";
 import type { StudentAssignment } from "./studentAssignments";
 export type FocusInterval = [number,number];
@@ -23,7 +24,7 @@ export function exactIntervals(row:HubActivity){
  if(!intervals||intervals.some(([,end])=>end>row.endedAt)||Math.abs(intervalSeconds(intervals,0,Number.MAX_SAFE_INTEGER)-row.seconds)>1.01)return;
  return intervals;
 }
-export type StudyRecord={id:string;kind:"manual"|"timed"|"older";subjectKey:string;subject:string;activity:string;seconds:number;endedAt:number;intervals?:FocusInterval[];taskId?:string;rounds:number};
+export type StudyRecord={id:string;kind:"manual"|"timed"|"older";subjectKey:string;subject:string;activity:string;seconds:number;endedAt:number;intervals?:FocusInterval[];taskId?:string;rounds:number;planting?:PlantReceipt};
 export type ManualStudy={id:string;subjectKey:string;subject:string;activity:string;start:number;end:number;taskId?:string};
 const str=(x:unknown,max:number)=>typeof x==="string"?x.replace(/[\p{Cc}\p{Cf}]/gu,"").trim().slice(0,max):"";
 export function cleanManualStudy(value:unknown):ManualStudy|undefined{
@@ -37,7 +38,7 @@ export function studyRecords(rows:readonly HubActivity[],manual:readonly ManualS
  for(const r of new Map(rows.map(r=>[r.id,r])).values()){
   if(r.kind==="questions"||r.seconds<=0)continue;
   const details=r.details??r.paperDetails,subject=details?.subject||"Other study",intervals=exactIntervals(r);
-  records.push({id:r.id,kind:intervals?"timed":"older",subjectKey:details?.subjectKey??"name:"+subject.toLowerCase(),subject,activity:details?.activity|| (r.kind==="paper"?"Past paper":"Focus"),seconds:r.seconds,endedAt:r.endedAt,intervals,taskId:details?.taskId,rounds:details?.rounds??0});
+  records.push({id:r.id,kind:intervals?"timed":"older",subjectKey:details?.subjectKey??"name:"+subject.toLowerCase(),subject,activity:details?.activity|| (r.kind==="paper"?"Past paper":"Focus"),seconds:r.seconds,endedAt:r.endedAt,intervals,taskId:details?.taskId,rounds:details?.rounds??0,...(details?.planting?{planting:details.planting}:{})});
  }
  for(const a of manual)records.push({id:a.id,kind:"manual",subjectKey:a.subjectKey,subject:a.subject,activity:a.activity,seconds:(a.end-a.start)/1000,endedAt:a.end,intervals:[[a.start,a.end]],taskId:a.taskId,rounds:0});
  return records.sort((a,b)=>b.endedAt-a.endedAt);

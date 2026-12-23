@@ -8,11 +8,14 @@ import {useTimer} from "@/components/studyTimer/studyTimerStore";
 import {usePlannedStudy} from "@/components/hub/plannedStudyStorage";
 import {useLegacyFocusRun} from "@/components/hub/FocusTimer";
 import Link from "next/link";
+import {PlantPicture} from "@/components/studyTimer/FocusPlant";
+import {growthProgress} from "@/lib/focusPlant";
+import {speciesFor} from "@/lib/forest";
 import { useAccountOwner } from "@/components/auth/AccountStatus";
 import type { StudySubject } from "@/lib/studyWorkspace";
 
 type Props = {
-  room:string; subjects:StudySubject[]; view:"board"|"log"; suggestedSubject?:string;
+  room:string; subjects:StudySubject[]; view:"board"|"log"; suggestedSubject?:string; privateGroup?:boolean; demo?:boolean;
   request:(suffix:string,init?:RequestInit)=>Promise<Response>;
   openGroup:(id:string)=>void;
 };
@@ -97,7 +100,7 @@ function WeeklyGoal({data,busy,write,name}:{data:GroupStudy;busy:boolean;write:S
     </form>}
   </section>;
 }
-export function CanopyStudy({room,subjects,view,request,openGroup,suggestedSubject}:Props) {
+export function CanopyStudy({room,subjects,view,request,openGroup,suggestedSubject,privateGroup=false,demo=false}:Props) {
   const owner=useAccountOwner();
   const personalTimer=useTimer(),planned=usePlannedStudy(owner??""),legacy=useLegacyFocusRun(owner??"");
   const personalBusy=Boolean(personalTimer.session||planned||legacy);
@@ -262,6 +265,7 @@ export function CanopyStudy({room,subjects,view,request,openGroup,suggestedSubje
           {session && <div className="mt-4 rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4">
             <p className="break-words font-semibold">{session.subject} · {canopyActivities[session.activity]}</p>
             <p role="timer" aria-label="Elapsed study time" className="py-2 text-3xl font-bold tabular-nums">{clock(runningSeconds(session,stamp.now))}</p>
+            {privateGroup&&session.shared&&<div className="flex gap-3 items-center rounded-xl bg-[var(--surface)] p-2 mb-2"><PlantPicture species={speciesFor(session.subject)} stage={growthProgress({species:speciesFor(session.subject),goalMs:300000},runningSeconds(session,stamp.now)*1000).stage} className="w-24 shrink-0"/><div><p className="font-semibold text-sm">{runningSeconds(session,stamp.now)>=300?"Ready to contribute":"Growing together"}</p><progress max={300} value={Math.min(300,runningSeconds(session,stamp.now))} aria-label="Shared planting contribution progress" className="w-full accent-emerald-600"/><p className="text-xs text-secondary">{demo?"Demo only; no real garden award.":"Finish & save after five actual minutes to qualify for today’s shared garden contribution."}</p></div></div>}
             <p className="text-xs text-secondary">{session.runningAt?"Stopwatch running":"Stopwatch paused"} · {session.shared?"Sharing with this group":"Private to you"}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" className={soft} disabled={busy||!session.runningAt&&personalBusy} onClick={()=>void write({action:session.runningAt?"pause":"resume",id:session.id})}>{session.runningAt?"Pause":"Resume"}</button>

@@ -1,5 +1,6 @@
+import {cleanPlantReceipt,type PlantReceipt} from "./focusPlant";
 import {cleanIntervals,type FocusInterval} from "./focusTracking";
-export type FocusDetails = { subject: string; subjectKey?: string; activity: string; taskId?:string; intervals?:FocusInterval[]; rounds?:number; mode?:"stopwatch"|"countdown"|"pomodoro" };
+export type FocusDetails = { subject: string; subjectKey?: string; activity: string; taskId?:string; intervals?:FocusInterval[]; rounds?:number; mode?:"stopwatch"|"countdown"|"pomodoro"; planting?:PlantReceipt };
 
 export const focusTasks = ["Past paper", "Homework", "Topic questions", "Revision notes", "Flashcards", "Other"] as const;
 
@@ -18,6 +19,7 @@ export function cleanFocusDetails(input: unknown): FocusDetails | undefined {
   const taskId=typeof row.taskId==="string"&&/^[a-zA-Z0-9:_-]{1,100}$/.test(row.taskId)?row.taskId:undefined;
   const intervals=cleanIntervals(row.intervals);
   const rounds=Number.isInteger(row.rounds)&&row.rounds!>=0&&row.rounds!<=100?row.rounds:undefined;
+  const planting=cleanPlantReceipt(row.planting);
   const mode=row.mode==="countdown"||row.mode==="pomodoro"||row.mode==="stopwatch"?row.mode:undefined;
-  return { subject, activity, ...(subject && subjectKey ? { subjectKey } : {}),...(taskId?{taskId}:{}),...(intervals?{intervals}:{}),...(rounds!==undefined?{rounds}:{}),...(mode?{mode}:{}) };
+  return { subject, activity, ...(subject && subjectKey ? { subjectKey } : {}),...(taskId?{taskId}:{}),...(intervals?{intervals}:{}),...(rounds!==undefined?{rounds}:{}),...(mode?{mode}:{}),...(planting?{planting}:{}) };
 }

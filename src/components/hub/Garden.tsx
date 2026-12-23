@@ -1,6 +1,5 @@
 "use client";
 
-import { OpenTimerButton } from "@/components/studyTimer/OpenTimerButton";
 import { Forest } from "./Forest";
 import { GardenWorldPanel } from "./GardenWorldPanel";
 import { useGardenWorld } from "./gardenWorldStorage";
@@ -126,6 +125,9 @@ export function Garden({ studiedDays, rows, now, compact = false, canopy = false
   const fullDate = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" });
   const didStudyToday = gardenWeekDays(rows, bed[bed.length - 1].start, now).some(day => day.date.toDateString() === new Date(now).toDateString() && day.complete);
   return <div className="min-w-0 space-y-4">
+    <section className="hub-card p-4 sm:p-6 bg-gradient-to-br from-emerald-500/10 via-transparent to-transparent">
+      <div className="flex flex-wrap items-center justify-between gap-3"><div className="flex-1 min-w-48"><p className="text-xs font-semibold text-secondary uppercase tracking-wider">Your focus sanctuary</p><h3 className="text-xl font-bold mt-1">A tree for every focus goal</h3><p className="text-sm text-secondary mt-1">Choose a seed, grow it while you study, then keep it in your forest. Or plant together with friends in Canopy.</p></div><div className="flex flex-wrap gap-2"><Link className="hub-primary" href="/hub?view=focus"><Sprout size={17}/> Plant a tree</Link><Link className="hub-soft" href="/hub?view=canopy"><Trees size={17}/> Plant together</Link><Link className="hub-soft" href="#garden-forest">Your forest</Link></div></div>
+    </section>
     <GardenWorldPanel rows={ownedRows} now={now} subjects={subjects} />
     <section className="hub-card grid min-w-0 items-stretch gap-5 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" aria-labelledby="garden-plant">
       <Habitat stage={plant.index} seed={seed} />
@@ -136,7 +138,7 @@ export function Garden({ studiedDays, rows, now, compact = false, canopy = false
         <progress className="garden-growth mt-3 w-full" value={plant.progress} max={1} aria-label={plant.next ? `Progress towards ${plant.next.label.toLowerCase()}` : "Fully grown"} />
         <p className="mt-3 text-sm leading-relaxed text-secondary">{didStudyToday ? "You’ve watered your plant today. Resting tomorrow won’t undo your progress." : "A finished focus session or paper, or a marked question counts as watering. You only need one study day at a time."}</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <OpenTimerButton className="hub-primary">Start a focus session<ArrowRight className="size-4 shrink-0" aria-hidden="true" /></OpenTimerButton>
+          <Link href="/hub?view=focus" className="hub-primary">Start a focus session<ArrowRight className="size-4 shrink-0" aria-hidden="true" /></Link>
           <span className="text-xs text-secondary">No streak required. Plants don’t wilt.</span>
         </div>
       </div>

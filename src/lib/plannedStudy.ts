@@ -1,3 +1,4 @@
+import {cleanPlanting,type Planting} from "./focusPlant";
 import {addInterval,cleanIntervals,type FocusInterval} from "./focusTracking";
 import { cleanFocusDetails, type FocusDetails } from "./focusDetails";
 import { parsePlanResource } from "./planResourceLinks";
@@ -12,7 +13,7 @@ export const plannedStudyChanged = "elevateu:planned-study";
 export type PlannedReceipt = { endedAt: number; seconds: number; intervals?:FocusInterval[] };
 export type PlannedRun = {
   id: string; block: PlannerEntry; details?: FocusDetails; examDates: string[];
-  deadline: number | null; remainingMs: number; receipt?: PlannedReceipt; intervals?:FocusInterval[];
+  deadline: number | null; remainingMs: number; receipt?: PlannedReceipt; intervals?:FocusInterval[]; planting?:Planting;
 };
 
 export function plannedPaperKey(block: PlannerEntry): string | undefined {
@@ -45,7 +46,8 @@ export function parsePlannedRun(raw: string | null): PlannedRun | undefined {
       Number.isInteger(row.receipt.seconds) && row.receipt.seconds >= 0 && row.receipt.seconds <= 108_000 ? {
         endedAt: row.receipt.endedAt, seconds: row.receipt.seconds, ...(cleanIntervals(row.receipt.intervals)?{intervals:cleanIntervals(row.receipt.intervals)}:{}),
       } : undefined;
-    return {id: row.id, block, details, examDates, deadline: row.deadline, remainingMs: row.remainingMs, receipt,...(cleanIntervals(row.intervals)?{intervals:cleanIntervals(row.intervals)}:{})};
+    const planting=cleanPlanting(row.planting);
+    return {id: row.id, block, details, examDates, deadline: row.deadline, remainingMs: row.remainingMs, receipt,...(planting&&planting.goalMs===block.duration*60000&&!plannedPaperKey(block)?{planting}:{}),...(cleanIntervals(row.intervals)?{intervals:cleanIntervals(row.intervals)}:{})};
   } catch { return; }
 }
 

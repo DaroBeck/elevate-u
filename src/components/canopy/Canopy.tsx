@@ -1,5 +1,6 @@
 "use client";
 
+import {PlantPicture} from "@/components/studyTimer/FocusPlant";
 import { OpenTimerButton } from "@/components/studyTimer/OpenTimerButton";
 import { CanopyBlockedGroups, CanopyPlan, CanopySafety } from "./CanopyCollaboration";
 
@@ -313,7 +314,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[], demo=fals
             </header>
             {(groupView==="board"||groupView==="garden"||groupView==="league")&&<CanopyWorldPanel key={"world:"+room.id} room={room} view={groupView} request={request} demo={demo} onStudy={subject=>{setSuggestedSubject(subject);setGroupView("log");}} onTimer={duration=>{setMinutes(duration);setGroupView("timer");}} onGarden={()=>setGroupView("garden")} onLeague={()=>setGroupView("league")}/>}
             {groupView==="board" && !room.publicGroup && <CanopyPlan key={"plan:"+room.id} room={room} busy={busy} mutate={mutate} />}
-            {(groupView==="board"||groupView==="log")&&<CanopyStudy key={"study:"+room.id+":"+(suggestedSubject??"")} room={room.id} view={groupView} subjects={subjects} suggestedSubject={suggestedSubject} request={request} openGroup={openRoom} />}
+            {(groupView==="board"||groupView==="log")&&<CanopyStudy key={"study:"+room.id+":"+(suggestedSubject??"")} room={room.id} view={groupView} subjects={subjects} suggestedSubject={suggestedSubject} privateGroup={!room.publicGroup} demo={demo} request={request} openGroup={openRoom} />}
             {groupView==="timer"&&
             <section className="hub-card min-w-0 p-5 text-center sm:p-7">
               <h4 className="text-xl font-bold">Focus together</h4><p className="mt-1 text-sm text-secondary">The countdown is shared. Log your own session if you want it to count towards your study time.</p><button type="button" className="hub-link mt-1 min-h-11 text-sm" onClick={()=>setGroupView("log")}>Open my study log</button>
@@ -323,6 +324,7 @@ function CanopyWorkspace({ status, initialRoom, getToken, subjects=[], demo=fals
                 {room.collaboration && <button type="button" className="hub-link mt-1 min-h-10 text-sm" onClick={()=>setGroupView("board")}>{room.host?"Set agenda in Activity":"View group plan"}</button>}
               </div>}
               <p className="mt-2 text-sm text-secondary" role="status">{labels[timer.status]}</p>
+              {!room.publicGroup&&<div className="mx-auto max-w-sm rounded-xl bg-emerald-500/5 border border-emerald-500/20 p-2 mt-3"><PlantPicture className="mx-auto h-28 w-auto" species={0} stage={Math.max(0,Math.min(4,Math.floor(4*(1-remainingTime(timer,now)/Math.max(1,room.durationMs)))))} /><p className="text-xs text-secondary">A shared focus seed · countdown only. Record your own study in My study to contribute to your garden.</p></div>}
               <p role="timer" aria-label="Focus time remaining" className="mx-auto my-4 flex h-36 w-36 items-center justify-center rounded-full border-4 border-emerald-400/35 bg-emerald-400/5 text-4xl font-bold tabular-nums">
                 {asTime(remainingTime(timer,now))}
               </p>
