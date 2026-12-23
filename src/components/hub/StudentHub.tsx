@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ThemePicker } from "@/components/layout/ThemePicker";
 import dynamic from "next/dynamic";
-import { ArrowDownRight, ArrowRight, BarChart3, Book, Bookmark, ChevronDown, CalendarCheck, CalendarDays, FileText, Flag, FlaskConical, FolderClosed, LibraryBig, Layers, NotebookPen, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Share2, Sprout, Sun, Trees, Trophy, LampDesk, Heart, Sparkles, Gift, Gamepad2, ClipboardList, CalendarClock, BookOpen, ChartNoAxesCombined, GraduationCap, Focus, Import, type LucideIcon } from "lucide-react";
+import { ArrowDownRight, ArrowRight, BarChart3, Book, Bookmark, ChevronDown, CalendarCheck, CalendarDays, FileText, Flag, FlaskConical, FolderClosed, LibraryBig, Layers, NotebookPen, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Share2, Sprout, Sun, Trees, Trophy, LampDesk, Heart, Sparkles, Gift, Gamepad2, ClipboardList, CalendarClock, BookOpen, ChartNoAxesCombined, GraduationCap, Focus, Import, Bell, type LucideIcon } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { resumeForCourse } from "@/lib/exactStudyResume";
 import { hubFirstStep } from "@/lib/hubFirstStep";
@@ -77,6 +77,10 @@ const StudyQuests=dynamic(()=>import("./StudyQuests").then(m=>m.StudyQuests));
 const RewardsClub=dynamic(()=>import("@/components/rewards/RewardsClub").then(m=>m.RewardsClub));
 const RevisionArcade=dynamic(()=>import("@/components/arcade/RevisionArcade").then(m=>m.RevisionArcade));
 const AssignmentDeskCard=dynamic(()=>import("@/components/studyLife/AssignmentDeskCard").then(m=>m.AssignmentDeskCard));
+const SchoolDay=dynamic(()=>import("@/components/studyLife/SchoolDay").then(m=>m.SchoolDay));
+const SchoolDayCard=dynamic(()=>import("@/components/studyLife/SchoolDay").then(m=>m.SchoolDayCard));
+const SchoolReminderCard=dynamic(()=>import("@/components/studyLife/SchoolNoticeboard").then(m=>m.SchoolReminderCard));
+const SchoolNoticeboard=dynamic(()=>import("@/components/studyLife/SchoolNoticeboard").then(m=>m.SchoolNoticeboard));
 const Assignments=dynamic(()=>import("@/components/studyLife/Assignments").then(m=>m.Assignments));
 const SchoolImports=dynamic(()=>import("@/components/studyLife/SchoolImports").then(m=>m.SchoolImports));
 const StudyRoutines=dynamic(()=>import("@/components/studyLife/StudyRoutines").then(m=>m.StudyRoutines));
@@ -93,7 +97,7 @@ const sections = [
   ["mistakes", "Mistake Bank", NotebookPen], ["saved", "Bookmarks", Bookmark], ["notebook", "My Notebook", NotebookPen],
   ["progress", "Progress", BarChart3], ["garden", "Garden", Sprout],
   ["lab", "Lab", FlaskConical], ["canopy", "Canopy", Trees],
-  ["focus","Start studying",Focus], ["assignments","Assignments",ClipboardList], ["school-imports","School imports",Import], ["routines","Study routines",CalendarClock], ["journal","Study journal",NotebookPen], ["methods","Study methods",BookOpen], ["assessments","School assessments",GraduationCap], ["analytics","Study analytics",ChartNoAxesCombined],
+  ["focus","Start studying",Focus], ["school-day","School planner",CalendarClock], ["notices","Noticeboard",Bell], ["assignments","Assignments",ClipboardList], ["school-imports","School imports",Import], ["routines","Study routines",CalendarClock], ["journal","Study journal",NotebookPen], ["methods","Study methods",BookOpen], ["assessments","School assessments",GraduationCap], ["analytics","Study analytics",ChartNoAxesCombined],
   ["room", "Study Room", LampDesk], ["quests", "Quests & collections", Sparkles], ["companion", "Study companion", Heart], ["rewards", "Rewards club", Gift], ["arcade","Revision Arcade",Gamepad2],
 ] as const;
 type Section = typeof sections[number][0];
@@ -109,7 +113,7 @@ function DeskNavigation({ current, subjects }: { current: Section; subjects: Stu
   const revision = [ "practice", "papers", "cards", "saved", "mistakes" ] as Section[];
   return <>
     <nav aria-label="My Desk" className="desk-compact-nav">
-      {rows(["today","focus","plan","assignments","progress","notebook","arcade","room","canopy","garden"])}
+      {rows(["today","focus","plan","school-day","assignments","notices","progress","notebook","arcade","room","canopy","garden"])}
     </nav>
     <div className="desk-rail-folders">
       <div className="desk-rail-heading">
@@ -143,6 +147,7 @@ function DeskNavigation({ current, subjects }: { current: Section; subjects: Stu
 function PlanNavigation({ current }: { current: "plan" | "exams" }) {
   return <nav aria-label="Plan sections" className="desk-plan-views hub-card mb-4">
     <Link className="hub-nav" href={hubLink("plan")} scroll={false} aria-current={current === "plan" ? "page" : undefined}><CalendarDays size={17} aria-hidden="true" />Study plan</Link>
+    <Link className="hub-nav" href={hubLink("school-day")} scroll={false}><CalendarClock size={17} aria-hidden="true"/>School planner</Link>
     <Link className="hub-nav" href={hubLink("assignments")} scroll={false}><ClipboardList size={17} aria-hidden="true"/>Assignments</Link>
     <Link className="hub-nav" href={hubLink("exams")} scroll={false} aria-current={current === "exams" ? "page" : undefined}><CalendarCheck size={17} aria-hidden="true" />Exam timetable</Link>
     <Link className="hub-nav" href={hubLink("school-imports")} scroll={false}><Import size={17} aria-hidden="true"/>School imports</Link>
@@ -361,10 +366,10 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
                 aria-current={current===id?"page":id==="plan"&&current==="exams"?"location":undefined}><Icon size={16} aria-hidden="true" />{id==="plan"?"Plan":label}</Link>
             )}
           </nav>
-          <details className="desk-mobile-more desk-tools" open={["focus","assignments","school-imports","routines","journal","methods","assessments","analytics","arcade","room","quests","companion","rewards","garden","canopy"].includes(current) ? true : undefined}>
+          <details className="desk-mobile-more desk-tools" open={["focus","school-day","notices","assignments","school-imports","routines","journal","methods","assessments","analytics","arcade","room","quests","companion","rewards","garden","canopy"].includes(current) ? true : undefined}>
             <summary>More from My Desk <ChevronDown size={16} aria-hidden="true" /></summary>
             <nav className="desk-compact-nav" aria-label="More from My Desk">
-              {sections.filter(([id])=>["focus","assignments","school-imports","routines","journal","methods","assessments","analytics","subjects","arcade","room","garden","canopy","quests","companion","rewards","practice","papers","cards","saved","mistakes"].includes(id)).map(([id,label,Icon])=>
+              {sections.filter(([id])=>["focus","school-day","notices","assignments","school-imports","routines","journal","methods","assessments","analytics","subjects","arcade","room","garden","canopy","quests","companion","rewards","practice","papers","cards","saved","mistakes"].includes(id)).map(([id,label,Icon])=>
                 <Link key={id} href={hubLink(id)} scroll={false} className="hub-nav"
                   aria-current={current===id?"page":undefined}><Icon size={16} aria-hidden="true" />{id==="subjects"?"My Subjects":label}</Link>
               )}
@@ -424,6 +429,8 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
           <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(18rem,1fr)]">
             <div className="min-w-0 space-y-4">
               {browserTime !== undefined && <TodayAgenda entries={entries} today={today} now={now} subjectLabel={key => savedPlannerSubjects.find(s => s.key === key)?.label} />}
+              {rewardEvidence.owner&&browserTime!==undefined&&<SchoolReminderCard owner={rewardEvidence.owner} now={now} runway={runway}/>}
+              {rewardEvidence.owner&&browserTime!==undefined&&<SchoolDayCard owner={rewardEvidence.owner} today={today} now={now} subjects={worldSubjects} entries={entries} runway={runway}/>}
               {rewardEvidence.owner&&<AssignmentDeskCard owner={rewardEvidence.owner} today={today} subjects={worldSubjects}/>}
               <section className="hub-card desk-subjects p-4 sm:p-5" aria-labelledby="hub-my-subjects">
                 <div className="flex flex-wrap items-center justify-between gap-2"><h2 id="hub-my-subjects" className="font-bold">Subjects on my desk</h2><div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -583,8 +590,10 @@ export function StudentHub({ accountsEnabled = false, firstName, userId, account
           {current === "room" && <StudyRoom userId={userId} subjects={worldSubjects} entries={entries} />}
           {current === "quests" && <StudyQuests {...rewardEvidence} busy={prefs.busy} />}
           {current === "rewards" && <RewardsClub now={now} preview={studyWorldPreview}/>}
-          {(["focus","assignments","school-imports","routines","journal","methods","assessments","analytics"] as Section[]).includes(current) && !rewardEvidence.owner && <section className="hub-card p-5" role="status">Loading your private study tools…</section>}
+          {(["focus","school-day","notices","assignments","school-imports","routines","journal","methods","assessments","analytics"] as Section[]).includes(current) && !rewardEvidence.owner && <section className="hub-card p-5" role="status">Loading your private study tools…</section>}
           {rewardEvidence.owner&&current==="focus"&&<FocusLaunch key={rewardEvidence.owner} owner={rewardEvidence.owner} subjects={worldSubjects} entries={entries} paused={prefs.paused} examDates={runway.map(r=>r.exam.date)} now={now} today={today} step={focusStep||undefined} busy={prefs.busy}/>}
+          {rewardEvidence.owner&&current==="school-day"&&<SchoolDay key={rewardEvidence.owner} owner={rewardEvidence.owner} today={today} now={now} subjects={worldSubjects} entries={entries} runway={runway}/>}
+          {rewardEvidence.owner&&current==="notices"&&<SchoolNoticeboard key={rewardEvidence.owner} owner={rewardEvidence.owner} subjects={worldSubjects} runway={runway}/>}
           {rewardEvidence.owner&&current==="assignments"&&<Assignments key={rewardEvidence.owner} owner={rewardEvidence.owner} subjects={worldSubjects} examDates={runway.map(r=>r.exam.date)}/>}
           {rewardEvidence.owner&&current==="school-imports"&&<SchoolImports key={rewardEvidence.owner} owner={rewardEvidence.owner} subjects={worldSubjects}/>}
           {rewardEvidence.owner&&current==="routines"&&<StudyRoutines key={rewardEvidence.owner} owner={rewardEvidence.owner} subjects={worldSubjects} examDates={runway.map(r=>r.exam.date)}/>}

@@ -128,3 +128,48 @@ test("iCalendar duplicate revisions choose the latest sequence and never resurre
   assert.equal(result.duplicateCount, 2);
   assert.equal(result.skippedCount, 1);
 });
+test("known calendar timezone retains the exact timestamp and maps the date/time to the planner's local zone",()=>{
+  const result=parseSchoolIcs(["BEGIN:VCALENDAR","BEGIN:VEVENT","UID:timed","SUMMARY:Summer deadline","DTSTART;TZID=Europe/London:20270601T230000","END:VEVENT","BEGIN:VTODO","UID:utc","SUMMARY:Midnight deadline","DUE:20270601T233000Z","END:VTODO","END:VCALENDAR"].join("\n"),"MyStudyLife","Europe/London");
+  const rows=result.rows;
+  assert.equal(rows[0].dueDate,"2027-06-01");assert.equal(rows[0].dueTime,"23:00");
+  assert.equal(rows[0].dueAt,Date.parse("2027-06-01T22:00:00Z"));
+  assert.equal(rows[0].deadlineMode,"instant");
+  assert.equal(rows[1].dueDate,"2027-06-02");assert.equal(rows[1].dueTime,"00:30");
+  assert.equal(rows[1].dueAt,Date.parse("2027-06-01T23:30:00Z"));
+  assert.match(rows[1].sourceTime!,/UTC/);
+});
+test("floating times are local; unknown, ambiguous autumn and nonexistent spring timezone times need review",()=>{
+  const rows=parseSchoolIcs(["BEGIN:VCALENDAR",
+    "BEGIN:VEVENT","SUMMARY:Floating","DTSTART:20270101T133000","END:VEVENT",
+    "BEGIN:VEVENT","SUMMARY:Unknown","DTSTART;TZID=Custom/School:20270101T133000","END:VEVENT",
+    "BEGIN:VEVENT","SUMMARY:Autumn","DTSTART;TZID=Europe/London:20271031T013000","END:VEVENT",
+    "BEGIN:VEVENT","SUMMARY:Spring","DTSTART;TZID=Europe/London:20270328T013000","END:VEVENT",
+    "END:VCALENDAR"].join("\n"),"Other school","Europe/London").rows;
+  assert.equal(rows[0].deadlineMode,"floating");assert.equal(rows[0].dueTime,"13:30");assert.equal(rows[0].dueAt,undefined);
+  for(const row of rows.slice(1)){assert.equal(row.deadlineMode,"needs-review");assert.equal(row.dueAt,undefined);}
+});
+test("CSV deadlines preserve explicit offsets, floating clocks, date-only and second-precision instants",()=>{
+  const result=parseSchoolCsv("title,due_at\nOffset deadline,2027-01-21T13:30:15+05:30","MyStudyLife","Europe/London");
+  assert.equal(result.rows[0].dueAt,Date.parse("2027-01-21T08:00:15Z"));
+  assert.equal(result.rows[0].dueDate,"2027-01-21");assert.equal(result.rows[0].dueTime,"08:00");
+  const rows=parseSchoolCsv("title,due_date,due_time,time_zone\nLocal,2027-02-01,16:45,\nDate only,2027-02-01,,\nUnknown,2027-02-01,13:30,Custom/School","Other school","Europe/London").rows;
+  assert.equal(rows[0].deadlineMode,"floating");assert.equal(rows[0].dueTime,"16:45");assert.equal(rows[0].dueAt,undefined);
+  assert.equal(rows[1].deadlineMode,"date");assert.equal(rows[1].dueTime,undefined);
+  assert.equal(rows[2].deadlineMode,"needs-review");
+  const conflict=parseSchoolCsv("title,due_date,due_at\nBad,2027-02-01,2027-02-01T13:00Z","Other school");
+  assert.equal(conflict.rows.length,0);assert.equal(conflict.skippedCount,1);
+});
+test("timed school imports retain the exact dueAt through assignment storage",()=>{
+  const map=new Map<string,string>(),storage={getItem:(key:string)=>map.get(key)??null,setItem:(key:string,value:string)=>{map.set(key,value);}};
+  const row=parseSchoolCsv("title,due_at,external_id\nDeadline,2027-01-21T13:30:19Z,task","Other school","Europe/London").rows[0];
+  const result=importSchoolAssignments("timed-owner",[row],storage,1000,()=>"imported-timed");
+  assert.equal(result.added,1);
+  const saved=readAssignments("timed-owner",storage)[0];
+  assert.equal(saved.dueAt,row.dueAt);assert.equal(saved.dueTime,"13:30");
+});
+test("floating seconds need explicit local minute review and due_at requires a timezone",()=>{
+  const i= parseSchoolIcs(["BEGIN:VCALENDAR","BEGIN:VEVENT","SUMMARY:Local seconds","DTSTART:20270121T133015","END:VEVENT","END:VCALENDAR"].join("\n"),"Other school","Europe/London").rows[0];
+  assert.equal(i.deadlineMode,"needs-review");assert.equal(i.dueAt,undefined);assert.match(i.sourceTime!,/13:30:15/);
+  const c=parseSchoolCsv("title,due_at\nUnspecified,2027-01-21T13:30:00","Other school","Europe/London");
+  assert.equal(c.rows.length,0);assert.equal(c.skippedCount,1);
+});

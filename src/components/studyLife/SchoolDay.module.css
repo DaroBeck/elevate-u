@@ -1,0 +1,13 @@
+.hero{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:1.4rem;border-radius:1.6rem;border:1px solid var(--surface-border);background:linear-gradient(120deg,var(--surface),color-mix(in srgb,var(--accent) 9%,var(--surface)))}
+.agenda{display:grid;gap:.8rem}
+.day{padding:.7rem 1rem;border:1px solid var(--surface-border);border-radius:1rem;min-width:0}
+.day[data-today=true]{border-color:var(--accent)}
+.row{display:grid;grid-template-columns:4rem minmax(0,1fr) auto;gap:.65rem;align-items:center;padding:.55rem 0}
+.row[data-done=true]{opacity:.7}
+.time{display:flex;flex-direction:column;font-size:.75rem;color:var(--foreground)}
+.time small{font-size:.7rem;color:var(--text-secondary)}
+.tag{font-size:.68rem;font-weight:700;border-radius:.4rem;padding:.1rem .4rem;color:var(--foreground);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.row[data-kind="Homework"] .tag{background:color-mix(in srgb,#f59e0b 16%,var(--surface))}
+.row[data-kind="School exam"] .tag,.row[data-kind="Board exam"] .tag{background:color-mix(in srgb,#ee638f 19%,var(--surface))}
+.row[data-kind="Activity"] .tag{background:color-mix(in srgb,#36a97d 17%,var(--surface))}
+@media(max-width:480px){.hero{padding:1rem}.row{grid-template-columns:3rem minmax(0,1fr) auto;gap:.35rem}.day{padding:.65rem}}

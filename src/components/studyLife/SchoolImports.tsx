@@ -9,6 +9,8 @@ import {
   matchImportedSchoolSubject, parseSchoolImport, schoolImportKey, validSchoolDate,
   type SchoolImportResult, type SchoolImportRow, type SchoolImportSource,
 } from "@/lib/schoolImport";
+import { SchoolTimetableImport } from "./SchoolTimetableImport";
+import { localSchoolZone, validSchoolClock } from "@/lib/schoolImportTime";
 import { importSchoolAssignments, readSchoolAssignmentExternalIds, type SchoolAssignmentDraft } from "@/lib/studentAssignmentsStorage";
 
 const card = "hub-card min-w-0 p-4 sm:p-5";
@@ -19,7 +21,18 @@ const label = "grid min-w-0 gap-1.5 text-xs font-semibold";
 
 export function SchoolImports({owner, subjects}: {owner: string; subjects: readonly StudySubject[]}) {
   // A different authenticated profile gets a fresh, uncommitted preview.
-  return <SchoolImportWorkspace key={owner} owner={owner} subjects={subjects}/>;
+  return <SchoolImportModes key={owner} owner={owner} subjects={subjects}/>;
+}
+
+function SchoolImportModes({owner,subjects}:{owner:string;subjects:readonly StudySubject[]}){
+  const [mode,setMode]=useState<"deadlines"|"timetable">("deadlines");
+  return <div className="grid gap-3 min-w-0">
+    <div role="group" aria-label="School import type" className="hub-card flex flex-wrap gap-2 p-2">
+      <button className={mode==="deadlines"?strongButton:button} type="button" aria-pressed={mode==="deadlines"} onClick={()=>setMode("deadlines")}>Homework deadlines</button>
+      <button className={mode==="timetable"?strongButton:button} type="button" aria-pressed={mode==="timetable"} onClick={()=>setMode("timetable")}>Weekly timetable</button>
+    </div>
+    {mode==="deadlines"?<SchoolImportWorkspace owner={owner} subjects={subjects}/>:<SchoolTimetableImport owner={owner} subjects={subjects}/>}
+  </div>;
 }
 
 function SchoolImportWorkspace({owner, subjects}: {owner: string; subjects: readonly StudySubject[]}) {
@@ -36,6 +49,7 @@ function SchoolImportWorkspace({owner, subjects}: {owner: string; subjects: read
   const [error, setError] = useState("");
   const [reading, setReading] = useState(false);
   const generation = useRef(0);
+  const [deviceZone] = useState(localSchoolZone);
   const selectedSource = SCHOOL_IMPORT_SOURCES.find(s => s.id === source)!;
   const getExisting = () => new Set(readSchoolAssignmentExternalIds(owner).map(entry => schoolImportKey(entry as Pick<SchoolImportRow, "source" | "externalId">)));
   const resetPreview = () => {
@@ -49,7 +63,7 @@ function SchoolImportWorkspace({owner, subjects}: {owner: string; subjects: read
   function review(text: string, name: string) {
     setError(""); setStatus(""); setPermission(false); setChecked(new Set()); setQuery("");
     try {
-      const result = parseSchoolImport(text, source, name);
+      const result = parseSchoolImport(text, source, name, deviceZone);
       result.rows = result.rows.map(row => ({ ...row, subjectPath: matchImportedSchoolSubject(row.subject, subjects) }));
       setPreview(result); setExisting(getExisting()); setFileName(name);
       setStatus(result.rows.length ? result.rows.length + (result.rows.length === 1 ? " entry ready for review." : " entries ready for review.") : "No importable entries found. See the notes below.");
@@ -76,8 +90,18 @@ function SchoolImportWorkspace({owner, subjects}: {owner: string; subjects: read
     setReading(false);
     review(paste, "Pasted snapshot");
   }
-  function editRow(key: string, patch: Partial<Pick<SchoolImportRow, "dueDate" | "subjectPath">>) {
-    setPreview(previous => previous && { ...previous, rows: previous.rows.map(row => schoolImportKey(row) === key ? { ...row, ...patch } : row) });
+  function editRow(key: string, patch: Partial<Pick<SchoolImportRow, "dueDate" | "dueTime" | "subjectPath">>) {
+    setPreview(previous => previous && { ...previous, rows: previous.rows.map(row => {
+      if(schoolImportKey(row)!==key)return row;
+      if("dueDate" in patch||"dueTime" in patch) {
+        const updated={...row,...patch,dueAt:undefined};
+        return {...updated,dueTime:updated.dueDate?updated.dueTime:undefined,deadlineMode:updated.dueTime?"floating":"date"};
+      }
+      return {...row,...patch};
+    }) });
+  }
+  function confirmLocalDeadline(key:string){
+    setPreview(previous=>previous&&{...previous,rows:previous.rows.map(row=>schoolImportKey(row)===key?{...row,dueAt:undefined,deadlineMode:row.dueDate&&row.dueTime?"floating":"date"}:row)});
   }
   function toggleRow(key: string) {
     if (existing.has(key)) return;
@@ -91,13 +115,14 @@ function SchoolImportWorkspace({owner, subjects}: {owner: string; subjects: read
   const filtered = rows.filter(row => !query.trim() || [row.title, row.subject, row.dueDate, subjects.find(subject => subject.path === row.subjectPath)?.name].some(value => value?.toLowerCase().includes(query.trim().toLowerCase())));
   const selectedRows = rows.filter(row => checked.has(schoolImportKey(row)) && !existing.has(schoolImportKey(row)));
   const existingCount = rows.filter(row => existing.has(schoolImportKey(row))).length;
-  const invalidDate = selectedRows.some(row => row.dueDate && !validSchoolDate(row.dueDate));
+  const invalidDate = selectedRows.some(row => Boolean(row.dueDate&&!validSchoolDate(row.dueDate))||Boolean(row.dueTime&&(!row.dueDate||!validSchoolClock(row.dueTime))));
+  const unresolved = selectedRows.filter(row=>row.deadlineMode==="needs-review").length;
   function importSelected() {
-    if (!permission || !selectedRows.length || invalidDate || !owner) return;
+    if (!permission || !selectedRows.length || invalidDate || unresolved || !owner) return;
     const drafts: SchoolAssignmentDraft[] = selectedRows.map(row => ({
-      externalId: row.externalId, source: row.source, title: row.title, dueDate: row.dueDate,
+      externalId: row.externalId, source: row.source, title: row.title, dueDate: row.dueDate, dueTime:row.dueTime, dueAt:row.dueAt,
       subjectPath: row.subjectPath && subjects.some(subject => subject.path === row.subjectPath) ? row.subjectPath : undefined,
-      instructions: [row.sourceTime ? "Calendar deadline time (check in the school platform): " + row.sourceTime : "", row.instructions || ""].filter(Boolean).join("\n\n") || undefined,
+      instructions: [row.sourceTime ? "Original exported deadline time (check in the school platform): " + row.sourceTime : "", row.instructions || ""].filter(Boolean).join("\n\n") || undefined,
       link: row.link, estimateMinutes: row.estimateMinutes,
     }));
     try {
@@ -157,7 +182,7 @@ function SchoolImportWorkspace({owner, subjects}: {owner: string; subjects: read
 
     <section className={card} aria-labelledby={id+"load"}>
       <h3 id={id+"load"} className="text-base font-bold">2. Open a snapshot</h3>
-      <p className="mt-1 text-sm text-secondary">Individual .ics or .csv files, up to 2 MB and 500 entries. CSV dates use YYYY-MM-DD. Calendar rows may also contain normal classes or events; you decide what counts as homework.</p>
+      <p className="mt-1 text-sm text-secondary">Individual .ics or .csv files, up to 2 MB and 500 entries. CSV dates use YYYY-MM-DD; optional times use HH:mm and a timezone such as Europe/London. Calendar rows may also contain normal classes or events; you decide what counts as homework.</p>
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         <label className={"flex min-h-20 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[var(--surface-border-strong)] px-3 py-4 text-sm font-semibold hover:border-accent focus-within:outline-2 focus-within:outline-accent" + (reading ? " opacity-50" : "")}>
           <FileUp size={21} aria-hidden/>{reading ? "Reading file…" : "Choose .ics or .csv file"}
@@ -167,7 +192,7 @@ function SchoolImportWorkspace({owner, subjects}: {owner: string; subjects: read
       </div>
       <details className="mt-3 rounded-xl border border-[var(--surface-border)] p-3">
         <summary className="min-h-8 cursor-pointer text-sm font-semibold">Paste CSV or iCalendar text instead</summary>
-        <p className="mt-1 text-xs leading-relaxed text-secondary">Paste the file’s text, not a calendar feed URL. CSV columns: title, due_date, subject, instructions, link, estimate_minutes, external_id. Only title is required; supplied dates must be YYYY-MM-DD. Optional external IDs keep repeated imports deduplicated even when details in the original change.</p>
+        <p className="mt-1 text-xs leading-relaxed text-secondary">Paste the file’s text, not a calendar feed URL. CSV columns: title, due_date, due_time, time_zone, subject, instructions, link, estimate_minutes, external_id. Only title is required; a date uses YYYY-MM-DD, with optional HH:mm time and an IANA timezone (e.g. Europe/London). Alternatively use due_at with an ISO date-time and explicit timezone instead of those three columns. Optional external IDs keep repeated imports deduplicated even when details in the original change.</p>
         <label className={label+" mt-3"}>Snapshot text<textarea className={input+" min-h-28 font-mono"} value={paste} maxLength={SCHOOL_IMPORT_MAX_BYTES} placeholder="title,due_date,subject&#10;Biology essay,2027-01-21,Biology" onChange={event => setPaste(event.target.value)}/></label>
         <button className={strongButton+" mt-2"} type="button" disabled={!paste.trim() || reading} onClick={reviewPaste}>Preview pasted snapshot</button>
       </details>
@@ -213,10 +238,15 @@ function SchoolImportWorkspace({owner, subjects}: {owner: string; subjects: read
                     {duplicate && <span className="inline-flex items-center gap-1 rounded-full border border-[var(--surface-border)] px-2 py-0.5 font-semibold text-accent"><CheckCircle2 size={12} aria-hidden/> Already imported</span>}
                   </p>
                   {row.sourceTime && <p className="mt-1 text-xs text-secondary">Exported time: {row.sourceTime}</p>}
+                  {row.deadlineMode==="instant"&&<p className="mt-1 text-xs font-semibold text-accent">Exact instant retained · mapped to {deviceZone||"this device"}</p>}
+                  {row.deadlineMode==="floating"&&row.dueTime&&<p className="mt-1 text-xs text-secondary">Local deadline time · check this matches the school platform.</p>}
+                  {row.deadlineMode==="needs-review"&&<div className="mt-2 rounded-lg border border-amber-500/40 p-2 text-xs"><p className="font-semibold">Timezone unclear. Confirm or change the date and time below before importing.</p><button type="button" disabled={duplicate} className={button+" mt-1"} onClick={()=>confirmLocalDeadline(key)}>Use shown local date/time</button></div>}
+                  {row.kind==="calendar-event"&&<p className="mt-1 text-xs text-secondary">Calendar start used as a suggested deadline, not a guaranteed assignment due date.</p>}
                 </div>
               </div>
-              <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                <label className={label}>Due date<input className={input} aria-label={"Due date for " + row.title} type="date" min="1900-01-01" max="2199-12-31" value={row.dueDate || ""} disabled={duplicate} onChange={event => editRow(key, {dueDate: event.target.value || undefined})}/></label>
+              <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                <label className={label}>Due date<input className={input} aria-label={"Due date for " + row.title} type="date" min="2000-01-01" max="2099-12-31" value={row.dueDate || ""} disabled={duplicate} onChange={event => editRow(key, {dueDate: event.target.value || undefined})}/></label>
+                <label className={label}>Due time (local, optional)<input className={input} aria-label={"Due time for "+row.title} type="time" value={row.dueTime||""} disabled={duplicate||!row.dueDate} onChange={event=>editRow(key,{dueTime:event.target.value||undefined})}/></label>
                 <label className={label}>Subject<select className={input} aria-label={"Subject for " + row.title} value={row.subjectPath || ""} disabled={duplicate} onChange={event => editRow(key, {subjectPath: event.target.value || undefined})}>
                   <option value="">Unassigned</option>
                   {subjects.map(subject => <option key={subject.path} value={subject.path}>{subject.name} · {subject.level} {subject.board}</option>)}
@@ -234,11 +264,12 @@ function SchoolImportWorkspace({owner, subjects}: {owner: string; subjects: read
         <div className="mt-4 grid gap-3 rounded-xl border border-[var(--surface-border)] p-3">
           <label className="flex items-start gap-2 text-sm">
             <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-[var(--color-accent)]" checked={permission} onChange={event => setPermission(event.target.checked)}/>
-            <span>I have permission to copy these school deadlines. I’ve checked the selected dates and want to add them to my private Assignment tracker.</span>
+            <span>I have permission to copy these school deadlines. I’ve checked the selected dates and times, and want to add them to my private Assignment tracker.</span>
           </label>
-          {invalidDate && <p role="alert" className="text-sm">One of the selected due dates is invalid.</p>}
+          {invalidDate && <p role="alert" className="text-sm">One of the selected due dates or times is invalid.</p>}
+          {unresolved>0 && <p role="alert" className="text-sm">{unresolved} selected timezone {unresolved===1?"needs":"need"} confirmation.</p>}
           <div className="flex flex-wrap gap-2">
-            <button className={strongButton} type="button" disabled={!selectedRows.length || !permission || invalidDate || !owner} onClick={importSelected}><CheckCircle2 size={17} aria-hidden/> Import {selectedRows.length || ""} selected {selectedRows.length === 1 ? "deadline" : "deadlines"}</button>
+            <button className={strongButton} type="button" disabled={!selectedRows.length || !permission || invalidDate || unresolved>0 || !owner} onClick={importSelected}><CheckCircle2 size={17} aria-hidden/> Import {selectedRows.length || ""} selected {selectedRows.length === 1 ? "deadline" : "deadlines"}</button>
             <Link className={button} href="/hub?view=assignments">Open Assignments</Link>
           </div>
           <p className="text-xs leading-relaxed text-secondary">Re-importing the same source and ID won’t overwrite existing assignments. For a changed school deadline, edit the existing assignment after checking the school platform.</p>

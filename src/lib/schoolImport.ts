@@ -2,6 +2,8 @@
  * and assignment CSV files. The caller must explicitly select rows before
  * writing into the student's private Assignment tracker. No network or OAuth. */
 import type { StudySubject } from "./studyWorkspace";
+import { schoolDeadline, parseSchoolDateTime, localSchoolZone, validSchoolDate, type SchoolDeadline, type SchoolDeadlineMode } from "./schoolImportTime";
+export { validSchoolDate } from "./schoolImportTime";
 
 export const SCHOOL_IMPORT_MAX_BYTES = 2_000_000;
 export const SCHOOL_IMPORT_MAX_ROWS = 500;
@@ -14,8 +16,13 @@ export const SCHOOL_IMPORT_SOURCES = [
     { name: "Teams assignment calendars", href: "https://support.microsoft.com/en-gb/education/assignments/create-an-assignment-in-microsoft-teams" },
     { name: "Outlook .ics export", href: "https://support.microsoft.com/en-us/outlook/export-an-outlook-calendar-to-google-calendar" },
   ] },
+  { id: "MyStudyLife", name: "MyStudyLife", detail: "If your MyStudyLife account permits calendar mirroring, export an individual calendar snapshot from your Google or Apple Calendar. If you have a CSV export, map its fields to the ElevateU template; we don't assume proprietary column layouts.", links: [
+    { name: "MyStudyLife calendar and export guidance", href: "https://mystudylife.com/faq/" },
+    { name: "MyStudyLife CSV export information", href: "https://mystudylife.com/mystudylife-is-levelling-up/" },
+  ] },
   { id: "Satchel One", name: "Satchel One", detail: "Account settings may offer a homework iCal feed. If you can obtain a local .ics file through your calendar app, import that; otherwise use the CSV template. Do not paste a private feed link here.", links: [
     { name: "Satchel One calendar feed help", href: "https://help.satchelone.com/en/articles/11065562-account-settings" },
+    { name: "Satchel One timetable help (PDF download where permitted)", href: "https://help.satchelone.com/en/articles/11065803-timetable" },
   ] },
   { id: "Other school", name: "Other school / calendar", detail: "Import a local iCalendar file or use the simple CSV template, including manually copied deadlines where no export is available.", links: [] },
 ] as const;
@@ -26,6 +33,9 @@ export type SchoolImportRow = {
   source: SchoolImportSource;
   title: string;
   dueDate?: string;
+  dueTime?: string;
+  dueAt?: number;
+  deadlineMode?: SchoolDeadlineMode;
   subject?: string;
   subjectPath?: string;
   instructions?: string;
@@ -43,20 +53,13 @@ export type SchoolImportResult = {
 };
 export class SchoolImportError extends Error {}
 
-export function validSchoolDate(value: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const y = Number(value.slice(0, 4)), m = Number(value.slice(5, 7)), d = Number(value.slice(8, 10));
-  if (y < 1900 || y > 2199 || m < 1 || m > 12 || d < 1) return false;
-  const max = new Date(Date.UTC(y, m, 0)).getUTCDate();
-  return d <= max;
-}
 function plain(value: string, max: number): string {
   return value.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, "").trim().slice(0, max);
 }
 function matchKey(value: string): string {
   return value.trim().toLowerCase().replace(/\s+/g, " ");
 }
-function fingerprint(value: string): string {
+export function schoolImportFingerprint(value: string): string {
   // Stable non-cryptographic identifier: do not persist raw calendar UIDs
   // (which occasionally contain personal email addresses).
   let a = 2166136261, b = 0x9e3779b9;
@@ -68,7 +71,7 @@ function fingerprint(value: string): string {
   return (a >>> 0).toString(16).padStart(8, "0") + (b >>> 0).toString(16).padStart(8, "0");
 }
 function externalId(value: string): string {
-  return "school-" + fingerprint(value);
+  return "school-" + schoolImportFingerprint(value);
 }
 export function schoolImportKey(row: Pick<SchoolImportRow, "source" | "externalId">): string {
   return row.source + "::" + row.externalId;
@@ -116,7 +119,7 @@ function warn(result: SchoolImportResult, message: string) {
   if (result.warnings.length < 15) result.warnings.push(message);
 }
 
-function parseCsvRecords(input: string): string[][] {
+export function parseSchoolCsvRecords(input: string): string[][] {
   const text = input.replace(/^\uFEFF/, "");
   const records: string[][] = [];
   let row: string[] = [], field = "", inQuote = false, closedQuote = false;
@@ -150,8 +153,8 @@ function parseCsvRecords(input: string): string[][] {
   return records;
 }
 const headerKey = (value: string) => value.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
-export function parseSchoolCsv(input: string, source: SchoolImportSource): SchoolImportResult {
-  const records = parseCsvRecords(input);
+export function parseSchoolCsv(input: string, source: SchoolImportSource, targetZone=localSchoolZone()): SchoolImportResult {
+  const records = parseSchoolCsvRecords(input);
   if (!records.length) throw new SchoolImportError("The CSV is empty.");
   const headers = records[0].map(headerKey);
   const nonEmptyHeaders = headers.filter(Boolean);
@@ -166,6 +169,9 @@ export function parseSchoolCsv(input: string, source: SchoolImportSource): Schoo
   if (title < 0) throw new SchoolImportError("This CSV needs a Title column (download the template for the supported headers).");
   const date = find(calendarStyle ? ["startdate"] : ["duedate", "deadline", "date", "due"]);
   const subject = calendarStyle ? -1 : find(["subject", "course", "subjectpath"]);
+  const timeColumn=find(calendarStyle?["starttime"]:["duetime","time"]);
+  const timezoneColumn=find(["timezone","duetimezone","tzid"]);
+  const exactColumn=find(["dueat","duedatetime"]);
   const description = find(["instructions", "description", "notes", "details"]);
   const link = find(["link", "url", "submissionlink"]);
   const mins = find(["estimateminutes", "estimatedminutes", "minutes"]);
@@ -180,22 +186,34 @@ export function parseSchoolCsv(input: string, source: SchoolImportSource): Schoo
       result.skippedCount++; warn(result, "Row " + (index + 2) + ": no title.");
       continue;
     }
-    if (rowDate && !validSchoolDate(rowDate)) {
+    let deadline:SchoolDeadline|undefined;
+    const clock=cell(timeColumn),zone=cell(timezoneColumn),exact=cell(exactColumn);
+    if(exact){
+      if(rowDate||clock||zone){result.skippedCount++;warn(result,"Row "+(index+2)+": use due_at OR due_date/due_time/time_zone, not both.");continue;}
+      if(!/(?:Z|[+-]\d{2}:\d{2})$/.test(exact)){result.skippedCount++;warn(result,"Row "+(index+2)+": due_at needs an explicit ISO timezone; use due_date and due_time for floating local deadlines.");continue;}
+      deadline=parseSchoolDateTime(exact,targetZone);
+    }else if(rowDate){
+      deadline=validSchoolDate(rowDate)?schoolDeadline(rowDate,clock||undefined,zone||undefined,targetZone):
+        !clock&&!zone?parseSchoolDateTime(rowDate,targetZone):undefined;
+    }
+    if((rowDate||clock||zone||exact)&&!deadline){
       result.skippedCount++;
-      warn(result, "Row " + (index + 2) + ": due date is invalid or ambiguous. Use YYYY-MM-DD.");
+      warn(result, "Row " + (index + 2) + ": due date or time is invalid or ambiguous. Use YYYY-MM-DD and HH:mm, or an ISO date-time with timezone.");
       continue;
     }
+    if(deadline?.mode==="needs-review")warn(result,"Row "+(index+2)+": timezone needs explicit local date/time confirmation.");
     const rowLink = schoolImportLink(cell(link));
     const estimateMinutes = cleanEstimate(cell(mins));
     if (cell(link) && !rowLink) warn(result, "Row " + (index + 2) + ": non-HTTPS or invalid link omitted.");
     if (cell(mins) && !estimateMinutes) warn(result, "Row " + (index + 2) + ": estimate omitted (use a whole number from 1 to 720).");
-    const dueDate = rowDate || undefined;
+    const dueDate=deadline?.date;
     const explicitId = plain(cell(id), 1000);
     pushUnique(result, seen, {
-      externalId: externalId(explicitId ? "explicit|" + explicitId : "snapshot|" + fallbackKey(rowTitle, dueDate)),
+      externalId: externalId(explicitId ? "explicit|" + explicitId : "snapshot|" + fallbackKey(rowTitle, rowDate||exact||undefined,clock||deadline?.time)),
       source,
       title: rowTitle,
       dueDate,
+      dueTime:deadline?.dueTime,dueAt:deadline?.dueAt,deadlineMode:deadline?.mode,sourceTime:deadline?.time,
       subject: plain(cell(subject), 210) || undefined,
       instructions: plain(cell(description), 8000) || undefined,
       link: rowLink,
@@ -208,7 +226,7 @@ export function parseSchoolCsv(input: string, source: SchoolImportSource): Schoo
   return result;
 }
 
-type IcsProperty = { name: string; parameters: string; value: string };
+export type IcsProperty = { name: string; parameters: string; value: string };
 function icsProperty(line: string): IcsProperty | undefined {
   let quoted = false, colon = -1;
   for (let i = 0; i < line.length; i++) {
@@ -219,22 +237,20 @@ function icsProperty(line: string): IcsProperty | undefined {
   const head = line.slice(0, colon), semi = head.indexOf(";");
   return { name: (semi < 0 ? head : head.slice(0, semi)).toUpperCase(), parameters: semi < 0 ? "" : head.slice(semi + 1), value: line.slice(colon + 1) };
 }
-function unescapeIcs(value: string): string {
+export function unescapeSchoolIcs(value: string): string {
   return value.replace(/\\([nN,;\\])/g, (_m, char: string) => char.toLowerCase() === "n" ? "\n" : char);
 }
-function icsDate(property: IcsProperty | undefined): { date: string; time?: string } | undefined {
-  if (!property) return;
-  const value = property.value.trim(), match = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/.exec(value);
-  if (!match) return;
-  const date = match[1] + "-" + match[2] + "-" + match[3];
-  if (!validSchoolDate(date)) return;
-  if (!match[4]) return { date };
-  if (Number(match[4]) > 23 || Number(match[5]) > 59 || Number(match[6] || "0") > 60) return;
-  const tzid = /(?:^|;)TZID=(?:"([^"]+)"|([^;]+))/i.exec(property.parameters);
-  const time = match[4] + ":" + match[5] + (match[7] ? " UTC" : tzid ? " " + plain(tzid[1] ?? tzid[2], 80) : " (calendar local time)");
-  return { date, time };
+export function schoolIcsDate(property: IcsProperty | undefined,targetZone=localSchoolZone()): SchoolDeadline|undefined {
+  if(!property)return;
+  const match=/^(20\d{2})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/.exec(property.value.trim());
+  if(!match)return;
+  const date=match[1]+"-"+match[2]+"-"+match[3];
+  if(!match[4])return schoolDeadline(date,undefined,undefined,targetZone);
+  const tzid=/(?:^|;)TZID=(?:"([^"]+)"|([^;]+))/i.exec(property.parameters);
+  const zone=match[7]?"UTC":tzid?plain(tzid[1]??tzid[2],100):undefined;
+  return schoolDeadline(date,match[4]+":"+match[5]+(match[6]?":"+match[6]:""),zone,targetZone);
 }
-function calendarComponents(input: string): { kind: "calendar-task" | "calendar-event"; props: IcsProperty[] }[] {
+export function schoolCalendarComponents(input: string): { kind: "calendar-task" | "calendar-event"; props: IcsProperty[] }[] {
   const text = input.replace(/^\uFEFF/, "").replace(/\r\n|\r/g, "\n").replace(/\n[ \t]/g, "");
   const result: { kind: "calendar-task" | "calendar-event"; props: IcsProperty[] }[] = [];
   const stack: string[] = [];
@@ -259,12 +275,12 @@ function calendarComponents(input: string): { kind: "calendar-task" | "calendar-
   if (stack.length || !complete) throw new SchoolImportError("That file is not a complete iCalendar (.ics) snapshot.");
   return result;
 }
-type CalendarRecord = ReturnType<typeof calendarComponents>[number];
+type CalendarRecord = ReturnType<typeof schoolCalendarComponents>[number];
 function calendarIdentity(record: CalendarRecord): string | undefined {
   const uid = record.props.find(p => p.name === "UID");
   if (!uid?.value.trim()) return undefined;
   const recurrence = record.props.find(p => p.name === "RECURRENCE-ID");
-  return [record.kind, unescapeIcs(uid.value).trim(), recurrence ? recurrence.parameters + ":" + recurrence.value.trim() : ""].join("\u0000");
+  return [record.kind, unescapeSchoolIcs(uid.value).trim(), recurrence ? recurrence.parameters + ":" + recurrence.value.trim() : ""].join("\u0000");
 }
 function laterCalendarRevision(candidate: CalendarRecord, previous: CalendarRecord) {
   const prop = (record: CalendarRecord, name: string) => record.props.find(p => p.name === name)?.value.trim() || "";
@@ -282,25 +298,30 @@ function laterCalendarRevision(candidate: CalendarRecord, previous: CalendarReco
   return ["CANCELLED", "COMPLETED"].includes(prop(candidate, "STATUS").toUpperCase()) &&
     !["CANCELLED", "COMPLETED"].includes(prop(previous, "STATUS").toUpperCase());
 }
-export function parseSchoolIcs(input: string, source: SchoolImportSource): SchoolImportResult {
-  const result = initialResult("ics"), seen = new Set<string>();
+export function latestSchoolCalendarRecords(input:string) {
+  let duplicates=0;
   const unique: CalendarRecord[] = [], indexed = new Map<string, number>();
-  for (const record of calendarComponents(input)) {
+  for (const record of schoolCalendarComponents(input)) {
     const identity = calendarIdentity(record);
     if (!identity || !indexed.has(identity)) {
       if (identity) indexed.set(identity, unique.length);
       unique.push(record);
     } else {
-      result.duplicateCount++;
+      duplicates++;
       const previousIndex = indexed.get(identity)!;
       if (laterCalendarRevision(record, unique[previousIndex])) unique[previousIndex] = record;
     }
   }
+  return {records:unique,duplicates};
+}
+export function parseSchoolIcs(input:string,source:SchoolImportSource,targetZone=localSchoolZone()):SchoolImportResult {
+  const result=initialResult("ics"),seen=new Set<string>();
+  const latest=latestSchoolCalendarRecords(input);result.duplicateCount=latest.duplicates;
   let recurrenceCount = 0, inactiveCount = 0, extra = 0;
-  for (const [index, record] of unique.entries()) {
+  for (const [index, record] of latest.records.entries()) {
     if (result.rows.length >= SCHOOL_IMPORT_MAX_ROWS) { extra++; continue; }
     const prop = (name: string) => record.props.find(p => p.name === name);
-    const field = (name: string) => unescapeIcs(prop(name)?.value || "");
+    const field = (name: string) => unescapeSchoolIcs(prop(name)?.value || "");
     const status = field("STATUS").trim().toUpperCase(), recurrence = prop("RECURRENCE-ID");
     if (status === "CANCELLED" || status === "COMPLETED" || prop("COMPLETED") || (record.kind === "calendar-task" && field("PERCENT-COMPLETE").trim() === "100")) {
       result.skippedCount++; inactiveCount++;
@@ -315,7 +336,7 @@ export function parseSchoolIcs(input: string, source: SchoolImportSource): Schoo
     const title = plain(field("SUMMARY"), 160);
     if (!title) { result.skippedCount++; warn(result, "Calendar entry " + (index + 1) + ": no title."); continue; }
     const dateProp = record.kind === "calendar-task" ? prop("DUE") : prop("DTSTART");
-    const parsed = icsDate(dateProp);
+    const parsed = schoolIcsDate(dateProp,targetZone);
     if ((dateProp && !parsed) || (record.kind === "calendar-event" && !parsed)) {
       result.skippedCount++; warn(result, "Calendar entry " + (index + 1) + ": invalid or missing start/due date."); continue;
     }
@@ -326,10 +347,11 @@ export function parseSchoolIcs(input: string, source: SchoolImportSource): Schoo
     if (field("URL").trim() && !link) warn(result, "Calendar entry " + (index + 1) + ": non-HTTPS or invalid link omitted.");
     const instructions = plain(field("DESCRIPTION"), 8000) || undefined;
     pushUnique(result, seen, {
-      externalId: externalId(uid ? "uid|" + uid + instance : "snapshot|" + fallbackKey(title, dueDate, sourceTime)),
+      externalId: externalId(uid ? "uid|" + uid + instance : "snapshot|" + fallbackKey(title, dateProp?.value, sourceTime)),
       source,
       title,
       dueDate,
+      dueTime:parsed?.dueTime,dueAt:parsed?.dueAt,deadlineMode:parsed?.mode,
       subject: plain(field("CATEGORIES"), 210) || undefined,
       instructions,
       link,
@@ -343,19 +365,20 @@ export function parseSchoolIcs(input: string, source: SchoolImportSource): Schoo
   if (result.rows.some(row => row.kind === "calendar-event"))
     warn(result, "Calendar events use their start date as the suggested deadline, not their end date. Check that each selected event is actually schoolwork.");
   if (result.rows.some(row => row.sourceTime))
-    warn(result, "Timed entries retain the date and time as exported; adjust the date if your local deadline differs.");
+    warn(result, "Timed entries show the source time and the mapped deadline on this device. Known timezone instants are preserved; floating times remain local.");
+  if(result.rows.some(row=>row.deadlineMode==="needs-review"))warn(result,"Unrecognised or ambiguous calendar timezones must be confirmed before import; no UTC assumption is made.");
   return result;
 }
 
-export function parseSchoolImport(input: string, source: SchoolImportSource, fileName?: string): SchoolImportResult {
+export function parseSchoolImport(input: string, source: SchoolImportSource, fileName?: string,targetZone=localSchoolZone()): SchoolImportResult {
   if (!SCHOOL_IMPORT_SOURCES.some(s => s.id === source)) throw new SchoolImportError("Choose the school source first.");
   if (new TextEncoder().encode(input).byteLength > SCHOOL_IMPORT_MAX_BYTES) throw new SchoolImportError("This snapshot exceeds 2 MB. Export a shorter date range or split your CSV.");
   const body = input.trim();
   if (!body) throw new SchoolImportError("Choose a calendar or CSV file, or paste its contents.");
   if (/\.ics$/i.test(fileName || "") || (!/\.csv$/i.test(fileName || "") && /^(?:\uFEFF)?BEGIN:VCALENDAR/i.test(body)))
-    return parseSchoolIcs(body, source);
-  return parseSchoolCsv(body, source);
+    return parseSchoolIcs(body, source,targetZone);
+  return parseSchoolCsv(body, source,targetZone);
 }
 export const SCHOOL_IMPORT_CSV_TEMPLATE =
-  "title,due_date,subject,instructions,link,estimate_minutes,external_id\r\n" +
-  "Example assignment,2027-01-21,Biology,Replace this example with your own homework,,30,example-1\r\n";
+  "title,due_date,due_time,time_zone,subject,instructions,link,estimate_minutes,external_id\r\n" +
+  "Example assignment,2027-01-21,15:30,Europe/London,Biology,Replace this example with your own homework,,30,example-1\r\n";

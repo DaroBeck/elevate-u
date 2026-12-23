@@ -16,7 +16,7 @@ import { dateKey, dayAt, googleCalendarUrl, parseNotebookHref, parsePlanner, stu
 import { nextSpacedReview, openSpacedReviews } from "@/lib/spacedReview";
 import {asMinutes,copyWeekPlan,displayDays,monday,moveDay,plannerColors,seriesDays,subjectCalendarColor,type PlannerColor,type CalendarView} from "@/lib/plannerCalendar";
 import {isPlannerColor} from "@/lib/plannerColors";
-import {projectUsualWeek,usualWeekLetter} from "@/lib/usualWeek";
+import {projectUsualWeek,usualWeekCycleLabel} from "@/lib/usualWeek";
 import {readUsualWeek,useUsualWeek} from "./usualWeekStorage";
 import {UsualWeekEditor} from "./UsualWeekEditor";
 import {PlannerDialog,StudyCalendarGrid} from "./StudyCalendarGrid";
@@ -30,6 +30,9 @@ import {PlanTemplatesPanel,SavePlanTemplate,usePlanTemplates} from "./PlanTempla
 import {StudyInbox} from "./StudyInbox";
 import {CalendarConnect,CalendarList} from "./CalendarConnect";
 import {parseQuickAdd} from "@/lib/quickAdd";
+import {assignmentClosed} from "@/lib/studentAssignments";
+import {readAssignments,subscribeAssignments,emptyAssignmentSnapshot} from "@/lib/studentAssignmentsStorage";
+import {schoolDayBusyBlocks,useSchoolDayBusyBlocks} from "@/lib/schoolDayStorage";
 import {readExternalCalendars,refreshCalendars,useExternalCalendars,visibleExternal} from "./externalCalendars";
 import {inboxItemDetails, parseStudyInbox, readStudyInboxSnapshot, removeStudyInboxItem, restoreStudyInboxItem, type StudyInboxItem} from "@/lib/studyInboxStorage";
 
@@ -80,7 +83,7 @@ export function addPrepSessions(userId:string, drafts: readonly Omit<PlannerEntr
     const external=readExternalCalendars(userId).flatMap(calendar=>calendar.events.map(e=>({...e,time:e.allDay?"00:00":e.time,duration:e.allDay?Math.max(e.duration,1440):e.duration})));
     const valid:PlannerEntry[]=[];
     for(const slot of drafts){
-      if(+new Date(slot.date+"T"+slot.time)<=now || [...existing.filter(e=>e.status!=="skipped"),...valid,...routine,...external].some(block=>slotsOverlap(slot,block)))continue;
+      if(+new Date(slot.date+"T"+slot.time)<=now || [...existing.filter(e=>e.status!=="skipped"),...valid,...routine,...external,...schoolDayBusyBlocks(userId)].some(block=>slotsOverlap(slot,block)))continue;
       const [entry]=parsePlanner(JSON.stringify([{...slot,id:crypto.randomUUID()}]));
       if(entry&&(!slot.sourceHref||entry.sourceHref===slot.sourceHref))valid.push(entry);
     }
@@ -127,6 +130,8 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
   const [findOpen,setFindOpen]=useState(false);
   const [connectOpen,setConnectOpen]=useState(false);
   const externalCalendars=useExternalCalendars(userId);
+  const schoolBusy=useSchoolDayBusyBlocks(userId);
+  const assignmentRows=useSyncExternalStore(subscribeAssignments,useCallback(()=>readAssignments(userId),[userId]),emptyAssignmentSnapshot);
   useEffect(()=>{void refreshCalendars(userId);const t=window.setInterval(()=>void refreshCalendars(userId),30*60_000);return ()=>window.clearInterval(t);},[userId]);
   const [templatesOpen,setTemplatesOpen]=useState(false);
   const templates=usePlanTemplates(userId);
@@ -159,8 +164,8 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
   const visibleDays=displayDays(view,selected);
   const routine=projectUsualWeek(timetable,visibleDays);
   function usualConflicts(days:readonly string[]):PlannerEntry[]{
-    return projectUsualWeek(timetable,days).filter(e=>e.kind!=="free")
-      .map(e=>({date:e.date,time:e.start,title:e.title,duration:e.duration,id:e.id}));
+    return [...projectUsualWeek(timetable,days).filter(e=>e.kind!=="free")
+      .map(e=>({date:e.date,time:e.start,title:e.title,duration:e.duration,id:e.id})),...schoolDayBusyBlocks(userId).filter(e=>days.includes(e.date))];
   }
   function subjectColor(path:string,color:PlannerColor){
     const next={...colors,[path]:color};
@@ -276,7 +281,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
     const days=seriesDays(from,7);
     const routine=projectUsualWeek(timetable,[moveDay(from,-1),...days]);
     setSlots(findOpenStudySlots({from,duration:entry.duration,now,availability:readPlanPreferences(userId).availability,
-      busy:[...snapshot(storageKey(userId)).filter(e=>e.id!==entry.id&&e.status!=="skipped"),...routine.filter(e=>e.kind!=="free").map(e=>({...e,time:e.start}))],
+      busy:[...snapshot(storageKey(userId)).filter(e=>e.id!==entry.id&&e.status!=="skipped"),...routine.filter(e=>e.kind!=="free").map(e=>({...e,time:e.start})),...schoolDayBusyBlocks(userId)],
       free:routine.filter(e=>e.kind==="free").map(e=>({...e,time:e.start})),examDays:examDates}));
   }
   function save(event:FormEvent<HTMLFormElement>) {
@@ -307,7 +312,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
       }
     }
     if((!previous||previous.date!==valid.date||previous.time!==valid.time||previous.duration!==valid.duration)&&usualConflicts([valid.date]).some(block=>slotsOverlap(valid,block))){
-      setError("This block overlaps a lesson or commitment in My usual week. Pick another time.");return;
+      setError("This block overlaps a class, school exam or commitment. Pick another time.");return;
     }
     if(valid.planKey&&!previous&&(existing.some(entry=>entry.planKey===valid.planKey&&entry.status!=="skipped") || existing.some(entry=>entry.status!=="skipped"&&slotsOverlap(entry,valid)))) {setError("This topic is already scheduled, or this slot overlaps another session.");return;}
     if(valid.planKey&&!previous&&(+new Date(valid.date+"T"+valid.time)<=Date.now()||coursePlanningRunway.some(exam=>exam.exam.date===valid.date))) {setError("Choose an upcoming day without a scheduled exam.");return;}
@@ -472,10 +477,10 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
         else newSession(date,time,duration);}}
       inbox={<StudyInbox key={userId} userId={userId} subjects={subjects} entries={entries} onSchedule={item=>scheduleInbox(item.id)}/>}
       onInboxDrop={scheduleInbox}
-      external={visibleExternal(externalCalendars)} calendars={<CalendarList owner={userId} calendars={externalCalendars} onConnect={()=>setConnectOpen(true)}/>}
+      external={[...visibleExternal(externalCalendars),...schoolBusy.map(e=>({uid:e.id,title:e.title,date:e.date,time:e.time,duration:e.duration,allDay:e.duration===1440,calendarId:"school-planner",calendarName:"School planner",color:"lavender" as const})),...assignmentRows.filter(a=>!assignmentClosed(a)&&a.dueDate).map(a=>({uid:a.id,title:(a.dueTime?"Due "+a.dueTime+": ":"Due: ")+a.title,date:a.dueDate!,time:"00:00",duration:1440,allDay:true,calendarId:"assignment-deadlines",calendarName:"Assignment deadline (not a time block)",color:"peach" as const}))]} calendars={<CalendarList owner={userId} calendars={externalCalendars} onConnect={()=>setConnectOpen(true)}/>}
       onEdit={editSession} onAdjust={adjustOnGrid} onFind={()=>setFindOpen(true)} onTemplates={()=>setTemplatesOpen(true)} onUndo={undo?undoLast:undefined}
       preferences={preferences} statusFilter={statusFilter} onStatusFilter={setStatusFilter} onUsualVisibility={usual=>savePreferences({usual})} onUsual={eventId=>setUsualOpen({eventId})} onSettings={()=>setSettings(true)} onCopy={()=>{setCopyTarget(moveDay(monday(selected),7));setCopyOpen(true);}}
-      subjectColors={colors} onSubjectColor={subjectColor} notice={notice} rotation={timetable.mode==="alternating"?usualWeekLetter(selected,timetable.anchor):undefined}
+      subjectColors={colors} onSubjectColor={subjectColor} notice={notice} rotation={timetable.mode==="alternating"?usualWeekCycleLabel(timetable,selected):undefined}
       headerExtra={calendarTopic?<div className="planner-notice flex flex-wrap items-center gap-2"><p>Pick a time for <strong>{calendarTopic.unit.title}</strong>.</p>
         <button type="button" className="planner-button" onClick={()=>scheduleTopic(calendarTopic.request,calendarTopic.unit)}>Choose time on {dateName}</button>
         <button type="button" className="planner-button" onClick={()=>setCalendarTopic(undefined)}>Cancel</button></div>:undefined}/>

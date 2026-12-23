@@ -9,18 +9,23 @@ export const assignmentStatuses = {
 export type AssignmentStatus=keyof typeof assignmentStatuses;
 export const assignmentPriorities={low:"Low",normal:"Normal",high:"High"} as const;
 export type AssignmentPriority=keyof typeof assignmentPriorities;
-export const assignmentKinds={homework:"Homework",essay:"Essay",coursework:"Coursework",project:"Project",reading:"Reading",revision:"Revision",other:"Other"} as const;
+export const assignmentKinds={homework:"Homework",worksheet:"Worksheet",coursework:"Coursework",examPrep:"Exam preparation",testPrep:"Test preparation",quiz:"Quiz",presentation:"Presentation",practical:"Practical / lab",research:"Research",groupwork:"Group project",admin:"School admin",essay:"Essay",project:"Project",reading:"Reading",revision:"Revision",other:"Other"} as const;
 export type AssignmentKind=keyof typeof assignmentKinds;
 export type AssignmentSubtask={id:string;label:string;done:boolean};
 export type AssignmentLink={id:string;label:string;href:string};
+export const assignmentSubmissionStates={unrecorded:"Not recorded",notSubmitted:"Not submitted",submitted:"Submitted externally",returned:"Returned / marked"} as const;
+export type AssignmentSubmission=keyof typeof assignmentSubmissionStates;
+export type AssignmentLogEntry={id:string;kind:"note"|"draft"|"feedback"|"submission";text:string;createdAt:number};
 export type StudentAssignment={
-  id:string;title:string;subjectPath?:string;dueDate?:string;dueTime?:string;estimateMinutes:number;remainingMinutes?:number;
+  id:string;title:string;subjectPath?:string;dueDate?:string;dueTime?:string;dueAt?:number;estimateMinutes:number;remainingMinutes?:number;
   priority:AssignmentPriority;kind:AssignmentKind;status:AssignmentStatus;
+  progressPercent?:number;submissionState?:AssignmentSubmission;receiptLink?:string;receiptNote?:string;examContext?:string;
+  history?:AssignmentLogEntry[];seriesId?:string;
   instructions:string;draft:string;feedback:string;finalWork:string;submissionLink?:string;notebookId?:string;
   subtasks:AssignmentSubtask[];links:AssignmentLink[];
   source?:string;externalId?:string;createdAt:number;updatedAt:number;submittedAt?:number;
 };
-export type SchoolAssignmentDraft={externalId:string;source:string;title:string;dueDate?:string;subjectPath?:string;instructions?:string;link?:string;estimateMinutes?:number};
+export type SchoolAssignmentDraft={externalId:string;source:string;title:string;dueDate?:string;dueTime?:string;dueAt?:number;subjectPath?:string;instructions?:string;link?:string;estimateMinutes?:number};
 export const assignmentLimit=350;
 const idPattern=/^[a-zA-Z0-9_-]{1,128}$/;
 export const validAssignmentId=(id:unknown):id is string=>typeof id==="string"&&idPattern.test(id);
@@ -60,11 +65,18 @@ export function cleanAssignment(value:unknown):StudentAssignment|undefined{
   const subjectPath=typeof value.subjectPath==="string"&&planCoursePattern.test(value.subjectPath)&&value.subjectPath.length<=210?value.subjectPath:undefined;
   const dueDate=validAssignmentDate(value.dueDate)?value.dueDate:undefined;
   const dueTime=dueDate&&validAssignmentTime(value.dueTime)?value.dueTime:undefined;
+  const dueAt=dueDate&&stamp(value.dueAt)?value.dueAt:undefined;
   const priority=typeof value.priority==="string"&&Object.hasOwn(assignmentPriorities,value.priority)?value.priority as AssignmentPriority:"normal";
   const kind=typeof value.kind==="string"&&Object.hasOwn(assignmentKinds,value.kind)?value.kind as AssignmentKind:"homework";
   const status=typeof value.status==="string"&&Object.hasOwn(assignmentStatuses,value.status)?value.status as AssignmentStatus:"not-started";
-  return {id:value.id,title,subjectPath,dueDate,dueTime,estimateMinutes:mins(value.estimateMinutes)??60,remainingMinutes:mins(value.remainingMinutes,0),
-    priority,kind,status,instructions:bodyText(value.instructions,12000),draft:bodyText(value.draft,25000),
+  return {id:value.id,title,subjectPath,dueDate,dueTime,dueAt,estimateMinutes:mins(value.estimateMinutes)??60,remainingMinutes:mins(value.remainingMinutes,0),
+    priority,kind,status,
+    progressPercent:typeof value.progressPercent==="number"&&Number.isInteger(value.progressPercent)&&value.progressPercent>=0&&value.progressPercent<=100?value.progressPercent:undefined,
+    submissionState:typeof value.submissionState==="string"&&Object.hasOwn(assignmentSubmissionStates,value.submissionState)?value.submissionState as AssignmentSubmission:status==="submitted"?"submitted":status==="returned"?"returned":undefined,
+    receiptLink:safeAssignmentLink(value.receiptLink),receiptNote:bodyText(value.receiptNote,4000),examContext:idText(value.examContext,160)||undefined,
+    history:cleanRows(value.history,40,row=>{const text=bodyText(row.text,5000);return text&&stamp(row.createdAt)&&["note","draft","feedback","submission"].includes(String(row.kind))?{id:String(row.id),kind:row.kind as AssignmentLogEntry["kind"],text,createdAt:row.createdAt}:undefined;}),
+    seriesId:validAssignmentId(value.seriesId)?value.seriesId:undefined,
+    instructions:bodyText(value.instructions,12000),draft:bodyText(value.draft,25000),
     finalWork:bodyText(value.finalWork,25000),feedback:bodyText(value.feedback,12000),submissionLink:safeAssignmentLink(value.submissionLink),
     notebookId:validAssignmentId(value.notebookId)?value.notebookId:undefined,
     subtasks:cleanRows(value.subtasks,100,row=>{const label=idText(row.label,180);return label?{id:String(row.id),label,done:row.done===true}:undefined;}),
@@ -85,24 +97,29 @@ export function parseAssignments(raw:string|null):StudentAssignment[]|null {
 export function makeAssignment(input:Partial<StudentAssignment>,id:string,now=Date.now()):StudentAssignment|undefined{
   return cleanAssignment({...input,id,createdAt:now,updatedAt:now});
 }
-export function sortedAssignments(items:readonly StudentAssignment[],today:string){
+export type AssignmentSort="deadline"|"priority"|"recent"|"title"|"progress";
+export function assignmentProgress(a:StudentAssignment){return assignmentClosed(a)?100:a.progressPercent??(a.subtasks.length?Math.round(a.subtasks.filter(t=>t.done).length*100/a.subtasks.length):0);}
+export function sortedAssignments(items:readonly StudentAssignment[],today:string,sort:AssignmentSort="deadline"){
   const priorities={high:0,normal:1,low:2};
-  return [...items].sort((a,b)=>Number(assignmentClosed(a))-Number(assignmentClosed(b))||
+  return [...items].sort((a,b)=>(sort==="priority"?priorities[a.priority]-priorities[b.priority]:sort==="recent"?b.updatedAt-a.updatedAt:sort==="title"?a.title.localeCompare(b.title):sort==="progress"?assignmentProgress(a)-assignmentProgress(b):0)||Number(assignmentClosed(a))-Number(assignmentClosed(b))||
     Number(Boolean(b.dueDate&&b.dueDate<today))-Number(Boolean(a.dueDate&&a.dueDate<today))||
     (a.dueDate??"9999").localeCompare(b.dueDate??"9999")||priorities[a.priority]-priorities[b.priority]||
     b.updatedAt-a.updatedAt);
 }
-export type AssignmentView="all"|"today"|"week"|"overdue"|"no-date"|"completed";
-export function assignmentViewMatches(a:StudentAssignment,view:AssignmentView,today:string,weekEnd:string){
-  const closed=assignmentClosed(a);if(view==="all")return !closed;
+export type AssignmentView="all"|"todo"|"upcoming"|"past"|"today"|"week"|"overdue"|"no-date"|"completed";
+export function assignmentViewMatches(a:StudentAssignment,view:AssignmentView,today:string,weekEnd:string,now?:number){
+  const closed=assignmentClosed(a);if(view==="all")return true;
+  if(view==="todo")return !closed;
+  if(view==="past")return closed||Boolean(a.dueDate&&a.dueDate<today);
+  if(view==="upcoming")return !closed&&Boolean(a.dueDate&&a.dueDate>=today&&(now===undefined||!a.dueTime&&a.dueAt===undefined||assignmentDeadline(a)>=now));
   if(view==="completed")return closed;
   if(closed)return false;
   if(view==="no-date")return !a.dueDate;
   if(!a.dueDate)return false;
-  return view==="today"?a.dueDate===today:view==="overdue"?a.dueDate<today:a.dueDate>=today&&a.dueDate<=weekEnd;
+  return view==="today"?a.dueDate===today:view==="overdue"?a.dueDate<today||(now!==undefined&&(a.dueTime!==undefined||a.dueAt!==undefined)&&assignmentDeadline(a)<now):a.dueDate>=today&&a.dueDate<=weekEnd;
 }
 export function assignmentDeadline(a:StudentAssignment){
-  return a.dueDate?+new Date(a.dueDate+"T"+(a.dueTime??"00:00")):Infinity;
+  return a.dueAt??(a.dueDate?+new Date(a.dueDate+"T"+(a.dueTime??"00:00")):Infinity);
 }
 const timeMinutes=(s:string)=>Number(s.slice(0,2))*60+Number(s.slice(3,5));
 const clock=(n:number)=>[Math.floor(n/60),n%60].map(x=>String(x).padStart(2,"0")).join(":");
@@ -176,4 +193,16 @@ export function assignmentWorkload(items:readonly StudentAssignment[],options:As
     if(left>0)row.reason=a.dueDate>horizonEnd&&a.dueDate>today?"outside-preview":"time-unavailable";
   }
   return output;
+}
+
+/** A reviewed finite series rather than automatically creating endless deadlines. */
+export function repeatAssignmentDates(first:string,frequency:"daily"|"weekly"|"fortnightly"|"monthly",count:number){
+  if(!validAssignmentDate(first)||!Number.isInteger(count)||count<1||count>24)return [];
+  const original=dayAt(first);
+  return Array.from({length:count},(_,i)=>{
+    const date=new Date(original);
+    if(frequency==="monthly"){date.setDate(1);date.setMonth(original.getMonth()+i);const last=new Date(date.getFullYear(),date.getMonth()+1,0).getDate();date.setDate(Math.min(original.getDate(),last));}
+    else date.setDate(original.getDate()+i*(frequency==="daily"?1:frequency==="weekly"?7:14));
+    return dateKey(date);
+  }).filter(validAssignmentDate);
 }

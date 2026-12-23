@@ -46,3 +46,47 @@ test("corrupt entries cannot introduce bad links, invalid times or duplicate IDs
   const saved = parseUsualWeek(JSON.stringify({ ...rotation, anchor: "2026-12-31", slots: [school, school, { ...school, id: "bad", day: -1 }, free] }));
   assert.deepEqual(saved, { ...rotation, slots: [school, free] });
 });
+
+test("three and four week cycles preserve the A/B calendar and never widen one-off rotations",async()=>{
+  const {activeUsualWeekLabels,usualWeekCycleLabel}=await import("../src/lib/usualWeek");
+  const c={...school,id:"third",week:"C" as const,title:"Physics"};
+  const four={...rotation,cycleLength:4,slots:[school,club,free,c]};
+  assert.deepEqual(activeUsualWeekLabels(four),["A","B","C","D"]);
+  assert.equal(usualWeekCycleLabel(four,"2026-12-21"),"D");
+  assert.equal(usualWeekCycleLabel(four,"2027-01-11"),"C");
+  assert.equal(usualWeekCycleLabel(four,"2027-01-25"),"A");
+  assert.equal(projectUsualWeek(four,["2027-01-11"]).some(x=>x.templateId==="third"),true);
+  const shortened=parseUsualWeek(JSON.stringify({...four,cycleLength:2}));
+  assert.equal(shortened.slots.length,4);
+  assert.equal(projectUsualWeek(shortened,["2027-01-11"]).some(x=>x.templateId==="third"),false);
+});
+test("term and closure dates are inclusive; holidays pause only term-only recurring blocks",async()=>{
+  const {schoolClosureForDate,nextUsualWeekEvents}=await import("../src/lib/usualWeek");
+  const always={...school,id:"private",termOnly:false,week:"both" as const};
+  const extracurricular={...club,id:"weekend",week:"both" as const};
+  const team={...club,id:"school-team",week:"both" as const,termOnly:true};
+  const timetable:UsualWeek={mode:"weekly",anchor:"",slots:[school,free,extracurricular,team,always],terms:[{id:"spring",title:"Spring term",startDate:"2027-01-04",endDate:"2027-02-08"}],holidays:[{id:"closure",title:"Inset day",startDate:"2027-02-01",endDate:"2027-02-01"}]};
+  const result=projectUsualWeek(timetable,["2026-12-28","2027-01-04","2027-02-01","2027-02-08","2027-02-15"]);
+  const at=(date:string)=>new Set(result.filter(row=>row.date===date).map(row=>row.templateId));
+  assert.deepEqual(at("2026-12-28"),new Set(["private","weekend"]));
+  assert.equal(at("2027-01-04").size,5);
+  assert.deepEqual(at("2027-02-01"),new Set(["private","weekend"]));
+  assert.equal(at("2027-02-08").size,5);
+  assert.deepEqual(at("2027-02-15"),new Set(["private","weekend"]));
+  assert.equal(schoolClosureForDate(timetable,"2027-02-01"),"Inset day");
+  assert.equal(nextUsualWeekEvents(timetable,"2027-02-01",1).some(row=>row.kind==="lesson"&&row.templateId==="school"),false);
+});
+test("class date bounds and safe metadata survive storage and date projection",async()=>{
+  const {safeUsualWeekLink,cleanAcademicDateRange}=await import("../src/lib/usualWeek");
+  const classWithDates={...school,startDate:"2027-01-04",endDate:"2027-01-11",teacher:"Mr Adams",room:"Lab 2",link:"https://school.example/class?x=1",termOnly:false};
+  const restored=parseUsualWeek(JSON.stringify({mode:"weekly",slots:[classWithDates],terms:[{id:"one",title:"Spring",startDate:"2027-01-04",endDate:"2027-03-31"}]}));
+  assert.equal(restored.terms?.length,1);
+  const events=projectUsualWeek(restored,["2026-12-28","2027-01-04","2027-01-11","2027-01-18"]);
+  assert.deepEqual(events.map(event=>event.date),["2027-01-04","2027-01-11"]);
+  assert.equal(events[0].room,"Lab 2");assert.equal(events[0].teacher,"Mr Adams");assert.equal(events[0].link,classWithDates.link);
+  assert.equal(safeUsualWeekLink("https://user:pass@example.com"),undefined);
+  assert.equal(safeUsualWeekLink("javascript:alert(1)"),undefined);
+  assert.equal(cleanAcademicDateRange({id:"bad",title:"Impossible",startDate:"2027-02-30",endDate:"2027-03-03"}),undefined);
+  const bad=cleanUsualWeekSlot({...school,startDate:"2027-02-01",endDate:"2027-01-04"});
+  assert.ok(bad);assert.equal(bad?.startDate,undefined);assert.equal(bad?.endDate,undefined);
+});

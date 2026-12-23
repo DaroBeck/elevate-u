@@ -1,4 +1,4 @@
-import { assignmentLimit,cleanAssignment,makeAssignment,parseAssignments,safeAssignmentLink,type SchoolAssignmentDraft,type StudentAssignment } from "./studentAssignments";
+import { assignmentLimit,cleanAssignment,makeAssignment,parseAssignments,safeAssignmentLink,repeatAssignmentDates,type SchoolAssignmentDraft,type StudentAssignment } from "./studentAssignments";
 export type {SchoolAssignmentDraft,StudentAssignment} from "./studentAssignments";
 const prefix="elevateu:student-assignments:v1:";
 export const assignmentsChanged="elevateu:student-assignments";
@@ -55,7 +55,8 @@ export function updateAssignment(owner:string,id:string,patch:Partial<StudentAss
   if(current.corrupt||!old)return {ok:false,error:"Your assignment could not be read. No changes saved."};
   if(expectedUpdatedAt!==undefined&&old.updatedAt!==expectedUpdatedAt)return {ok:false,error:"This assignment changed elsewhere. Reload it before saving your edit."};
   const merged={...old,...patch,id,createdAt:old.createdAt,updatedAt:Math.max(now,old.updatedAt+1)};
-  if(patch.status==="submitted"&&!old.submittedAt)merged.submittedAt=now;
+  if((patch.status==="submitted"||patch.submissionState==="submitted"||patch.submissionState==="returned")&&!old.submittedAt)merged.submittedAt=now;
+  if(patch.submissionState==="notSubmitted"||patch.submissionState==="unrecorded")merged.submittedAt=undefined;
   const row=cleanAssignment(merged);
   if(!row||merged.dueDate&&!row.dueDate||merged.submissionLink&&!row.submissionLink)return {ok:false,error:"Check the assignment details and link format."};
   return write(owner,current.rows.map(a=>a.id===id?row:a),current.raw,override)?{ok:true,assignment:row}:{ok:false,error:"Could not save. Previous information is still intact."};
@@ -78,7 +79,7 @@ export function importSchoolAssignments(owner:string,input:readonly SchoolAssign
     const source=row.source.trim().slice(0,100),externalId=row.externalId.trim().slice(0,512),id=source+"\u0000"+externalId;
     if(seen.has(id)||current.rows.length+added.length>=assignmentLimit){skipped++;continue;}
     const href=safeAssignmentLink(row.link);
-    const a=makeAssignment({title:row.title,subjectPath:row.subjectPath,dueDate:row.dueDate,instructions:row.instructions,submissionLink:href,estimateMinutes:row.estimateMinutes,status:"not-started",source,externalId},newId(),now);
+    const a=makeAssignment({title:row.title,subjectPath:row.subjectPath,dueDate:row.dueDate,dueTime:row.dueTime,dueAt:row.dueAt,instructions:row.instructions,submissionLink:href,estimateMinutes:row.estimateMinutes,status:"not-started",source,externalId},newId(),now);
     if(!a||row.dueDate&&!a.dueDate){skipped++;continue;}
     // Check normalized identity again after sanitation and deduplicate atomically.
     const cleanId=a.source+"\u0000"+a.externalId;
@@ -89,4 +90,17 @@ export function importSchoolAssignments(owner:string,input:readonly SchoolAssign
   if(!added.length)return {added:0,skipped};
   if(!write(owner,[...current.rows,...added],current.raw,override))return {added:0,skipped,error:"Assignment storage could not save. Nothing was imported."};
   return {added:added.length,skipped};
+}
+
+
+export function addAssignmentSeries(owner:string,input:Partial<StudentAssignment>,frequency:"daily"|"weekly"|"fortnightly"|"monthly",count:number,override?:Store,now=Date.now(),newId=()=>crypto.randomUUID()):AssignmentResult {
+  const current=read(owner,override),dates=input.dueDate?repeatAssignmentDates(input.dueDate,frequency,count):[];
+  if(current.corrupt||!dates.length||dates.length!==count||current.rows.length+dates.length>assignmentLimit)return {ok:false,error:"Set valid repeat deadlines within the assignment limit."};
+  const seriesId=newId();
+  const created:StudentAssignment[]=[];
+  for(const dueDate of dates){
+    const a=makeAssignment({...input,dueDate,dueAt:undefined,seriesId,source:undefined,externalId:undefined,status:"not-started",submissionState:undefined,progressPercent:undefined,submittedAt:undefined,receiptLink:undefined,receiptNote:undefined,draft:"",finalWork:"",feedback:"",history:[],notebookId:undefined,remainingMinutes:undefined,subtasks:input.subtasks?.map(t=>({...t,done:false}))},newId(),now);
+    if(!a)return {ok:false,error:"Could not create the repeat series. Nothing was added."};created.push(a);
+  }
+  return write(owner,[...current.rows,...created],current.raw,override)?{ok:true,assignment:created[0]}:{ok:false,error:"Could not save the repeat series. Nothing was added."};
 }

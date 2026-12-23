@@ -4,8 +4,8 @@ import {useSearchParams} from "next/navigation";
 import {BookOpen,CalendarDays,Check,Clock3,FileText,Link2,Paperclip,Plus,Search,Trash2,ExternalLink,ChevronRight,CheckCircle2,Sparkles} from "lucide-react";
 import {useCallback,useEffect,useMemo,useState,useSyncExternalStore,type FormEvent} from "react";
 import type {StudySubject} from "@/lib/studyWorkspace";
-import {assignmentStatuses,assignmentPriorities,assignmentKinds,assignmentClosed,assignmentHref,assignmentPlanKey,assignmentViewMatches,sortedAssignments,assignmentWorkload,safeAssignmentLink,type AssignmentPlanResult,type AssignmentStatus,type AssignmentKind,type AssignmentPriority,type AssignmentView,type StudentAssignment} from "@/lib/studentAssignments";
-import {addAssignment,assignmentStorageReadable,emptyAssignmentSnapshot,readAssignments,removeAssignment,subscribeAssignments,updateAssignment} from "@/lib/studentAssignmentsStorage";
+import {assignmentStatuses,assignmentProgress,assignmentSubmissionStates,repeatAssignmentDates,assignmentPriorities,assignmentKinds,assignmentClosed,assignmentHref,assignmentPlanKey,assignmentViewMatches,sortedAssignments,assignmentWorkload,safeAssignmentLink,type AssignmentPlanResult,type AssignmentSort,type AssignmentSubmission,type AssignmentStatus,type AssignmentKind,type AssignmentPriority,type AssignmentView,type StudentAssignment} from "@/lib/studentAssignments";
+import {addAssignment,addAssignmentSeries,assignmentStorageReadable,emptyAssignmentSnapshot,readAssignments,removeAssignment,subscribeAssignments,updateAssignment} from "@/lib/studentAssignmentsStorage";
 import { dateKey,dayAt,parsePlanner,type PlannerEntry } from "@/lib/studyPlanner";
 import { plannerStorageKey } from "@/lib/plannedStudy";
 import { usePlannerEntries,addPrepSessions } from "@/components/hub/StudyPlanner";
@@ -13,6 +13,7 @@ import { readPlanPreferences } from "@/components/hub/PlanPreferences";
 import { readWeekPreferences } from "@/components/hub/WeekPreferences";
 import { readUsualWeek } from "@/components/hub/usualWeekStorage";
 import { readExternalCalendars } from "@/components/hub/externalCalendars";
+import {schoolDayBusyBlocks} from "@/lib/schoolDayStorage";
 import { projectUsualWeek } from "@/lib/usualWeek";
 import { weekStart } from "@/lib/hubWeek";
 import { useAccountOwner } from "@/components/auth/AccountStatus";
@@ -27,7 +28,7 @@ const addDay=(date:string,offset:number)=>{const d=dayAt(date);d.setDate(d.getDa
 const humanMinutes=(m:number)=>m>=60?Math.floor(m/60)+"h"+(m%60?" "+m%60+"m":""):m+" min";
 const field=(value?:string)=>value??"";
 const activeStatuses=Object.entries(assignmentStatuses) as [AssignmentStatus,string][];
-const viewTabs:readonly {id:AssignmentView;label:string}[]=[{id:"all",label:"Open"},{id:"today",label:"Due today"},{id:"week",label:"This week"},{id:"overdue",label:"Overdue"},{id:"no-date",label:"No deadline"},{id:"completed",label:"Submitted & completed"}];
+const viewTabs:readonly {id:AssignmentView;label:string}[]=[{id:"todo",label:"To-do"},{id:"all",label:"All"},{id:"upcoming",label:"Upcoming"},{id:"past",label:"Past"},{id:"today",label:"Due today"},{id:"week",label:"This week"},{id:"overdue",label:"Overdue"},{id:"no-date",label:"No deadline"},{id:"completed",label:"Submitted & completed"}];
 const noDates:readonly string[]=[];
 type Settings={blockMinutes:25|45|60;dailyMinutes:number;horizonDays:number};
 const defaults:Settings={blockMinutes:45,dailyMinutes:120,horizonDays:28};
@@ -43,32 +44,37 @@ function readPlan(owner:string,items:StudentAssignment[],settings:Settings,examD
   const dates=Array.from({length:settings.horizonDays+1},(_,i)=>addDay(today,i-1));
   const usual=projectUsualWeek(readUsualWeek(owner),dates);
   const external=readExternalCalendars(owner).flatMap(calendar=>calendar.events.map(e=>({...e,time:e.allDay?"00:00":e.time,duration:e.allDay?Math.max(1440,e.duration):e.duration})));
-  const busy=[...usual.filter(e=>e.kind!=="free").map(e=>({date:e.date,time:e.start,duration:e.duration})),...external.map(e=>({date:e.date,time:e.time,duration:e.duration}))];
+  const busy=[...schoolDayBusyBlocks(owner),...usual.filter(e=>e.kind!=="free").map(e=>({date:e.date,time:e.start,duration:e.duration})),...external.map(e=>({date:e.date,time:e.time,duration:e.duration}))];
   const busyDays=dates.filter(date=>readWeekPreferences(owner,weekStart(date)).busy);
   const pausedSubjects=Object.fromEntries(dates.map(date=>[date,readWeekPreferences(owner,weekStart(date)).paused]));
   return assignmentWorkload(items,{...settings,now,entries,busy,free:usual.filter(e=>e.kind==="free").map(e=>({...e,time:e.start})),examDates,busyDays,pausedSubjects,availability:readPlanPreferences(owner).availability});
 }
 
 function safeLabel(s?:StudySubject){return s?s.name+" · "+s.level+" · "+s.board:"General";}
-function HomeworkBadge({row,today}:{row:StudentAssignment;today:string}){
-  return <span className={"assignment-badge "+(!assignmentClosed(row)&&row.dueDate&&row.dueDate<today?"late":row.priority==="high"?"high":"")}>{assignmentClosed(row)?assignmentStatuses[row.status]:row.dueDate&&row.dueDate<today?"Overdue":row.priority==="high"?"High priority":assignmentStatuses[row.status]}</span>;
+function HomeworkBadge({row,today,now}:{row:StudentAssignment;today:string;now:number}){
+  const late=assignmentViewMatches(row,"overdue",today,today,now);return <span className={"assignment-badge "+(late?"late":row.priority==="high"?"high":"")}>{assignmentClosed(row)?assignmentStatuses[row.status]:late?"Overdue":row.priority==="high"?"High priority":assignmentStatuses[row.status]}</span>;
 }
-function EditAssignment({owner,subjects,onSaved,onClose,row}:{owner:string;subjects:readonly StudySubject[];onSaved:(row:StudentAssignment)=>void;onClose:()=>void;row?:StudentAssignment}){
-  const [title,setTitle]=useState(row?.title??"");
-  const [subject,setSubject]=useState(field(row?.subjectPath));
+function EditAssignment({owner,subjects,onSaved,onClose,row,template}:{owner:string;subjects:readonly StudySubject[];onSaved:(row:StudentAssignment)=>void;onClose:()=>void;row?:StudentAssignment;template?:StudentAssignment}){
+  const initial=row??template;
+  const [title,setTitle]=useState(initial?.title??"");
+  const [examContext,setExamContext]=useState(initial?.examContext??"");
+  const [frequency,setFrequency]=useState<"once"|"daily"|"weekly"|"fortnightly"|"monthly">("once");
+  const [count,setCount]=useState(4);
+
+  const [subject,setSubject]=useState(field(initial?.subjectPath));
   const [due,setDue]=useState(field(row?.dueDate));
   const [dueTime,setDueTime]=useState(field(row?.dueTime));
-  const [estimate,setEstimate]=useState(row?.estimateMinutes??60);
-  const [kind,setKind]=useState<AssignmentKind>(row?.kind??"homework");
-  const [priority,setPriority]=useState<AssignmentPriority>(row?.priority??"normal");
-  const [instructions,setInstructions]=useState(row?.instructions??"");
-  const [link,setLink]=useState(field(row?.submissionLink));
+  const [estimate,setEstimate]=useState(initial?.estimateMinutes??60);
+  const [kind,setKind]=useState<AssignmentKind>(initial?.kind??"homework");
+  const [priority,setPriority]=useState<AssignmentPriority>(initial?.priority??"normal");
+  const [instructions,setInstructions]=useState(initial?.instructions??"");
+  const [link,setLink]=useState(field(initial?.submissionLink));
   const [error,setError]=useState("");
   function save(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
     if(!title.trim()||!Number.isInteger(estimate)||estimate<5||estimate>6000||link.trim()&&!safeAssignmentLink(link.trim())){setError("Use a name, a duration from 5 to 6000 minutes and a valid HTTP(S) or ElevateU link.");return;}
-    const patch={title:title.trim(),subjectPath:subject||undefined,dueDate:due||undefined,dueTime:due?dueTime||undefined:undefined,estimateMinutes:estimate,kind,priority,instructions,submissionLink:link.trim()||undefined};
-    const r=row?updateAssignment(owner,row.id,patch,row.updatedAt):addAssignment(owner,patch);
+    const patch={title:title.trim(),examContext,dueAt:row?.dueDate===due&&field(row?.dueTime)===dueTime?row?.dueAt:undefined,subjectPath:subject||undefined,dueDate:due||undefined,dueTime:due?dueTime||undefined:undefined,estimateMinutes:estimate,kind,priority,instructions,submissionLink:link.trim()||undefined};
+    const r=row?updateAssignment(owner,row.id,patch,row.updatedAt):frequency!=="once"?addAssignmentSeries(owner,patch,frequency,count):addAssignment(owner,patch);
     if(r.ok)onSaved(r.assignment);else setError(r.error);
   }
   return <form className="assignment-card assignment-editor" onSubmit={save}>
@@ -82,6 +88,9 @@ function EditAssignment({owner,subjects,onSaved,onClose,row}:{owner:string;subje
       <label className="assignment-field">Estimated work (minutes)<input type="number" required min={5} max={6000} value={estimate} onChange={e=>setEstimate(Number(e.target.value))}/></label>
       <label className="assignment-field">Priority<select value={priority} onChange={e=>setPriority(e.target.value as AssignmentPriority)}>{Object.entries(assignmentPriorities).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
     </div>
+    <label className="assignment-field">Linked exam or class assessment <small>Optional context, e.g. Paper 2 / December mock. This does not add an official exam.</small><input value={examContext} onChange={e=>setExamContext(e.target.value)} maxLength={160} placeholder="Paper, mock or test"/></label>
+    {!row&&<div className="assignment-form-grid"><label className="assignment-field">Repeat deadline<select value={frequency} onChange={e=>setFrequency(e.target.value as typeof frequency)}><option value="once">Once</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="fortnightly">Every two weeks</option><option value="monthly">Monthly</option></select></label>{frequency!=="once"&&<label className="assignment-field">Number of occurrences<input type="number" min={1} max={24} required value={count} onChange={e=>setCount(Number(e.target.value))}/></label>}</div>}
+    {!row&&frequency!=="once"&&<p className="assignment-muted">Each deadline is a separate task, with its own progress. {due?repeatAssignmentDates(due,frequency,count).map(d=>formatDay(d)).join(" · "):"Choose the first deadline."}</p>}
     <label className="assignment-field">Instructions / brief<textarea value={instructions} onChange={e=>setInstructions(e.target.value)} maxLength={12000} rows={4} placeholder="Paste the teacher’s instructions, success criteria or required reading."/></label>
     <label className="assignment-field">Hand-in / submission link<input value={link} onChange={e=>setLink(e.target.value)} maxLength={2048} placeholder="https://…" inputMode="url"/><small>Opens the website you supply. ElevateU never submits your work for you.</small></label>
     {error&&<p role="alert" className="assignment-alert">{error}</p>}
@@ -138,6 +147,10 @@ function AssignmentWorkspace({owner,row,subjects,entries,requestPlan,onMessage,o
   const now=useNow(true,30000);
   const [deleteAsk,setDeleteAsk]=useState(false);
   const [fileWarning,setFileWarning]=useState("");
+  const [receiptLink,setReceiptLink]=useState(row.receiptLink??"");
+  const [receiptNote,setReceiptNote]=useState(row.receiptNote??"");
+  const [privateNote,setPrivateNote]=useState("");
+  const [progress,setProgress]=useState(row.progressPercent===undefined?"":String(row.progressPercent));
   const matching=entries.filter(e=>e.planKey===assignmentPlanKey(row.id)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   const future=matching.filter(e=>e.status!=="done"&&e.status!=="skipped"&&+new Date(e.date+"T"+e.time)>=now);
   const complete=matching.filter(e=>e.status==="done").reduce((sum,e)=>sum+e.duration,0);
@@ -158,7 +171,9 @@ function AssignmentWorkspace({owner,row,subjects,entries,requestPlan,onMessage,o
   function saveWorkspace(){
     const n=remaining.trim()===""?undefined:Number(remaining);
     if(n!==undefined&&(!Number.isInteger(n)||n<0||n>6000)){onMessage("Enter between 0 and 6000 minutes, or leave the remaining estimate blank.");return;}
-    const saved=update({draft,finalWork,feedback,remainingMinutes:n},"Assignment workspace saved.");
+    const notes=[...(row.history??[])];
+    for(const [kind,value,previous] of [["draft",draft,row.draft],["feedback",feedback,row.feedback]] as const){if(value!==previous&&value.trim())notes.unshift({id:crypto.randomUUID(),kind,text:value.slice(0,5000),createdAt:Date.now()});}
+    const saved=update({draft,finalWork,feedback,remainingMinutes:n,history:notes.slice(0,40)},"Assignment workspace saved.");
     if(saved){clearLocalDraft(owner,row.id);setPendingSave("Saved to this browser");}
   }
   function reload(){setVersion(row.updatedAt);setDraft(row.draft);setFinalWork(row.finalWork);setFeedback(row.feedback);setRemaining(row.remainingMinutes===undefined?"":String(row.remainingMinutes));clearLocalDraft(owner,row.id);setPendingSave(undefined);}
@@ -209,7 +224,14 @@ function AssignmentWorkspace({owner,row,subjects,entries,requestPlan,onMessage,o
         <div className="assignment-actions">{row.notebookId?<Link className={button+" primary"} href={"/hub?view=notebook&noteId="+encodeURIComponent(row.notebookId)}><BookOpen size={16}/>Open assignment note</Link>:<button type="button" className={button+" primary"} disabled={stale||dirty} onClick={createNote}><Plus size={17}/>Create Notebook page</button>}<Link className={button} href="/hub?view=notebook">Browse Notebook <ChevronRight size={14}/></Link></div>
         {row.submissionLink&&<a className={button} href={row.submissionLink} rel="noreferrer">Open submission page <ExternalLink size={16}/></a>}
         <p className="assignment-muted">This opens your hand-in link; we never submit or message your teacher for you.</p>
-        <label className="assignment-field">Submission status<select value={row.status} disabled={stale} onChange={e=>update({status:e.target.value as AssignmentStatus},"Assignment status updated.")}>{activeStatuses.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
+        <label className="assignment-field">Personal task status<select value={row.status} disabled={stale} onChange={e=>update({status:e.target.value as AssignmentStatus},"Personal assignment status updated.")}>{activeStatuses.filter(([id])=>!["submitted","returned"].includes(id)||id===row.status).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
+        <label className="assignment-field">Your hand-in record<select value={row.submissionState??"unrecorded"} disabled={stale} onChange={e=>update({submissionState:e.target.value as AssignmentSubmission,history:[{id:crypto.randomUUID(),kind:"submission" as const,text:assignmentSubmissionStates[e.target.value as AssignmentSubmission],createdAt:Date.now()},...(row.history??[])].slice(0,40)},"Personal hand-in record updated. Nothing was sent.")}>{Object.entries(assignmentSubmissionStates).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
+        {row.submittedAt&&<p className="assignment-muted">Hand-in recorded {new Date(row.submittedAt).toLocaleString("en-GB")}. Not verified by your school.</p>}
+        <label className="assignment-field">Receipt or hand-in evidence link<input value={receiptLink} onChange={e=>setReceiptLink(e.target.value)} placeholder="https://…" maxLength={2048}/></label><label className="assignment-field">Receipt notes<textarea value={receiptNote} onChange={e=>setReceiptNote(e.target.value)} rows={2} maxLength={4000}/></label>
+        <button className={button} type="button" disabled={stale} onClick={()=>{if(receiptLink.trim()&&!safeAssignmentLink(receiptLink.trim())){onMessage("Enter a valid receipt link.");return;}update({receiptLink:receiptLink.trim()||undefined,receiptNote},"Personal receipt saved.");}}>Save receipt</button>
+        {row.receiptLink&&<a href={row.receiptLink} rel="noreferrer">Open saved receipt</a>}
+        <label className="assignment-field">Progress (%) <small>Leave blank to estimate from your checklist. Does not change remaining minutes automatically.</small><input type="number" min={0} max={100} value={progress} onChange={e=>setProgress(e.target.value)} placeholder={String(assignmentProgress(row))}/></label>
+        <button className={button} type="button" disabled={stale} onClick={()=>{const n=progress===""?undefined:Number(progress);if(n!==undefined&&(!Number.isInteger(n)||n<0||n>100)){onMessage("Enter 0–100.");return;}update({progressPercent:n},"Progress saved.");}}>Save progress</button><p className="assignment-muted">{assignmentProgress(row)}% complete</p><progress value={assignmentProgress(row)} max={100}/>
       </div>
     </div>
     <div className="assignment-card">
@@ -223,6 +245,7 @@ function AssignmentWorkspace({owner,row,subjects,entries,requestPlan,onMessage,o
       <button type="button" className={button+" primary"} disabled={!dirty||stale} onClick={saveWorkspace}><Check size={16}/>Save workspace</button>{pendingSave&&<span className="assignment-muted" role="status"> {pendingSave}</span>}
       {dirty&&<p className="assignment-muted">Your working draft is separate from the saved workspace. Save when ready; browser-local drafts are kept when you switch assignments.</p>}
     </div>
+    <div className="assignment-card"><h3>Private notes & activity history</h3><p className="assignment-muted">Your own notes and saved draft/feedback versions, not messages from or to your school. Keeps the latest 40 entries.</p><label className="assignment-field">New private note<textarea rows={3} value={privateNote} onChange={e=>setPrivateNote(e.target.value)} maxLength={5000}/></label><button type="button" className={button} disabled={stale||!privateNote.trim()} onClick={()=>{if(update({history:[{id:crypto.randomUUID(),kind:"note" as const,text:privateNote.trim(),createdAt:Date.now()},...(row.history??[])].slice(0,40)},"Private note saved."))setPrivateNote("");}}>Add note</button><div className="assignment-history">{row.history?.map(h=><details key={h.id}><summary>{h.kind} · {new Date(h.createdAt).toLocaleString("en-GB")}</summary><p>{h.text}</p></details>)}</div></div>
     <div className="assignment-card assignment-danger">
       <h4>Remove assignment</h4><p className="assignment-muted">Removing keeps your existing calendar study blocks and Notebook pages. Locally attached files are removed.</p>
       {deleteAsk?<div className="assignment-actions"><button className={button} type="button" disabled={stale||dirty} onClick={()=>void deleteRow()}>Remove assignment and attachments</button><button className={button} type="button" onClick={()=>setDeleteAsk(false)}>Keep it</button></div>:<button type="button" className={button} onClick={()=>setDeleteAsk(true)}><Trash2 size={16}/>Remove…</button>}
@@ -243,24 +266,25 @@ function AssignmentsOwner({owner,subjects,examDates}:{owner:string;subjects:read
   const selection=pick.query===initial?pick.id:initial;
   const setSelection=(id:string|null)=>setPick({query:initial,id});
   const [query,setQuery]=useState("");
-  const [view,setView]=useState<AssignmentView>("all");
+  const [view,setView]=useState<AssignmentView>("todo");
   const [subjectFilter,setSubjectFilter]=useState("");
-  const [editing,setEditing]=useState<"new"|"existing"|null>(null);
+  const [sort,setSort]=useState<AssignmentSort>("deadline");
+  const [editing,setEditing]=useState<"new"|"existing"|"duplicate"|null>(null);
   const [message,setMessage]=useState("");
   const [settings,setSettings]=useState<Settings>(defaults);
   const [preview,setPreview]=useState<Preview>();
   const [excluded,setExcluded]=useState<Set<number>>(new Set());
   const [showPlan,setShowPlan]=useState(false);
-  const [today,setToday]=useState(()=>dateKey(new Date()));
-  useEffect(()=>{const timer=window.setInterval(()=>setToday(dateKey(new Date())),30_000);return()=>window.clearInterval(timer);},[]);
+  const now=useNow(true,30000);
+  const today=dateKey(new Date(now));
   const selected=rows.find(row=>row.id===selection);
   const effectiveSelection=selected;
-  const dueToday=rows.filter(r=>assignmentViewMatches(r,"today",today,addDay(weekStart(today),6))).length;
-  const dueWeek=rows.filter(r=>assignmentViewMatches(r,"week",today,addDay(weekStart(today),6))).length;
-  const overdue=rows.filter(r=>assignmentViewMatches(r,"overdue",today,addDay(weekStart(today),6))).length;
+  const dueToday=rows.filter(r=>assignmentViewMatches(r,"today",today,addDay(weekStart(today),6),now)).length;
+  const dueWeek=rows.filter(r=>assignmentViewMatches(r,"week",today,addDay(weekStart(today),6),now)).length;
+  const overdue=rows.filter(r=>assignmentViewMatches(r,"overdue",today,addDay(weekStart(today),6),now)).length;
   const completed=rows.filter(assignmentClosed).length;
-  const sorted=useMemo(()=>sortedAssignments(rows,today),[rows,today]);
-  const filtered=sorted.filter(r=>assignmentViewMatches(r,view,today,addDay(weekStart(today),6))&&(!subjectFilter||(subjectFilter==="general"?!r.subjectPath:r.subjectPath===subjectFilter))&&(!query.trim()||[r.title,r.instructions,r.source,subjects.find(s=>s.path===r.subjectPath)?.name].filter(Boolean).join(" ").toLowerCase().includes(query.trim().toLowerCase())));
+  const sorted=useMemo(()=>sortedAssignments(rows,today,sort),[rows,today,sort]);
+  const filtered=sorted.filter(r=>assignmentViewMatches(r,view,today,addDay(weekStart(today),6),now)&&(!subjectFilter||(subjectFilter==="general"?!r.subjectPath:r.subjectPath===subjectFilter))&&(!query.trim()||[r.title,r.instructions,r.source,subjects.find(s=>s.path===r.subjectPath)?.name].filter(Boolean).join(" ").toLowerCase().includes(query.trim().toLowerCase())));
   function showPreview(onlySelected:boolean){
     const candidates=onlySelected&&selected?[selected]:rows.filter(row=>!assignmentClosed(row));
     try{const plan=readPlan(owner,candidates,settings,examDates);setPreview({plan,ids:candidates.map(a=>a.id),settings,signature:sig(plan.drafts)});setExcluded(new Set());setShowPlan(true);setMessage("A suggested schedule is ready to review. Nothing has been added yet.");requestAnimationFrame(()=>document.getElementById("assignment-plan-preview")?.scrollIntoView({behavior:"smooth",block:"start"}));}
@@ -279,7 +303,7 @@ function AssignmentsOwner({owner,subjects,examDates}:{owner:string;subjects:read
       setMessage(count===chosen.length?count+" work block"+(count===1?"":"s")+" added to your existing study calendar.":count>=0?count+" of "+chosen.length+" reviewed blocks were added; others now conflict. Generate a fresh preview.":"Could not add your blocks. No schedule was changed.");
     }catch{setMessage("Could not validate your current calendar. Nothing was scheduled.");}
   }
-  function onSaved(row:StudentAssignment){setSelection(row.id);setEditing(null);setMessage("Assignment saved.");if(assignmentClosed(row))setView("completed");else setView("all");}
+  function onSaved(row:StudentAssignment){setSelection(row.id);setEditing(null);setMessage("Assignment saved.");if(assignmentClosed(row))setView("completed");else setView("todo");}
   if(identity!==owner)return <p role="status" className="assignment-card">Waiting for your private study space…</p>;
   return <div className="assignment-page">
     <section className="assignment-hero"><div><p className="assignment-eyebrow">My Desk / school work</p><h2>Assignments & Homework</h2><p>Collect deadlines, break big work into realistic steps and keep your drafts, resources and feedback together.</p></div><button className={button+" primary"} type="button" onClick={()=>{setEditing("new");setMessage("");}}><Plus size={20}/>New assignment</button></section>
@@ -297,15 +321,16 @@ function AssignmentsOwner({owner,subjects,examDates}:{owner:string;subjects:read
         {preview.plan.drafts.length>0?<><p className="assignment-muted">Only checked blocks will be added; uncheck anything that doesn’t fit.</p><div className="assignment-plan-blocks">{preview.plan.drafts.map((b,i)=><label key={b.planKey+b.date+b.time} className="assignment-plan-block"><input type="checkbox" checked={!excluded.has(i)} onChange={e=>setExcluded(before=>{const next=new Set(before);if(e.target.checked)next.delete(i);else next.add(i);return next;})}/><span><strong>{b.title.replace(/^Assignment: /,"")}</strong><small>{formatDay(b.date)} · {b.time} · {humanMinutes(b.duration)}</small></span></label>)}</div><button type="button" className={button+" primary"} disabled={excluded.size===preview.plan.drafts.length} onClick={confirmPlan}>Add {preview.plan.drafts.length-excluded.size} selected block{preview.plan.drafts.length-excluded.size===1?"":"s"} to calendar</button></>:<p className="assignment-muted">No suitable new blocks in this preview. Adjust your estimate, availability or deadline without overloading your week.</p>}
       </div>}
     </section>}
-    {editing&&<EditAssignment key={editing==="new"?"new":selected?.id??"edit"} owner={owner} subjects={subjects} row={editing==="existing"?selected:undefined} onSaved={onSaved} onClose={()=>setEditing(null)}/>}
+    {editing&&<EditAssignment key={editing+":"+(selected?.id??"new")} owner={owner} subjects={subjects} row={editing==="existing"?selected:undefined} template={editing==="duplicate"?selected:undefined} onSaved={onSaved} onClose={()=>setEditing(null)}/>}
     <div className="assignment-content-grid">
       <section className="assignment-card assignment-list" aria-label="Assignment list"><div className="assignment-section-heading"><h3>Homework desk</h3><span className="assignment-count">{filtered.length}</span></div>
         <nav className="assignment-tabs" aria-label="Assignment filters">{viewTabs.map(tab=><button type="button" key={tab.id} aria-pressed={view===tab.id} onClick={()=>setView(tab.id)}>{tab.label}</button>)}</nav>
         <label className="assignment-search"><Search size={17}/><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search assignments" aria-label="Search assignments"/></label>
         <label className="assignment-field">Filter by subject<select value={subjectFilter} onChange={e=>setSubjectFilter(e.target.value)}><option value="">All subjects</option><option value="general">General</option>{subjects.map(s=><option value={s.path} key={s.path}>{safeLabel(s)}</option>)}</select></label>
-        {filtered.length?<ul>{filtered.map(row=><li key={row.id}><button type="button" className={"assignment-row "+(effectiveSelection?.id===row.id?"selected":"")} aria-pressed={effectiveSelection?.id===row.id} onClick={()=>{if(selection!==row.id){setSelection(row.id);setEditing(null);}}}><span className="assignment-row-icon"><FileText size={19}/></span><span><strong>{row.title}</strong><small>{subjects.find(s=>s.path===row.subjectPath)?.name??"General"} · {assignmentKinds[row.kind]}</small><small>{row.dueDate?formatDay(row.dueDate)+(row.dueTime?" "+row.dueTime:""):"No deadline"} · {humanMinutes(row.estimateMinutes)}</small><HomeworkBadge row={row} today={today}/></span><ChevronRight size={16}/></button></li>)}</ul>:<div className="assignment-empty"><BookOpen size={32}/><strong>No assignments here</strong><p>{rows.length?"Try a different filter.":"Add your first task or import school deadlines."}</p>{!rows.length&&<button type="button" className={button} onClick={()=>setEditing("new")}>Add your first assignment</button>}</div>}
+        <label className="assignment-field">Sort by<select value={sort} onChange={e=>setSort(e.target.value as AssignmentSort)}><option value="deadline">Deadline</option><option value="priority">Priority</option><option value="recent">Recently updated</option><option value="title">Name</option><option value="progress">Least progress</option></select></label>
+        {filtered.length?<ul>{filtered.map(row=><li key={row.id}><button type="button" className={"assignment-row "+(effectiveSelection?.id===row.id?"selected":"")} aria-pressed={effectiveSelection?.id===row.id} onClick={()=>{if(selection!==row.id){setSelection(row.id);setEditing(null);}}}><span className="assignment-row-icon"><FileText size={19}/></span><span><strong>{row.title}</strong><small>{subjects.find(s=>s.path===row.subjectPath)?.name??"General"} · {assignmentKinds[row.kind]}</small><small>{row.dueDate?formatDay(row.dueDate)+(row.dueTime?" "+row.dueTime:""):"No deadline"} · {humanMinutes(row.estimateMinutes)}</small><HomeworkBadge row={row} today={today} now={now}/><small>{assignmentProgress(row)}% complete</small><progress aria-label="Assignment progress" value={assignmentProgress(row)} max={100}/></span><ChevronRight size={16}/></button></li>)}</ul>:<div className="assignment-empty"><BookOpen size={32}/><strong>No assignments here</strong><p>{rows.length?"Try a different filter.":"Add your first task or import school deadlines."}</p>{!rows.length&&<button type="button" className={button} onClick={()=>setEditing("new")}>Add your first assignment</button>}</div>}
       </section>
-      <div className="assignment-details">{effectiveSelection?<><section className="assignment-card assignment-selected-heading"><div><p className="assignment-eyebrow">{safeLabel(subjects.find(s=>s.path===effectiveSelection.subjectPath))}</p><h3>{effectiveSelection.title}</h3><p className="assignment-muted">{assignmentKinds[effectiveSelection.kind]} · {effectiveSelection.dueDate?"Deadline "+formatDay(effectiveSelection.dueDate)+(effectiveSelection.dueTime?" at "+effectiveSelection.dueTime:""):"No deadline"}</p><HomeworkBadge row={effectiveSelection} today={today}/>{effectiveSelection.source&&<span className="assignment-badge">Imported · {effectiveSelection.source}</span>}</div><div className="assignment-actions"><button type="button" className={button} onClick={()=>setEditing("existing")}>Edit details</button><Link href={assignmentHref(effectiveSelection.id)} className="assignment-textbutton">Workspace link</Link></div></section>
+      <div className="assignment-details">{effectiveSelection?<><section className="assignment-card assignment-selected-heading"><div><p className="assignment-eyebrow">{safeLabel(subjects.find(s=>s.path===effectiveSelection.subjectPath))}</p><h3>{effectiveSelection.title}</h3><p className="assignment-muted">{assignmentKinds[effectiveSelection.kind]} · {effectiveSelection.dueDate?"Deadline "+formatDay(effectiveSelection.dueDate)+(effectiveSelection.dueTime?" at "+effectiveSelection.dueTime:""):"No deadline"}</p><HomeworkBadge row={effectiveSelection} today={today} now={now}/>{effectiveSelection.examContext&&<p className="assignment-muted">Assessment: {effectiveSelection.examContext} · <Link href="/hub?view=exams">Exam timetable</Link></p>}{effectiveSelection.source&&<span className="assignment-badge">Imported · {effectiveSelection.source}</span>}</div><div className="assignment-actions"><button type="button" className={button} onClick={()=>setEditing("existing")}>Edit details</button><button type="button" className={button} onClick={()=>setEditing("duplicate")}>Reuse as new</button><Link href={assignmentHref(effectiveSelection.id)} className="assignment-textbutton">Workspace link</Link></div></section>
         <AssignmentWorkspace key={effectiveSelection.id+":"+String(editing==="existing")} owner={owner} row={effectiveSelection} subjects={subjects} entries={entries} requestPlan={()=>showPreview(true)} onMessage={setMessage} onRemove={()=>{setSelection(null);setEditing(null);setMessage("Assignment removed. Your calendar and Notebook were kept.");}}/></>:<section className="assignment-card assignment-empty"><FileText size={42}/><h3>Select an assignment</h3><p>Its instructions, checklist, time blocks, resources and work will appear here.</p><Link className="assignment-textbutton" href="/hub?view=school-imports">Import school assignments</Link></section>}</div>
     </div>
   </div>;

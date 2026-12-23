@@ -49,6 +49,7 @@ export function saveSchoolAssessment(owner:string,draft:AssessmentDraft,id?:stri
     if (!old&&existing.length>=1000) return {ok:false as const,message:"Your assessment history is full; remove or export an entry first."};
     const row=cleanAssessment({...draft,id:old?.id??crypto.randomUUID(),createdAt:old?.createdAt??now,updatedAt:Math.max(now,old?old.updatedAt+1:0)});
     if (!row) return {ok:false as const,message:"Check the required fields, assessment date and marks."};
+    if (draft.scheduledTime&&row.scheduledTime!==draft.scheduledTime||draft.durationMinutes!==undefined&&row.durationMinutes!==draft.durationMinutes) return {ok:false as const,message:"Enter a valid same-day assessment start and duration, or leave them blank."};
     return save(owner,[row,...existing.filter(item=>item.id!==row.id)]) ? {ok:true as const,id:row.id} : {ok:false as const,message:"Browser storage is full."};
   } catch {return {ok:false as const,message:"Could not save. Your existing history has not changed."};}
 }

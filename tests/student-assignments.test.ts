@@ -71,3 +71,26 @@ test("existing open blocks are only counted within deadline and after current ti
   const past=assignmentWorkload([a({dueDate:"2027-01-03"})],{entries:[],now,availability,blockMinutes:25,dailyMinutes:120});
   assert.equal(past.drafts.length,0);assert.equal(past.rows[0].reason,"deadline-passed");
 });
+
+test("repeat deadlines clamp months and create separate private tasks atomically",async()=>{
+  const {repeatAssignmentDates,assignmentProgress}=await import("../src/lib/studentAssignments");
+  const {addAssignmentSeries}=await import("../src/lib/studentAssignmentsStorage");
+  const s=store();let n=0;
+  assert.deepEqual(repeatAssignmentDates("2027-01-31","monthly",3),["2027-01-31","2027-02-28","2027-03-31"]);
+  assert.equal(addAssignmentSeries("student",{title:"Weekly task",dueDate:"2027-01-04",draft:"old",progressPercent:60},"weekly",3,s,1,()=>"r"+(++n)).ok,true);
+  const rows=readAssignments("student",s);
+  assert.deepEqual(rows.map(r=>r.dueDate),["2027-01-04","2027-01-11","2027-01-18"]);
+  assert.equal(rows[1].draft,"");assert.equal(assignmentProgress(rows[1]),0);
+  assert.equal(rows[0].seriesId,rows[2].seriesId);assert.equal(readAssignments("other",s).length,0);
+});
+
+test("personal progress and actual hand-in record remain independent, timed imports keep exact deadline",async()=>{
+  const {assignmentProgress,assignmentDeadline,assignmentClosed}=await import("../src/lib/studentAssignments");
+  const s=store(); const importedAt=+new Date("2027-01-05T13:14:00Z");
+  assert.equal(importSchoolAssignments("a",[{externalId:"1",source:"Classroom",title:"Maths",dueDate:"2027-01-05",dueTime:"13:14",dueAt:importedAt}],s,1,()=>"task").added,1);
+  assert.equal(assignmentDeadline(readAssignments("a",s)[0]),importedAt);
+  assert.equal(updateAssignment("a","task",{progressPercent:60,submissionState:"submitted",history:[{id:"n",kind:"note",text:"my own note",createdAt:2}]},1,s,2).ok,true);
+  const row=readAssignments("a",s)[0];assert.equal(assignmentClosed(row),false);assert.equal(assignmentProgress(row),60);assert.equal(row.submissionState,"submitted");assert.equal(row.history?.length,1);assert.equal(row.submittedAt,2);
+  assert.equal(assignmentViewMatches(row,"overdue","2027-01-05","2027-01-10",importedAt+1),true);
+  assert.equal(assignmentViewMatches(row,"upcoming","2027-01-05","2027-01-10",importedAt+1),false);
+});
