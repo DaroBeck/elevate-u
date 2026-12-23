@@ -5,66 +5,67 @@ import { useAccountOwner } from "@/components/auth/AccountStatus";
 import { dayKey, parseActivities, type HubActivity } from "@/lib/hubActivity";
 import { bankLocalPrefix, bankStorageKey } from "@/lib/questionBankStorage";
 
-const key = "elevateu:hub-activity:v1";
+const legacyKey = "elevateu:hub-activity:v1";
+const ownerPrefix = "elevateu:hub-activity:owner:v1:";
+export const ownedActivityKey = (owner: string) => ownerPrefix + encodeURIComponent(owner);
 const event = "elevateu:hub-activity";
 const empty: HubActivity[] = [];
-let lastRaw: string | null = null;
-let last = empty;
-
-function snapshot() {
+const cache = new Map<string, { raw: string | null; rows: HubActivity[] }>();
+function snapshot(key: string) {
   try {
-    const raw = localStorage.getItem(key);
-    if (raw !== lastRaw) { lastRaw = raw; last = parseActivities(raw); }
+    const raw = localStorage.getItem(key), previous = cache.get(key);
+    if (previous && previous.raw === raw) return previous.rows;
+    const rows = parseActivities(raw); cache.set(key, { raw, rows }); return rows;
   } catch { return empty; }
-  return last;
 }
-const combinedCache = new Map<string, { base: HubActivity[]; raw: string | null; data: HubActivity[] }>();
-function profileSnapshot(owner: string | null) {
-  const all = snapshot();
-  // Legacy question counts have no verified owner. Preserve them in their old
-  // store, never attach them to a different student's totals.
-  const raw = owner ? readProfileActivity(owner) : null;
-  const cacheKey = owner ?? "";
-  const cached = combinedCache.get(cacheKey);
-  if (cached?.base === all && cached.raw === raw) return cached.data;
-  const data = [...all.filter(row => row.kind !== "questions"), ...parseActivities(raw)];
-  combinedCache.set(cacheKey, { base: all, raw, data });
+const combinedCache = new Map<string, { owned: HubActivity[]; legacy: HubActivity[]; questions: HubActivity[]; data: HubActivity[] }>();
+/** Old device-wide focus rows are preserved, but never credited to a signed-in owner or a new reward. */
+export function readHubActivity(owner: string | null, includeGuestHistory = false): HubActivity[] {
+  if (!owner) return empty;
+  const owned = snapshot(ownedActivityKey(owner));
+  const legacy = includeGuestHistory && owner === "visitor" ? snapshot(legacyKey) : empty;
+  const questions = snapshot(bankStorageKey(owner, "activity"));
+  const key = `${owner}:${includeGuestHistory}`;
+  const previous = combinedCache.get(key);
+  if (previous?.owned === owned && previous.legacy === legacy && previous.questions === questions) return previous.data;
+  const data = [...new Map([...legacy.filter(row => row.kind !== "questions"), ...owned.filter(row => row.kind !== "questions"), ...questions].map(row => [row.id, row])).values()];
+  combinedCache.set(key, { owned, legacy, questions, data });
   return data;
 }
-function readProfileActivity(owner: string) {
-  try { return localStorage.getItem(bankStorageKey(owner, "activity")); }
-  catch { return null; }
-}
 function subscribe(callback: () => void) {
-  const change = (e: StorageEvent) => { if (!e.key || e.key === key || e.key.startsWith(bankLocalPrefix)) callback(); };
+  const change = (e: StorageEvent) => { if (!e.key || e.key === legacyKey || e.key.startsWith(ownerPrefix) || e.key.startsWith(bankLocalPrefix)) callback(); };
   window.addEventListener(event, callback);
   window.addEventListener("storage", change);
   return () => { window.removeEventListener(event, callback); window.removeEventListener("storage", change); };
 }
 export function useHubActivity() {
   const owner = useAccountOwner();
-  return useSyncExternalStore(subscribe, () => profileSnapshot(owner), () => empty);
+  return useSyncExternalStore(subscribe, () => readHubActivity(owner, true), () => empty);
+}
+export function useOwnedHubActivity() {
+  const owner = useAccountOwner();
+  return useSyncExternalStore(subscribe, () => readHubActivity(owner), () => empty);
 }
 /** Count one more marked question-bank question towards today, for this owner. */
 export function countBankQuestion(at: number, owner: string | null) {
   if (!owner) return;
   const id = `bank:${dayKey(at)}`;
   try {
-    const old = parseActivities(readProfileActivity(owner));
+    const key = bankStorageKey(owner, "activity");
+    const old = snapshot(key);
     const today = old.find(item => item.id === id);
     const row: HubActivity = { id, kind: "questions", endedAt: at, seconds: 0, questions: Math.min(500, (today?.questions ?? 0) + 1) };
-    localStorage.setItem(bankStorageKey(owner, "activity"), JSON.stringify([row, ...old.filter(item => item.id !== id)].slice(0, 1000)));
+    localStorage.setItem(key, JSON.stringify([row, ...old.filter(item => item.id !== id)].slice(0, 1000)));
     window.dispatchEvent(new Event(event));
   } catch { /* the score itself is still saved */ }
 }
-export function saveHubActivity(row: HubActivity) {
+export function saveHubActivity(row: HubActivity, owner: string | null) {
+  if (!owner) return false;
   try {
-    const old = snapshot();
+    const key = ownedActivityKey(owner);
+    const old = snapshot(key);
     if (old.some(item => item.id === row.id)) return true;
-    const raw = JSON.stringify([row, ...old].slice(0, 1000));
-    localStorage.setItem(key, raw);
-    lastRaw = raw;
-    last = parseActivities(raw);
+    localStorage.setItem(key, JSON.stringify([row, ...old].slice(0, 1000)));
     window.dispatchEvent(new Event(event));
     return true;
   } catch { return false; }

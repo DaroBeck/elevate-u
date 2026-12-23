@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { auth } from "@clerk/nextjs/server";
+import type { Prisma } from "@prisma/client";
 import { NextResponse } from "next/server";
 import { canopyIdPattern } from "@/lib/canopy";
 import { canopyEnabled } from "@/lib/canopyConfig";
@@ -18,6 +19,10 @@ const enabled=()=>canopyEnabled() && isDatabaseConfigured && isClerkConfigured;
 const identity=async()=>(await auth()).userId;
 const missing=()=>error("That study group is no longer available.",404);
 const noSession=()=>error("Sign in again to use this study group.",401);
+async function reflectionReady(db:Pick<Prisma.TransactionClient,"$queryRaw">) {
+  const [row]=await db.$queryRaw<{ready:boolean}[]>`SELECT to_regclass('"CanopyStudyReflection"') IS NOT NULL AS ready`;
+  return row?.ready===true;
+}
 const failure=()=>error("Couldn’t update study activity right now. Try again.",503);
 
 export async function GET(req:Request) {
@@ -44,7 +49,7 @@ export async function GET(req:Request) {
         SELECT l."id",l."subject",l."activity",l."detail",l."shared",l."source",l."seconds",l."startedAt",l."runningAt",l."completedAt",r."id" as "groupId",r."name" as "groupName"
         FROM "CanopyStudyLog" l JOIN "CanopyRoom" r ON r."id"=l."roomId"
         WHERE l."userId"=${userId} AND l."completedAt" IS NULL`,
-      prisma.$queryRaw<(Omit<LogRow,"detail"|"shared"> & {seat:number;you:boolean;kudos:number;cheered:boolean})[]>`
+      prisma.$queryRaw<(Omit<LogRow,"detail"|"shared"|"outcome"> & {seat:number;you:boolean;kudos:number;cheered:boolean})[]>`
         SELECT l."id",l."subject",l."activity",l."source",l."seconds",l."startedAt",l."runningAt",l."completedAt",
           m."seat",m."userId"=${userId} AS "you",
           (SELECT count(*)::integer FROM "CanopyKudos" k WHERE k."logId"=l."id") AS "kudos",
@@ -84,9 +89,15 @@ export async function GET(req:Request) {
         FROM bounds b LEFT JOIN breakdown w ON true ORDER BY w.day,w.subject`,
       prisma.$queryRaw<StudyGoal[]>`SELECT "subject","sessions" FROM "CanopyStudyGoal" WHERE "roomId"=${id}::uuid`,
     ]);
+    const reflectionAvailable=await reflectionReady(prisma);
+    const reflections=reflectionAvailable?await prisma.$queryRaw<{id:string;outcome:string}[]>`
+      SELECT l."id",r."outcome" FROM "CanopyStudyLog" l JOIN "CanopyStudyReflection" r ON r."logId"=l."id"
+      WHERE l."roomId"=${id}::uuid AND l."userId"=${userId} AND l."completedAt" IS NOT NULL
+      ORDER BY l."completedAt" DESC LIMIT 40`:[];
+    const outcomeById=new Map(reflections.map(row=>[row.id,row.outcome]));
     const [open]=openRows;
     const result:GroupStudy={
-      custom:subjects.map(x=>x.label),mine:mine.map(serialize),
+      reflectionAvailable,custom:subjects.map(x=>x.label),mine:mine.map(log=>({...serialize(log),outcome:outcomeById.get(log.id)})),
       open:open?serialize({id:open.id,subject:open.subject,activity:open.activity,detail:open.detail,shared:open.shared,source:open.source,seconds:open.seconds,startedAt:open.startedAt,runningAt:open.runningAt,completedAt:open.completedAt}):null,
       openGroup:open?{id:open.groupId,name:open.groupName}:null,
       feed:feed.map(({startedAt,runningAt,completedAt,...fields})=>({...fields,startedAt:startedAt.toISOString(),runningAt:runningAt?.toISOString()??null,completedAt:completedAt?.toISOString()??null})),
@@ -180,7 +191,13 @@ export async function POST(req:Request) {
         SELECT "id","subject","activity","detail","shared","source","seconds","startedAt","runningAt","completedAt"
         FROM "CanopyStudyLog" WHERE "id"=${id}::uuid AND "roomId"=${room}::uuid AND "userId"=${userId} FOR UPDATE`;
       if(!log) return error("That activity is no longer available.",404);
-      if(action==="adjust") {
+      if(action==="reflection"&&log.completedAt) {
+        if(!await reflectionReady(tx))return error("Private reflection storage isn’t connected to this preview.",503);
+        const outcome=data.outcome===""?"":cleanStudyText(data.outcome,160);
+        if(outcome===null)return error("Use up to 160 characters.");
+        await tx.$executeRaw`INSERT INTO "CanopyStudyReflection" ("logId","outcome") VALUES (${id}::uuid,${outcome})
+          ON CONFLICT ("logId") DO UPDATE SET "outcome"=excluded."outcome"`;
+      } else if(action==="adjust") {
         const seconds=data.seconds;
         if(typeof seconds!=="number" || !Number.isInteger(seconds) || seconds<1 || seconds>43200)
           return error("Enter a duration greater than zero and no more than 12 hours.");

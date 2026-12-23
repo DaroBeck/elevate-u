@@ -2,6 +2,10 @@
 
 import { OpenTimerButton } from "@/components/studyTimer/OpenTimerButton";
 import { Forest } from "./Forest";
+import { GardenWorldPanel } from "./GardenWorldPanel";
+import { useGardenWorld } from "./gardenWorldStorage";
+import { useAccountOwner } from "@/components/auth/AccountStatus";
+import type { StudySubject } from "@/lib/studyWorkspace";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Check, Lock, Sprout, Trees } from "lucide-react";
@@ -70,14 +74,14 @@ function Grove({ trees, canopy }: { trees: GroveTree[]; canopy: boolean }) {
       <h3 id="garden-grove" className="flex items-center gap-2 font-bold"><Trees className="size-5 text-emerald-500" aria-hidden="true" /> Your grove</h3>
       <Link className="hub-link" href="/hub?view=canopy" scroll={false}>{canopy ? "Open Canopy" : "About Canopy"}<ArrowRight className="size-4" aria-hidden="true" /></Link>
     </div>
-    <p className="mt-1 text-sm text-secondary">Trees you’ve grown with friends. Finish a shared Canopy focus session with at least one friend and a tree is planted here.</p>
+    <p className="mt-1 text-sm text-secondary">Grow one tree per group per day with friends. Complete an opt-in shared stopwatch session of at least five minutes on the same day as a friend in a private Canopy group. You also keep all of your earlier trees.</p>
     {trees.length ? <>
       <div className="mt-4 flex flex-wrap items-end gap-1" aria-label={`${trees.length} ${trees.length === 1 ? "tree" : "trees"} grown together`}>
         {trees.slice(0, 40).map((tree, i) => <Plant key={tree.id} stage={i % 5 === 0 ? 7 : 6} className="size-11" />)}
         {trees.length > 40 && <span className="text-sm font-semibold text-secondary">+{trees.length - 40}</span>}
       </div>
       <ul className="mt-3 flex flex-wrap gap-2 text-xs">{groups.map(g => <li key={g.room} className="rounded-full bg-emerald-500/10 px-3 py-1 font-semibold text-emerald-600">{g.name} · {g.count} {g.count === 1 ? "tree" : "trees"}</li>)}</ul>
-    </> : <p className="mt-4 rounded-xl border border-dashed border-[var(--surface-border)] p-4 text-sm text-secondary">{canopy ? "No trees yet. Start a study group in Canopy and focus together to plant your first one." : "No trees yet. Focus with friends in a study group and the trees you grow together will appear here."}</p>}
+    </> : <p className="mt-4 rounded-xl border border-dashed border-[var(--surface-border)] p-4 text-sm text-secondary">{canopy ? "No shared trees yet. Open a private Canopy group and study with friends to plant your first tree." : "No shared trees yet. Shared Canopy gardens become available with group study."}</p>}
   </section>;
 }
 
@@ -95,8 +99,10 @@ function Habitat({ stage, seed }: { stage: number; seed: typeof gardenSeeds[numb
   </div>;
 }
 
-export function Garden({ studiedDays, rows, now, compact = false, canopy = false }: { studiedDays: number; rows: HubActivity[]; now: number; compact?: boolean; canopy?: boolean }) {
-  const plant = gardenGrowth(studiedDays);
+export function Garden({ studiedDays, rows, now, compact = false, canopy = false, subjects, ownedRows }: { studiedDays: number; rows: HubActivity[]; now: number; compact?: boolean; canopy?: boolean; subjects?: readonly StudySubject[]; ownedRows?: HubActivity[] }) {
+  const owner = useAccountOwner();
+  const durableWorld = useGardenWorld(owner);
+  const plant = gardenGrowth(Math.max(studiedDays, durableWorld.evidence.days.length));
   const trees = useGrove();
   const seed = gardenSeed(useGardenSeed(), plant.days);
   const [selectedWeek, setSelectedWeek] = useState<number | null>(null);
@@ -120,6 +126,7 @@ export function Garden({ studiedDays, rows, now, compact = false, canopy = false
   const fullDate = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" });
   const didStudyToday = gardenWeekDays(rows, bed[bed.length - 1].start, now).some(day => day.date.toDateString() === new Date(now).toDateString() && day.complete);
   return <div className="min-w-0 space-y-4">
+    <GardenWorldPanel rows={ownedRows} now={now} subjects={subjects} />
     <section className="hub-card grid min-w-0 items-stretch gap-5 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" aria-labelledby="garden-plant">
       <Habitat stage={plant.index} seed={seed} />
       <div className="min-w-0 self-center">
@@ -134,7 +141,7 @@ export function Garden({ studiedDays, rows, now, compact = false, canopy = false
         </div>
       </div>
     </section>
-    <Forest rows={rows} now={now} grove={trees} />
+    <Forest rows={rows} now={now} grove={trees} savedTrees={durableWorld.forest} />
     <section className="hub-card p-4 sm:p-6" aria-labelledby="garden-seeds">
       <h3 id="garden-seeds" className="flex items-center gap-2 font-bold"><Sprout className="size-5 text-accent" aria-hidden="true" /> Seed collection</h3>
       <p className="mt-1 text-sm text-secondary">Pick a seed to change how your plant looks. Switching keeps all your growth.</p>
@@ -142,7 +149,7 @@ export function Garden({ studiedDays, rows, now, compact = false, canopy = false
         {gardenSeeds.map(option => {
           const locked = plant.days < option.days;
           return <button key={option.id} type="button" aria-disabled={locked || undefined} aria-pressed={seed.id === option.id}
-            onClick={() => { if (!locked) chooseGardenSeed(option.id); }}
+            onClick={() => { if (!locked) chooseGardenSeed(option.id, owner); }}
             className="garden-choice grid min-h-24 min-w-0 justify-items-center gap-1 rounded-xl border border-[var(--surface-border)] p-2 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
             <Plant stage={locked ? 0 : 7} seed={option} className="size-14" />
             <span className="text-sm font-semibold">{option.name}</span>

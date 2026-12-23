@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Trees } from "lucide-react";
+import { Trees, ChevronLeft, ChevronRight } from "lucide-react";
 import { forestSpecies, forestSummary, forestTrees, minimumTreeMinutes, rangeStart, type ForestRange, type ForestTree } from "@/lib/forest";
 import { formatStudyTime, type HubActivity } from "@/lib/hubActivity";
 import type { GroveTree } from "@/lib/garden";
@@ -40,13 +40,17 @@ const ranges: [ForestRange, string][] = [["day", "Today"], ["week", "This week"]
 const date = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
 
 /** A Forest-style plot: every focus session grows a tree, sized by how long you stayed. */
-export function Forest({ rows, now, grove }: { rows: HubActivity[]; now: number; grove: readonly GroveTree[] }) {
+export function Forest({ rows, now, grove, savedTrees = [] }: { rows: HubActivity[]; now: number; grove: readonly GroveTree[]; savedTrees?: readonly ForestTree[] }) {
   const [range, setRange] = useState<ForestRange>("week");
+  const [page, setPage] = useState(0);
   const from = rangeStart(range, now);
-  const own = forestTrees(rows, now).filter(t => t.at >= from);
+  const own = [...new Map([...savedTrees, ...forestTrees(rows, now)].map(tree=>[tree.id,tree])).values()].filter(t => t.at >= from && t.at <= now);
   const shared: (ForestTree & { together: true; room: string })[] = grove.filter(t => t.at >= from && t.at <= now)
     .map(t => ({ id: "g:" + t.id, at: t.at, minutes: 0, size: 3, subject: "With " + t.name, species: 0, together: true, room: t.name }));
-  const trees = [...own, ...shared].sort((a, b) => a.at - b.at).slice(-144);
+  const ordered = [...own, ...shared].sort((a, b) => a.at - b.at);
+  const pages = Math.max(1, Math.ceil(ordered.length / 144)), currentPage = Math.min(page, pages - 1);
+  const end = ordered.length - currentPage * 144;
+  const trees = ordered.slice(Math.max(0,end-144),end);
   const summary = forestSummary(own);
   const n = Math.max(4, Math.ceil(Math.sqrt(trees.length + 1)));
   const w = 34, h = 19, width = n * w + 40, top = 52, height = top + n * h + 26;
@@ -61,7 +65,7 @@ export function Forest({ rows, now, grove }: { rows: HubActivity[]; now: number;
         <p className="mt-1 text-sm text-secondary">Every focus session of {minimumTreeMinutes} minutes or more plants a tree. Stay 25 minutes for a bigger one, an hour for the biggest. Each subject grows its own kind.</p>
       </div>
       <div role="group" aria-label="Forest range" className="flex flex-wrap gap-1 rounded-full border border-[var(--surface-border)] p-1 text-sm">
-        {ranges.map(([id, name]) => <button key={id} type="button" aria-pressed={range === id} onClick={() => setRange(id)}
+        {ranges.map(([id, name]) => <button key={id} type="button" aria-pressed={range === id} onClick={() => {setRange(id);setPage(0);}}
           className="min-h-9 rounded-full px-3 font-semibold aria-pressed:bg-accent aria-pressed:text-primary">{name}</button>)}
       </div>
     </div>
@@ -76,6 +80,7 @@ export function Forest({ rows, now, grove }: { rows: HubActivity[]; now: number;
       </svg>
       {!trees.length && <p className="pb-4 text-center text-sm text-secondary">{range === "day" ? "Nothing planted yet today." : "Nothing planted in this period yet."} Start a focus session from the timer at the top of the page.</p>}
     </div>
+    {pages>1&&<div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs" aria-label="Forest pages"><button type="button" className="hub-soft disabled:opacity-50" disabled={currentPage===0} onClick={()=>setPage(currentPage-1)}><ChevronLeft className="size-4" aria-hidden/> Newer trees</button><span className="text-secondary">Page {currentPage+1} of {pages} · {ordered.length} trees</span><button type="button" className="hub-soft disabled:opacity-50" disabled={currentPage===pages-1} onClick={()=>setPage(currentPage+1)}>Older trees <ChevronRight className="size-4" aria-hidden/></button></div>}
     <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
       <div><dt className="text-xs text-secondary">Trees</dt><dd className="academia-title text-2xl">{summary.trees}{shared.length ? <span className="text-sm font-normal text-secondary"> +{shared.length} together</span> : null}</dd></div>
       <div><dt className="text-xs text-secondary">Focus time</dt><dd className="academia-title text-2xl">{formatStudyTime(summary.minutes * 60)}</dd></div>

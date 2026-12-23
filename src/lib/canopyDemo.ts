@@ -1,10 +1,11 @@
 import { canopyDurations, canopyReportReasons, cleanCanopyPlanText, freeCanopySeat, transitionTimer, visibleTimer, type CanopyRoom, type TimerAction } from "./canopy";
+import { canopyGardenMinimumSeconds, initialRoomSettings, parseRoomSettings, parseScheduledStudy, gardenDate, type RoomSettings, type ScheduledStudy, type CanopyWorld } from "./canopyWorld";
 import { activityKind, cleanStudyText, runningSeconds, type GroupStudy, type StudyGoal, type StudyLog } from "./canopyStudy";
 
 const KEY = "elevateu:canopy-preview:v1";
 export const CANOPY_SAMPLE_INVITE = "000000000000000000000002";
 const SAMPLE_PRIVATE = "00000000-0000-4000-8000-000000000002";
-type Room = CanopyRoom & { code:string; sample?:true; goal:StudyGoal|null; untimed?:true; startedAt?:number; elapsedMs?:number };
+type Room = CanopyRoom & { code:string; sample?:true; goal:StudyGoal|null; untimed?:true; startedAt?:number; elapsedMs?:number; space?:RoomSettings; sessions?:ScheduledStudy[] };
 type LocalLog = StudyLog & {room:string};
 type State = { rooms:Room[]; logs:LocalLog[]; blocked:string[]; reports:Record<string,string>; custom:string[]; cheers:string[] };
 const initialClock = {status:"ready" as const, remainingMs:1_500_000, deadline:null, durationMs:1_500_000};
@@ -18,20 +19,21 @@ function initial():State {
     ], logs:[], blocked:[], reports:{}, custom:[], cheers:[],
   };
 }
-let transient:State|undefined;
-function read():State {
+const transient=new Map<string,State>();
+const demoKey=(owner:string)=>owner==="visitor"?KEY:`${KEY}:${encodeURIComponent(owner)}`;
+function read(owner:string):State {
   try {
-    const json = window.localStorage.getItem(KEY);
+    const json = window.localStorage.getItem(demoKey(owner));
     if (json && json.length<400_000) {
       const state = JSON.parse(json) as State;
       if ([state.rooms,state.logs,state.blocked,state.custom,state.cheers].every(Array.isArray) && state.reports && typeof state.reports==="object") return state;
     }
   } catch { /* Use an in-memory preview when storage is not available. */ }
-  return transient ?? initial();
+  return transient.get(owner) ?? initial();
 }
-function save(state:State) {
-  transient=state;
-  try { window.localStorage.setItem(KEY,JSON.stringify(state)); }
+function save(state:State,owner:string) {
+  transient.set(owner,state);
+  try { window.localStorage.setItem(demoKey(owner),JSON.stringify(state)); }
   catch { /* The current tab can still demonstrate the feature. */ }
 }
 const stamp = (n:number) => new Date(n).toISOString();
@@ -46,7 +48,7 @@ function clientRoom(room:Room,now:number):CanopyRoom {
 }
 function personalLog(l:LocalLog):StudyLog {
   return {id:l.id,subject:l.subject,activity:l.activity,detail:l.detail,shared:l.shared,source:l.source,
-    seconds:l.seconds,startedAt:l.startedAt,runningAt:l.runningAt,completedAt:l.completedAt};
+    seconds:l.seconds,outcome:l.outcome,startedAt:l.startedAt,runningAt:l.runningAt,completedAt:l.completedAt};
 }
 function rankingSample(room:Room,now:number) {
   return room.sample?room.members.filter(m=>!m.you).map((member,i)=>{
@@ -82,7 +84,7 @@ function study(state:State,room:Room,offset:number,now:number):GroupStudy {
   ].sort((a,b)=>b.completedAt!.localeCompare(a.completedAt!)).slice(0,30);
   return {
     serverTime:now, custom:[...state.custom].sort(), mine:personal.slice(0,40),
-    open:open ? personalLog(open) : null, openGroup:openRoom ? {id:openRoom.id,name:openRoom.name}:null,
+    open:open ? personalLog(open) : null, reflectionAvailable:true, openGroup:openRoom ? {id:openRoom.id,name:openRoom.name}:null,
     feed, totals:room.members.map(m=>{
       const ls=m.you?sharedOwn:sample.filter(l=>l.seat===m.seat);
       return {...m,today:total(ls,today),week:total(ls,thisWeek),active:m.you&&open?.room===room.id&&open.shared&&!!open.runningAt,
@@ -135,6 +137,11 @@ function studyMutation(state:State,room:Room,p:Record<string,unknown>,now:number
   if(index<0) return fail("That activity is no longer available.",404);
   const log=state.logs[index];
   if (action==="delete") { state.logs.splice(index,1); return; }
+  if(action==="reflection"&&log.completedAt) {
+    const outcome=p.outcome===""?"":cleanStudyText(p.outcome,160);
+    if(outcome===null)return invalid("Use up to 160 characters.");
+    log.outcome=outcome;return;
+  }
   if (action==="adjust") {
     const s=p.seconds;
     if(typeof s!=="number"||!Number.isInteger(s)||s<1||s>43200) return invalid("Enter a duration greater than zero and no more than 12 hours.");
@@ -151,16 +158,25 @@ function studyMutation(state:State,room:Room,p:Record<string,unknown>,now:number
 }
 
 /** Fictional Canopy only; no network, real accounts, or shared backend. */
-export async function canopyDemoRequest(suffix:string,init?:RequestInit):Promise<Response> {
+export async function canopyDemoRequest(suffix:string,init?:RequestInit,owner="visitor"):Promise<Response> {
   if (typeof window==="undefined") return fail("The Canopy preview is available in your browser only.",503);
   init?.signal?.throwIfAborted();
   const [path,q]=suffix.split("?");
-  if (path!==""&&path!=="/study") return fail("That preview operation isn’t available.",404);
-  const state=read(), now=Date.now(), params=new URLSearchParams(q);
+  if (path!==""&&path!=="/study"&&path!=="/world") return fail("That preview operation isn’t available.",404);
+  const state=read(owner), now=Date.now(), params=new URLSearchParams(q);
   const member=(id:unknown)=>state.rooms.find(r=>r.id===id&&r.members.some(m=>m.you));
   const reply=(x:object)=>Response.json({ ...x,serverTime:now });
-  const saved=(x:object)=>{save(state);return reply(x);};
+  const saved=(x:object)=>{save(state,owner);return reply(x);};
   if (!init?.method||init.method==="GET") {
+    if(path==="/world") {
+      const room=member(params.get("room")); if(!room) return missing();
+      const garden=room.publicGroup?null:state.logs.filter(log=>log.room===room.id&&log.shared&&log.source==="timer"&&log.seconds>=canopyGardenMinimumSeconds&&log.completedAt)
+        .map(log=>({seat:room.members.find(m=>m.you)!.seat,you:true,day:gardenDate(Date.parse(log.completedAt!))}));
+      const world:CanopyWorld={settings:room.space??initialRoomSettings,
+        sessions:room.publicGroup?null:(room.sessions??[]).filter(session=>Date.parse(session.startsAt)+session.minutes*60_000>now).sort((a,b)=>a.startsAt.localeCompare(b.startsAt)),
+        garden,serverTime:now};
+      return reply(world);
+    }
     if(path==="/study") {
       const room=member(params.get("room")); if(!room) return missing();
       const offset=Number(params.get("weeksAgo")??0);
@@ -186,6 +202,27 @@ export async function canopyDemoRequest(suffix:string,init?:RequestInit):Promise
     if (!p||typeof p!=="object"||Array.isArray(p)) return invalid();
   } catch {return invalid();}
   const {action}=p, joined=member(p.room);
+  if (path==="/world") {
+    if(!joined) return missing();
+    if(!joined.host) return forbidden();
+    if(action==="settings") {
+      const settings=parseRoomSettings(p); if(!settings)return invalid("Choose a room type and safe subject label.");
+      joined.space=settings;return saved({saved:true});
+    }
+    if(joined.publicGroup)return forbidden();
+    if(action==="schedule") {
+      const session=parseScheduledStudy(p,now);if(!session)return invalid("Choose an upcoming time, a valid duration and a title without contact details.");
+      const upcoming=(joined.sessions??[]).filter(s=>Date.parse(s.startsAt)+s.minutes*60_000>now);
+      if(upcoming.length>=12)return fail("You already have 12 upcoming sessions.",409);
+      if(upcoming.some(row=>Date.parse(row.startsAt)<Date.parse(session.startsAt)+session.minutes*60_000&&Date.parse(row.startsAt)+row.minutes*60_000>Date.parse(session.startsAt)))return fail("That session overlaps with another scheduled session.",409);
+      joined.sessions=[...upcoming,{...session,id:crypto.randomUUID()}];return saved({saved:true});
+    }
+    if(action==="cancel") {
+      if(!joined.sessions?.some(s=>s.id===p.id))return missing();
+      joined.sessions=joined.sessions.filter(s=>s.id!==p.id);return saved({saved:true});
+    }
+    return invalid();
+  }
   if (path==="/study") {
     if(!joined) return missing();
     return studyMutation(state,joined,p,now)??saved({saved:true});

@@ -4,10 +4,11 @@ import { Activity, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Clock, Hea
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { canopyActivities, runningSeconds, studyDestination, studyWeekSummary, type GroupStudy, type StudyWeek, type StudyActivity, type StudyLog } from "@/lib/canopyStudy";
 import { CanopyLeaderboard, formatCanopyTime as format, useNicknames, type SeatNamer } from "./CanopyLeaderboard";
+import { useAccountOwner } from "@/components/auth/AccountStatus";
 import type { StudySubject } from "@/lib/studyWorkspace";
 
 type Props = {
-  room:string; subjects:StudySubject[]; view:"board"|"log";
+  room:string; subjects:StudySubject[]; view:"board"|"log"; suggestedSubject?:string;
   request:(suffix:string,init?:RequestInit)=>Promise<Response>;
   openGroup:(id:string)=>void;
 };
@@ -15,10 +16,10 @@ const soft="hub-soft min-h-11 justify-center";
 const input="mt-1.5 min-h-11 w-full rounded-xl border border-[var(--surface-border)] bg-primary-light px-3 text-sm";
 const clock=(s:number)=>`${String(Math.floor(s/3600)).padStart(2,"0")}:${String(Math.floor(s/60)%60).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
 const when=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",dateStyle:"medium",timeStyle:"short"});
-const draftKey=(room:string)=>"canopy-study-draft:"+room;
-function readDraft(room:string):{subject:string;activity:StudyActivity} {
+const draftKey=(room:string,owner:string)=>"canopy-study-draft:"+room+(owner==="visitor"?"":":"+encodeURIComponent(owner));
+function readDraft(room:string,owner:string):{subject:string;activity:StudyActivity} {
   try {
-    const x=JSON.parse(sessionStorage.getItem(draftKey(room))??"null");
+    const x=JSON.parse(sessionStorage.getItem(draftKey(room,owner))??"null");
     if(x && typeof x.subject==="string" && Object.hasOwn(canopyActivities,x.activity)) return x;
   } catch { /* browser storage is optional */ }
   return {subject:"",activity:"questions"};
@@ -92,16 +93,18 @@ function WeeklyGoal({data,busy,write,name}:{data:GroupStudy;busy:boolean;write:S
     </form>}
   </section>;
 }
-export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
+export function CanopyStudy({room,subjects,view,request,openGroup,suggestedSubject}:Props) {
+  const owner=useAccountOwner();
   const [data,setData]=useState<GroupStudy>();
   const [problem,setProblem]=useState("");
   const [notice,setNotice]=useState("");
   const [busy,setBusy]=useState(false);
   const [stamp,setStamp]=useState({now:0,offset:0});
-  const [draft,setDraft]=useState(()=>readDraft(room));
-  const [custom,setCustom]=useState("");
+  const [draft,setDraft]=useState(()=>suggestedSubject?{...readDraft(room,owner??"visitor"),subject:""}:readDraft(room,owner??"visitor"));
+  const [custom,setCustom]=useState(suggestedSubject??"");
   const [adding,setAdding]=useState(false);
   const [detail,setDetail]=useState("");
+  const [reflection,setReflection]=useState<{id:string;outcome:string}>();
   const [minutes,setMinutes]=useState("30");
   const [manual,setManual]=useState(false);
   const [shared,setShared]=useState(false);
@@ -112,7 +115,8 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
 
   const saved=subjects.map(s=>({value:"course:"+s.path,label:s.name,name:s.name,meta:[s.level,s.board].filter(Boolean).join(" · ")}));
   const extras=(data?.custom??[]).map(s=>({value:"custom:"+s,label:s,name:s,meta:"Personal"}));
-  const selection=[...saved,...extras].find(x=>x.value===draft.subject) ?? saved[0] ?? extras[0];
+  const matchingSubject=suggestedSubject?[...saved,...extras].find(x=>x.name.toLowerCase()===suggestedSubject.toLowerCase()||[x.name,x.meta].filter(Boolean).join(" ").toLowerCase()===suggestedSubject.toLowerCase()):undefined;
+  const selection=[...saved,...extras].find(x=>x.value===draft.subject) ?? matchingSubject ?? (!suggestedSubject?saved[0]??extras[0]:undefined);
   const subject=selection?.name;
   const destination=selection?.value.startsWith("course:") ? studyDestination(selection.value.slice(7),draft.activity) : undefined;
   const session=data?.openGroup?.id===room?data?.open:null;
@@ -150,8 +154,8 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
   },[session?.runningAt]);
 
   useEffect(()=>{
-    try { sessionStorage.setItem(draftKey(room),JSON.stringify(draft)); } catch { /* optional */ }
-  },[draft,room]);
+    try { if(owner)sessionStorage.setItem(draftKey(room,owner),JSON.stringify(draft)); } catch { /* optional */ }
+  },[draft,room,owner]);
 
   async function write(payload:Record<string,unknown>, message?:string) {
     if(busy) return false;
@@ -192,10 +196,16 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
     return <>
     <div className="mt-2 flex flex-wrap gap-2">
       <button type="button" className="hub-link min-h-10 px-2 text-xs" disabled={busy} onClick={beginCorrection}>{entry.completedAt?"Edit duration":"Finish with corrected time"}</button>
+      {entry.completedAt && data?.reflectionAvailable&&<button type="button" className="hub-link min-h-10 px-2 text-xs" disabled={busy} onClick={()=>setReflection({id:entry.id,outcome:entry.outcome??""})}>{entry.outcome?"Edit accomplishment":"Add accomplishment"}</button>}
       {entry.completedAt && <button type="button" className="hub-link min-h-10 px-2 text-xs" disabled={busy} onClick={()=>void write({action:"privacy",id:entry.id,shared:!entry.shared},entry.shared?"Activity made private.":"Activity shared with your group.")}>{entry.shared?"Make private":"Share with group"}</button>}
       {remove===entry.id ? <><button type="button" className={soft+" text-xs"} disabled={busy} onClick={()=>void write({action:"delete",id:entry.id},entry.completedAt?"Entry removed.":"Stopwatch discarded.").then(ok=>{if(ok)setRemove(undefined);})}>Confirm {entry.completedAt?"remove":"discard"}</button><button type="button" className="hub-link min-h-10 px-2 text-xs" onClick={()=>setRemove(undefined)}>Cancel</button></> :
         <button type="button" className="hub-link min-h-10 px-2 text-xs" disabled={busy} onClick={()=>setRemove(entry.id)}>{entry.completedAt?"Remove":"Discard"}</button>}
     </div>
+    {entry.completedAt&&reflection?.id===entry.id&&data?.reflectionAvailable&&<form className="mt-2 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3" onSubmit={e=>{e.preventDefault();void write({action:"reflection",id:entry.id,outcome:reflection.outcome},"Private accomplishment saved.").then(ok=>{if(ok)setReflection(undefined);});}}>
+      <label className="block text-sm font-semibold">What did you accomplish?<textarea className={input+" py-2"} rows={3} maxLength={160} value={reflection.outcome} onChange={e=>setReflection({...reflection,outcome:e.target.value})} placeholder="Finished the questions. Revisit the mistakes tomorrow." /></label>
+      <p className="mt-1 text-xs text-secondary">Only you can see this reflection, even when sharing your study log.</p>
+      <div className="mt-2 flex flex-wrap gap-2"><button className={soft} disabled={busy}>Save accomplishment</button><button className={soft} type="button" onClick={()=>setReflection(undefined)}>Cancel</button></div>
+    </form>}
     {correction?.id===entry.id&&<form className="mt-2 rounded-lg border border-[var(--surface-border)] p-3" onSubmit={async event=>{
       event.preventDefault();
       const seconds=Number(correction.minutes)*60+Number(correction.seconds);
@@ -247,7 +257,7 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
             <p className="text-xs text-secondary">{session.runningAt?"Stopwatch running":"Stopwatch paused"} · {session.shared?"Sharing with this group":"Private to you"}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" className={soft} disabled={busy} onClick={()=>void write({action:session.runningAt?"pause":"resume",id:session.id})}>{session.runningAt?"Pause":"Resume"}</button>
-              <button type="button" className={soft} disabled={busy} onClick={()=>void write({action:"finish",id:session.id},"Study time saved.")}>Finish & save</button>
+              <button type="button" className={soft} disabled={busy} onClick={()=>void write({action:"finish",id:session.id},"Study time saved.").then(ok=>{if(ok&&data.reflectionAvailable)setReflection({id:session.id,outcome:""});})}>Finish & save</button>
               {destination&&subject===session.subject&&draft.activity===session.activity&&<a className={soft} href={destination}>Open {canopyActivities[session.activity].toLowerCase()}</a>}
             </div>
             {logActions(session)}
@@ -260,15 +270,15 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
           {(!session&&!otherSession||manual)&& <form className="mt-3 space-y-3" onSubmit={save}>
             <label className="block text-sm">Subject
               <select className={input} required value={selection?.value??""} onChange={e=>setDraft(old=>({...old,subject:e.target.value}))}>
-                {!saved.length&&!extras.length&&<option value="">Add a subject to start</option>}
+                {(!selection||!saved.length&&!extras.length)&&<option value="">{suggestedSubject?"Choose or add "+suggestedSubject:"Add a subject to start"}</option>}
                 {saved.length>0&&<optgroup label="Subjects on my desk">{saved.map(s=><option key={s.value} value={s.value}>{s.label}{s.meta?" · "+s.meta:""}</option>)}</optgroup>}
                 {extras.length>0&&<optgroup label="Custom subjects">{extras.map(s=><option key={s.value} value={s.value}>{s.label}</option>)}</optgroup>}
               </select>
             </label>
             <label className="block text-sm">Activity<select className={input} value={draft.activity} onChange={e=>setDraft(old=>({...old,activity:e.target.value as StudyActivity}))}>{Object.entries(canopyActivities).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
-            <label className="block text-sm">{draft.activity==="other"?"Name your activity (private)":"Private note (optional)"}<input className={input} value={detail} required={draft.activity==="other"} onChange={e=>setDetail(e.target.value)} maxLength={160} placeholder={draft.activity==="other"?"E.g. UCAT mock review":"E.g. Cell structure practice"} /></label>
+            <label className="block text-sm">{draft.activity==="other"?"Name your activity & intention (private)":manual?"What did you work on? (private, optional)":"What do you intend to finish? (private, optional)"}<input className={input} value={detail} required={draft.activity==="other"} onChange={e=>setDetail(e.target.value)} maxLength={160} placeholder={draft.activity==="other"?"E.g. UCAT mock review":"E.g. Complete 10 cell structure questions"} /></label>
             {manual&&<label className="block text-sm">Minutes studied<input className={input} type="number" min={1} max={720} required value={minutes} onChange={e=>setMinutes(e.target.value)} /></label>}
-            <label className="flex items-start gap-2 text-sm"><input className="mt-1" type="checkbox" checked={shared} onChange={e=>setShared(e.target.checked)}/><span>Share subject, activity type and study time with this group. Private notes are never shared.</span></label>
+            <label className="flex items-start gap-2 text-sm"><input className="mt-1" type="checkbox" checked={shared} onChange={e=>setShared(e.target.checked)}/><span>Share subject, activity type and study time with this group. In a private group, a completed stopwatch session of at least five minutes also grows the group garden. Private notes are never shared.</span></label>
             <div className="flex flex-wrap items-center gap-2">
               <button className={soft} disabled={busy||!subject}>{manual?"Save manual log":"Start stopwatch"}</button>
               {!manual&&destination&&<p className="text-xs text-secondary">You can open the ElevateU resource after starting.</p>}
@@ -286,7 +296,8 @@ export function CanopyStudy({room,subjects,view,request,openGroup}:Props) {
             <ul className="mt-4 space-y-2">{data.mine.map(entry=><li key={entry.id} className="rounded-xl border border-[var(--surface-border)] p-3 text-sm">
               <p className="break-words font-semibold">{entry.subject} · {format(entry.seconds)}</p>
               <p className="text-xs text-secondary">{canopyActivities[entry.activity]} · {entry.source==="manual"?"Manual log":"Stopwatch"}</p>
-              {entry.detail&&<p className="mt-1 break-words text-xs"><LockKeyhole className="mr-1 inline size-3" aria-hidden="true"/>{entry.detail}</p>}
+              {entry.detail&&<p className="mt-2 break-words text-xs"><LockKeyhole className="mr-1 inline size-3" aria-hidden="true"/><strong>{entry.source==="timer"?"Intention: ":"Study note: "}</strong>{entry.detail}</p>}
+              {entry.outcome&&<p className="mt-1 break-words text-xs"><LockKeyhole className="mr-1 inline size-3" aria-hidden="true"/><strong>Accomplishment: </strong>{entry.outcome}</p>}
               {entry.completedAt&&<time className="text-xs text-secondary" dateTime={entry.completedAt}>{when.format(new Date(entry.completedAt))}</time>}
               <p className="mt-1 text-xs text-secondary">{entry.shared?"Shared with this group":"Private to you"}</p>
               {logActions(entry)}

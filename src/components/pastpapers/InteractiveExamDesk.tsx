@@ -74,12 +74,12 @@ export function InteractiveExamDesk({exam,accountKey, archivePaper}:{ archivePap
       storeDeskProgress(exam.id, finished ? { finishedAt: deadline } : { deadline });
       if (finished) storeSyncedDeskCompletion(exam.id, deadline);
       if (finished) saveHubActivity({ id: `desk:${exam.id}:${deadline}`, kind: "paper",
-        endedAt: deadline, seconds: clock.total, questions: totalAnswered });
+        endedAt: deadline, seconds: clock.total, questions: totalAnswered }, accountKey);
     } else {
       // A checked state can also be recovered when reopening a finished pre-checklist desk.
       storeDeskProgress(exam.id, status === "finished" ? { finishedAt: 1 } : {});
     }
-  }, [workReady, clock, exam.id, finished, totalAnswered]);
+  }, [workReady, clock, exam.id, finished, totalAnswered, accountKey]);
 
   function save(next:ExamWork){
     live.current=next;setWork(next);
@@ -97,7 +97,7 @@ export function InteractiveExamDesk({exam,accountKey, archivePaper}:{ archivePap
       storeDeskProgress(exam.id, { finishedAt: endedAt });
       storeSyncedDeskCompletion(exam.id, endedAt);
       saveHubActivity({ id: `desk:${exam.id}:${endedAt}`, kind: "paper", endedAt,
-        seconds: examActiveSeconds(previous.total, clockLeft(previous, time)), questions: totalAnswered });
+        seconds: examActiveSeconds(previous.total, clockLeft(previous, time)), questions: totalAnswered }, accountKey);
     }
     setNow(time);save({...live.current,clock:next});setFinishConfirm(false);
   }

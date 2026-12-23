@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useAccountOwner } from "@/components/auth/AccountStatus";
 import { useEffect, useMemo, useState } from "react";
 import { saveHubActivity, useHubActivity } from "@/components/hub/hubActivityStorage";
 import { useStudy } from "@/components/study/studyStorage";
@@ -53,54 +54,56 @@ export function useSubjectChoices(): TimerSubject[] {
 function newId() { return "timer:" + (crypto.randomUUID?.() ?? Math.random().toString(36).slice(2)); }
 
 export function useTimerActions() {
+  const owner = useAccountOwner();
   const rows = useHubActivity();
   const questionsToday = () => questionsOn(rows, Date.now());
-  const commit = (next: TimerState) => setTimer(next);
+  const commit = (next: TimerState) => setTimer(next, owner);
   const finish = (show = true) => {
-    const result = finishSession(getTimer(), Date.now(), questionsToday());
-    if (result.activity) saveHubActivity(result.activity);
+    const result = finishSession(getTimer(owner), Date.now(), questionsToday());
+    if (result.activity) saveHubActivity(result.activity, owner);
     commit(result.state);
-    if (show && result.summary) showSummary(result.summary);
+    if (show && result.summary) showSummary(result.summary, owner);
   };
   return {
     start(subject: TimerSubject) {
-      const current = getTimer();
+      const current = getTimer(owner);
       if (current.session) {
         if (current.session.subject.key === subject.key) { commit(resumeSession(current, Date.now())); return; }
         finish(false);
       }
-      commit(startSession(getTimer(), subject, Date.now(), questionsToday(), newId()));
+      commit(startSession(getTimer(owner), subject, Date.now(), questionsToday(), newId()));
     },
-    pause() { commit(pauseSession(getTimer(), Date.now())); },
-    resume() { commit(resumeSession(getTimer(), Date.now())); },
+    pause() { commit(pauseSession(getTimer(owner), Date.now())); },
+    resume() { commit(resumeSession(getTimer(owner), Date.now())); },
     finish,
-    setMode(mode: TimerState["mode"]) { const t = getTimer(); if (!t.session) commit({ ...t, mode }); },
-    setMinutes(patch: Partial<Pick<TimerState, "countdownMinutes" | "focusMinutes" | "breakMinutes">>) { commit({ ...getTimer(), ...patch }); },
+    setMode(mode: TimerState["mode"]) { const t = getTimer(owner); if (!t.session) commit({ ...t, mode }); },
+    setMinutes(patch: Partial<Pick<TimerState, "countdownMinutes" | "focusMinutes" | "breakMinutes">>) { commit({ ...getTimer(owner), ...patch }); },
     open(tab?: "timer" | "groups" | "boards" | "insights") { setTimerUi({ open: true, ...(tab ? { tab } : {}) }); },
   };
 }
 
 /** Moves countdowns and Pomodoros on when their time is up; mounted once per tab. */
 export function useTimerTicker() {
+  const owner = useAccountOwner();
   const timer = useTimer();
   const rows = useHubActivity();
   const active = Boolean(timer.session?.runningSince || timer.session?.breakEndsAt);
   const now = useNow(active, 1000);
   useEffect(() => {
     if (!active) return;
-    const { state, due } = tick(getTimer(), now);
+    const { state, due } = tick(getTimer(owner), now);
     if (!due) return;
     if (due === "finish") {
       const result = finishSession(state, now, questionsOn(rows, now));
-      if (result.activity) saveHubActivity(result.activity);
-      setTimer(result.state);
-      if (result.summary) showSummary(result.summary);
+      if (result.activity) saveHubActivity(result.activity, owner);
+      setTimer(result.state, owner);
+      if (result.summary) showSummary(result.summary, owner);
       chime();
     } else {
-      setTimer(state);
+      setTimer(state, owner);
       chime();
     }
-  }, [active, now, rows]);
+  }, [active, now, rows, owner]);
 }
 
 function chime() {

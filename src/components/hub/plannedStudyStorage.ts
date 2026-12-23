@@ -126,7 +126,7 @@ export function finishPlannedStudy(owner: string, id: string, receipt: PlannedRe
   if (savedReceipt.seconds > 0 && !saveHubActivity({
     ...savedReceipt, id: "plan:" + id, kind: paper ? "paper" : "focus",
     ...(paper ? {paperDetails: run.details} : {details: run.details}),
-  })) return "storage";
+  }, owner)) return "storage";
 
   try {
     const key = plannerStorageKey(owner), existing = parsePlanner(localStorage.getItem(key) ?? "[]");

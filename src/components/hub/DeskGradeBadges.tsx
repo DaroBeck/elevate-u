@@ -9,6 +9,9 @@ import {
 } from "@/lib/deskGrades";
 import type { SavedPaperScore } from "@/lib/paperChecklist";
 import type { StudySubject } from "@/lib/studyWorkspace";
+import { useAccountOwner } from "@/components/auth/AccountStatus";
+import { reachedStudyTarget } from "@/lib/studyRewards";
+import { recordTargetMedal } from "./studyRewardsStorage";
 
 const browserEvent = "elevateu:desk-grades-changed";
 const storageKey = (user: string, path: string) => `elevateu:desk-grades:v1:${user}:${path}`;
@@ -22,6 +25,7 @@ const control = "min-h-11 w-full min-w-0 rounded-lg border border-[var(--surface
 const label = "grid min-w-0 gap-1 text-sm font-semibold";
 
 export function DeskGradeBadges({ subject, userId, scores }: { subject: StudySubject; userId: string; scores: readonly SavedPaperScore[] }) {
+  const owner=useAccountOwner();
   const key=storageKey(userId,subject.path);
   const raw=useSyncExternalStore(subscribe,()=>{try{return localStorage.getItem(key);}catch{return null;}},getServerSnapshot);
   const values=decodeDeskGrades(raw);
@@ -43,6 +47,19 @@ export function DeskGradeBadges({ subject, userId, scores }: { subject: StudySub
   },[subject.path,shouldLoad,options]);
   const practice=(current?.kind==="paper" || open) ? rollingPracticeGrade(subject,scores,options?.rows) : undefined;
   const evidence = current?.kind==="total" ? current.result : current?.kind==="paper" ? practice : undefined;
+  // Only use one official, exact row's descending grades to compare above-target
+  // results. If several comparable labels exist, an exact match still counts.
+  const evidenceLabels=current?.kind==="total"?[current.result.label]:practice?.entries.map(entry=>entry.label)??[];
+  const matchingRows=options?.rows.filter(row=>evidenceLabels.includes(gradeRowLabel(row)))??[];
+  const order=matchingRows[0]?.thresholds.map(([label])=>label)??[];
+  const comparableOrder=matchingRows.length>0&&matchingRows.every(row=>JSON.stringify(row.thresholds.map(([label])=>label))===JSON.stringify(order))?order:[];
+  // Saved paper score history was originally device-wide. Never award a signed-in
+  // account from that unowned history; a manually saved whole-qualification result
+  // is explicitly scoped to the account.
+  const targetHit=(owner === "visitor" || current?.kind === "total") && reachedStudyTarget(values.target,evidence,comparableOrder);
+  useEffect(()=>{
+    if(owner && owner===userId && targetHit) recordTargetMedal(owner,Date.now());
+  },[owner,userId,targetHit]);
   const grade = current?.kind==="school" ? current.grade : evidence?.grade;
   const basis = current?.kind==="school" ? "School prediction" : evidence?.kind==="component" ? "Paper indication"
     : current?.kind==="paper" || evidence?.kind==="qualification" ? "Practice grade" : "Current";

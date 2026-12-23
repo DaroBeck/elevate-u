@@ -48,7 +48,7 @@ export function quickFocus(userId:string,minutes:10|25|45,start=false) {
   if(!start)return "ready";
   const now=Date.now();
   const expired=finishFocus(saved,now);
-  if(expired.activity&&!saveHubActivity(expired.activity))return "unavailable";
+  if(expired.activity&&!saveHubActivity(expired.activity,userId))return "unavailable";
   try {
     const next=startFocus({...expired.state,mode:"sprint",sprint:minutes},"focus:"+crypto.randomUUID(),now);
     localStorage.setItem(storageKey(userId),JSON.stringify(next));
@@ -95,7 +95,7 @@ export function FocusTimer({ userId, compact = false, savedSubjects }: { userId:
     const current=read(userId);
     if(!current.run||current.run.id!==id)return;
     const result=finishFocus(current,at);
-    const saved=!result.activity||saveHubActivity(result.activity);
+    const saved=!result.activity||saveHubActivity(result.activity,userId);
     write(userId,result.state);
     setWatered(saved && result.activity && timeLeft(current.run,at)===0 ? id : "");
     setNote(saved?result.note:"This browser couldn’t save the focus time.");

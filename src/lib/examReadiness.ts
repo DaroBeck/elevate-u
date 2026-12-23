@@ -76,6 +76,10 @@ export function recordReadinessTimedStart(store:TimedStore,owner:string,archive:
     store.setItem(k,JSON.stringify({start,completed:prev.completed}));
   }catch{/* optional device storage */}
 }
+export function ownsReadinessTimedStart(store:Pick<Storage,"getItem">,owner:string,archive:string,key:string,start:number|undefined){
+  if(!start)return false;
+  try{return JSON.parse(store.getItem(timedKey(owner,archive,key))??"{}").start===start;}catch{return false;}
+}
 export function recordReadinessTimedFinish(store:TimedStore,owner:string,archive:string,key:string,start:number|undefined,finish:number){
   try{
     const k=timedKey(owner,archive,key),prev=JSON.parse(store.getItem(k)??"{}");

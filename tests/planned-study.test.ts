@@ -27,7 +27,7 @@ function fakeBrowser(initial: Record<string,string> = {}) {
   return {
     write: fakeStorage.setItem,
     block(key:string){blocked=key;},
-    activities:()=>JSON.parse(data.get("elevateu:hub-activity:v1")??"[]"),
+    activities:()=>[...data].filter(([key])=>key.startsWith("elevateu:hub-activity:owner:v1:")).flatMap(([,value])=>JSON.parse(value)),
     plan:(owner:string)=>JSON.parse(data.get(plannerStorageKey(owner))??"[]") as PlannerEntry[],
   };
 }
