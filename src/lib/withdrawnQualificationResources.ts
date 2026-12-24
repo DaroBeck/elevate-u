@@ -1,3 +1,4 @@
+import pearsonDeeperGceDec24_6 from "./paperArchives/addons/pearson-deeper-gce-dec24-6.json";
 import pearsonOfficialCompanionsDec24_2 from "./paperArchives/addons/pearson-official-companions-dec24-2.json";
 import pearsonInternationalSupplementDec24_2 from "./paperArchives/addons/pearson-international-supplement-dec24-2.json";
 import pearsonDeeperGceDec24_5 from "./paperArchives/addons/pearson-deeper-gce-dec24-5.json";
@@ -142,6 +143,7 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...(newlyVerifiedPublisherResources[key] ?? []),
     ...((btecQcfUnitSpecifications as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((btecLegacySupplementDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperGceDec24_6 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonOfficialCompanionsDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonInternationalSupplementDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonDeeperGceDec24_5 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
