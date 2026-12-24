@@ -60,6 +60,209 @@ const names = (titles: string[], detail?: string): WithdrawalRecord[] => titles.
 // the same subject, a regional withdrawal only, an upcoming final sitting or BTECs.
 export const withdrawalCollections: readonly WithdrawalCollection[] = [
   {
+    "id": "legacy-pearson-elc",
+    "title": "Earlier Pearson Edexcel Entry Level Certificates",
+    "scope": "Entry level · Pearson Edexcel",
+    "classification": "superseded-specification",
+    "summary": "Historical school-subject certificates, separated where earlier or later assessment codes differ. The register confirms certification closure; current Entry Level courses are not included.",
+    "sources": [
+      {
+        "label": "Ofqual regulated qualifications register",
+        "href": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "label": "Pearson archived qualification notice",
+        "href": "https://qualifications.pearson.com/en/news-policy/qualifications/general-news/our-legacy-ELC-GCSE-AS-and-A-level-legacy-qualifications-are-being-archived.html"
+      }
+    ],
+    "records": [
+      {
+        "title": "Mathematics",
+        "code": "8922",
+        "date": "2018-08-31 final certification",
+        "source": "https://www.gov.uk/find-a-regulated-qualification",
+        "detail": "Withdrawn qualification, verified against Ofqual’s public register. Original archived materials only. QN: 100/1062/2."
+      },
+      {
+        "title": "English",
+        "code": "8912",
+        "date": "2012-08-31 final certification",
+        "source": "https://www.gov.uk/find-a-regulated-qualification",
+        "detail": "Withdrawn qualification, verified against Ofqual’s public register. Original archived materials only. QN: 100/1064/6."
+      },
+      {
+        "title": "Physical Education",
+        "code": "8930",
+        "date": "2018-08-31 final certification",
+        "source": "https://www.gov.uk/find-a-regulated-qualification",
+        "detail": "Withdrawn qualification, verified against Ofqual’s public register. Original archived materials only. QN: 100/1061/0."
+      },
+      {
+        "title": "Information and Communication Technology",
+        "code": "8918",
+        "date": "2012-08-31 final certification",
+        "source": "https://www.gov.uk/find-a-regulated-qualification",
+        "detail": "Withdrawn qualification, verified against Ofqual’s public register. Original archived materials only. QN: 100/1942/X."
+      },
+      {
+        "title": "Modern Foreign Languages",
+        "code": "8924 / 8926 / 8928",
+        "date": "2018-08-31 final certification",
+        "source": "https://www.gov.uk/find-a-regulated-qualification",
+        "detail": "Common certificate and specification; French 8924, German 8926, Spanish 8928. QN: 100/1065/8."
+      },
+      {
+        "title": "Religious Studies (2001 edition)",
+        "code": "8932",
+        "date": "2013-08-31 final certification",
+        "source": "https://www.gov.uk/find-a-regulated-qualification",
+        "detail": "Withdrawn qualification, verified against Ofqual’s public register. Original archived materials only. QN: 100/1051/8."
+      },
+      {
+        "title": "Religious Studies (2012 edition)",
+        "code": "8933",
+        "date": "2018-08-31 final certification",
+        "source": "https://www.gov.uk/find-a-regulated-qualification",
+        "detail": "Withdrawn qualification, verified against Ofqual’s public register. Original archived materials only. QN: 600/4681/8."
+      },
+      {
+        "title": "Geography (2012 edition)",
+        "code": "8915",
+        "date": "2018-08-31 final certification",
+        "source": "https://www.gov.uk/find-a-regulated-qualification",
+        "detail": "Withdrawn qualification, verified against Ofqual’s public register. Original archived materials only. QN: 600/5078/0."
+      },
+      {
+        "title": "Design and Technology (earlier edition)",
+        "code": "8910",
+        "date": "2016-06-30 final certification",
+        "source": "https://www.gov.uk/find-a-regulated-qualification",
+        "detail": "Withdrawn qualification, verified against Ofqual’s public register. Original archived materials only. QN: 100/2620/4."
+      },
+      {
+        "title": "Design and Technology (2013 edition)",
+        "code": "8911",
+        "date": "2018-08-31 final certification",
+        "source": "https://www.gov.uk/find-a-regulated-qualification",
+        "detail": "Withdrawn qualification, verified against Ofqual’s public register. Original archived materials only. QN: 600/7160/6."
+      },
+      {
+        "title": "Science (2013 edition)",
+        "code": "8939",
+        "date": "2018-08-31 final certification",
+        "source": "https://www.gov.uk/find-a-regulated-qualification",
+        "detail": "Withdrawn qualification, verified against Ofqual’s public register. Original archived materials only. QN: 600/7881/9."
+      }
+    ]
+  },
+  {
+    "id": "legacy-pearson-digital-applications",
+    "title": "Earlier Pearson Edexcel Digital Applications (AiDA, CiDA and DiDA)",
+    "scope": "Level 1/2 · Pearson Edexcel",
+    "classification": "superseded-specification",
+    "summary": "The 2005 IT Users awards and later 2012/2014 suite are all closed; earlier units and cash-ins are kept distinct from redesigned units. Some common Level 2 units were shared by both later Certificate and Diploma.",
+    "sources": [
+      {
+        "label": "Ofqual regulated qualifications register",
+        "href": "https://www.gov.uk/find-a-regulated-qualification"
+      }
+    ],
+    "records": [
+      {
+        "title": "Digital Applications for IT Users (2005 Level 1)",
+        "code": "D101–D105 · GA1DA / GC1DA / GE1DA / GD1DA",
+        "date": "2014-10-31 final certification",
+        "source": "https://www.gov.uk/find-a-regulated-qualification",
+        "detail": "Earlier award, certificate, extended certificate and diploma. QN: 100/5322/0 · 100/5323/2 · 100/5324/4 · 100/6441/2."
+      },
+      {
+        "title": "Digital Applications for IT Users (2005 Level 2)",
+        "code": "D201–D205 · GA2DA / GC2DA / GE2DA / GD2DA",
+        "date": "2014-10-31 final certification",
+        "source": "https://www.gov.uk/find-a-regulated-qualification",
+        "detail": "Earlier award, certificate, extended certificate and diploma. QN: 100/5325/6 · 100/5326/8 · 100/5327/X · 100/6442/4."
+      },
+      {
+        "title": "Level 1 Certificate and Diploma in Digital Applications (2014)",
+        "code": "DA101–DA105 · GCDA1 / GDDA1",
+        "date": "2021-08-31 final certification",
+        "source": "https://www.gov.uk/find-a-regulated-qualification",
+        "detail": "Later CiDA and DiDA qualification sizes; no accredited final Level 1 specification verified in this pass. QN: 601/3256/5 · 601/3257/7."
+      },
+      {
+        "title": "Level 2 Certificate in Digital Applications (2012)",
+        "code": "DA201–DA204 · CDA20 / GCDA2",
+        "date": "2021-08-31 final certification",
+        "source": "https://www.gov.uk/find-a-regulated-qualification",
+        "detail": "Later CiDA route; first certification June 2014. QN: 600/6627/1."
+      },
+      {
+        "title": "Level 2 Diploma in Digital Applications (2014)",
+        "code": "DA201–DA205 · GDDA2",
+        "date": "2021-08-31 final certification",
+        "source": "https://www.gov.uk/find-a-regulated-qualification",
+        "detail": "Later DiDA route; first assessment June 2015, shared Level 2 units and additional coding unit. QN: 601/4650/3."
+      }
+    ]
+  },
+  {
+    "id": "legacy-pearson-primary-lower-secondary-2011",
+    "title": "Pearson Edexcel International Primary & Lower Secondary Curriculum (2011)",
+    "scope": "Pre-GCSE · Pearson Edexcel",
+    "classification": "superseded-specification",
+    "summary": "The former PLSC programme assessed Year 6 and Year 9, last assessed June 2019. Separate from the iPrimary/iLowerSecondary awards first taught in 2018.",
+    "sources": [
+      {
+        "label": "Pearson transition timeline · last legacy exam June 2019",
+        "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/General/PEDX_Slide%20Deck_iProgress%20Overview_CENTRETOOLKITVERSION.pdf#page=19"
+      }
+    ],
+    "records": [
+      {
+        "title": "Primary English",
+        "code": "JEH01",
+        "date": "June 2019 final legacy examinations",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/General/PEDX_Slide%20Deck_iProgress%20Overview_CENTRETOOLKITVERSION.pdf#page=19",
+        "detail": "Official legacy curriculum and Achievement Test resources. Sample schemes of work are labelled as samples."
+      },
+      {
+        "title": "Primary Mathematics",
+        "code": "JMA01",
+        "date": "June 2019 final legacy examinations",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/General/PEDX_Slide%20Deck_iProgress%20Overview_CENTRETOOLKITVERSION.pdf#page=19",
+        "detail": "Official legacy curriculum and Achievement Test resources. Sample schemes of work are labelled as samples."
+      },
+      {
+        "title": "Primary Science",
+        "code": "JSC01",
+        "date": "June 2019 final legacy examinations",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/General/PEDX_Slide%20Deck_iProgress%20Overview_CENTRETOOLKITVERSION.pdf#page=19",
+        "detail": "Official legacy curriculum and Achievement Test resources. Sample schemes of work are labelled as samples."
+      },
+      {
+        "title": "Lower Secondary English",
+        "code": "LEH01",
+        "date": "June 2019 final legacy examinations",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/General/PEDX_Slide%20Deck_iProgress%20Overview_CENTRETOOLKITVERSION.pdf#page=19",
+        "detail": "Official legacy curriculum and Achievement Test resources. Sample schemes of work are labelled as samples."
+      },
+      {
+        "title": "Lower Secondary Mathematics",
+        "code": "LMA01",
+        "date": "June 2019 final legacy examinations",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/General/PEDX_Slide%20Deck_iProgress%20Overview_CENTRETOOLKITVERSION.pdf#page=19",
+        "detail": "Official legacy curriculum and Achievement Test resources. Sample schemes of work are labelled as samples."
+      },
+      {
+        "title": "Lower Secondary Science",
+        "code": "LSC01",
+        "date": "June 2019 final legacy examinations",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/General/PEDX_Slide%20Deck_iProgress%20Overview_CENTRETOOLKITVERSION.pdf#page=19",
+        "detail": "Official legacy curriculum and Achievement Test resources. Sample schemes of work are labelled as samples."
+      }
+    ]
+  },
+  {
     "id": "legacy-pearson-functional-skills-2010",
     "title": "Earlier Pearson Edexcel Functional Skills (2010 suite)",
     "scope": "Entry level · Level 1/2 · Pearson Edexcel",
