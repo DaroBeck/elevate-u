@@ -1,3 +1,4 @@
+import pearsonEarlyIgcsesDec24 from "./paperArchives/addons/pearson-early-igcse-2003-dec24.json";
 import pearsonLegacyRouteSpecsDec24 from "./paperArchives/addons/pearson-legacy-route-specs-dec24.json";
 import legacySpecificationsPass2 from "./paperArchives/addons/legacy-ocr-wjec-specification-pass2.json";
 import pearsonLegacyGceDec20 from "./paperArchives/addons/legacy-publisher-1220-1.json";
@@ -36,6 +37,7 @@ const cambridgeDomesticSamples = [
 
 export const historicalArchiveSubjects: readonly WithdrawalCollection[] = [
   ...cambridgeDomesticSamples,
+  ...(pearsonEarlyIgcsesDec24 as readonly WithdrawalCollection[]),
   ...(pearsonLegacyGceDec20 as readonly WithdrawalCollection[]).map(group => ({
     ...group,
     records: [...group.records, ...((pearsonLegacyRouteSpecsDec24 as Readonly<Record<string, readonly WithdrawalRecord[]>>)[group.id] ?? [])],

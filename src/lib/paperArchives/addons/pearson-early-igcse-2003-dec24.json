@@ -1,0 +1,257 @@
+[
+  {
+    "id": "legacy-pearson-igcse-2003",
+    "title": "Pearson Edexcel International GCSE (early specifications, 2003)",
+    "scope": "International GCSE · Pearson Edexcel",
+    "classification": "superseded-specification",
+    "summary": "Original early Edexcel International GCSE qualification codes, confirmed from official exam-paper covers. These are the old 2003 series, not the later 2009 or current specifications. No specification is inferred from an exam cover; only located publisher documents are listed.",
+    "sources": [
+      {
+        "label": "Pearson official past-paper finder",
+        "href": "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html"
+      }
+    ],
+    "records": [
+      {
+        "title": "Accounting",
+        "code": "4305",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Accounting/2003/Exam%20materials/4305_01_que_20101130.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · November 2010 · 4305 · Question paper - Paper 1 - November 2010",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Accounting/2003/Exam%20materials/4305_01_que_20101130.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Biology",
+        "code": "4325",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Biology/2003/Exam%20materials/4325_03_que_20101129.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · November 2010 · 4325 · Question paper - Paper 3 and 7 - November 2010",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Biology/2003/Exam%20materials/4325_03_que_20101129.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Business Studies",
+        "code": "4330",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Business%20Studies/2003/Exam%20materials/4330_03_que_20090615.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · June 2009 · 4330 · Question paper - Paper 3 - June 2009",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Business%20Studies/2003/Exam%20materials/4330_03_que_20090615.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Chemistry",
+        "code": "4335",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Chemistry/2003/Exam%20materials/4335_03_que_20091112.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · November 2009 · 4335 · Question paper - Paper 3 and 8 - November 2009",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Chemistry/2003/Exam%20materials/4335_03_que_20091112.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Commerce",
+        "code": "4340",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Commerce/2003/Exam%20materials/4340_2H_que_20101117.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · November 2010 · 4340 · Question paper - Paper 2H - November 2010",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Commerce/2003/Exam%20materials/4340_2H_que_20101117.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Drama",
+        "code": "4348",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Drama/2003/Exam%20materials/4348_02_que_20090611.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · June 2009 · 4348 · Question paper - Paper 2 - June 2009",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Drama/2003/Exam%20materials/4348_02_que_20090611.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Economics",
+        "code": "4350",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Economics/2003/Exam%20materials/4350_1F_que_20100607.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · June 2010 · 4350 · Question paper - Paper 1F - June 2010",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Economics/2003/Exam%20materials/4350_1F_que_20100607.pdf"
+          }
+        ]
+      },
+      {
+        "title": "English Language",
+        "code": "4355",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/English%20Language/2003/Exam%20materials/241597_4355_1Fnov05.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · November 2005 · 4355 · Question paper - Paper 1F - November 2005",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/English%20Language/2003/Exam%20materials/241597_4355_1Fnov05.pdf"
+          }
+        ]
+      },
+      {
+        "title": "English Literature",
+        "code": "4360",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/English%20Literature/2003/Exam%20materials/4360_02_que_20101118.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · November 2010 · 4360 · Question paper - Paper 2 - November 2010",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/English%20Literature/2003/Exam%20materials/4360_02_que_20101118.pdf"
+          }
+        ]
+      },
+      {
+        "title": "English as a Second Language",
+        "code": "4357",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/English%20(as%202nd%20language)/2003/Exam%20materials/4357_03_que_20071112.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · November 2007 · 4357 · Question paper - Paper 3 - November 2007",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/English%20(as%202nd%20language)/2003/Exam%20materials/4357_03_que_20071112.pdf"
+          }
+        ]
+      },
+      {
+        "title": "French",
+        "code": "4365",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/French/2003/Exam%20materials/4365_01_que_20080513.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · June 2008 · 4365 · Question paper - Paper 1 - June 2008",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/French/2003/Exam%20materials/4365_01_que_20080513.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Geography",
+        "code": "4370",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Geography/2003/Exam%20materials/4370_2H_que_20101115.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · November 2010 · 4370 · Question paper - Paper 2H - November 2010",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Geography/2003/Exam%20materials/4370_2H_que_20101115.pdf"
+          }
+        ]
+      },
+      {
+        "title": "German",
+        "code": "4375",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/German/2003/Exam%20materials/4375_02_que_20101123.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · November 2010 · 4375 · Question paper - Paper 2 - November 2010",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/German/2003/Exam%20materials/4375_02_que_20101123.pdf"
+          }
+        ]
+      },
+      {
+        "title": "History",
+        "code": "4380",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/History/2003/Exam%20materials/4380_03_que_20100615.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · June 2010 · 4380 · Question paper - Paper 3 - June 2010",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/History/2003/Exam%20materials/4380_03_que_20100615.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Information and Communication Technology",
+        "code": "4385",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Information%20and%20Communication%20Technology/2003/Exam%20materials/4385_1F_que_20090519.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · June 2009 · 4385 · Question paper - Paper 1F - June 2009",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Information%20and%20Communication%20Technology/2003/Exam%20materials/4385_1F_que_20090519.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Mathematics",
+        "code": "4400",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Mathematics/2003/Exam%20materials/4400_1F_que_20100607.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · June 2010 · 4400 · Question paper - Paper 1F - June 2010",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Mathematics/2003/Exam%20materials/4400_1F_que_20100607.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Physics",
+        "code": "4420",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Physics/2003/Exam%20materials/4420_03_que_20091104.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · November 2009 · 4420 · Question paper - Paper 3 and 9 - November 2009",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Physics/2003/Exam%20materials/4420_03_que_20091104.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Religious Studies",
+        "code": "4425",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Religious%20Studies/2003/Exam%20materials/4425_01_que_20080502.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · June 2008 · 4425 · Question paper - Paper 1 - June 2008",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Religious%20Studies/2003/Exam%20materials/4425_01_que_20080502.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Science (Double Award)",
+        "code": "4437",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Science%20(Double%20Award)/2003/Exam%20materials/4437_5H_que_20071106.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · November 2007 · 4437 · Question paper - Paper 5H - November 2007",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Science%20(Double%20Award)/2003/Exam%20materials/4437_5H_que_20071106.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Spanish",
+        "code": "4440",
+        "detail": "Historical 2003-series International GCSE qualification code, independently confirmed on an original exam paper.",
+        "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Spanish/2003/Exam%20materials/4440_01_que_20100524.pdf",
+        "resources": [
+          {
+            "label": "Pearson Edexcel · Question paper · June 2010 · 4440 · Question paper - Paper 1 - June 2010",
+            "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Spanish/2003/Exam%20materials/4440_01_que_20100524.pdf"
+          }
+        ]
+      }
+    ]
+  }
+]

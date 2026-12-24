@@ -28,7 +28,7 @@ test("closed pathways and superseded specifications have distinct archive labels
   assert.equal(closed.classification, "closed-to-new-enrolments");
   assert.equal(legacy.classification, "superseded-specification");
   assert.ok(closed.records.find(r => r.title === "Onsite Construction")?.resources?.length);
-  assert.equal(closed.records.length + legacy.records.length, 7);
+  assert.equal(closed.records.length + legacy.records.length, 10);
   for (const code of ["603/5830/0", "603/5832/4"]) {
     const record = legacy.records.find(r => r.code === code);
     assert.ok(record?.resources?.length);
@@ -38,5 +38,16 @@ test("closed pathways and superseded specifications have distinct archive labels
     assert.ok(entry?.resources.some(isArchiveQuestionPaper));
     assert.ok(record.resources.every(r => r.href.startsWith("https://qualifications.pearson.com/content/dam/pdf/") && !r.href.includes("/secure/")));
     assert.ok(record.resources.filter(r => r.href.endsWith(".zip")).every(r => !isArchiveQuestionPaper(r)));
+  }
+  for (const code of ["603/5829/4", "603/7066/X", "603/6989/9"]) {
+    const record = legacy.records.find(r => r.code === code);
+    assert.ok(record?.resources?.length);
+    const entry = getArchiveResourceEntry(legacy.id, archiveSubjectKey(record));
+    assert.ok(entry?.resources.some(r => /Specification/i.test(r.label)));
+    assert.ok(record.resources.every(r => r.href.startsWith("https://www.ncfe.org.uk/") && !r.href.includes("/secure/")));
+    assert.ok(record.resources.filter(r => /^Official paper insert or companion/i.test(r.label)).every(r => !isArchiveQuestionPaper(r)));
+  }
+  for (const label of ["2024 paper insert or companion — Paper 1", "Official paper insert or companion — 2024 Paper 1", "Pearson Edexcel · Paper insert or companion · June 2010"]) {
+    assert.ok(!isArchiveQuestionPaper({href:"https://example.invalid/insert.pdf", label}));
   }
 });

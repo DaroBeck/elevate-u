@@ -1,3 +1,6 @@
+import ncfeTLevelLegacyDec24 from "./paperArchives/addons/ncfe-tlevel-legacy-dec24.json";
+import pearsonDeeperGceDec24_2 from "./paperArchives/addons/pearson-deeper-gce-dec24-2.json";
+import pearsonEarlyIgcseResourcesDec24 from "./paperArchives/addons/pearson-early-igcse-resources-dec24.json";
 import pearsonGcseArchiveDec24_3 from "./paperArchives/addons/pearson-gcse-archive-dec24-3.json";
 import pearsonGceArchiveDec24_2 from "./paperArchives/addons/pearson-gce-archive-dec24-2.json";
 import pearsonDeeperIgcseDec24_1 from "./paperArchives/addons/pearson-deeper-igcse-dec24-1.json";
@@ -78,7 +81,9 @@ export const archiveResourceCollections: readonly WithdrawalCollection[] = [
   ...(btecClosedNqfDec24 as readonly WithdrawalCollection[]),
   ...scottishHistoricalExamPapers,
   ...scottishLegacyHigherPapers,
-  ...(tLevelLegacyArchive as readonly WithdrawalCollection[]),
+  ...(tLevelLegacyArchive as readonly WithdrawalCollection[]).map(group => group.id === "t-level-legacy-specifications"
+    ? { ...group, records: [...group.records, ...(ncfeTLevelLegacyDec24 as readonly WithdrawalRecord[])] }
+    : group),
 ];
 
 const index = new Map(archiveResourceCollections.map(group => [
@@ -114,6 +119,8 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...(newlyVerifiedPublisherResources[key] ?? []),
     ...((btecQcfUnitSpecifications as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((btecLegacySupplementDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperGceDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonEarlyIgcseResourcesDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonGcseArchiveDec24_3 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonGceArchiveDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonDeeperIgcseDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
@@ -197,7 +204,7 @@ export function isExamMaterial(resource: ArchiveResource) {
 
 export function isArchiveQuestionPaper(resource: ArchiveResource) {
   const { href, label } = resource;
-  if (/^\d{4} paper insert or companion\b/i.test(label)) return false;
+  if (/(?:^|\s·\s)(?:(?:\d{4}|Official)\s+)?paper (?:insert or )?companion\b/i.test(label)) return false;
   if (href.startsWith("/archive/") && /browse all available .*past papers/i.test(label)) return true;
   if (!/\.(?:pdf|ashx|jpe?g|png)(?:[?#]|$)/i.test(href)) return false;
   if (/mark(?:ing)? (?:scheme|instructions)|scoring|report|commentary|formula/i.test(label)

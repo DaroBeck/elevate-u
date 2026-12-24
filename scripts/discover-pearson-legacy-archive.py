@@ -76,6 +76,13 @@ def historical_routes():
                     routes[key] = (group, record)
         if ("gcse","mathematicsa","2010") in routes:
             routes[("gcse","mathematics","2010")] = routes[("gcse","mathematicsa","2010")]
+    early = ROOT / "src/lib/paperArchives/addons/pearson-early-igcse-2003-dec24.json"
+    if early.exists():
+        for group in json.loads(early.read_text()):
+            for record in group["records"]:
+                m = re.search(r"/pdf/([^/]+)/([^/]+)/(\d{4})/", urlparse.unquote(record["source"]), re.I)
+                if m:
+                    routes[(norm(m[1]),norm(m[2]),m[3])] = (group["id"],record)
     return routes
 
 def public_index(cache):
@@ -137,6 +144,8 @@ def candidates(rows):
             continue
         if kind == "Specification" and re.search(r"guide|notice|mapping|summary|amendment|update",title,re.I):
             continue
+        if kind == "Question paper" and re.search(r"\b(?:insert|source booklet|answer booklet|resource booklet|transcript|audio script|formula sheet|data booklet|recording|instructions to invigilators)\b", title+" "+desc+" "+url,re.I):
+            kind="Paper insert or companion"
         codes = set(re.findall(r"\b[0-9XY][A-Z]{1,3}\d{1,2}\b",record.get("code","").upper()))
         explicit = {
             ("legacy-pearson-gce-2008","Mathematics (modular)"):{"9371"},
@@ -151,6 +160,12 @@ def candidates(rows):
             ("legacy-pearson-igcse-specifications","Mathematics A"):{"IGCSE-MATHSA"},
             ("legacy-pearson-igcse-specifications","Accounting"):{"IGCSE-ACCOUNTING"},
         }.get((group,record["title"]))
+        if group == "legacy-pearson-igcse-2003":
+            explicit={record["code"]}
+            if len(dates)!=1 or not re.fullmatch(r"[A-Za-z]+-20(?:0\d|1[0-2])",dates[0]):
+                continue
+            if kind=="Question paper" and re.search(r"intro(?:duction)?[_ -]frame|source[_ -]booklet|insert|answer[_ -]booklet|resource[_ -]booklet",url+" "+title,re.I):
+                kind="Paper companion"
         if explicit:codes=explicit
         tags = {v.upper() for v in facets(hit,"Specification-Code")}
         if (explicit and not explicit.intersection(tags)) or (not explicit and codes and tags and not codes.intersection(tags)):
@@ -163,10 +178,11 @@ def candidates(rows):
             label += " · "+dates[0].replace("-"," ")
         if tags:
             label += " · "+" / ".join(sorted(tags & codes or tags))
-        if title.lower() not in label.lower():
-            label += " · "+title
-        if desc and len(desc)<100 and desc.lower() not in label.lower():
-            label += " · "+desc
+        if kind not in ("Paper companion","Paper insert or companion"):
+            if title.lower() not in label.lower():
+                label += " · "+title
+            if desc and len(desc)<100 and desc.lower() not in label.lower():
+                label += " · "+desc
         if record["title"] == "Mathematics (modular)" and kind != "Specification":
             if group == "legacy-pearson-gce-2008":
                 unit_codes = set(re.findall(r"(?<!\d)6[6-7]\d\d(?!\d)",title+" "+url))

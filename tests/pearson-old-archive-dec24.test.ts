@@ -32,9 +32,9 @@ test("verified pre-reform Pearson papers are distinct public documents on the ex
         unique.add(decoded.toLowerCase());
         assert.match(decoded, /^\/content\/dam\/pdf\/(?:GCSE|A Level|A-Level|International GCSE|International Advanced Level)\/.*\.pdf$/i);
         assert.doesNotMatch(decoded, /\/secure\//i);
-        assert.match(doc.label, /^Pearson Edexcel · (?:Question paper|Mark scheme|Examiner report|Specification)/);
+        assert.match(doc.label, /^Pearson Edexcel · (?:Question paper|Mark scheme|Examiner report|Specification|Paper insert or companion)/);
         if (!doc.label.startsWith("Pearson Edexcel · Specification")) assert.match(doc.label, / · [A-Za-z]+ 20(?:0\d|1\d|20)/);
-        if (/Mark scheme|Examiner report|Specification/i.test(doc.label.split(" · ")[1])) assert.ok(!isArchiveQuestionPaper(doc));
+        if (/Mark scheme|Examiner report|Specification|Paper insert or companion/i.test(doc.label.split(" · ")[1])) assert.ok(!isArchiveQuestionPaper(doc));
         assert.ok(entry.resources.some(resource => resource.href === doc.href), doc.href);
       }
     }
