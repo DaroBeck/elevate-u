@@ -1266,5 +1266,15 @@
       "label": "SQA course arrangements · August 2009",
       "href": "https://www.sqa.org.uk/files/nq/Computing_Studies_Access%202.pdf"
     }
+  ],
+  "scottish-intermediate-1/economics": [
+    {
+      "label": "SQA course arrangements · December 1999 (third edition)",
+      "href": "https://www.sqa.org.uk/files/nq/Economics_Int1_ed3.pdf"
+    },
+    {
+      "label": "SQA course arrangements · valid for 2009 and 2010 diets only",
+      "href": "https://www.sqa.org.uk/files/nq/Economics__Int1_valid_until_July_2010_only.pdf"
+    }
   ]
 }

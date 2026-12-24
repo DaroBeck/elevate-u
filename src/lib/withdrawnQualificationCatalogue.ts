@@ -60,6 +60,29 @@ const names = (titles: string[], detail?: string): WithdrawalRecord[] => titles.
 // the same subject, a regional withdrawal only, an upcoming final sitting or BTECs.
 export const withdrawalCollections: readonly WithdrawalCollection[] = [
   {
+    id: "wjec-withdrawn-vocational",
+    title: "Earlier WJEC / Eduqas Level 1/2 vocational awards",
+    scope: "Level 1/2 · WJEC / Eduqas",
+    classification: "superseded-specification",
+    summary: "Earlier vocational award specifications with published withdrawal arrangements. These pages are archive resources, not newly offered subjects.",
+    sources: [],
+    records: [{title:"Event Operations", code:"601/7702/0", date:"Summer 2026 final award; January 2027 resit", detail:"2017 teaching specification, with the final examination resit explained in the September 2025 qualification newsletter.", source:"https://www.eduqas.co.uk/qualifications/event-operations-level-12/", resources:[{label:"September 2025 withdrawal and resit notice",href:"https://www.wjec.co.uk/media/lmwjwv01/september-newsletter-l1-2-event-operations.pdf"}]}],
+  },
+  {
+    id: "wjec-withdrawn-applied-level-3",
+    title: "Earlier WJEC / Eduqas Level 3 applied qualifications",
+    scope: "Level 3 · WJEC / Eduqas",
+    classification: "superseded-specification",
+    summary: "Historical applied certificates and diplomas with published withdrawal announcements. Keep these assessment editions separate from newer qualifications; Medical Science may still have a final examination resit in 2027.",
+    sources: [],
+    records: [
+      { title: "Medical Science", code: "601/7651/9 · 601/7644/1", date: "Summer 2026 final full assessment; possible Summer 2027 examination resit", detail: "Applied Certificate and Diploma, teaching from 2016. The newer Alternative Academic Qualification is separate.", source: "https://www.wjec.co.uk/qualifications/medical-science-level-3/" },
+      { title: "Health and Social Care", code: "603/0856/4 · 603/0857/6", date: "Summer 2026 final award", detail: "Applied Certificate and Diploma. The 2017 teaching cohort used version 1, with first certification in 2019 and a resit in 2020. The supplied specification and sample assessment are version 2, for teaching from 2018.", source: "https://www.eduqas.co.uk/qualifications/health-and-social-care-level-3/" },
+      { title: "Professional Construction Practice", code: "603/0822/9", date: "Summer 2025 final award", detail: "Applied Diploma, teaching from 2018.", source: "https://www.eduqas.co.uk/qualifications/professional-construction-practice-level-3-this-qualification-has-been-withdrawn/" },
+      { title: "Applied Business", code: "603/0820/5 · 603/0821/7", date: "Summer 2025 final award", detail: "Applied Certificate and Diploma. Archive only, not a current ElevateU subject.", source: "https://www.wjec.co.uk/qualifications/business-level-3-this-qualification-has-been-withdrawn/" },
+    ],
+  },
+  {
     id:"pre-u", title:"Cambridge Pre-U", scope:"Level 3 · Cambridge International",
     summary:"Withdrawn in full. Most subjects last ran for new candidates in June 2023 and offered a final resit in June 2024. Some courses ended earlier.",
     sources:[{label:"Cambridge withdrawal and subject list",href:preU},{label:"Final exam and resit schedule",href:preUTimetable},{label:"Earlier withdrawals",href:earlyPreU}],

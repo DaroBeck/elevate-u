@@ -26,3 +26,14 @@ test("official old Scottish specifications remain on exact archive routes", () =
   }
   assert.ok(!getArchiveResourceEntry("scottish-intermediate-2", "chinese-languages")?.resources.some(r => r.href.includes("ModLangC06211_ED6")));
 });
+
+
+test("earlier discontinued courses with arrangements but no surviving paper get exact archive entries",()=>{
+ const economics=getArchiveResourceEntry("scottish-intermediate-1","economics");
+ assert.equal(economics?.code,"C038 10");
+ assert.match(economics?.record.date??"",/2010/);
+ assert.equal(economics?.resources.filter(r=>r.label.includes("course arrangements")).length,2);
+ const electrical=getArchiveResourceEntry("scottish-higher-legacy","electrical-engineering");
+ assert.ok(electrical?.resources.some(r=>r.href.endsWith("Electrical%20Engineering_Higher_ed3.pdf")));
+ assert.equal(electrical?.resources.filter(isArchiveQuestionPaper).length,0);
+});
