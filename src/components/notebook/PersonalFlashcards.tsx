@@ -8,7 +8,7 @@ import { notebookSource } from "@/lib/notebookContext";
 import { createNotebookNote, updateNotebookNote, type NotebookNote } from "@/lib/notebook";
 import { cleanCardTags, notebookAnswerLimit, notebookPromptLimit, personalFlashcardTsv, rateNotebookRecall, type NotebookRecallCard, type NotebookRecallRating } from "@/lib/notebookRecall";
 import { notebookDueReviewRefs, resolveNotebookReviewCard } from "@/lib/notebookReviewQueue";
-import { ensureNotebookSubjectShelf, notebookCourseFromResource, notebookNoteCourses, notebookShelfSubject, type NotebookShelfSubject } from "@/lib/notebookSubjectShelves";
+import { ensureNotebookSubjectShelf, notebookCourseFromResource, notebookPageCourses, notebookShelfSubject, type NotebookShelfSubject } from "@/lib/notebookSubjectShelves";
 import { mistakeReviewHref, paperQuestionTarget } from "@/lib/paperQuestionRetry";
 import { flashcardProfiles, upgradeFlashcardSchedule, type FlashcardProfile } from "@/lib/flashcardScheduler";
 import { appendFlashcardDrafts, buildCardDrafts, parseFlashcardDrafts, type FlashcardKind } from "@/lib/flashcardComposer";
@@ -61,17 +61,18 @@ export function PersonalFlashcards({scope, subjects, initialCourse, noteId, mist
   const mistakeHref = mistake && (paperTarget?.source || cleanRetryHref(mistake.href, mistake.question) || mistake.href);
   const original=mistakeHref?notebookSource(mistakeHref,"Original question"):undefined;
   const noteCourse = sourceNote
-    ? state?.sections.find(section => section.id === sourceNote.sectionId)?.coursePath ?? notebookNoteCourses(sourceNote)[0]
+    ? notebookPageCourses(sourceNote,state?.sections.find(section => section.id === sourceNote.sectionId))[0]
     : undefined;
   const inferred = notebookCourseFromResource(mistake?.href) ?? noteCourse;
   const exact=notebookShelfSubject(initialCourse??inferred??"");
-  const allSubjects=[...new Map([...subjects,...local,...(exact?[exact]:[])].map(s=>[s.path,s])).values()];
+  const associated=state?.sections.flatMap(section=>{const subject=notebookShelfSubject(section.coursePath??section.restoredCoursePath??"");return subject?[subject]:[];})??[];
+  const allSubjects=[...new Map([...associated,...subjects,...local,...(exact?[exact]:[])].map(s=>[s.path,s])).values()];
   const selected=course??exact?.path??"";
   const chosen=allSubjects.find(s=>s.path===selected);
   const all=state?.notes.filter(note=>note.archivedAt===null)??[];
   const scoped=selected==="all"?all:all.filter(n=>{
     const section=state?.sections.find(s=>s.id===n.sectionId);
-    const paths=[section?.coursePath,...notebookNoteCourses(n)].filter(Boolean);
+    const paths=notebookPageCourses(n,section);
     return selected?paths.includes(selected):!paths.length;
   });
   const activeDeck=scoped.find(n=>n.id===deck);

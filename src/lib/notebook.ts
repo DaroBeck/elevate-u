@@ -18,6 +18,8 @@ export interface Notebook {
 export interface NotebookSection extends Notebook {
   notebookId: string;
   coursePath?: string;
+  /** Association for a restored copy, not a default filing destination. */
+  restoredCoursePath?: string;
   purpose?: "general";
 }
 export interface NotebookResource {
@@ -562,13 +564,15 @@ export function validateNotebookState(input: unknown): NotebookState | null {
     const base = baseItem(raw);
     if (!base || !isRecord(raw) || !isNotebookId(raw.notebookId) || !notebookIds.has(raw.notebookId) || sectionIds.has(base.id)) return null;
     const coursePath = notebookCoursePath(raw.coursePath);
+    const restoredCoursePath = notebookCoursePath(raw.restoredCoursePath);
     const purpose = raw.purpose === "general" ? "general" : undefined;
     if ((raw.coursePath !== undefined && !coursePath) || (raw.purpose !== undefined && !purpose) ||
+        (raw.restoredCoursePath !== undefined && (!restoredCoursePath || coursePath || purpose || base.id === defaultGeneralNotebookSectionId)) ||
         (purpose && (hasGeneral || coursePath)) || (coursePath && (courses.has(coursePath) || base.id === defaultGeneralNotebookSectionId))) return null;
     if (coursePath) courses.add(coursePath);
     if (purpose) hasGeneral = true;
     sectionIds.add(base.id);
-    state.sections.push({ ...base, notebookId: raw.notebookId, ...(coursePath && {coursePath}), ...(purpose && {purpose}) });
+    state.sections.push({ ...base, notebookId: raw.notebookId, ...(coursePath && {coursePath}), ...(restoredCoursePath && {restoredCoursePath}), ...(purpose && {purpose}) });
   }
   for (const raw of input.notes) {
     const base = baseItem(raw);

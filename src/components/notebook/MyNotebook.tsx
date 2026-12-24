@@ -148,12 +148,13 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
   const templateNotes=allActive.filter(n=>isPersonalNotebookTemplate(n.tags));
   const sectionKey=section?.id, activeBookKey=activeBook?.id;
   const remainingCourses=state?.sections.flatMap(section=>{
-    if(!section.coursePath||subjects.some(subject=>subject.path===section.coursePath))return [];
-    const subject=notebookShelfSubject(section.coursePath);
+    const path=section.coursePath??section.restoredCoursePath;
+    if(!path||subjects.some(subject=>subject.path===path))return [];
+    const subject=notebookShelfSubject(path);
     return subject?[subject]:[];
   })??[];
   const shelfList=state?notebookSubjectShelves(state,[...subjects,...remainingCourses]):[];
-  const assignedCourse=section?.coursePath;
+  const assignedCourse=section?.coursePath??section?.restoredCoursePath;
   const linkedElsewhere=state&&assignedCourse&&!query&&!tagFilter&&view==="pages"
     ? notebookLinkedPagesElsewhere(state,assignedCourse,section?.id) : [];
 

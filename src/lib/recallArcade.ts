@@ -1,6 +1,6 @@
 import { updateNotebookNote, type NotebookState } from "./notebook";
 import { rateNotebookRecall, type NotebookRecallCard } from "./notebookRecall";
-import { notebookNoteCourses } from "./notebookSubjectShelves";
+import { notebookPageCourses } from "./notebookSubjectShelves";
 
 export const arcadeModes = [
   { id:"memory", title:"Memory pairs", description:"Match each question to its own answer.", icon:"▦", minimum:2 },
@@ -27,7 +27,7 @@ export function arcadeCards(state:NotebookState):ArcadeCard[]{
   for(const note of state.notes){
     if(note.archivedAt!==null)continue;
     const section=state.sections.find(item=>item.id===note.sectionId);
-    const courses=[...new Set([section?.coursePath,...notebookNoteCourses(note)].filter((value):value is string=>!!value))];
+    const courses=notebookPageCourses(note,section);
     for(const card of note.recall??[]){
       // Only source cards explicitly identified as original student writing.
       // Never derive questions by extracting protected course notes or attachments.

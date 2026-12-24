@@ -255,7 +255,7 @@ export function NotebookStudio({ scope, initialNoteId, onClassic, subjects=[] }:
     </div>
     <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-3">
       {!searching && view === "pages" && <>
-        <details className="mb-2 rounded-xl border border-[var(--surface-border)] p-2" open={shelves.some(sh=>sh.subject?.path===section?.coursePath)}>
+        <details className="mb-2 rounded-xl border border-[var(--surface-border)] p-2" open={shelves.some(sh=>sh.subject?.path===(section?.coursePath??section?.restoredCoursePath))}>
           <summary className="min-h-9 cursor-pointer text-xs font-semibold">My subject shelves</summary>
           <ul className="space-y-1">{shelves.map(s=><li key={s.key}><button type="button" className="flex min-h-9 w-full items-center justify-between gap-2 rounded-lg px-2 text-left text-xs hover:bg-[var(--surface-strong)] aria-current:bg-[var(--surface-strong)]" aria-current={s.sectionId===section?.id?"page":undefined} onClick={()=>chooseShelf(s)}><span className="min-w-0"><strong className="block truncate">{s.title}</strong>{s.subject&&<small className="text-secondary">{s.subject.level} · {s.subject.board}</small>}</span><span className="text-secondary">{s.noteCount}</span></button></li>)}</ul>
         </details>

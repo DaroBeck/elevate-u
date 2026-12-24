@@ -56,7 +56,10 @@ export function mergeNotebookBackup(state: NotebookState, incoming: NotebookStat
   const copiedSections = incoming.sections.map(section => {
     const copy = { ...section, id: sections.get(section.id)!, notebookId: notebooks.get(section.notebookId)! };
     if (copy.coursePath) {
-      if (boundCourses.has(copy.coursePath)) delete copy.coursePath;
+      if (boundCourses.has(copy.coursePath)) {
+        copy.restoredCoursePath = copy.coursePath;
+        delete copy.coursePath;
+      }
       else boundCourses.add(copy.coursePath);
     }
     if (copy.purpose === "general" || section.id === defaultGeneralNotebookSectionId) {

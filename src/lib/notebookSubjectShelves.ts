@@ -75,7 +75,7 @@ function generalSection(state: NotebookState) {
   const known = markedGeneral(state);
   if (known) return known;
   const home = homeNotebook(state);
-  return state.sections.find(section => section.notebookId === home?.id && !section.coursePath && normalizeTitle(section.title) === "general");
+  return state.sections.find(section => section.notebookId === home?.id && !section.coursePath && !section.restoredCoursePath && normalizeTitle(section.title) === "general");
 }
 function noteIndex(state: NotebookState) {
   const grouped = new Map<string, NotebookState["notes"]>();
@@ -95,7 +95,7 @@ function courseSection(state: NotebookState, subject: NotebookShelfSubject, inde
   const fullLabels = new Set([normalizeTitle(notebookSubjectShelfTitle(subject)), normalizeTitle(notebookSubjectShelfTitle(fallback))]);
   const candidates: Array<{section:NotebookSection;matches:number;fullLabel:boolean}> = [];
   for (const section of state.sections) {
-    if (section.coursePath || section.purpose || section.id === generalId || normalizeTitle(section.title) === "general") continue;
+    if (section.coursePath || section.restoredCoursePath || section.purpose || section.id === generalId || normalizeTitle(section.title) === "general") continue;
     const notes = index.get(section.id) ?? [];
     const refs = notes.map(note => note.resource ? notebookCourseFromResource(note.resource.href) : undefined);
     // An unrelated resource (or a different board/level) makes this a mixed filing section.
@@ -119,10 +119,16 @@ export function notebookNoteCourses(note:NotebookState["notes"][number]):string[
   }
   return [...unique];
 }
+/** Course membership uses the exact shelf association and any explicit resource links. */
+export function notebookPageCourses(note:NotebookState["notes"][number], section?:NotebookSection):string[] {
+  const path = section?.coursePath ?? section?.restoredCoursePath;
+  return [...new Set([...(path?[path]:[]),...notebookNoteCourses(note)])];
+}
+
 export function notebookLinkedPagesElsewhere(state:NotebookState, coursePath:string, sectionId?:string){
   const exact=notebookCoursePath(coursePath);
   if(!exact)return [];
-  return state.notes.filter(note=>note.archivedAt===null&&note.sectionId!==sectionId&&notebookNoteCourses(note).includes(exact))
+  return state.notes.filter(note=>note.archivedAt===null&&note.sectionId!==sectionId&&notebookPageCourses(note,state.sections.find(section=>section.id===note.sectionId)).includes(exact))
     .sort((a,b)=>b.updatedAt-a.updatedAt||a.title.localeCompare(b.title));
 }
 
@@ -134,7 +140,7 @@ export function notebookSubjectShelves(state: NotebookState, subjects: readonly 
   const refsByCourse = new Map<string, Map<string, number>>();
   for (const note of state.notes) {
     if(note.archivedAt!==null)continue;
-    for(const path of notebookNoteCourses(note)){
+    for(const path of notebookPageCourses(note,state.sections.find(section=>section.id===note.sectionId))){
       const perSection=refsByCourse.get(path)??new Map<string,number>();
       perSection.set(note.sectionId,(perSection.get(note.sectionId)??0)+1);
       refsByCourse.set(path,perSection);
