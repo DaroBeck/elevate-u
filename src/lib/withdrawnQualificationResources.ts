@@ -1,3 +1,4 @@
+import wjecScienceModularDec24 from "./paperArchives/addons/wjec-science-and-modular-dec24.json";
 import wjecAppliedDec24 from "./paperArchives/addons/wjec-withdrawn-applied-dec24.json";
 import pearsonDeeperGceDec24_6 from "./paperArchives/addons/pearson-deeper-gce-dec24-6.json";
 import pearsonOfficialCompanionsDec24_2 from "./paperArchives/addons/pearson-official-companions-dec24-2.json";
@@ -176,6 +177,7 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...((ocrWithdrawnAssessmentsDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ocrWithdrawnAssessmentsDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ocrEarlyGceDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((wjecScienceModularDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((wjecAppliedDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((wjecLegacyOfficialDec24Extra as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((wjecLegacyOfficialDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),

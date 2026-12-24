@@ -60,6 +60,39 @@ const names = (titles: string[], detail?: string): WithdrawalRecord[] => titles.
 // the same subject, a regional withdrawal only, an upcoming final sitting or BTECs.
 export const withdrawalCollections: readonly WithdrawalCollection[] = [
   {
+    id: "legacy-wjec-additional-mathematics",
+    title: "Earlier WJEC Level 2 Additional Mathematics",
+    scope: "Level 2 · WJEC",
+    classification: "superseded-specification",
+    summary: "The 2010 specification (one 9550/01 written paper) is distinct from the newer unit-based qualification taught from 2026.",
+    sources: [],
+    records: [{ title:"Additional Mathematics",code:"955001 · 500/7929/3",date:"Summer 2026 final full assessment; possible Summer 2027 resit",source:"https://www.wjec.co.uk/qualifications/additional-mathematics-level-2-legacy/",detail:"Includes the earlier public papers, mark schemes, modified papers, specification, specimen and examiner reports." }],
+  },
+  {
+    id: "legacy-wjec-gce-modular",
+    title: "Earlier WJEC modular AS and A Level",
+    scope: "AS / A Level · WJEC",
+    classification: "superseded-specification",
+    summary: "Older ET and GL unit codes in the awarding body's public past-paper catalogue. Papers and mark schemes are kept apart from the Eduqas linear reformed qualifications. Older standalone specifications are not currently verified.",
+    sources: [],
+    records: [
+      { title:"Electronics",code:"214101 (AS) · 314101 (A Level)",date:"2019 (public legacy papers)",detail:"ET1–ET6 modular units; reformed A490/B490 components are not included.",source:"https://www.wjec.co.uk/qualifications/electronics-asa-level/" },
+      { title:"Geology",code:"221101 (AS) · 321101 (A Level)",date:"June 2019 final resit",detail:"GL1–GL6 modular units; reformed A480/B480 components are not included.",source:"https://www.wjec.co.uk/qualifications/geology-asa-level/",resources:[{label:"September 2018 official notice of final GL1–6 resit in June 2019",href:"https://www.wjec.co.uk/media/rycb4qaa/gce-asa-geology-newsletter-september-2018-eduqas.pdf"}] },
+    ],
+  },
+  {
+    id: "legacy-wjec-gcse-pre-reform",
+    title: "Earlier WJEC GCSE (pre-reform)",
+    scope: "GCSE · WJEC",
+    classification: "superseded-specification",
+    summary: "Older papers from the pre-reform GCSE courses, separately listed from the 9–1 specifications. Older standalone specifications are not currently verified.",
+    sources: [],
+    records: [
+      {title:"Electronics",code:"4160LA · 4160SA",date:"2018 (public legacy papers)",source:"https://www.wjec.co.uk/qualifications/electronics-gcse/",detail:"Linear and unitised cash-in codes; earlier E1/E2 unit papers."},
+      {title:"Geology",code:"4250/01",date:"2018 final legacy assessment",source:"https://www.wjec.co.uk/qualifications/geology-gcse/",detail:"The earlier theory paper (paper version of the on-screen assessment) and public examiner report; the 9–1 course awarded from 2019 is separate."},
+    ],
+  },
+  {
     id: "wjec-withdrawn-vocational",
     title: "Earlier WJEC / Eduqas Level 1/2 vocational awards",
     scope: "Level 1/2 · WJEC / Eduqas",
