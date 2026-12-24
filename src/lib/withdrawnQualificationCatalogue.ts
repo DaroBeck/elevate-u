@@ -60,6 +60,230 @@ const names = (titles: string[], detail?: string): WithdrawalRecord[] => titles.
 // the same subject, a regional withdrawal only, an upcoming final sitting or BTECs.
 export const withdrawalCollections: readonly WithdrawalCollection[] = [
   {
+    "id": "legacy-pearson-functional-skills-2010",
+    "title": "Earlier Pearson Edexcel Functional Skills (2010 suite)",
+    "scope": "Entry level · Level 1/2 · Pearson Edexcel",
+    "classification": "superseded-specification",
+    "summary": "Original pre-reform English and mathematics, and retired ICT (not current Digital Functional Skills). English and maths finished by December 2020; Pearson ICT final assessments were June 2024 and final certification was August 2024. Entry 1–3 resources are grouped by subject, with each level identified in the document label.",
+    "sources": [
+      {
+        "label": "English / Mathematics legacy end-date extension",
+        "href": "https://qualifications.pearson.com/en/news-policy/qualifications/new-apprenticeships/update-on-functional-skills-legacy-extension.html"
+      },
+      {
+        "label": "ICT withdrawal notice",
+        "href": "https://qualifications.pearson.com/en/news-policy/subject-updates/ict/functional-skills-june-update.html"
+      }
+    ],
+    "records": [
+      {
+        "title": "English (Entry 1–3)",
+        "code": "500/8494/X · 500/8467/7 · 500/8464/1",
+        "date": "December 2020 final certification",
+        "source": "https://qualifications.pearson.com/en/news-policy/qualifications/new-apprenticeships/update-on-functional-skills-legacy-extension.html",
+        "detail": "Earlier Functional Skills qualification; not the current specification. Only public indexed and verified original documents are listed. Combined archive bundles may include older assessment and marking materials."
+      },
+      {
+        "title": "English (Level 1)",
+        "code": "500/8700/9",
+        "date": "December 2020 final certification",
+        "source": "https://qualifications.pearson.com/en/news-policy/qualifications/new-apprenticeships/update-on-functional-skills-legacy-extension.html",
+        "detail": "Earlier Functional Skills qualification; not the current specification. Only public indexed and verified original documents are listed. Combined archive bundles may include older assessment and marking materials."
+      },
+      {
+        "title": "English (Level 2)",
+        "code": "500/8683/2",
+        "date": "December 2020 final certification",
+        "source": "https://qualifications.pearson.com/en/news-policy/qualifications/new-apprenticeships/update-on-functional-skills-legacy-extension.html",
+        "detail": "Earlier Functional Skills qualification; not the current specification. Only public indexed and verified original documents are listed. Combined archive bundles may include older assessment and marking materials."
+      },
+      {
+        "title": "Mathematics (Entry 1–3)",
+        "code": "500/9172/4 · 500/9196/7 · 500/9295/9",
+        "date": "December 2020 final certification",
+        "source": "https://qualifications.pearson.com/en/news-policy/qualifications/new-apprenticeships/update-on-functional-skills-legacy-extension.html",
+        "detail": "Earlier Functional Skills qualification; not the current specification. Only public indexed and verified original documents are listed. Combined archive bundles may include older assessment and marking materials."
+      },
+      {
+        "title": "Mathematics (Level 1)",
+        "code": "500/8906/7",
+        "date": "December 2020 final certification",
+        "source": "https://qualifications.pearson.com/en/news-policy/qualifications/new-apprenticeships/update-on-functional-skills-legacy-extension.html",
+        "detail": "Earlier Functional Skills qualification; not the current specification. Only public indexed and verified original documents are listed. Combined archive bundles may include older assessment and marking materials."
+      },
+      {
+        "title": "Mathematics (Level 2)",
+        "code": "500/8907/9",
+        "date": "December 2020 final certification",
+        "source": "https://qualifications.pearson.com/en/news-policy/qualifications/new-apprenticeships/update-on-functional-skills-legacy-extension.html",
+        "detail": "Earlier Functional Skills qualification; not the current specification. Only public indexed and verified original documents are listed. Combined archive bundles may include older assessment and marking materials."
+      },
+      {
+        "title": "ICT (Entry 1–3)",
+        "code": "500/9112/8 · 500/9104/9 · 500/8500/1",
+        "date": "August 2024 final certification",
+        "source": "https://qualifications.pearson.com/en/news-policy/subject-updates/ict/functional-skills-june-update.html",
+        "detail": "Earlier Functional Skills qualification; not the current specification. Only public indexed and verified original documents are listed. Combined archive bundles may include older assessment and marking materials."
+      },
+      {
+        "title": "ICT (Level 1)",
+        "code": "500/9468/3",
+        "date": "August 2024 final certification",
+        "source": "https://qualifications.pearson.com/en/news-policy/subject-updates/ict/functional-skills-june-update.html",
+        "detail": "Earlier Functional Skills qualification; not the current specification. Only public indexed and verified original documents are listed. Combined archive bundles may include older assessment and marking materials."
+      },
+      {
+        "title": "ICT (Level 2)",
+        "code": "500/9827/5",
+        "date": "August 2024 final certification",
+        "source": "https://qualifications.pearson.com/en/news-policy/subject-updates/ict/functional-skills-june-update.html",
+        "detail": "Earlier Functional Skills qualification; not the current specification. Only public indexed and verified original documents are listed. Combined archive bundles may include older assessment and marking materials."
+      }
+    ]
+  },
+  {
+    "id": "legacy-ocr-functional-skills-2010",
+    "title": "OCR Functional Skills English and Mathematics (pre-2019)",
+    "scope": "Entry level · Level 1/2 · OCR",
+    "summary": "Earlier Functional Skills courses, replaced in September 2019 and subsequently withdrawn. Normal certification ended 31 December 2020; specific Level 1/2 apprentices had an extension to 21 May 2021.",
+    "classification": "superseded-specification",
+    "sources": [
+      {
+        "label": "OCR final withdrawal arrangements",
+        "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-qualifications-withdrawal-596624/"
+      },
+      {
+        "label": "Apprentice-only extension",
+        "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-legacy-level1-level2-extension-603968/"
+      }
+    ],
+    "records": [
+      {
+        "title": "Mathematics (Entry 1–3)",
+        "code": "09862 / 09863 / 09864",
+        "date": "December 2020 certification",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-qualifications-withdrawal-596624/",
+        "detail": "Separate withdrawn OCR qualification route. Only public original documents are listed."
+      },
+      {
+        "title": "Mathematics (Level 1)",
+        "code": "09865",
+        "date": "December 2020; apprentice-only certification May 2021",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-legacy-level1-level2-extension-603968/",
+        "detail": "Separate withdrawn OCR qualification route. Only public original documents are listed."
+      },
+      {
+        "title": "Mathematics (Level 2)",
+        "code": "09866",
+        "date": "December 2020; apprentice-only certification May 2021",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-legacy-level1-level2-extension-603968/",
+        "detail": "Separate withdrawn OCR qualification route. Only public original documents are listed."
+      },
+      {
+        "title": "English (Entry 1–3)",
+        "code": "09495 / 09496 / 09497",
+        "date": "December 2020 certification",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-qualifications-withdrawal-596624/",
+        "resources": [],
+        "detail": "Withdrawal confirmed; no public original assessment document verified in this pass."
+      },
+      {
+        "title": "English (Level 1)",
+        "code": "09498",
+        "date": "December 2020; apprentice-only certification May 2021",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-legacy-level1-level2-extension-603968/",
+        "resources": [],
+        "detail": "Withdrawal confirmed; no public original assessment document verified in this pass."
+      },
+      {
+        "title": "English (Level 2)",
+        "code": "09499",
+        "date": "December 2020; apprentice-only certification May 2021",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-legacy-level1-level2-extension-603968/",
+        "resources": [],
+        "detail": "Withdrawal confirmed; no public original assessment document verified in this pass."
+      }
+    ]
+  },
+  {
+    "id": "legacy-ocr-functional-skills-reformed-2019",
+    "title": "OCR Functional Skills English and Mathematics (2019 reform)",
+    "scope": "Entry level · Level 1/2 · OCR",
+    "summary": "OCR’s reformed English and mathematics qualifications, first taught September 2019 and withdrawn from January 2021 certification. A different suite from the preceding qualifications and other boards’ current courses.",
+    "classification": "superseded-specification",
+    "sources": [
+      {
+        "label": "OCR final withdrawal arrangements",
+        "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-qualifications-withdrawal-596624/"
+      }
+    ],
+    "records": [
+      {
+        "title": "Mathematics (Entry 1–3)",
+        "code": "08845 / 08846 / 08847",
+        "date": "January 2021 certification",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-qualifications-withdrawal-596624/",
+        "detail": "Separate withdrawn OCR qualification route. Only public original documents are listed."
+      },
+      {
+        "title": "Mathematics (Level 1)",
+        "code": "08848",
+        "date": "January 2021 certification",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-qualifications-withdrawal-596624/",
+        "detail": "Separate withdrawn OCR qualification route. Only public original documents are listed."
+      },
+      {
+        "title": "Mathematics (Level 2)",
+        "code": "08849",
+        "date": "January 2021 certification",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-qualifications-withdrawal-596624/",
+        "detail": "Separate withdrawn OCR qualification route. Only public original documents are listed."
+      },
+      {
+        "title": "English (Entry 1–3)",
+        "code": "08840 / 08841 / 08842",
+        "date": "January 2021 certification",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-qualifications-withdrawal-596624/",
+        "resources": [],
+        "detail": "Withdrawal confirmed; no public original assessment document verified in this pass."
+      },
+      {
+        "title": "English (Level 1)",
+        "code": "08843",
+        "date": "January 2021 certification",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-qualifications-withdrawal-596624/",
+        "resources": [],
+        "detail": "Withdrawal confirmed; no public original assessment document verified in this pass."
+      },
+      {
+        "title": "English (Level 2)",
+        "code": "08844",
+        "date": "January 2021 certification",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/functional-skills-qualifications-withdrawal-596624/",
+        "resources": [],
+        "detail": "Withdrawal confirmed; no public original assessment document verified in this pass."
+      }
+    ]
+  },
+  {
+    "id": "legacy-ap-course-descriptions",
+    "title": "Earlier AP course descriptions",
+    "scope": "AP · College Board",
+    "classification": "superseded-specification",
+    "summary": "Historic published course descriptions for continuing AP subjects, separate from current curriculum and exam formats.",
+    "sources": [],
+    "records": [
+      {
+        "title": "AP European History",
+        "date": "May 2006 / May 2007 edition"
+      },
+      {
+        "title": "AP Human Geography",
+        "date": "May 2006 / May 2007 edition"
+      }
+    ]
+  },
+  {
     "id": "legacy-ocr-cambridge-nationals",
     "title": "Earlier OCR Cambridge Nationals (withdrawn 2023\u201324)",
     "scope": "Level 1/2 \u00b7 OCR Cambridge Nationals",
