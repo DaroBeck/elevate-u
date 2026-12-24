@@ -1,3 +1,4 @@
+import cambridgeLegacyThresholdsDec24 from "./paperArchives/addons/cambridge-legacy-thresholds-dec24.json";
 import wjecScienceModularDec24 from "./paperArchives/addons/wjec-science-and-modular-dec24.json";
 import wjecAppliedDec24 from "./paperArchives/addons/wjec-withdrawn-applied-dec24.json";
 import pearsonDeeperGceDec24_6 from "./paperArchives/addons/pearson-deeper-gce-dec24-6.json";
@@ -166,6 +167,7 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...((pearsonGcseArchiveDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonGceArchiveDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonGcseArchiveDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((cambridgeLegacyThresholdsDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((cambridgeArchiveDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((cambridgeDomesticLegacy as Readonly<Record<string, {resources: readonly ArchiveResource[]}>>)[key]?.resources ?? []),
     ...((preUJune2012 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),

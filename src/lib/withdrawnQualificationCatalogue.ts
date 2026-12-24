@@ -60,6 +60,34 @@ const names = (titles: string[], detail?: string): WithdrawalRecord[] => titles.
 // the same subject, a regional withdrawal only, an upcoming final sitting or BTECs.
 export const withdrawalCollections: readonly WithdrawalCollection[] = [
   {
+    id: "legacy-ib-dp-syllabuses",
+    title: "Earlier IB Diploma Programme syllabuses",
+    scope: "IB Diploma Programme",
+    classification: "superseded-specification",
+    summary: "Official earlier guides for subjects that continue on a newer syllabus. They do not describe the current assessment and are not a claim that the subject has been withdrawn.",
+    sources: [],
+    records: [
+      {title:"Marine Science",code:"SL",date:"2016–2025 assessment edition",detail:"The previous school-based syllabus, separate from the syllabus first assessed in 2026. No publicly verified complete examination paper is linked.",source:"https://www.ibo.org/programmes/diploma-programme/curriculum/other-dp-subjects-offered-by-the-ib/",resources:[{label:"IB Marine Science full subject guide · first assessment 2016, last assessment 2025",href:"https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/marine-science-guide-sbs-last-assessment-2025.pdf"}]},
+    ],
+  },
+  {
+    id: "legacy-cambridge-international-2024-2026",
+    title: "Cambridge International earlier syllabus codes (2024–2026)",
+    scope: "Cambridge · IGCSE · AS & A Level",
+    classification: "superseded-specification",
+    summary: "Earlier syllabus codes with withdrawal or replacement confirmed on Cambridge’s current public qualification pages. Replacement qualifications are listed separately.",
+    sources: [],
+    records: [
+      {title:"International AS Level French Language",code:"8682",date:"November 2024",source:"https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-level-french-language-8028/",detail:"Replaced by AS Level French Language (8028)."},
+      {title:"International A Level French",code:"9716",date:"June 2024",source:"https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-french-language-literature-9898/",detail:"Replaced by A Level French Language & Literature (9898)."},
+      {title:"International AS Level German Language",code:"8683",date:"November 2024",source:"https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-level-german-language-8027/",detail:"Replaced by AS Level German Language (8027)."},
+      {title:"International A Level German",code:"9717",date:"November 2024",source:"https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-german-9897/",detail:"Replaced by A Level German Language & Literature (9897)."},
+      {title:"IGCSE Mathematics (US)",code:"0444",date:"June 2025",source:"https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-mathematics-us-0444/",detail:"US-specific Mathematics syllabus; other Cambridge IGCSE Mathematics qualifications continue."},
+      {title:"IGCSE Arabic First Language (9–1)",code:"7184",date:"November 2026",source:"https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-arabic-9-1-first-language-7184/",detail:"Earlier 9–1 First Language route. Other Arabic qualifications are not included in this withdrawal."},
+      {title:"IGCSE Literature (Spanish)",code:"0488",date:"November 2024",source:"https://help.cambridgeinternational.org/hc/en-gb/articles/28458955603346-What-is-the-difference-between-Cambridge-IGCSE-Literature-Spanish-0488-and-Cambridge-IGCSE-Literature-in-Spanish-0474",detail:"Replaced by Literature in Spanish (0474), first assessed June 2025."},
+    ],
+  },
+  {
     id: "legacy-wjec-additional-mathematics",
     title: "Earlier WJEC Level 2 Additional Mathematics",
     scope: "Level 2 · WJEC",
@@ -209,7 +237,7 @@ export const withdrawalCollections: readonly WithdrawalCollection[] = [
     "title": "Cambridge International withdrawn and replaced syllabus codes (2021–2024)",
     "scope": "Cambridge · IGCSE · O Level · AS & A Level",
     "classification": "superseded-specification",
-    "summary": "Exact older Cambridge syllabus codes in the September 2021 published withdrawal list, including separate awards and codes with named alternatives. Current courses remain separate. Dates are the announced final examinations in that guide.",
+    "summary": "Historical syllabus codes on the September 2021 Cambridge international withdrawal list. Some codes continue in Mauritius; those exceptions and updated dates are marked explicitly. Current syllabus resources remain separate.",
     "sources": [
       {
         "label": "Cambridge official September 2021 withdrawal table",
@@ -246,9 +274,9 @@ export const withdrawalCollections: readonly WithdrawalCollection[] = [
       {
         "title": "O Level Design & Communication",
         "code": "7048",
-        "date": "November 2021",
-        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
-        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. Listed alternative: IGCSE Design & Technology (0445).",
+        "date": "November 2021 (2021 announcement); Mauritius November 2027 final examination",
+        "source": "https://learning.cambridgeinternational.org/classroom/course/section.php?id=38658",
+        "detail": "The 2021 international withdrawal announcement was superseded for Mauritius: the publisher lists a final November 2027 sitting there, then replacement by 6043. This page covers earlier material, not a worldwide withdrawal.",
         "resources": [
           {
             "label": "Cambridge · November 2015 · examiner report (7048)",
@@ -259,9 +287,9 @@ export const withdrawalCollections: readonly WithdrawalCollection[] = [
       {
         "title": "O Level Design & Technology",
         "code": "6043",
-        "date": "November 2023",
-        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
-        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. Listed alternative: IGCSE Design & Technology (0445).",
+        "date": "November 2023 (2021 announcement); Mauritius continues",
+        "source": "https://learning.cambridgeinternational.org/classroom/course/section.php?id=38658",
+        "detail": "The publisher lists this code in its Mauritius-only catalogue and a 2028–2030 syllabus. This page covers earlier material, not a worldwide withdrawal.",
         "resources": [
           {
             "label": "Cambridge · November 2022 · examiner report (6043)",
@@ -323,9 +351,9 @@ export const withdrawalCollections: readonly WithdrawalCollection[] = [
       {
         "title": "International AS & A Level Design & Textiles",
         "code": "9631",
-        "date": "November 2023",
-        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
-        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. No alternative was listed in that guide.",
+        "date": "November 2023 (2021 announcement); Mauritius continues",
+        "source": "https://learning.cambridgeinternational.org/classroom/course/section.php?id=38658",
+        "detail": "The publisher lists this code in its Mauritius-only catalogue, including later 2026–2028 and 2029–2031 syllabus editions. This page covers earlier material, not a worldwide withdrawal.",
         "resources": [
           {
             "label": "Cambridge · November 2022 · mark scheme (9631)",
@@ -365,9 +393,9 @@ export const withdrawalCollections: readonly WithdrawalCollection[] = [
       {
         "title": "International A Level Hindi",
         "code": "9687",
-        "date": "November 2023",
-        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
-        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. No alternative was listed in that guide.",
+        "date": "November 2023 (2021 announcement); Mauritius continues",
+        "source": "https://learning.cambridgeinternational.org/classroom/course/section.php?id=38658",
+        "detail": "The publisher lists this code in its Mauritius-only catalogue, with later syllabuses through 2029. This page covers earlier material, not a worldwide withdrawal.",
         "resources": [
           {
             "label": "Cambridge · November 2020 · examiner report (9687)",
@@ -378,9 +406,9 @@ export const withdrawalCollections: readonly WithdrawalCollection[] = [
       {
         "title": "International AS Level Hindi Language",
         "code": "8687",
-        "date": "November 2023",
-        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
-        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. No alternative was listed in that guide.",
+        "date": "November 2023 (2021 announcement); Mauritius continues",
+        "source": "https://learning.cambridgeinternational.org/classroom/course/section.php?id=38658",
+        "detail": "The publisher lists this code in its Mauritius-only catalogue, with later syllabuses through 2029. This page covers earlier material, not a worldwide withdrawal.",
         "resources": [
           {
             "label": "Cambridge · November 2022 · examiner report (8687)",
@@ -391,9 +419,9 @@ export const withdrawalCollections: readonly WithdrawalCollection[] = [
       {
         "title": "International AS Level Hindi Literature",
         "code": "8675",
-        "date": "November 2023",
-        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
-        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. No alternative was listed in that guide.",
+        "date": "November 2023 (2021 announcement); Mauritius continues",
+        "source": "https://learning.cambridgeinternational.org/classroom/course/section.php?id=38658",
+        "detail": "The publisher lists this code in its Mauritius-only catalogue, with later syllabuses through 2029. This page covers earlier material, not a worldwide withdrawal.",
         "resources": [
           {
             "label": "Cambridge · November 2022 · examiner report (8675)",
