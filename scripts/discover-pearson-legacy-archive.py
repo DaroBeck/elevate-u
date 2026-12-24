@@ -183,15 +183,29 @@ def candidates(rows):
                 label += " · "+title
             if desc and len(desc)<100 and desc.lower() not in label.lower():
                 label += " · "+desc
-        if record["title"] == "Mathematics (modular)" and kind != "Specification":
+        route_title = record["title"]
+        if route_title == "Mathematics (modular)" and kind != "Specification":
             if group == "legacy-pearson-gce-2008":
                 unit_codes = set(re.findall(r"(?<!\d)6[6-7]\d\d(?!\d)",title+" "+url))
+                # Exact 18 units from verified 2008 GCE specification code table.
+                names={"6663":"C1","6664":"C2","6665":"C3","6666":"C4","6667":"FP1","6668":"FP2","6669":"FP3",
+                    "6677":"M1","6678":"M2","6679":"M3","6680":"M4","6681":"M5","6683":"S1","6684":"S2",
+                    "6691":"S3","6686":"S4","6689":"D1","6690":"D2"}
+                old_names={"6671":"P1","6672":"P2","6673":"P3","6674":"P4 / earlier FP1","6675":"P5 / earlier FP2",
+                    "6676":"P6 / earlier FP3","6682":"M6","6685":"earlier S3","6687":"S5","6688":"S6"}
+                if len(unit_codes)!=1:continue
+                code=next(iter(unit_codes))
+                if not code in names and not code in old_names:continue
+                if int(dates[0].split("-")[-1])<2009 or code in old_names:
+                    group="legacy-pearson-gce-maths-earlier"
+                    route_title="Mathematics – earlier modular units"
+                unit_label=(names.get(code) or old_names[code])+" ("+code+")"
             else:
                 unit_codes = set(re.findall(r"(?<![A-Z0-9])W[A-Z]{2}\d{2}(?![A-Z0-9])",(title+" "+url).upper()))
-            if len(unit_codes) != 1:
-                continue
-            label = "Pearson Edexcel · "+kind+" · "+dates[0].replace("-"," ")+" · Unit "+next(iter(unit_codes))
-        key = group+"/"+slug(record["title"])
+                if len(unit_codes)!=1:continue
+                unit_label=next(iter(unit_codes))
+            label = "Pearson Edexcel · "+kind+" · "+dates[0].replace("-"," ")+" · Unit "+unit_label
+        key = group+"/"+slug(route_title)
         found[key].append({"route":key,"label":label[:220],"href":href})
         seen.add(signature(href))
     for items in found.values():

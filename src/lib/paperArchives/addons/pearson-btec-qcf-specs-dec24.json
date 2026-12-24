@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Aviation Operations",
+    "code": "600/6413/4 · 600/6438/9 · 600/6424/9 · 600/6425/0 · 600/6439/0",
+    "date": "Operational end: 31 Aug 2026",
+    "detail": "Final certification: 31 Aug 2029. Named qualification sizes and applicable territories: England, Northern Ireland, International. The original combined QCF specification may cover further sizes; only the named closure is verified. These were internally assessed, not an external past-paper qualification.",
+    "source": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/btec-nationals-level3-qcf-withdrawal.pdf",
+    "resources": [
+      {
+        "label": "Pearson · Official QCF 2010 specification",
+        "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Aviation-Operations/2010/Specification/9781446935262-btec-90c-l3-aviationops-iss2.pdf"
+      }
+    ]
+  },
+  {
+    "title": "Blacksmithing and Metalworking",
+    "code": "501/1217/X · 501/1220/X · 501/1219/3 · 501/1218/1",
+    "date": "Operational end: 31 Aug 2025",
+    "detail": "Final certification: 31 Aug 2027. Named qualification sizes and applicable territories: England. The original combined QCF specification may cover further sizes; only the named closure is verified. These were internally assessed, not an external past-paper qualification.",
+    "source": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/btec-nationals-level3-qcf-withdrawal.pdf",
+    "resources": [
+      {
+        "label": "Pearson · Official QCF 2010 specification",
+        "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Blacksmithing-and-Metalworking/2010/Specification/specification-btec-level-3-in-blacksmithing-and-metalworking-qcf.pdf"
+      }
+    ]
+  },
+  {
+    "title": "Creative Media Production",
+    "code": "500/7845/8 · 500/7842/2 · 500/7888/4",
+    "date": "Operational end: 31 Aug 2024",
+    "detail": "Final certification: 31 Aug 2027. Named qualification sizes and applicable territories: England, Wales, Northern Ireland, International. The original combined QCF specification may cover further sizes; only the named closure is verified. These were internally assessed, not an external past-paper qualification.",
+    "source": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/btec-nationals-level3-qcf-withdrawal.pdf",
+    "resources": [
+      {
+        "label": "Pearson · Official QCF 2010 specification",
+        "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Creative-Media-Production/2010/Specification/9781446934593_BTEC_90c_L3_CMediaProd_Iss3.pdf"
+      }
+    ]
+  },
+  {
+    "title": "Hospitality",
+    "code": "500/8195/0 · 500/8197/4 · 601/1096/X · 500/8196/2 · 500/8209/7",
+    "date": "Operational end: 31 Aug 2024",
+    "detail": "Final certification: 31 Aug 2027. Named qualification sizes and applicable territories: England, Wales, Northern Ireland, International. The original combined QCF specification may cover further sizes; only the named closure is verified. These were internally assessed, not an external past-paper qualification.",
+    "source": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/btec-nationals-level3-qcf-withdrawal.pdf",
+    "resources": [
+      {
+        "label": "Pearson · Official QCF 2010 specification",
+        "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Hospitality/2010/Specification/9781446934616-btec-90c-l3-hospitality-iss3.pdf"
+      }
+    ]
+  },
+  {
+    "title": "Music and Music Technology",
+    "code": "500/7870/7 · 500/7872/0 · 500/7844/6 · 500/7871/9",
+    "date": "Operational end: 31 Aug 2024",
+    "detail": "Final certification: 31 Aug 2027. Named qualification sizes and applicable territories: England, Wales, Northern Ireland, International. The original combined QCF specification may cover further sizes; only the named closure is verified. These were internally assessed, not an external past-paper qualification.",
+    "source": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/btec-nationals-level3-qcf-withdrawal.pdf",
+    "resources": [
+      {
+        "label": "Pearson · Official QCF 2010 specification",
+        "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Music/2010/Specification/btec-level-3-in-music-and-music-technology.pdf"
+      }
+    ]
+  },
+  {
+    "title": "Production Arts",
+    "code": "500/7102/6 · 500/7380/1 · 500/7364/3",
+    "date": "Operational end: 31 Aug 2024",
+    "detail": "Final certification: 31 Aug 2027. Named qualification sizes and applicable territories: England, Northern Ireland, International. The original combined QCF specification may cover further sizes; only the named closure is verified. These were internally assessed, not an external past-paper qualification.",
+    "source": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/btec-nationals-level3-qcf-withdrawal.pdf",
+    "resources": [
+      {
+        "label": "Pearson · Official QCF 2010 specification",
+        "href": "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/Production-Arts/2010/Specification/9781446934265_BTEC_90c_L3_ProdArts_Iss4.pdf"
+      }
+    ]
+  }
+]

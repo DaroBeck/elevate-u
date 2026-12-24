@@ -37,3 +37,5 @@ For continuation, run from the current checkout:
 python scripts/discover-pearson-legacy-archive.py --cache-dir /tmp/pearson-legacy-next --workers 12
 ```
 This reads only published index metadata and public issuer files, caches checked candidates, and outputs a verified-only route-keyed review JSON to the requested temporary directory. It includes the old GCSE, GCE, IGCSE and IAL cohorts, and deduplicates against the latest source tree and equivalent folder aliases. The review output must be validated and integrated explicitly with matching routes; no automatic publishing.
+
+The earlier domestic GCE Mathematics modular units are also separated from the 2008 specification. The official 2008 specification (Issue 3, p. 10) explicitly lists 18 permitted unit codes; historical 2003–2008 papers and the discontinued unit codes 6671–6676, 6682, 6685, 6687 and 6688 are kept under a distinct earlier-modules archive group, including later resits. The issuer’s public past-paper listing and dated original examiner reports establish the older codes. The earlier papers are not asserted to match the later unit contents or the current GCE/IAL specification.

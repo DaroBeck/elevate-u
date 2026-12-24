@@ -1,3 +1,6 @@
+import pearsonDeeperGceDec24_4 from "./paperArchives/addons/pearson-deeper-gce-dec24-4.json";
+import pearsonDeeperGceDec24_3 from "./paperArchives/addons/pearson-deeper-gce-dec24-3.json";
+import pearsonBtecQcfSpecsDec24 from "./paperArchives/addons/pearson-btec-qcf-specs-dec24.json";
 import ncfeTLevelLegacyDec24 from "./paperArchives/addons/ncfe-tlevel-legacy-dec24.json";
 import pearsonDeeperGceDec24_2 from "./paperArchives/addons/pearson-deeper-gce-dec24-2.json";
 import pearsonEarlyIgcseResourcesDec24 from "./paperArchives/addons/pearson-early-igcse-resources-dec24.json";
@@ -78,6 +81,18 @@ export const archiveResourceCollections: readonly WithdrawalCollection[] = [
   } : section),
   ...historicalArchiveSubjects,
   ...(btecLegacyCollections as readonly WithdrawalCollection[]),
+  {
+    id: "pearson-btec-nationals-qcf-closed-cohorts",
+    title: "Pearson BTEC Nationals QCF (closed to new enrolments)",
+    scope: "Level 3 · Pearson",
+    classification: "closed-to-new-enrolments",
+    summary: "Only the named QCF qualification sizes and territories whose operational end date has passed. Certification can continue through the separately stated end date; this is not a claim that all qualifications in a combined specification are fully withdrawn. These courses were internally assessed.",
+    sources: [
+      { label: "Pearson final registration and certification dates", href: "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html" },
+      { label: "Official named QCF closure schedule", href: "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/btec-nationals-level3-qcf-withdrawal.pdf" },
+    ],
+    records: pearsonBtecQcfSpecsDec24 as readonly WithdrawalRecord[],
+  },
   ...(btecClosedNqfDec24 as readonly WithdrawalCollection[]),
   ...scottishHistoricalExamPapers,
   ...scottishLegacyHigherPapers,
@@ -119,6 +134,8 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...(newlyVerifiedPublisherResources[key] ?? []),
     ...((btecQcfUnitSpecifications as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((btecLegacySupplementDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperGceDec24_4 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperGceDec24_3 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonDeeperGceDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonEarlyIgcseResourcesDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonGcseArchiveDec24_3 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
