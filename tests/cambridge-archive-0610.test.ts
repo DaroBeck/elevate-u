@@ -15,7 +15,7 @@ test("Cambridge publisher archive documents land on their exact subject and qual
     for (const resource of resources) {
       assert.equal(entry.resources.filter(({ href }) => href === resource.href).length, 1);
       assert.match(resource.href, /^https:\/\/www\.cambridgeassessment\.org\.uk\/Images\//i);
-      assert.equal(isArchiveQuestionPaper(resource), /\bquestion paper\b/i.test(resource.label));
+      assert.equal(isArchiveQuestionPaper(resource), /\bquestion papers?\b/i.test(resource.label));
       assert.ok(!urls.has(resource.href.toLowerCase()));
       urls.add(resource.href.toLowerCase());
     }
@@ -32,7 +32,7 @@ test("withdrawn Cambridge international companion documents keep the exact exam 
     for (const resource of resources) {
       assert.ok(resource.label.endsWith(entry.code!) || resource.label.includes(entry.code + "/"), resource.label);
       assert.equal(entry.resources.filter(({ href }) => href === resource.href).length, 1);
-      assert.equal(isArchiveQuestionPaper(resource), /\bquestion paper\b/i.test(resource.label));
+      assert.equal(isArchiveQuestionPaper(resource), /\bquestion papers?\b/i.test(resource.label));
     }
   }
 });
@@ -48,5 +48,9 @@ test("OCR 2010 holdings distinguish Science A from Chemistry A and retain docume
   const markScheme = physics.find(r => r.href.endsWith("2010j-physicsa-gcse-markscheme.pdf"));
   assert.ok(markScheme?.label.includes("mark scheme · J635"));
   assert.equal(isArchiveQuestionPaper(markScheme!), false);
-  assert.ok(!physics.some(r => r.href.endsWith("2010j-physicsa-gcse-questionpaper.pdf")));
+  // The publisher now exposes the J635 collected question-paper
+  // file (cover identifies the June 2010 sitting and units A331–A333).
+  const questionPaper=physics.find(r=>r.href.endsWith("2010j-physicsa-gcse-questionpaper.pdf"));
+  assert.ok(questionPaper?.label.includes("question paper · J635"));
+  assert.equal(isArchiveQuestionPaper(questionPaper!),true);
 });

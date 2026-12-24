@@ -1,3 +1,7 @@
+import pearsonGceArchiveDec24_1 from "./paperArchives/addons/pearson-gce-archive-dec24-1.json";
+import pearsonGcseArchiveDec24_1 from "./paperArchives/addons/pearson-gcse-archive-dec24-1.json";
+import wjecLegacyOfficialDec24Extra from "./paperArchives/addons/wjec-legacy-official-dec24-extra.json";
+import wjecLegacyOfficialDec24 from "./paperArchives/addons/wjec-legacy-official-dec24.json";
 import cambridgeOfficialLegacyDec21 from "./paperArchives/addons/cambridge-official-legacy-dec21.json";
 import tLevelLegacyArchive from "./paperArchives/addons/t-levels-legacy-archive-20261220.json";
 import cambridgeArchiveDec20 from "./paperArchives/addons/verified-cambridge-withdrawn-0610-20261220.json";
@@ -29,6 +33,8 @@ import { scottishHistoricalExamPapers } from "./scottishHistoricalExamPapers";
 import { scottishLegacyHigherPapers } from "./scottishLegacyHigherPapers";
 import btecQcfUnitSpecifications from "./paperArchives/addons/btec-qcf-2010-retired-unit-specs-dec20.json";
 import btecLegacyCollections from "./paperArchives/addons/btec-legacy-collections-dec20.json";
+import btecClosedNqfDec24 from "./paperArchives/addons/pearson-btec-closed-nqf-dec24.json";
+import btecLegacySupplementDec24 from "./paperArchives/addons/pearson-btec-legacy-supplement-dec24.json";
 import { historicalArchiveSubjects, historicalPlaceholderTitles } from "./withdrawnQualificationHistorical";
 import { recoveredWithdrawnDocuments, withdrawnDiscoveryFolders } from "./paperArchives/freeExamPapersArchive";
 import { additionalArchiveResources, archivedExamCodes } from "./withdrawnQualificationDocuments";
@@ -61,6 +67,7 @@ export const archiveResourceCollections: readonly WithdrawalCollection[] = [
   } : section),
   ...historicalArchiveSubjects,
   ...(btecLegacyCollections as readonly WithdrawalCollection[]),
+  ...(btecClosedNqfDec24 as readonly WithdrawalCollection[]),
   ...scottishHistoricalExamPapers,
   ...scottishLegacyHigherPapers,
   ...(tLevelLegacyArchive as readonly WithdrawalCollection[]),
@@ -98,6 +105,9 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...((verifiedPaperCompanions as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...(newlyVerifiedPublisherResources[key] ?? []),
     ...((btecQcfUnitSpecifications as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((btecLegacySupplementDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonGceArchiveDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonGcseArchiveDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((cambridgeArchiveDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((cambridgeDomesticLegacy as Readonly<Record<string, {resources: readonly ArchiveResource[]}>>)[key]?.resources ?? []),
     ...((preUJune2012 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
@@ -107,6 +117,8 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...(scottishModernAdditions[key] ?? []),
     ...((ocrWithdrawnDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ocrEarlyGceDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((wjecLegacyOfficialDec24Extra as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((wjecLegacyOfficialDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((wjecArchiveDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ukWithdrawnLegacy as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ukWithdrawnLegacyFollowup as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),

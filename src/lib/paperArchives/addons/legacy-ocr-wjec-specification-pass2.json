@@ -405,6 +405,61 @@
               "href": "https://www.wjec.co.uk/media/b53fzubj/wjec-gcse-spanish-spec-from-2016-e-19-11-21.pdf"
             }
           ]
+        },
+        {
+          "title": "German",
+          "code": "3820QS",
+          "source": "https://www.wjec.co.uk/qualifications/german-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3820QS specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/eniouj5u/wjec-gcse-german-spec-from-2016-e-19-11-21.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Physical Education",
+          "code": "3550QS",
+          "source": "https://www.wjec.co.uk/qualifications/physical-education-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3550QS specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/0p0o3nqu/wjec-gcse-physical-education-spec-from-2016-e.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Physical Education (Short Course)",
+          "code": "3555QT",
+          "source": "https://www.wjec.co.uk/qualifications/physical-education-short-course-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3555QT specification (teaching from 2017)",
+              "href": "https://www.wjec.co.uk/media/xhwofvuj/wjec-gcse-pe-spec-from-2017-short-e.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Applied Science (Single Award)",
+          "code": "3440QS",
+          "source": "https://www.wjec.co.uk/qualifications/applied-science-gcse-single-award-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3440QS specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/a4ebfry4/wjec-gcse-applied-science-single-spec-from-2016.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Applied Science (Double Award)",
+          "code": "3445QD",
+          "source": "https://www.wjec.co.uk/qualifications/applied-science-gcse-double-award-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3445QD specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/uy1haob5/wjec-gcse-applied-science-double-spec-from-2016.pdf"
+            }
+          ]
         }
       ]
     }
