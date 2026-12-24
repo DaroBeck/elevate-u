@@ -149,6 +149,262 @@ export const withdrawalCollections: readonly WithdrawalCollection[] = [
     ],
   },
   {
+    "id": "legacy-cambridge-international-2021-2024",
+    "title": "Cambridge International withdrawn and replaced syllabus codes (2021–2024)",
+    "scope": "Cambridge · IGCSE · O Level · AS & A Level",
+    "classification": "superseded-specification",
+    "summary": "Exact older Cambridge syllabus codes in the September 2021 published withdrawal list, including separate awards and codes with named alternatives. Current courses remain separate. Dates are the announced final examinations in that guide.",
+    "sources": [
+      {
+        "label": "Cambridge official September 2021 withdrawal table",
+        "href": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16"
+      }
+    ],
+    "records": [
+      {
+        "title": "IGCSE Japanese (Foreign Language)",
+        "code": "0519",
+        "date": "November 2021",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. No alternative was listed in that guide.",
+        "resources": [
+          {
+            "label": "Cambridge · November 2020 · examiner report (0519)",
+            "href": "https://www.cambridgeinternational.org/Images/569797-november-2020-examiner-report.pdf"
+          }
+        ]
+      },
+      {
+        "title": "IGCSE Additional Mathematics (US)",
+        "code": "0459",
+        "date": "June 2021",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. Listed alternative: IGCSE Additional Mathematics (0606).",
+        "resources": [
+          {
+            "label": "Cambridge · June 2014 · question paper (0459)",
+            "href": "https://www.cambridgeinternational.org/Images/198658-june-2014-question-paper-2.pdf"
+          }
+        ]
+      },
+      {
+        "title": "O Level Design & Communication",
+        "code": "7048",
+        "date": "November 2021",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. Listed alternative: IGCSE Design & Technology (0445).",
+        "resources": [
+          {
+            "label": "Cambridge · November 2015 · examiner report (7048)",
+            "href": "https://www.cambridgeinternational.org/images/366671-november-2015-examiner-report.pdf"
+          }
+        ]
+      },
+      {
+        "title": "O Level Design & Technology",
+        "code": "6043",
+        "date": "November 2023",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. Listed alternative: IGCSE Design & Technology (0445).",
+        "resources": [
+          {
+            "label": "Cambridge · November 2022 · examiner report (6043)",
+            "href": "https://www.cambridgeinternational.org/Images/570417-november-2022-examiner-report.pdf"
+          }
+        ]
+      },
+      {
+        "title": "O Level Religious Studies (Bible Knowledge)",
+        "code": "2048",
+        "date": "November 2023",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. Listed alternative: O Level Biblical Studies (2035).",
+        "resources": []
+      },
+      {
+        "title": "International A Level Chinese",
+        "code": "9715",
+        "date": "November 2023",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. No alternative was listed in that guide.",
+        "resources": [
+          {
+            "label": "Cambridge · November 2022 · examiner report (9715)",
+            "href": "https://www.cambridgeinternational.org/Images/567230-november-2022-examiner-report.pdf"
+          },
+          {
+            "label": "Cambridge · November 2017 · mark scheme (9715)",
+            "href": "https://www.cambridgeinternational.org/Images/524338-november-2017-mark-scheme-paper-21.pdf"
+          }
+        ]
+      },
+      {
+        "title": "International AS Level Chinese Language",
+        "code": "8681",
+        "date": "November 2023",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. Listed alternative: AS Chinese Language (8238).",
+        "resources": [
+          {
+            "label": "Cambridge · November 2022 · examiner report (8681)",
+            "href": "https://www.cambridgeinternational.org/Images/567219-november-2022-examiner-report.pdf"
+          }
+        ]
+      },
+      {
+        "title": "International AS & A Level Computer Science",
+        "code": "9608",
+        "date": "November 2021",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. Listed alternative: AS & A Level Computer Science (9618).",
+        "resources": [
+          {
+            "label": "Cambridge · November 2020 · examiner report (9608)",
+            "href": "https://www.cambridgeinternational.org/Images/567265-november-2020-examiner-report.pdf"
+          }
+        ]
+      },
+      {
+        "title": "International AS & A Level Design & Textiles",
+        "code": "9631",
+        "date": "November 2023",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. No alternative was listed in that guide.",
+        "resources": [
+          {
+            "label": "Cambridge · November 2022 · mark scheme (9631)",
+            "href": "https://www.cambridgeinternational.org/Images/567298-november-2022-mark-scheme-paper-01.pdf"
+          },
+          {
+            "label": "Cambridge · November 2017 · question paper (9631)",
+            "href": "https://www.cambridgeinternational.org/Images/524488-november-2017-question-paper-1.pdf"
+          },
+          {
+            "label": "Cambridge · November 2022 · examiner report (9631)",
+            "href": "https://www.cambridgeinternational.org/Images/567297-november-2022-examiner-report.pdf"
+          }
+        ]
+      },
+      {
+        "title": "International AS Level Divinity",
+        "code": "8041",
+        "date": "November 2022",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. Listed alternative: AS & A Level Biblical Studies (9484).",
+        "resources": []
+      },
+      {
+        "title": "International A Level Divinity",
+        "code": "9011",
+        "date": "November 2022",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. Listed alternative: AS & A Level Biblical Studies (9484).",
+        "resources": [
+          {
+            "label": "Cambridge · November 2021 · examiner report (9011)",
+            "href": "https://www.cambridgeinternational.org/Images/567318-november-2021-examiner-report.pdf"
+          }
+        ]
+      },
+      {
+        "title": "International A Level Hindi",
+        "code": "9687",
+        "date": "November 2023",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. No alternative was listed in that guide.",
+        "resources": [
+          {
+            "label": "Cambridge · November 2020 · examiner report (9687)",
+            "href": "https://www.cambridgeinternational.org/Images/579321-november-2020-examiner-report.pdf"
+          }
+        ]
+      },
+      {
+        "title": "International AS Level Hindi Language",
+        "code": "8687",
+        "date": "November 2023",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. No alternative was listed in that guide.",
+        "resources": [
+          {
+            "label": "Cambridge · November 2022 · examiner report (8687)",
+            "href": "https://www.cambridgeinternational.org/Images/567585-november-2022-examiner-report.pdf"
+          }
+        ]
+      },
+      {
+        "title": "International AS Level Hindi Literature",
+        "code": "8675",
+        "date": "November 2023",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. No alternative was listed in that guide.",
+        "resources": [
+          {
+            "label": "Cambridge · November 2022 · examiner report (8675)",
+            "href": "https://www.cambridgeinternational.org/Images/567595-november-2022-examiner-report.pdf"
+          }
+        ]
+      },
+      {
+        "title": "International AS & A Level History",
+        "code": "9389",
+        "date": "November 2021",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. Listed alternative: AS & A Level History (9489).",
+        "resources": []
+      },
+      {
+        "title": "International AS & A Level Physical Education",
+        "code": "9396",
+        "date": "November 2023",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. Listed alternative: AS Level Sport & Physical Education (8386).",
+        "resources": [
+          {
+            "label": "Cambridge · June 2022 · examiner report (9396)",
+            "href": "https://www.cambridgeinternational.org/Images/567851-june-2022-examiner-report.pdf"
+          },
+          {
+            "label": "Cambridge · November 2016 · examiner report (9396)",
+            "href": "https://www.cambridgeinternational.org/Images/428338-november-2016-examiner-report.pdf"
+          }
+        ]
+      },
+      {
+        "title": "International A Level Spanish",
+        "code": "9719",
+        "date": "November 2023",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. No alternative was listed in that guide.",
+        "resources": []
+      },
+      {
+        "title": "International AS Level Spanish First Language",
+        "code": "8665",
+        "date": "November 2023",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. No alternative was listed in that guide.",
+        "resources": []
+      },
+      {
+        "title": "International AS Level Spanish Language",
+        "code": "8685",
+        "date": "November 2023",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. Listed alternative: AS Level Spanish Language (8022).",
+        "resources": []
+      },
+      {
+        "title": "International AS Level Spanish Literature",
+        "code": "8673",
+        "date": "November 2023",
+        "source": "https://www.cambridgeinternational.org/Images/417839-syllabus-changes-document-international-.pdf#page=16",
+        "detail": "Earlier code or distinct award, listed as withdrawn in Cambridge’s September 2021 guide. No alternative was listed in that guide.",
+        "resources": []
+      }
+    ]
+  },
+  {
     id:"cambridge-international",title:"Withdrawn Cambridge International subjects",scope:"IGCSE · O Level · AS & A Level",
     summary:"Entries where the assessed subject or distinct qualification ended, rather than a routine specification update.",
     sources:[{label:"Cambridge International syllabus changes",href:cambridge+"/Images/663781-syllabus-changes-international-.pdf#page=8"}],

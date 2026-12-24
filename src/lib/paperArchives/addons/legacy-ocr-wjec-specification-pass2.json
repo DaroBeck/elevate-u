@@ -352,6 +352,30 @@
             "href": "https://www.ocr.org.uk/images/75824-specification.pdf"
           }
         ]
+      },
+      {
+        "title": "Mathematics B",
+        "code": "J567",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/resits-for-legacy-quals-300816/",
+        "resources": [
+          {
+            "label": "OCR · J567 specification (July 2013, version 2)",
+            "href": "https://www.ocr.org.uk/images/82549-specification.pdf"
+          }
+        ]
+      }
+    ],
+    "legacy-ocr-gce-sciences": [
+      {
+        "title": "Physics A",
+        "code": "H158 / H558",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/resits-for-legacy-quals-300816/",
+        "resources": [
+          {
+            "label": "OCR · H158 / H558 specification (September 2013, version 4)",
+            "href": "https://www.ocr.org.uk/Images/81024-specification.pdf"
+          }
+        ]
       }
     ]
   },

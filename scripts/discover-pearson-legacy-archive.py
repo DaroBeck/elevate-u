@@ -85,8 +85,10 @@ def historical_routes():
                     routes[(norm(m[1]),norm(m[2]),m[3])] = (group["id"],record)
     return routes
 
-def public_index(cache):
-    path = cache / "public-index.json"
+def public_index(cache, groups=None, cache_name="public-index.json"):
+    path = cache / cache_name
+    if groups is None:
+        groups = [("Question-paper", "Question-papers"), ("Mark-scheme", "Examiner-report"), ("Specification",)]
     if path.exists():
         return json.loads(path.read_text())
     seed, actual = open_url(SEED)
@@ -100,7 +102,7 @@ def public_index(cache):
     category = lambda value: "category:" + json.dumps("Pearson-UK:" + value)
     rows = []
     for family in ["GCSE", "A-level", "International-GCSE", "International-Advanced-Level"]:
-        for kinds in [("Question-paper", "Question-papers"), ("Mark-scheme", "Examiner-report"), ("Specification",)]:
+        for kinds in groups:
             filter_ = " AND ".join(['type:"dam:Asset"', category("Qualification-Family/"+family),
                 "("+ " OR ".join(category("Accreditation-From-date/"+str(year)) for year in range(2000,2015))+")",
                 "("+ " OR ".join(category("Document-Type/"+kind) for kind in kinds)+")"])
@@ -121,6 +123,14 @@ def public_index(cache):
 def candidates(rows):
     seen, routes, found = existing_urls(), historical_routes(), collections.defaultdict(list)
     aliases = {directory_alias(link) for link in seen}
+    known_index = collections.defaultdict(set)
+    for hit in rows:
+        known_index[urlparse.unquote(hit.get("url","")).lower()].update(v.upper() for v in facets(hit,"Specification-Code"))
+    source_tags = collections.defaultdict(set)
+    for group, record in routes.values():
+        if group not in ("legacy-pearson-ial-2013","legacy-pearson-igcse-specifications"):continue
+        for resource in record.get("resources",[]):
+            source_tags[(group,record["title"])].update(known_index.get(urlparse.urlparse(urlparse.unquote(resource["href"])).path.lower(),set()))
     for hit in rows:
         url = urlparse.unquote(hit.get("url",""))
         m = re.search(r"^/content/dam/pdf/([^/]+)/([^/]+)/(\d{4})/",url,re.I)
@@ -161,11 +171,13 @@ def candidates(rows):
             ("legacy-pearson-igcse-specifications","Accounting"):{"IGCSE-ACCOUNTING"},
         }.get((group,record["title"]))
         if group == "legacy-pearson-igcse-2003":
-            explicit={record["code"]}
+            explicit=set(record["code"].split(" / "))
             if len(dates)!=1 or not re.fullmatch(r"[A-Za-z]+-20(?:0\d|1[0-2])",dates[0]):
                 continue
             if kind=="Question paper" and re.search(r"intro(?:duction)?[_ -]frame|source[_ -]booklet|insert|answer[_ -]booklet|resource[_ -]booklet",url+" "+title,re.I):
                 kind="Paper companion"
+        recovered=source_tags.get((group,record["title"]))
+        if recovered:explicit=(explicit or set()) | recovered
         if explicit:codes=explicit
         tags = {v.upper() for v in facets(hit,"Specification-Code")}
         if (explicit and not explicit.intersection(tags)) or (not explicit and codes and tags and not codes.intersection(tags)):

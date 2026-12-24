@@ -39,3 +39,18 @@ python scripts/discover-pearson-legacy-archive.py --cache-dir /tmp/pearson-legac
 This reads only published index metadata and public issuer files, caches checked candidates, and outputs a verified-only route-keyed review JSON to the requested temporary directory. It includes the old GCSE, GCE, IGCSE and IAL cohorts, and deduplicates against the latest source tree and equivalent folder aliases. The review output must be validated and integrated explicitly with matching routes; no automatic publishing.
 
 The earlier domestic GCE Mathematics modular units are also separated from the 2008 specification. The official 2008 specification (Issue 3, p. 10) explicitly lists 18 permitted unit codes; historical 2003–2008 papers and the discontinued unit codes 6671–6676, 6682, 6685, 6687 and 6688 are kept under a distinct earlier-modules archive group, including later resits. The issuer’s public past-paper listing and dated original examiner reports establish the older codes. The earlier papers are not asserted to match the later unit contents or the current GCE/IAL specification.
+
+Follow-up: the earlier Art and Design suite was subsequently confirmed from Pearson's own 2009 examiner report cover (4310, 4311, 4312 and 4313), raising the early International GCSE group to 21 subjects. Its timed practical assessment papers, separate supervisor instructions and examiner reports remain distinct resource types. Six additional QCF Nationals specifications were checked against the publisher's named closure schedule; all named operational end dates passed, but certification can continue to 2027 or 2029, so this is a distinct closed-to-new-enrolments group, not the fully retired QCF group.
+
+For official archived companions and specimens, use:
+```bash
+python scripts/discover-pearson-legacy-companions.py --cache-dir /tmp/pearson-legacy-next --workers 12
+```
+This separately discovers publisher-tagged specimen and sample assessments, marked exemplars, coursework exemplars, modified packs, marking conversion tables and precise language listening links. The verifier uses HTTP HEAD only for language listening files and Music subject documents; audio/media bodies are not fetched, and Music/Drama ZIPs are not requested. Only exact original public publisher responses are retained. The companion review output is separate from question-paper counts.
+
+To independently distinguish globally new URLs from reused archive placements, extract the baseline source tree to a temporary directory and run:
+```bash
+git archive 069c335617ee7cd3ef14077b3f2e320e894219a2 src | tar -x -C /tmp/pearson-before
+python scripts/audit-pearson-archive-dec24.py --baseline-src /tmp/pearson-before/src
+```
+The audit counts only actual resource labels and URLs (not duplicated source/provenance fields), decodes and normalizes issuer paths, expands the pre-existing compact Pearson filename manifest, and reports exact and equivalent-folder aliases separately.

@@ -1,3 +1,11 @@
+import pearsonOfficialCompanionsDec24_2 from "./paperArchives/addons/pearson-official-companions-dec24-2.json";
+import pearsonInternationalSupplementDec24_2 from "./paperArchives/addons/pearson-international-supplement-dec24-2.json";
+import pearsonDeeperGceDec24_5 from "./paperArchives/addons/pearson-deeper-gce-dec24-5.json";
+import ocrWithdrawnAssessmentsDec24_2 from "./paperArchives/addons/ocr-withdrawn-assessments-dec24-2.json";
+import ocrWithdrawnAssessmentsDec24_1 from "./paperArchives/addons/ocr-withdrawn-assessments-dec24-1.json";
+import pearsonDeeperIalDec24_2 from "./paperArchives/addons/pearson-deeper-ial-dec24-2.json";
+import pearsonOfficialCompanionsDec24_1 from "./paperArchives/addons/pearson-official-companions-dec24-1.json";
+import pearsonInternationalSupplementDec24_1 from "./paperArchives/addons/pearson-international-supplement-dec24-1.json";
 import pearsonDeeperGceDec24_4 from "./paperArchives/addons/pearson-deeper-gce-dec24-4.json";
 import pearsonDeeperGceDec24_3 from "./paperArchives/addons/pearson-deeper-gce-dec24-3.json";
 import pearsonBtecQcfSpecsDec24 from "./paperArchives/addons/pearson-btec-qcf-specs-dec24.json";
@@ -134,6 +142,12 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...(newlyVerifiedPublisherResources[key] ?? []),
     ...((btecQcfUnitSpecifications as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((btecLegacySupplementDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonOfficialCompanionsDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonInternationalSupplementDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperGceDec24_5 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperIalDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonOfficialCompanionsDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonInternationalSupplementDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonDeeperGceDec24_4 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonDeeperGceDec24_3 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonDeeperGceDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
@@ -156,6 +170,8 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...(scottishStandardGradeAdditions[key] ?? []),
     ...(scottishModernAdditions[key] ?? []),
     ...((ocrWithdrawnDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((ocrWithdrawnAssessmentsDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((ocrWithdrawnAssessmentsDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ocrEarlyGceDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((wjecLegacyOfficialDec24Extra as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((wjecLegacyOfficialDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
@@ -214,7 +230,7 @@ export type ArchiveDirectory = ReturnType<typeof archiveDirectoryEntries>;
 export type ArchiveResourceEntry = NonNullable<ReturnType<typeof getArchiveResourceEntry>>;
 
 export function isExamMaterial(resource: ArchiveResource) {
-  return /(?:\bpast (?:exam |question )?papers?\b|\bpapers?\b|\bmark(?:ing)? (?:schemes?|instructions)\b|examiner.?s? reports?|exam commentary|free.response questions|scoring guidelines|data and formulae booklet|moderator.?s? reports?|assessment materials|sample assessment booklet|assessment instructions|paper insert)/i.test(resource.label)
+  return /(?:\bpast (?:exam |question )?papers?\b|\bpapers?\b|\bmark(?:ing)? (?:schemes?|instructions)\b|examiner.?s? reports?|exam commentary|free.response questions|scoring guidelines|data and formulae booklet|moderator.?s? reports?|assessment materials|sample assessment booklet|assessment instructions|paper insert|listening audio companion|exam data file companion)/i.test(resource.label)
     && !/past-paper finder/i.test(resource.label);
 }
 
@@ -222,6 +238,7 @@ export function isExamMaterial(resource: ArchiveResource) {
 export function isArchiveQuestionPaper(resource: ArchiveResource) {
   const { href, label } = resource;
   if (/(?:^|\s·\s)(?:(?:\d{4}|Official)\s+)?paper (?:insert or )?companion\b/i.test(label)) return false;
+  if (/(?:^|\s·\s)(?:listening audio companion|exam data file companion|marked exemplar|coursework exemplar|exam exemplar|student work and commentary|raw marks to UMS conversion|grade boundaries|examiner feedback)\b/i.test(label)) return false;
   if (href.startsWith("/archive/") && /browse all available .*past papers/i.test(label)) return true;
   if (!/\.(?:pdf|ashx|jpe?g|png)(?:[?#]|$)/i.test(href)) return false;
   if (/mark(?:ing)? (?:scheme|instructions)|scoring|report|commentary|formula/i.test(label)
