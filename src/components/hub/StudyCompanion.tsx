@@ -1,18 +1,21 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Check, Lock, PawPrint, Sparkles, BookOpen, Heart, EyeOff, Image as LandscapeIcon, Hand, Coffee, BookOpenCheck, Shirt } from "lucide-react";
+import { ArrowRight, Check, Lock, PawPrint, Sparkles, BookOpen, Heart, EyeOff, Image as LandscapeIcon, Hand, Coffee, BookOpenCheck, Shirt, Compass, Leaf } from "lucide-react";
 import Link from "next/link";
 import type { HubActivity } from "@/lib/hubActivity";
 import { OpenTimerButton } from "@/components/studyTimer/OpenTimerButton";
 import { adoptCompanion, chooseCompanionHabitat, companionAccessories, companionDiscoveries, companionHabitats, companionOutfit, companionProgress, companionSlots, companionSpecies, companionStudyEvidence, discoveryProgress, equipCompanion, growCompanion, unequipCompanion, type CompanionAccessory, type CompanionHabitat, type CompanionSlot, type CompanionSpecies, type CompanionState } from "@/lib/studyCompanion";
 import { useStudyCompanion } from "./studyCompanionStorage";
 import styles from "./StudyCompanion.module.css";
+import { CompanionAdventures, CompanionDecor, DailyRhythm } from "./StudyRhythm";
+import { useStudyRhythm } from "./studyRhythmStorage";
+import type { RhythmState } from "@/lib/studyRhythm";
 import { CompanionIllustration } from "./StudyCompanionIllustration";
 export { CompanionIllustration } from "./StudyCompanionIllustration";
 
 const slotLabels:Record<CompanionSlot,string> = {head:"Headwear",face:"Glasses & more",neck:"Neckwear",carry:"Little belongings"};
-const panels = [{id:"home",name:"Home",Icon:PawPrint},{id:"friends",name:"Companions",Icon:Heart},{id:"wardrobe",name:"Wardrobe",Icon:Shirt},{id:"habitat",name:"Habitats",Icon:LandscapeIcon},{id:"collection",name:"Discovery album",Icon:BookOpen}] as const;
+const panels = [{id:"home",name:"Home",Icon:PawPrint},{id:"friends",name:"Companions",Icon:Heart},{id:"adventure",name:"Trails & shop",Icon:Compass},{id:"rhythm",name:"Daily rhythm",Icon:Leaf},{id:"wardrobe",name:"Wardrobe",Icon:Shirt},{id:"habitat",name:"Habitats",Icon:LandscapeIcon},{id:"collection",name:"Discovery album",Icon:BookOpen}] as const;
 type Panel=typeof panels[number]["id"];
 
 function HabitatArt({habitat}:{habitat:CompanionHabitat}) {
@@ -33,12 +36,13 @@ function HabitatArt({habitat}:{habitat:CompanionHabitat}) {
     <g transform="translate(294 224) rotate(-6)"><path d="M3 4h49v9H3Z" fill="#e9c9a2" stroke="#b99778"/><path d="M0 14h54v11H0Z" fill="#8c87ae"/><path d="M5 26h46v11H5Z" fill="#c99283"/><path d="M9 28h38v6H9" fill="#f7e7cf"/></g>
   </svg>;
 }
-function CompanionScene({ species, stage, outfit, habitat, reaction }: { species: CompanionSpecies; stage:number; outfit:readonly CompanionAccessory[]; habitat:CompanionHabitat; reaction:number }) {
+function CompanionScene({ species, stage, outfit, habitat, reaction, decor }: { species: CompanionSpecies; stage:number; outfit:readonly CompanionAccessory[]; habitat:CompanionHabitat; reaction:number; decor:RhythmState["decor"] }) {
   const data=companionHabitats.find(item=>item.id===habitat)??companionHabitats[0];
   return <div className={styles.scene}>
     <HabitatArt habitat={habitat}/>
     <div className={styles.heroPet}><CompanionIllustration key={reaction} className={reaction?styles.greeting:undefined} species={species} stage={stage} outfit={outfit}/></div>
-    <span className={styles.sceneCaption}>{data.name}</span>
+    <CompanionDecor decor={decor}/>
+    <span className={styles.sceneCaption} style={{zIndex:3}}>{data.name}</span>
   </div>;
 }
 const messages = {
@@ -50,6 +54,7 @@ const messages = {
 type Store = ReturnType<typeof useStudyCompanion>;
 function CompanionContent({ store, rows, now, compact }: { store: Store; rows: readonly HubActivity[]; now: number; compact?: boolean }) {
   const { state, update, owner } = store;
+  const rhythm=useStudyRhythm(owner);
   const evidence = useMemo(() => companionStudyEvidence(rows,now),[rows,now]);
   const grown = useMemo(() => growCompanion(state,evidence.days,evidence.methods),[state,evidence]);
   const [choice,setChoice]=useState<CompanionSpecies>(state.species??"moss");
@@ -85,14 +90,17 @@ function CompanionContent({ store, rows, now, compact }: { store: Store; rows: r
   if(!grown.species)return <section className="hub-card p-4 sm:p-6"><header className="mb-4"><p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.12em] text-secondary"><PawPrint size={16} aria-hidden="true"/>Choose a friend</p><h2 className="mt-2 text-2xl font-bold">Make yourself at home</h2><p className="mt-1 text-sm text-secondary">A little study buddy who grows with your achievements, not your screen time. Take breaks whenever you need them.</p></header>{speciesChoices}<form className="mt-5 flex flex-wrap items-end gap-3" onSubmit={e=>{e.preventDefault();choose();}}><label className="min-w-0 flex-1 text-sm font-semibold" htmlFor="companion-name">Give your friend a name (optional)<input id="companion-name" className={styles.input} value={name} maxLength={24} onChange={e=>setName(e.target.value)} placeholder={companionSpecies.find(s=>s.id===choice)?.name}/></label><button className="hub-primary min-h-11" type="submit">Welcome to my desk <Heart size={17} aria-hidden="true"/></button></form><p className="mt-3 text-xs text-secondary">No points are spent. You can change species, name or hide the feature later. Progress stays.</p><button type="button" className="hub-soft mt-3 flex min-h-11 items-center gap-2" onClick={()=>save(previous=>({...previous,hidden:true}),"Companions switched off.")}><EyeOff size={16} aria-hidden="true"/>Not for me</button><p role="status" className="mt-2 text-sm text-secondary">{notice}</p></section>;
   return <div className="min-w-0 space-y-4">
     <section className="hub-card grid min-w-0 gap-5 p-4 sm:p-6 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]" aria-labelledby="companion-main">
-      <CompanionScene species={selected.id} stage={progress.stageIndex} outfit={outfit} habitat={grown.habitat??"meadow"} reaction={reaction}/>
+      <CompanionScene species={selected.id} stage={progress.stageIndex} outfit={outfit} habitat={grown.habitat??"meadow"} reaction={reaction} decor={rhythm.state.decor}/>
       <div className="min-w-0 self-center"><p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-secondary"><PawPrint className="size-4" aria-hidden="true"/>Your study companion</p><h2 id="companion-main" className="mt-2 break-words text-3xl font-bold">{displayName}</h2><p className="mt-1 text-sm text-secondary">{selected.name} · {progress.stage.name}</p><div className={styles.progressLabel}><span>{progress.days} study {progress.days===1?"day":"days"} together</span><span>{progress.next?`${progress.next.days-progress.days} to ${progress.next.name.toLowerCase()}`:"Fully grown"}</span></div><progress className={styles.progress} value={progress.progress} max={1} aria-label={progress.next?`Progress towards ${progress.next.name}`:"Fully grown"}/><p className="mt-3 text-sm leading-relaxed text-secondary">{nextDiscovery?`Next: ${nextDiscovery.name} in ${nextDiscovery.day-progress.days} study ${nextDiscovery.day-progress.days===1?"day":"days"}. `:"All study-day treasures found! "}Rest days never undo progress.</p><div className="mt-4 flex flex-wrap items-center gap-2"><OpenTimerButton className="hub-primary">Study together <ArrowRight size={17} aria-hidden="true"/></OpenTimerButton><button type="button" className="hub-soft min-h-11" onClick={()=>setPanel("wardrobe")}>Customise</button></div></div>
     </section>
     <nav className={styles.panelNav} aria-label="Companion collections">{panels.map(({id,name,Icon})=><button type="button" className={styles.panelButton} key={id} aria-pressed={panel===id} onClick={()=>{if(id==="friends"){setChoice(selected.id);setName(grown.name);}setPanel(id);}}><Icon size={18} aria-hidden="true"/>{name}</button>)}</nav>
     <p className="rounded-xl border border-[var(--surface-border)] px-3 py-2 text-sm text-secondary" role="status">{notice||"Every unlocked companion, accessory and discovery stays in your collection."}</p>
+    {panel==="adventure"&&<CompanionAdventures owner={owner} now={now} name={displayName}/>}
+    {panel==="rhythm"&&<DailyRhythm owner={owner} rows={rows} now={now}/>}
     {panel==="home"&&<>
       <section className="hub-card p-4 sm:p-6"><h3 className="text-lg font-bold">A small moment together</h3><p className="mt-1 text-sm text-secondary">Just for fun. These never earn points or affect growth.</p><div className={styles.interactions}><button className="hub-soft min-h-11" type="button" onClick={()=>greet("hello")}><Hand size={18} aria-hidden="true"/> Say hello</button><button className="hub-soft min-h-11" type="button" onClick={()=>greet("read")}><BookOpenCheck size={18} aria-hidden="true"/> Read together</button><button className="hub-soft min-h-11" type="button" onClick={()=>greet("rest")}><Coffee size={18} aria-hidden="true"/> Take a little break</button></div><p className={styles.speech} role="status">{speech||"A little friend beside you, whenever you want one."}</p></section>
-      <section className="hub-card p-4 sm:p-6"><h3 className="text-lg font-bold">Your collection shelf</h3><p className="mt-1 text-sm text-secondary">A few milestones at a time; no purchases or random drops.</p><div className={styles.overviewGrid}>{[{title:"Companions",count:progress.species.length,total:companionSpecies.length,panel:"friends",icon:"🐾"},{title:"Wardrobe",count:progress.accessories.length-1,total:companionAccessories.length-1,panel:"wardrobe",icon:"🧣"},{title:"Habitats",count:progress.habitats.length,total:companionHabitats.length,panel:"habitat",icon:"🌿"},{title:"Discoveries",count:progress.discoveries.length,total:companionDiscoveries.length,panel:"collection",icon:"✨"}].map(item=><button key={item.panel} type="button" className={styles.overviewTile} onClick={()=>{setChoice(selected.id);setName(grown.name);setPanel(item.panel as Panel);}}><span aria-hidden="true">{item.icon}</span><strong>{item.title}</strong><span className="text-xs text-secondary">{item.count} / {item.total}</span><progress value={item.count} max={item.total} aria-label={`${item.title}: ${item.count} of ${item.total}`}/></button>)}</div></section>
+      <section className="hub-card p-4 sm:p-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="font-bold flex items-center gap-2"><Compass size={18} className="text-emerald-500"/> Little adventures</h3><p className="mt-1 text-sm text-secondary">Visit a peaceful trail, collect postcards and decorate your companion’s home with earned leaf coins.</p></div><button type="button" className="hub-soft min-h-11" onClick={()=>setPanel("adventure")}>Explore trails & shop <ArrowRight size={16}/></button></div></section>
+      <section className="hub-card p-4 sm:p-6"><h3 className="text-lg font-bold">Your collection shelf</h3><p className="mt-1 text-sm text-secondary">A few milestones at a time. A little shop also offers decorative objects using earned leaf coins, never real money.</p><div className={styles.overviewGrid}>{[{title:"Companions",count:progress.species.length,total:companionSpecies.length,panel:"friends",icon:"🐾"},{title:"Wardrobe",count:progress.accessories.length-1,total:companionAccessories.length-1,panel:"wardrobe",icon:"🧣"},{title:"Habitats",count:progress.habitats.length,total:companionHabitats.length,panel:"habitat",icon:"🌿"},{title:"Discoveries",count:progress.discoveries.length,total:companionDiscoveries.length,panel:"collection",icon:"✨"}].map(item=><button key={item.panel} type="button" className={styles.overviewTile} onClick={()=>{setChoice(selected.id);setName(grown.name);setPanel(item.panel as Panel);}}><span aria-hidden="true">{item.icon}</span><strong>{item.title}</strong><span className="text-xs text-secondary">{item.count} / {item.total}</span><progress value={item.count} max={item.total} aria-label={`${item.title}: ${item.count} of ${item.total}`}/></button>)}</div></section>
       <section className="hub-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3"><div><h3 className="font-bold">Your companion, your choice</h3><p className="mt-1 text-sm text-secondary">Private to this profile on this browser. No penalties.</p></div><button type="button" className="hub-soft flex min-h-11 items-center gap-2" onClick={()=>save(previous=>({...previous,hidden:true}),"Companion hidden. Your growth is safe.")}><EyeOff size={17} aria-hidden="true"/>Hide companion</button></section>
     </>}
     {panel==="friends"&&<section className="hub-card p-4 sm:p-6"><h3 className="text-lg font-bold">The companion collection</h3><p className="mb-4 mt-1 text-sm text-secondary">{progress.species.length} of {companionSpecies.length} friends unlocked. Changing friends preserves discoveries and growth.</p>{speciesChoices}<form className="mt-4 flex flex-wrap items-end gap-2" onSubmit={e=>{e.preventDefault();choose();}}><label className="min-w-0 flex-1 font-semibold text-sm" htmlFor="companion-edit-name">Name<input id="companion-edit-name" className={styles.input} value={name} maxLength={24} onChange={e=>setName(e.target.value)}/></label><button type="submit" className="hub-primary min-h-11">Save look</button></form></section>}

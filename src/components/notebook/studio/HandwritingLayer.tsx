@@ -1,18 +1,18 @@
 "use client";
 
-import { Copy, Trash2 } from "lucide-react";
+import { Copy, Maximize2, Minimize2, Palette, Trash2 } from "lucide-react";
 import { memo, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from "react";
 import {
   centreLine, eraseAt, handwritingLimits, handwritingPage, highlighterColours, inkBottom, lassoSelect, moveStrokes,
-  penColours, penOutline, pointCount, samplePressure, selectionBox, thinPoints,
-  type Handwriting, type HandwritingStroke, type HighlighterColour, type PenColour,
+  penColours, penOutline, pointCount, samplePressure, selectionBox, thinPoints, handwritingShapePoints, recolourHandwriting, scaleHandwritingSelection,
+  type Handwriting, type HandwritingStroke, type HighlighterColour, type PenColour, type HandwritingShape,
 } from "@/lib/notebookHandwriting";
 
 export type WriteTool = "type" | "pen" | "highlighter" | "eraser" | "lasso";
 export type PenSettings = { penColour: PenColour; penSize: number; hlColour: HighlighterColour; hlSize: number; eraserSize: number };
 
 type Gesture =
-  | { kind: "draw"; id: number; stroke: HandwritingStroke; lastT: number }
+  | { kind: "draw"; id: number; stroke: HandwritingStroke; lastT: number; origin?:readonly [number,number] }
   | { kind: "erase"; id: number; strokes: HandwritingStroke[]; before: HandwritingStroke[] }
   | { kind: "lasso"; id: number; pts: number[] }
   | { kind: "move"; id: number; x: number; y: number; dx: number; dy: number }
@@ -25,10 +25,11 @@ const StrokePath = memo(function StrokePath({ stroke, faded }: { stroke: Handwri
     return <path d={centreLine(stroke.pts)} fill="none" stroke={highlighterColours[stroke.colour]} strokeWidth={stroke.size}
       strokeLinecap="round" strokeLinejoin="round" opacity={faded ? 0.2 : 0.38} className="nb-highlight" />;
   }
+  if(stroke.shape&&stroke.pts.length>=6){const pairs:Array<string>=[];for(let i=0;i<stroke.pts.length;i+=3)pairs.push(stroke.pts[i]+","+stroke.pts[i+1]);return <polyline points={pairs.join(" ")} fill="none" stroke={penColours[stroke.colour]} strokeWidth={stroke.size} strokeLinejoin="round" strokeLinecap="round" opacity={faded?0.45:1}/>;}
   return <path d={penOutline(stroke.pts, stroke.size)} fill={penColours[stroke.colour]} opacity={faded ? 0.45 : 1} />;
 });
 
-export function HandwritingLayer({ data, onChange, tool, settings, penOnly, onPenSeen, scroller, history }: {
+export function HandwritingLayer({ data, onChange, tool, settings, penOnly, onPenSeen, scroller, history, shape="freehand", constrain=false }: {
   data: Handwriting;
   onChange: (next: Handwriting) => void;
   tool: WriteTool;
@@ -37,6 +38,7 @@ export function HandwritingLayer({ data, onChange, tool, settings, penOnly, onPe
   onPenSeen: () => void;
   scroller: RefObject<HTMLElement | null>;
   history: { push: (before: HandwritingStroke[]) => void };
+  shape?:HandwritingShape; constrain?:boolean;
 }) {
   const svg = useRef<SVGSVGElement>(null);
   const gesture = useRef<Gesture | undefined>(undefined);
@@ -92,11 +94,12 @@ export function HandwritingLayer({ data, onChange, tool, settings, penOnly, onPe
       gesture.current = { kind: "erase", id: e.pointerId, strokes: eraseAt(data.strokes, x, y, r), before: data.strokes };
     } else {
       if (pointCount(data.strokes) >= handwritingLimits.points || data.strokes.length >= handwritingLimits.strokes) { setFull(true); return; }
+      const form=tool==="pen"&&shape!=="freehand"?shape:undefined;
       const p = samplePressure(e.pointerType, e.pressure, 0);
       const stroke: HandwritingStroke = tool === "pen"
-        ? { id: newId(), tool: "pen", colour: settings.penColour, size: settings.penSize, pts: [x, y, p] }
+        ? { id: newId(), tool: "pen", colour: settings.penColour, size: settings.penSize, pts: [x, y, p], ...(form?{shape:form}:{}) }
         : { id: newId(), tool: "highlighter", colour: settings.hlColour, size: settings.hlSize, pts: [x, y, p] };
-      gesture.current = { kind: "draw", id: e.pointerId, stroke, lastT: e.timeStamp };
+      gesture.current = { kind: "draw", id: e.pointerId, stroke, lastT: e.timeStamp, ...(form?{origin:[x,y] as const}:{}) };
     }
     setDraft(gesture.current);
   }
@@ -113,7 +116,10 @@ export function HandwritingLayer({ data, onChange, tool, settings, penOnly, onPe
     const samples = e.nativeEvent.getCoalescedEvents?.() ?? [];
     const events = samples.length ? samples : [e.nativeEvent];
     let next: Gesture = g;
-    if (g.kind === "draw") {
+    if(g.kind==="draw"&&g.stroke.tool==="pen"&&g.stroke.shape&&g.origin){
+      const pts=handwritingShapePoints(g.stroke.shape,g.origin,toPage(e.clientX,e.clientY),constrain||e.shiftKey);
+      next={...g,stroke:{...g.stroke,pts}};
+    } else if (g.kind === "draw") {
       const pts = g.stroke.pts.slice();
       let lastT = g.lastT;
       for (const ev of events) {
@@ -148,7 +154,12 @@ export function HandwritingLayer({ data, onChange, tool, settings, penOnly, onPe
     setDraft(undefined);
     try { if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); } catch { /* already released */ }
     if (cancelled && g.kind !== "erase") return;
-    if (g.kind === "draw") commit([...data.strokes, { ...g.stroke, pts: thinPoints(g.stroke.pts) }]);
+    if(g.kind==="draw"){
+      const stroke=g.stroke;
+      const pts=stroke.tool==="pen"&&stroke.shape?stroke.pts:thinPoints(stroke.pts);
+      if(pointCount(data.strokes)+pts.length/3<=handwritingLimits.points&&data.strokes.length<handwritingLimits.strokes)commit([...data.strokes,{...stroke,pts}]);
+      else setFull(true);
+    }
     else if (g.kind === "erase" && g.strokes !== g.before) commit(g.strokes, g.before);
     else if (g.kind === "lasso") setSelected(new Set(lassoSelect(data.strokes, g.pts)));
     else if (g.kind === "move" && (g.dx || g.dy)) commit(moveStrokes(data.strokes, selected, g.dx, g.dy));
@@ -173,11 +184,14 @@ export function HandwritingLayer({ data, onChange, tool, settings, penOnly, onPe
       {box && <rect x={box.x - 6} y={box.y - 6} width={box.width + 12} height={box.height + 12} rx="8" fill="rgba(79,125,243,.06)" stroke="#4f7df3" strokeWidth="1.5" strokeDasharray="6 5" style={{ cursor: "move" }} />}
       {cursor && tool === "eraser" && <circle cx={cursor.x} cy={cursor.y} r={settings.eraserSize / 2} fill="rgba(255,255,255,.15)" stroke="#888" strokeWidth="1" />}
     </svg>
-    {box && !draft && <div className="absolute z-20 flex gap-1 rounded-full border border-[var(--surface-border)] bg-primary-light p-1 shadow-lg"
-      style={{ left: `${(box.x / handwritingPage.width) * 100}%`, top: `calc(${(box.y + box.height + 14) / handwritingPage.width * 100}cqw)` }}>
+    {box && !draft && <div className="absolute z-20 flex max-w-[95%] flex-wrap gap-1 rounded-xl border border-[var(--surface-border)] bg-primary-light p-1 shadow-lg"
+      style={{ left: `${Math.max(0,Math.min(35,(box.x / handwritingPage.width) * 100))}%`, top: `calc(${(box.y + box.height + 14) / handwritingPage.width * 100}cqw)` }}>
       <button type="button" className="flex min-h-8 items-center gap-1 rounded-full px-2.5 text-xs font-semibold hover:bg-[var(--surface-strong)]"
-        onClick={() => { const copies = data.strokes.filter(s => selected.has(s.id)).map(s => ({ ...s, id: newId() })); commit([...data.strokes, ...moveStrokes(copies, new Set(copies.map(c => c.id)), 24, 24)]); setSelected(new Set(copies.map(c => c.id))); }}>
+        onClick={() => { const copies = data.strokes.filter(s => selected.has(s.id)).map(s => ({ ...s, id: newId() })); if(data.strokes.length+copies.length>handwritingLimits.strokes||pointCount(data.strokes)+pointCount(copies)>handwritingLimits.points){setFull(true);return;}commit([...data.strokes, ...moveStrokes(copies, new Set(copies.map(c => c.id)), 24, 24)]); setSelected(new Set(copies.map(c => c.id))); }}>
         <Copy className="size-3.5" aria-hidden="true" />Duplicate</button>
+      <button type="button" className="grid size-9 place-items-center rounded-full hover:bg-[var(--surface-strong)]" aria-label="Shrink handwriting selection" title="Shrink selection" onClick={()=>commit(scaleHandwritingSelection(data.strokes,selected,.8))}><Minimize2 size={15}/></button>
+      <button type="button" className="grid size-9 place-items-center rounded-full hover:bg-[var(--surface-strong)]" aria-label="Enlarge handwriting selection" title="Enlarge selection" onClick={()=>commit(scaleHandwritingSelection(data.strokes,selected,1.25))}><Maximize2 size={15}/></button>
+      <button type="button" className="grid size-9 place-items-center rounded-full hover:bg-[var(--surface-strong)]" aria-label="Apply current ink colours to selection" title="Apply current ink colours" onClick={()=>commit(recolourHandwriting(data.strokes,selected,settings.penColour,settings.hlColour))}><Palette size={15}/></button>
       <button type="button" className="flex min-h-8 items-center gap-1 rounded-full px-2.5 text-xs font-semibold text-red-500 hover:bg-[var(--surface-strong)]"
         onClick={() => { commit(data.strokes.filter(s => !selected.has(s.id))); setSelected(new Set()); }}>
         <Trash2 className="size-3.5" aria-hidden="true" />Delete</button>

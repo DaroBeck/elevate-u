@@ -31,7 +31,7 @@ export function arcadeCards(state:NotebookState):ArcadeCard[]{
     for(const card of note.recall??[]){
       // Only source cards explicitly identified as original student writing.
       // Never derive questions by extracting protected course notes or attachments.
-      if(card.personal!==true||!card.prompt.trim()||!card.answer.trim())continue;
+      if(card.personal!==true||card.suspended||!card.prompt.trim()||!card.answer.trim())continue;
       cards.push({key:arcadeKey(note.id,card.id),noteId:note.id,noteTitle:note.title,courses,card});
     }
   }
@@ -118,7 +118,7 @@ export function arcadeReplayKeys(questions:readonly ArcadeQuestion[],first:Reado
   const map=new Map(current.map(item=>[item.key,item]));
   return new Set(questions.filter(q=>{
     const existing=map.get(q.key)?.card,old=q.source.card;
-    return first[q.key]==="missed"&&existing?.personal===true&&existing.prompt===old.prompt&&existing.answer===old.answer&&existing.createdAt===old.createdAt;
+    return first[q.key]==="missed"&&existing?.personal===true&&!existing.suspended&&existing.prompt===old.prompt&&existing.answer===old.answer&&existing.createdAt===old.createdAt;
   }).map(q=>q.key));
 }
 export function buildArcadeRound(cards:readonly ArcadeCard[],mode:ArcadeMode,difficulty:ArcadeDifficulty,size:number,random=Math.random,settings:ArcadeRoundOptions={}):ArcadeRound{
@@ -172,9 +172,10 @@ export function buildArcadeRound(cards:readonly ArcadeCard[],mode:ArcadeMode,dif
 export function scheduleArcadeMiss(state:NotebookState,source:ArcadeCard,when:number):{state:NotebookState;status:"scheduled"|"changed"}{
   const note=state.notes.find(item=>item.id===source.noteId&&item.archivedAt===null);
   const card=note?.recall?.find(item=>item.id===source.card.id);
-  if(!note||!card||card.personal!==true||card.prompt!==source.card.prompt||card.answer!==source.card.answer||card.createdAt!==source.card.createdAt||card.attempts!==source.card.attempts||card.dueAt!==source.card.dueAt||card.lastReviewedAt!==source.card.lastReviewedAt)return {state,status:"changed"};
+  if(!note||!card||card.personal!==true||card.suspended||card.prompt!==source.card.prompt||card.answer!==source.card.answer||card.createdAt!==source.card.createdAt||card.attempts!==source.card.attempts||card.dueAt!==source.card.dueAt||card.lastReviewedAt!==source.card.lastReviewedAt)return {state,status:"changed"};
   const rated=rateNotebookRecall(card,"again",when);
   // A card already overdue remains due immediately rather than being deferred by a game.
-  const updated={...rated,dueAt:Math.min(rated.dueAt,card.dueAt)};
+  const dueAt=Math.min(rated.dueAt,card.dueAt);
+  const updated={...rated,dueAt};
   return {state:updateNotebookNote(state,note.id,{recall:note.recall?.map(item=>item.id===card.id?updated:item)},when),status:"scheduled"};
 }

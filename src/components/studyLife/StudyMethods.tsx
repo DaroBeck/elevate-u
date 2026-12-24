@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import {formatRecallInterval} from "@/lib/flashcardScheduler";
+import {rateNotebookRecall} from "@/lib/notebookRecall";
 import { BookOpen, Brain, Clock, FileText, Layers, PenLine, ChevronRight, Check, RotateCcw, Plus, Trash2, NotebookPen, Eye, EyeOff, CalendarPlus, ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { StudySubject } from "@/lib/studyWorkspace";
@@ -154,14 +156,14 @@ function ActiveRecall(props:WorkProps){
   </>;
 }
 function CardReview({refCard,onRate}:{refCard:MethodReviewRef;onRate:(value:SelfCheck)=>void}){
-  const [reveal,setReveal]=useState(false),[response,setResponse]=useState("");
+  const [reveal,setReveal]=useState(false),[response,setResponse]=useState(""),[stamp]=useState(()=>Date.now());
   return <article className={styles.reviewCard}>
     <div className={styles.toolbar}><span className={styles.pill}>{refCard.noteTitle}</span><Link href={noteHref(refCard.noteId)} className={styles.textLink}>Open source page <ChevronRight size={14}/></Link></div>
     <h4>{refCard.card.prompt}</h4>
     <label className={styles.field}>Recall before revealing (optional)<textarea rows={3} value={response} maxLength={4000} onChange={e=>setResponse(e.target.value)} placeholder="Think of the answer or write it here. This is not saved as a mark."/></label>
     <button type="button" className={styles.primary} onClick={()=>setReveal(!reveal)}>{reveal?<EyeOff size={16}/>:<Eye size={16}/>} {reveal?"Hide answer":"Reveal answer"}</button>
     {reveal&&<div className={styles.reveal}><p className={styles.eyebrow}>Original personal flashcard</p><p>{refCard.card.answer}</p>
-      <RatingButtons onChange={onRate}/><p className={styles.muted}>Revisit in around 10 minutes, partly there in a day, or remembered on your next existing repetition interval.</p>
+      <RatingButtons onChange={onRate}/><p className={styles.muted}>Next review: {methodRatings.map(rating=>rating.label+" · "+formatRecallInterval(stamp,rateNotebookRecall(refCard.card,rating.value,stamp).dueAt)).join(" · ")}</p>
     </div>}
   </article>;
 }

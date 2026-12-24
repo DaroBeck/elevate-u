@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useCaptureRhythmEvidence } from "./studyRhythmStorage";
 import { dayKey } from "@/lib/hubActivity";
 import { accrueStudyRewards, awardTargetMedal, chooseQuestStyle, EMPTY_REWARDS, parseStudyRewards, type QuestStyle, type RewardEvidence, type StudyRewardLedger } from "@/lib/studyRewards";
 
@@ -62,6 +63,7 @@ export function recordTargetMedal(owner:string,now:number) {
 /** Mount once in My Desk. Evidence is already owner-scoped by its callers.
  * Recompute after midnight or later return from a practice page, retaining grants. */
 export function useAccrueStudyRewards({owner,rows,entries,mistakes,now}:RewardEvidence & {owner:string|null}) {
+  useCaptureRhythmEvidence(owner,rows,now);
   const previous=useRef<{owner:string;day:string;rows:RewardEvidence["rows"];entries:RewardEvidence["entries"];mistakes:RewardEvidence["mistakes"];at:number}|null>(null);
   useEffect(()=>{
     if(!owner){previous.current=null;return;}

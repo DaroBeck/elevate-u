@@ -134,11 +134,12 @@ export function notebookCollectionRows(state: NotebookState): NotebookCollection
     const section = sections.get(note.sectionId);
     const notebookId = section?.notebookId ?? "";
     let text: string[] | undefined;
+    const activeReviewCards=(note.recall??[]).filter(card=>!card.suspended);
     return {
       note, notebookId, subjectPath:notebookCollectionSubjectPath(note.resource?.href),
       location:[notebooks.get(notebookId),section?.title].filter(Boolean).join(" / "),
       tags:new Set(note.tags.map(normalize)),
-      firstDue:note.recall?.length ? Math.min(...note.recall.map(card=>card.dueAt)) : undefined,
+      firstDue:activeReviewCards.length ? Math.min(...activeReviewCards.map(card=>card.dueAt)) : undefined,
       contains:(phrase:string)=>{
         text ??= [note.title, notebookContentText(note.content), note.resource?.title ?? ""].map(normalize);
         return text.some(field=>field.includes(phrase));

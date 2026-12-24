@@ -7,6 +7,9 @@ import {
   currentQuests, MEDALS, REWARD_ITEMS, rewardInventory, rewardWeek, SEASON_ART, seasonKey, rewardSeasonStart, studyXP, studyXPReceipts, QUEST_STYLES, xpLevel,
   type QuestProgress, type QuestWindow, type RewardEvidence, type StudyRewardLedger,
 } from "@/lib/studyRewards";
+import { habitDue, coinBalance, adventureTickets } from "@/lib/studyRhythm";
+import { useStudyRhythm } from "./studyRhythmStorage";
+import { DailyRhythm, CompanionAdventures } from "./StudyRhythm";
 import { dayKey } from "@/lib/hubActivity";
 import { chooseStudyQuestStyle, useRewardSaveFailed, useStudyRewards } from "./studyRewardsStorage";
 
@@ -170,10 +173,11 @@ function Journey({ledger,now}:{ledger:StudyRewardLedger;now:number}){
 }
 export function StudyQuests({owner,rows,entries,mistakes,now,compact=false,busy=false}:Props) {
   const ledger=useStudyRewards(owner),saveFailed=useRewardSaveFailed(owner);
+  const rhythm=useStudyRhythm(owner).state, today=dayKey(now), rhythmDue=rhythm.habits.filter(habit=>habitDue(habit,today)), rhythmDone=rhythmDue.filter(habit=>(rhythm.checkoffs[habit.id]??[]).includes(today)).length;
   const quests=useMemo(()=>currentQuests(ledger,{rows,entries,mistakes,now}),[ledger,rows,entries,mistakes,now]);
   const xp=studyXP(ledger,now),daily=quests.filter(q=>q.window==="daily"),weekly=quests.filter(q=>q.window==="weekly");
   const todayCount=daily.filter(q=>q.earned).length,weekCount=weekly.filter(q=>q.earned).length;
-  const [view,setView]=useState<"quests"|"collection"|"journey">("quests");
+  const [view,setView]=useState<"quests"|"rhythm"|"adventures"|"collection"|"journey">("quests");
   const [period,setPeriod]=useState<QuestWindow>("daily");
   const periodInfo=periods.find(item=>item.id===period)!;
   const current=quests.filter(q=>q.window===period),spotlight=current.find(q=>q.spotlight);
@@ -187,6 +191,7 @@ export function StudyQuests({owner,rows,entries,mistakes,now,compact=false,busy=
     <div className="mt-3"><ProgressBar value={xp.lifetime-xp.levelStart} max={xp.nextLevelAt-xp.levelStart} label="XP to next level" color="bg-amber-500"/></div>
     <p className={`mt-1.5 ${muted}`}>{xp.nextLevelAt-xp.lifetime} XP to next level</p>
     <p className="mt-3 text-sm">{!owner?"Your study account is loading.":completed?"All today’s quests complete. Enjoy your garden or take a break.":next?<><strong>{next.label}.</strong> {next.description}</>:"Take small steps today."}</p>
+    {owner&&(rhythmDue.length>0||rhythm.coinDays.length>0||rhythm.rests.includes(today))&&<div className="mt-3 flex flex-wrap gap-2 text-xs"><span className="rounded-lg bg-[var(--hub-soft-surface)] px-2 py-1 font-semibold">{rhythm.rests.includes(today)?"🌙 Rest day":`🌱 ${rhythmDone}/${rhythmDue.length} small goals`}</span><span className="rounded-lg bg-[var(--hub-soft-surface)] px-2 py-1 font-semibold">🍃 {coinBalance(rhythm).available} leaf coins</span>{adventureTickets(rhythm).length>0&&<span className="rounded-lg bg-[var(--hub-soft-surface)] px-2 py-1 font-semibold">🧭 {adventureTickets(rhythm).length} adventure tickets</span>}</div>}
     {saveFailed&&<p role="status" className={muted}>Could not save your reward on this device. Your previous collection is safe.</p>}
   </section>;
   return <section className="space-y-5" aria-label="Study quests and collections">
@@ -194,7 +199,7 @@ export function StudyQuests({owner,rows,entries,mistakes,now,compact=false,busy=
       <div className="grid items-center gap-5 lg:grid-cols-[1fr_1fr]">
         <div><div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-secondary"><Leaf className="size-4"/><span>MY STUDY WORLD</span></div>
           <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Quests &amp; collections</h1>
-          <p className="mt-1 max-w-[45ch] text-sm leading-relaxed text-secondary">Choose little goals. Earn XP, unlock gifts, and grow your world without rushing or losing progress.</p>
+          <p className="mt-1 max-w-[45ch] text-sm leading-relaxed text-secondary">Choose little goals. Build a daily rhythm, earn XP and discover little adventures without rushing or losing progress.</p>
           <div className="mt-4 flex flex-wrap gap-2"><Link href={gardenHref} className="hub-soft inline-flex items-center gap-2"><Flower2 className="size-4"/>Garden</Link><Link href={rewardsHref} className="hub-soft inline-flex items-center gap-2"><Gift className="size-4"/>Rewards</Link><Link href={leagueHref} className="hub-soft inline-flex items-center gap-2"><Trophy className="size-4"/>Study League</Link></div>
         </div>
         <XPLevelHero ledger={ledger} now={now}/>
@@ -203,7 +208,7 @@ export function StudyQuests({owner,rows,entries,mistakes,now,compact=false,busy=
     {!owner?<div className="hub-card p-4 text-sm text-secondary">Loading your personal collection…</div>:null}
     {saveFailed&&<div className="hub-card p-4 text-sm" role="status">This browser could not save your latest reward. Previously saved gifts are still available.</div>}
     <div className="flex flex-wrap gap-1 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-strong)] p-1" aria-label="Study reward views">
-      {(["quests","collection","journey"] as const).map(item=><button key={item} type="button" aria-pressed={view===item} onClick={()=>setView(item)} className={`min-h-11 flex-1 rounded-lg px-3 py-2 text-sm font-semibold sm:flex-none ${view===item?"bg-[var(--hub-soft-surface)] shadow-sm":"text-secondary"}`}>{item==="quests"?"Quests":item==="collection"?"Collections":"XP journey"}</button>)}
+      {(["quests","rhythm","adventures","collection","journey"] as const).map(item=><button key={item} type="button" aria-pressed={view===item} onClick={()=>setView(item)} className={`min-h-11 flex-1 rounded-lg px-3 py-2 text-sm font-semibold sm:flex-none ${view===item?"bg-[var(--hub-soft-surface)] shadow-sm":"text-secondary"}`}>{item==="quests"?"Quests":item==="rhythm"?"Daily rhythm":item==="adventures"?"Trails & shop":item==="collection"?"Collections":"XP journey"}</button>)}
     </div>
     {view==="quests"?<>
       <nav className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Quest periods">
@@ -229,7 +234,7 @@ export function StudyQuests({owner,rows,entries,mistakes,now,compact=false,busy=
         <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{current.map(quest=><QuestCard key={quest.grantId} quest={quest}/>)}</ul>
       </section>
       <section className="hub-card flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5"><div><h2 className="font-bold">Seasonal keepsake</h2><p className="mt-1 text-sm text-secondary">Study on three days this season to discover {seasonInfo?.label.toLowerCase()??"a new collectible"} and earn 40 XP.</p></div><span className="flex min-w-36 items-center justify-center gap-2 rounded-xl border border-[var(--surface-border)] p-3 text-sm font-semibold"><span aria-hidden="true" className="text-2xl">{seasonInfo?.icon}</span>{ledger.seasons[season]?"Collected":"To discover"}</span></section>
-    </>:view==="collection"?<>
+    </>:view==="rhythm"?<DailyRhythm owner={owner} rows={rows} now={now} busy={busy}/>:view==="adventures"?<CompanionAdventures owner={owner} now={now}/>:view==="collection"?<>
       <GiftCollection ledger={ledger}/>
       <section className="hub-card p-4 sm:p-5"><h2 className="flex items-center gap-2 font-bold"><BookOpen className="size-5 text-emerald-600"/> Seed encyclopaedia</h2><p className="mt-1 text-xs text-secondary">Garden seeds that grow with your study days.</p>
         <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">{gardenSeeds.map(seed=>{

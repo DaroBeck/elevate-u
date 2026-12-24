@@ -172,7 +172,7 @@ export function methodReviewCards(state:NotebookState,course:string,now:number) 
     const exact=state.sections.find(s=>s.id===note.sectionId)?.coursePath;
     if(course&&course!==exact&&!notebookNoteCourses(note).includes(course))continue;
     for(const card of note.recall??[]){
-      if(card.personal!==true)continue;
+      if(card.personal!==true||card.suspended)continue;
       rows.push({noteId:note.id,noteTitle:note.title,card});
     }
   }
@@ -184,7 +184,7 @@ export function methodRateCard(scope:string,ref:MethodReviewRef,rating:NotebookR
   const loaded=loadNotebook(scope,storage);
   if(!loaded.ok)return loaded;
   const note:NotebookNote|undefined=loaded.state.notes.find(note=>note.id===ref.noteId&&note.archivedAt===null);
-  const card=note?.recall?.find(card=>card.id===ref.card.id&&card.personal===true);
+  const card=note?.recall?.find(card=>card.id===ref.card.id&&card.personal===true&&!card.suspended);
   if(!note||!card||card.prompt!==ref.card.prompt||card.answer!==ref.card.answer||card.attempts!==ref.card.attempts||card.dueAt!==ref.card.dueAt)return {ok:false,error:"That card changed in another tab. Reload the review before rating again."} as const;
   const nextCard=rateNotebookRecall(card,rating,now);
   const next=updateNotebookNote(loaded.state,note.id,{recall:note.recall!.map(c=>c.id===nextCard.id?nextCard:c)},now);

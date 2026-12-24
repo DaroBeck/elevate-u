@@ -1,13 +1,17 @@
+import {sanitizeFlashcardSchedule,scheduleFlashcardReview,validFlashcardRating,type FlashcardRating,type FlashcardSchedule} from "./flashcardScheduler";
 export const notebookRecallLimit=150;
 export const notebookPromptLimit=400;
 export const notebookAnswerLimit=2800;
 const day=86_400_000, lastDate=253_402_300_799_999;
 const intervals=[1,3,7,14,30,60,120];
-export type NotebookRecallRating="again"|"hard"|"remembered";
-export type NotebookRecallCard={id:string; prompt:string;answer:string;createdAt:number;dueAt:number;step:number;attempts:number;lastReviewedAt?:number;lastRating?:NotebookRecallRating;personal?:true};
+export type NotebookRecallRating=FlashcardRating;
+export type NotebookRecallCard={id:string; prompt:string;answer:string;createdAt:number;dueAt:number;step:number;attempts:number;lastReviewedAt?:number;lastRating?:NotebookRecallRating;personal?:true;suspended?:true;marked?:true;tags?:string[];schedule?:FlashcardSchedule};
 const integer=(value:unknown,max:number)=>typeof value==="number"&&Number.isSafeInteger(value)&&value>=0&&value<=max?value:undefined;
 const trim=(value:unknown,max:number)=>typeof value==="string"?value.replace(/\u0000/g,"").trim().slice(0,max):"";
-const rating=(value:unknown):value is NotebookRecallRating=>value==="again"||value==="hard"||value==="remembered";
+export function cleanCardTags(value:unknown):string[]{
+  const list=Array.isArray(value)?value:typeof value==="string"?value.split(","):[];
+  return [...new Set(list.filter((v):v is string=>typeof v==="string").map(v=>v.trim().replace(/\s+/g," ").slice(0,40)).filter(Boolean))].slice(0,12);
+}
 
 export function sanitizeNotebookRecall(value:unknown):NotebookRecallCard[]{
   if(!Array.isArray(value))return [];
@@ -18,8 +22,9 @@ export function sanitizeNotebookRecall(value:unknown):NotebookRecallCard[]{
     const createdAt=integer(row.createdAt,lastDate),dueAt=integer(row.dueAt,lastDate);
     if(!prompt||!answer||createdAt===undefined||dueAt===undefined)continue;
     const lastReviewedAt=integer(row.lastReviewedAt,lastDate);
+    const schedule=sanitizeFlashcardSchedule(row.schedule),tags=cleanCardTags(row.tags);
     result.push({id:row.id,prompt,answer,createdAt,dueAt,step:integer(row.step,intervals.length)??0,
-      attempts:integer(row.attempts,10_000)??0,...(row.personal===true&&{personal:true as const}),...(lastReviewedAt!==undefined&&{lastReviewedAt}),...(rating(row.lastRating)&&{lastRating:row.lastRating})});
+      attempts:integer(row.attempts,10_000)??0,...(row.personal===true&&{personal:true as const}),...(lastReviewedAt!==undefined&&{lastReviewedAt}),...(validFlashcardRating(row.lastRating)&&{lastRating:row.lastRating}),...(schedule&&{schedule}),...(row.suspended===true&&{suspended:true as const}),...(row.marked===true&&{marked:true as const}),...(tags.length&&{tags})});
     seen.add(row.id);
   }
   return result;
@@ -41,13 +46,17 @@ export function editNotebookRecall(card:NotebookRecallCard,prompt:string,answer:
 }
 
 export function rateNotebookRecall(card:NotebookRecallCard,value:NotebookRecallRating,now=Date.now()):NotebookRecallCard {
-  const step=value==="again"?0:value==="hard"?Math.max(0,card.step-1):Math.min(intervals.length,card.step+1);
-  const elapsed=value==="again"?10*60_000:value==="hard"?day:intervals[Math.min(intervals.length-1,card.step)]*day;
+  if(card.schedule){
+    const next=scheduleFlashcardReview(card.schedule,value,now,card.lastReviewedAt,card.dueAt);
+    return {...card,...next,step:next.schedule.phase==="review"?Math.min(intervals.length,Math.max(1,intervals.findIndex(n=>n>=next.schedule.intervalDays)+1)):0,attempts:Math.min(10_000,card.attempts+1),lastReviewedAt:now,lastRating:value};
+  }
+  const step=value==="again"?0:value==="hard"?Math.max(0,card.step-1):Math.min(intervals.length,card.step+(value==="easy"?2:1));
+  const elapsed=value==="again"?10*60_000:value==="hard"?day:intervals[Math.min(intervals.length-1,card.step+(value==="easy"?1:0))]*day;
   return {...card,step,dueAt:now+elapsed,attempts:Math.min(10_000,card.attempts+1),lastReviewedAt:now,lastRating:value};
 }
 
 export function orderNotebookRecall(cards:readonly NotebookRecallCard[],now:number,all=false){
-  return cards.filter(card=>all||card.dueAt<=now).sort((a,b)=>a.dueAt-b.dueAt||a.createdAt-b.createdAt||a.id.localeCompare(b.id));
+  return cards.filter(card=>!card.suspended&&(all||card.dueAt<=now)).sort((a,b)=>a.dueAt-b.dueAt||a.createdAt-b.createdAt||a.id.localeCompare(b.id));
 }
 
 export function parseRecallPairs(text:string){

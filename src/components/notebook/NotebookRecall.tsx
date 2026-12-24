@@ -2,7 +2,9 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { BookOpenCheck, Download, Eye, Layers, Plus, RotateCcw, Trash2 } from "lucide-react";
-import { addNotebookRecall, editNotebookRecall, notebookAnswerLimit, notebookPromptLimit, personalFlashcardTsv, orderNotebookRecall, parseRecallPairs, rateNotebookRecall, type NotebookRecallCard, type NotebookRecallRating } from "@/lib/notebookRecall";
+import { formatRecallInterval, initialFlashcardSchedule } from "@/lib/flashcardScheduler";
+import { addNotebookRecall, cleanCardTags, editNotebookRecall, notebookAnswerLimit, notebookPromptLimit, personalFlashcardTsv, orderNotebookRecall, rateNotebookRecall, type NotebookRecallCard, type NotebookRecallRating } from "@/lib/notebookRecall";
+import {appendFlashcardDrafts,parseFlashcardDrafts} from "@/lib/flashcardComposer";
 import styles from "./NotebookRecall.module.css";
 
 type Props={cards:NotebookRecallCard[];onChange:(cards:NotebookRecallCard[])=>void;sourceText?:string;draftAnswer?:string;onClearDraft?:()=>void;disabled?:boolean};
@@ -25,6 +27,7 @@ export function NotebookRecall({cards,onChange,sourceText,draftAnswer,onClearDra
   const [bulk,setBulk]=useState(false);
   const [pairs,setPairs]=useState("");
   const [reviewed,setReviewed]=useState(0);
+  const [cram,setCram]=useState(false);
   const [initialCount,setInitialCount]=useState(0);
   useEffect(()=>{
     const tick=()=>setNow(Date.now());
@@ -37,20 +40,20 @@ export function NotebookRecall({cards,onChange,sourceText,draftAnswer,onClearDra
   const due=orderNotebookRecall(cards,now);
   function onSave(e:FormEvent<HTMLFormElement>){
     e.preventDefault();const fields=new FormData(e.currentTarget);
-    const question=String(fields.get("prompt")??""),solution=String(fields.get("answer")??"");
+    const question=String(fields.get("prompt")??""),solution=String(fields.get("answer")??""),tags=cleanCardTags(fields.get("tags"));
     if(active){
       const next=editNotebookRecall(active,question,solution);
       if(!next){setNotice("Enter both a question and an answer.");return;}
-      onChange(cards.map(card=>card.id===next.id?{...next,personal:fields.has("personal")?true:undefined}:card));setEditing(undefined);setNotice("Study card updated.");
+      onChange(cards.map(card=>card.id===next.id?{...next,personal:fields.has("personal")?true:undefined,tags}:card));setEditing(undefined);setNotice("Study card updated.");
     }else{
       const next=addNotebookRecall(cards,question,solution);
       if(next.error){setNotice(next.error);return;}
-      onChange(next.cards.map(card=>card.id===next.card?.id&&fields.has("personal")?{...card,personal:true}:card));setEditing(undefined);onClearDraft?.();setNotice("Study card added.");
+      onChange(next.cards.map(card=>card.id===next.card?.id?{...card,schedule:initialFlashcardSchedule(),tags,...(fields.has("personal")&&{personal:true as const})}:card));setEditing(undefined);onClearDraft?.();setNotice("Study card added.");
     }
   }
   function start(all:boolean){
     const ids=orderNotebookRecall(cards,Date.now(),all).map(card=>card.id);
-    setQueue(ids);setInitialCount(ids.length);setReviewed(0);setRevealed(false);setAnswer("");setView("review");setNotice("");
+    setCram(all);setQueue(ids);setInitialCount(ids.length);setReviewed(0);setRevealed(false);setAnswer("");setView("review");setNotice("");
   }
   function next(){
     setQueue(q=>q.slice(1));setAnswer("");setRevealed(false);
@@ -58,22 +61,21 @@ export function NotebookRecall({cards,onChange,sourceText,draftAnswer,onClearDra
   function rate(value:NotebookRecallRating){
     if(!current||!revealed||disabled)return;
     const stamp=Date.now(), updated=rateNotebookRecall(current,value,stamp);
-    onChange(cards.map(card=>card.id===updated.id?updated:card));setNow(stamp);setReviewed(n=>n+1);next();
+    if(!cram)onChange(cards.map(card=>card.id===updated.id?updated:card));setNow(stamp);setReviewed(n=>n+1);next();
   }
   function importPairs(e:FormEvent<HTMLFormElement>){
     e.preventDefault();
-    const result=parseRecallPairs(pairs);let next=cards, added=0;
-    for(const item of result.pairs){
-      const fresh=addNotebookRecall(next,item.prompt,item.answer);
-      if(fresh.card){next=fresh.cards;added++;}
-    }
-    if(!added){setNotice("No new cards found. Use one question :: answer per line.");return;}
-    onChange(next);setPairs("");setBulk(false);
-    setNotice(`Added ${added} ${added===1?"card":"cards"}. ${result.skipped+result.pairs.length-added? "Other lines were incomplete, duplicates or beyond the deck limit.":""}`.trim());
+    const result=parseFlashcardDrafts(pairs);
+    const imported=appendFlashcardDrafts(cards,result.drafts,{profile:"steady",tags:[],personal:false});
+    if(!imported.added){setNotice("No new cards found. Try question >> answer, question :: answer, or cloze masks.");return;}
+    onChange(imported.cards);
+    const skipped=imported.skipped+result.skipped;
+    if(!skipped){setPairs("");setBulk(false);}
+    setNotice(`Added ${imported.added} ${imported.added===1?"card":"cards"}.${skipped?` ${skipped} duplicates or incomplete entries skipped; your input is still here.`:""}`);
   }
   return <section className={styles.panel} aria-label="Notebook study cards" onKeyDown={e=>{
     if(view!=="review"||!current||!revealed||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||(e.target instanceof HTMLElement&&e.target.matches("input,textarea,button,select,[contenteditable]")))return;
-    if(e.key==="1"||e.key==="2"||e.key==="3"){e.preventDefault();rate(e.key==="1"?"again":e.key==="2"?"hard":"remembered");}
+    if(["1","2","3","4"].includes(e.key)){e.preventDefault();rate(e.key==="1"?"again":e.key==="2"?"hard":e.key==="3"?"remembered":"easy");}
   }}>
     <header className={styles.heading}><div><h3><BookOpenCheck size={19} aria-hidden="true"/> Study cards</h3><p>Make cards from your own notes. Answer first, then rate the recall.</p></div><span>{due.length} due · {cards.length} total</span></header>
     {notice&&<p role="status" className={styles.notice}>{notice}</p>}
@@ -84,16 +86,17 @@ export function NotebookRecall({cards,onChange,sourceText,draftAnswer,onClearDra
           <button type="button" className={styles.primary} onClick={()=>setRevealed(true)}><Eye size={17} aria-hidden="true"/> Reveal answer</button></>
           : <><div className={styles.solution}><strong>Answer</strong><p>{current.answer}</p></div>{answer&&<div className={styles.solution}><strong>Your attempt</strong><p>{answer}</p></div>}
             <div className={styles.ratings} role="group" aria-label="How well did you remember?">
-              <button type="button" className={styles.action} onClick={()=>rate("again")}>Again<small>In 10 minutes</small></button>
-              <button type="button" className={styles.action} onClick={()=>rate("hard")}>Hard<small>Tomorrow</small></button>
-              <button type="button" className={styles.primary} onClick={()=>rate("remembered")}>Remembered<small>{dueLabel(rateNotebookRecall(current,"remembered",now),now)}</small></button>
+              <button type="button" className={styles.action} onClick={()=>rate("again")}>Again<small>{cram?"Practice only":formatRecallInterval(now,rateNotebookRecall(current,"again",now).dueAt)}</small></button>
+              <button type="button" className={styles.action} onClick={()=>rate("hard")}>Hard<small>{cram?"Practice only":formatRecallInterval(now,rateNotebookRecall(current,"hard",now).dueAt)}</small></button>
+              <button type="button" className={styles.primary} onClick={()=>rate("remembered")}>Good<small>{cram?"Practice only":formatRecallInterval(now,rateNotebookRecall(current,"remembered",now).dueAt)}</small></button>
+              <button type="button" className={styles.action} onClick={()=>rate("easy")}>Easy<small>{cram?"Practice only":formatRecallInterval(now,rateNotebookRecall(current,"easy",now).dueAt)}</small></button>
             </div></>}
         <button type="button" className={styles.action} onClick={next}>Skip without rating</button>
-      </>:<div className={styles.empty}><RotateCcw size={20} aria-hidden="true"/><h4>{reviewed?"Review complete":"Nothing due right now"}</h4><p>{reviewed?`${reviewed} ${reviewed===1?"card":"cards"} rated. Due dates are saved with this note.`:"Create a card or choose Practice all to revisit earlier ones."}</p></div>}
+      </>:<div className={styles.empty}><RotateCcw size={20} aria-hidden="true"/><h4>{reviewed?"Review complete":"Nothing due right now"}</h4><p>{reviewed?`${reviewed} ${reviewed===1?"card":"cards"} ${cram?"practised. Your review dates have not changed.":"rated. Due dates are saved with this note."}`:"Create a card or choose Practice all to revisit earlier ones."}</p></div>}
     </div>:<>
       <div className={styles.actions}>
         {!disabled&&<><button type="button" className={styles.primary} onClick={()=>start(false)} disabled={!due.length}><BookOpenCheck size={17} aria-hidden="true"/> Review due</button>
-        <button type="button" className={styles.action} onClick={()=>start(true)} disabled={!cards.length}>Practice all</button>
+        <button type="button" className={styles.action} onClick={()=>start(true)} disabled={!cards.some(c=>!c.suspended)}>Practice all</button>
         <button type="button" className={styles.action} onClick={()=>{setEditing("new");setBulk(false);}}><Plus size={16} aria-hidden="true"/> New card</button>
         <button type="button" className={styles.action} aria-expanded={bulk} onClick={()=>{setBulk(!bulk);setEditing(undefined);}}><Layers size={16} aria-hidden="true"/> Import pairs</button></>}
         <button type="button" className={styles.action} onClick={()=>exportCards(cards)} disabled={!cards.some(card=>card.personal)}><Download size={16} aria-hidden="true"/> Export original cards</button>
@@ -101,15 +104,17 @@ export function NotebookRecall({cards,onChange,sourceText,draftAnswer,onClearDra
       {editing&&<form className={styles.form} onSubmit={onSave} key={editing}>
         <label className={styles.label}>Question<input name="prompt" autoFocus={Boolean(draftAnswer&&!active)} required maxLength={notebookPromptLimit} defaultValue={active?.prompt}/></label>
         <label className={styles.label}>Answer<textarea name="answer" required maxLength={notebookAnswerLimit} rows={3} defaultValue={active?.answer??draftAnswer}/></label>
+        <label className={styles.label}>Tags (comma separated)<input name="tags" defaultValue={active?.tags?.join(", ")} maxLength={500}/></label>
         <label><input name="personal" type="checkbox"/> These are my own words, not copied material. Allow export of this card.</label>
         <div className={styles.actions}><button type="submit" className={styles.primary}>Save card</button><button type="button" className={styles.action} onClick={()=>{setEditing(undefined);onClearDraft?.();}}>Cancel</button></div>
       </form>}
       {bulk&&<form className={styles.form} onSubmit={importPairs}>
         <label className={styles.label}>Question and answer pairs<textarea rows={5} value={pairs} placeholder="What is osmosis? :: The net movement of water across a partially permeable membrane." maxLength={80_000} onChange={e=>setPairs(e.target.value)}/></label>
-        <p>Separate the question and answer with a space, two colons and a space. Use one card per line.</p>
+        <p>One pair per line: question &gt;&gt; answer, question :: answer, term &lt;&gt; definition for both directions, or {"{{c1::answer}}"} inside a sentence for a fill-in-the-blank card. Imported cards are not export-enabled.</p>
+        <p>{parseFlashcardDrafts(pairs).drafts.length} cards ready to import.</p>
         <div className={styles.actions}>{sourceText&&<button type="button" className={styles.action} onClick={()=>setPairs(sourceText.slice(0,80_000))}>Use text from this page</button>}<button type="submit" className={styles.primary}>Import cards</button></div>
       </form>}
-      {cards.length?<ul className={styles.cards}>{cards.map(card=><li key={card.id}><div><strong>{card.prompt}</strong><span>{dueLabel(card,now)}</span></div>
+      {cards.length?<ul className={styles.cards}>{cards.map(card=><li key={card.id}><div><strong>{card.prompt}</strong><span>{card.suspended?"Suspended":dueLabel(card,now)}{card.tags?.length?" · "+card.tags.join(", "):""}</span></div>
         {!disabled&&<div className={styles.actions}>{confirm===card.id?<><button type="button" className={styles.action} onClick={()=>{onChange(cards.filter(item=>item.id!==card.id));setConfirm(undefined);setNotice("Study card removed.");}}>Delete card</button><button type="button" className={styles.action} onClick={()=>setConfirm(undefined)}>Keep card</button></>:<>
           <button type="button" className={styles.action} onClick={()=>{setEditing(card.id);setBulk(false);}} aria-label={`Edit card: ${card.prompt}`}>Edit</button>
           <button type="button" className={styles.action} onClick={()=>setConfirm(card.id)} aria-label={`Remove card: ${card.prompt}`}><Trash2 size={15} aria-hidden="true"/></button></>}</div>}

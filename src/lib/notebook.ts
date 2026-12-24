@@ -340,7 +340,7 @@ export function searchNotebookNotes(state: NotebookState, query: string, options
     if (operators.has("has:ink") && !note.ink?.length) continue;
     if (activeParents && !activeParents.has(note.id)) continue;
     if (operators.has("has:cards") && !note.recall?.length) continue;
-    if (operators.has("is:due") && !note.recall?.some(card=>card.dueAt<=now)) continue;
+    if (operators.has("is:due") && !note.recall?.some(card=>!card.suspended&&card.dueAt<=now)) continue;
     if (operators.has("is:daily") && !note.dailyDate) continue;
     if (options.parentId !== undefined && (note.parentId ?? null) !== options.parentId) continue;
     if (options.favorite !== undefined && note.favorite !== options.favorite) continue;
