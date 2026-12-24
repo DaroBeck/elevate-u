@@ -60,6 +60,150 @@ const names = (titles: string[], detail?: string): WithdrawalRecord[] => titles.
 // the same subject, a regional withdrawal only, an upcoming final sitting or BTECs.
 export const withdrawalCollections: readonly WithdrawalCollection[] = [
   {
+    "id": "legacy-aqa-certificates",
+    "title": "Withdrawn AQA Certificates (Level 1/2)",
+    "scope": "Level 1/2 · AQA",
+    "summary": "The earlier AQA Level 1/2 Certificate family, not GCSE or the current Further Mathematics Certificate. Exact public grade-boundary tables are linked to the relevant page, where numerical rows survive. Papers and specifications are not represented by grade-boundary files.",
+    "sources": [
+      {
+        "label": "Ofqual regulated qualifications register",
+        "href": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "label": "AQA historical grade boundary archive",
+        "href": "https://www.aqa.org.uk/exams-administration/results-days/grade-boundaries/archive"
+      }
+    ],
+    "records": [
+      {
+        "title": "English Language",
+        "code": "8705",
+        "date": "2017-01-31 final certification",
+        "detail": "Withdrawn certificate, verified in the Ofqual register. QN: 600/1999/2.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "English Literature",
+        "code": "8710",
+        "date": "2016-08-31 final certification",
+        "detail": "Withdrawn certificate, verified in the Ofqual register. QN: 600/2190/1.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Chemistry",
+        "code": "8402",
+        "date": "2017-08-31 final certification",
+        "detail": "Withdrawn certificate, verified in the Ofqual register. QN: 600/4410/X.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Physics",
+        "code": "8403",
+        "date": "2017-08-31 final certification",
+        "detail": "Withdrawn certificate, verified in the Ofqual register. QN: 600/4741/0.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Biology",
+        "code": "8401",
+        "date": "2017-08-31 final certification",
+        "detail": "Withdrawn certificate, verified in the Ofqual register. QN: 600/4024/5.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Science (Double Award)",
+        "code": "8404",
+        "date": "2017-08-31 final certification",
+        "detail": "Withdrawn certificate, verified in the Ofqual register. QN: 600/7167/9.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Use of Mathematics",
+        "code": "4351",
+        "date": "2018-08-31 final certification",
+        "detail": "Withdrawn certificate, verified in the Ofqual register. QN: 500/9480/4.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "History",
+        "code": "8045",
+        "date": "2017-08-31 final certification",
+        "detail": "Withdrawn certificate, verified in the Ofqual register. QN: 600/4411/1.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Geography",
+        "code": "8031",
+        "date": "2017-08-31 final certification",
+        "detail": "Withdrawn certificate, verified in the Ofqual register. QN: 600/4795/1.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Preparation for Working Life (Full Course)",
+        "code": "4801",
+        "date": "2019-08-31 final certification",
+        "detail": "Withdrawn certificate, verified in the Ofqual register. QN: 600/7049/3.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Preparation for Working Life (Short Course)",
+        "code": "4800",
+        "date": "2019-08-31 final certification",
+        "detail": "Withdrawn certificate, verified in the Ofqual register. QN: 100/2292/2 · 100/2293/4.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Enterprise and Employability (Full Course)",
+        "code": "4806",
+        "date": "2017-08-31 final certification",
+        "detail": "Withdrawn certificate, verified in the Ofqual register. QN: 600/7549/1.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Enterprise and Employability (Short Course)",
+        "code": "4805",
+        "date": "2017-08-31 final certification",
+        "detail": "Withdrawn certificate, verified in the Ofqual register. QN: 500/3111/9 · 500/3110/7.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "French",
+        "code": "8655",
+        "date": "2017-08-31 final certification",
+        "detail": "Withdrawn certificate, verified in the Ofqual register. QN: 600/5254/5.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "German",
+        "code": "8665",
+        "date": "2017-08-31 final certification",
+        "detail": "Withdrawn certificate, verified in the Ofqual register. QN: 600/5255/7.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Spanish",
+        "code": "8695",
+        "date": "2017-08-31 final certification",
+        "detail": "Withdrawn certificate, verified in the Ofqual register. QN: 600/5534/0.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Engineering and Computer Applications",
+        "code": "4856",
+        "date": "2017-08-31 final certification",
+        "detail": "Withdrawn certificate, verified in the Ofqual register. QN: 600/9566/0.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Engineering and Innovation",
+        "code": "4857",
+        "date": "2017-08-31 final certification",
+        "detail": "Withdrawn certificate, verified in the Ofqual register. QN: 600/9768/1.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      }
+    ]
+  },
+  {
     "id": "legacy-pearson-edexcel-certificates",
     "title": "Withdrawn Pearson Edexcel Certificates (Level 1/2)",
     "scope": "Level 1/2 · Pearson Edexcel",

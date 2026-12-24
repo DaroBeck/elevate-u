@@ -1,0 +1,418 @@
+{
+  "legacy-aqa-certificates/biology": [
+    {
+      "label": "January 2014 grade boundaries (8401)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JAN14.PDF#page=2"
+    },
+    {
+      "label": "June 2017 grade boundaries (8401)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUN-2017-V1.PDF#page=3"
+    },
+    {
+      "label": "June 2014 grade boundaries (8401)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2014.PDF#page=3"
+    },
+    {
+      "label": "June 2015 grade boundaries (8401)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2015.PDF#page=3"
+    },
+    {
+      "label": "June 2016 grade boundaries (8401)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2016.PDF#page=3"
+    },
+    {
+      "label": "June 2013 grade boundaries (8401)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GRADE-BDY-JUNE-2013.PDF#page=3"
+    }
+  ],
+  "legacy-aqa-certificates/chemistry": [
+    {
+      "label": "January 2014 grade boundaries (8402)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JAN14.PDF#page=2"
+    },
+    {
+      "label": "June 2017 grade boundaries (8402)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUN-2017-V1.PDF#page=3"
+    },
+    {
+      "label": "June 2014 grade boundaries (8402)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2014.PDF#page=3"
+    },
+    {
+      "label": "June 2015 grade boundaries (8402)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2015.PDF#page=3"
+    },
+    {
+      "label": "June 2016 grade boundaries (8402)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2016.PDF#page=3"
+    },
+    {
+      "label": "June 2013 grade boundaries (8402)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GRADE-BDY-JUNE-2013.PDF#page=3"
+    }
+  ],
+  "legacy-aqa-certificates/engineering-and-computer-applications": [
+    {
+      "label": "June 2017 grade boundaries (4856)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUN-2017-V1.PDF#page=3"
+    },
+    {
+      "label": "June 2014 grade boundaries (4856)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2014.PDF#page=3"
+    },
+    {
+      "label": "June 2015 grade boundaries (4856)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2015.PDF#page=3"
+    },
+    {
+      "label": "June 2016 grade boundaries (4856)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2016.PDF#page=3"
+    }
+  ],
+  "legacy-aqa-certificates/engineering-and-innovation": [
+    {
+      "label": "June 2017 grade boundaries (4857)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUN-2017-V1.PDF#page=3"
+    },
+    {
+      "label": "June 2015 grade boundaries (4857)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2015.PDF#page=3"
+    },
+    {
+      "label": "June 2016 grade boundaries (4857)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2016.PDF#page=3"
+    }
+  ],
+  "legacy-aqa-certificates/english-language": [
+    {
+      "label": "January 2015 grade boundaries (8705)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JAN-2015.PDF#page=2"
+    },
+    {
+      "label": "January 2016 grade boundaries (8705)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JAN-2016.PDF#page=2"
+    },
+    {
+      "label": "January 2014 grade boundaries (8705)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JAN14.PDF#page=2"
+    },
+    {
+      "label": "June 2012 grade boundaries (8705)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2012.PDF#page=2"
+    },
+    {
+      "label": "June 2014 grade boundaries (8705)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2014.PDF#page=3"
+    },
+    {
+      "label": "June 2015 grade boundaries (8705)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2015.PDF#page=3"
+    },
+    {
+      "label": "June 2016 grade boundaries (8705)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2016.PDF#page=3"
+    },
+    {
+      "label": "November 2016 grade boundaries (8705)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-NOV-2016.PDF#page=2"
+    },
+    {
+      "label": "January 2013 grade boundaries (8705)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BOUND-JAN13.PDF#page=3"
+    },
+    {
+      "label": "June 2013 grade boundaries (8705)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GRADE-BDY-JUNE-2013.PDF#page=3"
+    }
+  ],
+  "legacy-aqa-certificates/english-literature": [
+    {
+      "label": "June 2012 grade boundaries (8710)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2012.PDF#page=2"
+    },
+    {
+      "label": "June 2014 grade boundaries (8710)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2014.PDF#page=3"
+    },
+    {
+      "label": "June 2015 grade boundaries (8710)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2015.PDF#page=4"
+    },
+    {
+      "label": "June 2016 grade boundaries (8710)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2016.PDF#page=4"
+    },
+    {
+      "label": "January 2013 grade boundaries (8710)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BOUND-JAN13.PDF#page=3"
+    },
+    {
+      "label": "June 2013 grade boundaries (8710)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GRADE-BDY-JUNE-2013.PDF#page=3"
+    }
+  ],
+  "legacy-aqa-certificates/enterprise-and-employability-full-course": [
+    {
+      "label": "June 2017 grade boundaries (4806)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-L12-CERT-GDE-BDY-JUN-2017.PDF#page=4"
+    },
+    {
+      "label": "June 2016 grade boundaries (4806)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-LEVEL-1-2-CERTS-GRADE-BDYS-JUNE-2016.PDF#page=4"
+    },
+    {
+      "label": "June 2014 grade boundaries (4806)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-OTHER-GDE-BDY-JUNE-2014.PDF#page=3"
+    },
+    {
+      "label": "June 2015 grade boundaries (4806)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-OTHER-GDE-BDY-JUNE-2015.PDF#page=3"
+    }
+  ],
+  "legacy-aqa-certificates/enterprise-and-employability-short-course": [
+    {
+      "label": "June 2017 grade boundaries (4805)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-L12-CERT-GDE-BDY-JUN-2017.PDF#page=3"
+    },
+    {
+      "label": "June 2016 grade boundaries (4805)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-LEVEL-1-2-CERTS-GRADE-BDYS-JUNE-2016.PDF#page=3"
+    },
+    {
+      "label": "June 2014 grade boundaries (4805)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-OTHER-GDE-BDY-JUNE-2014.PDF#page=2"
+    },
+    {
+      "label": "June 2015 grade boundaries (4805)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-OTHER-GDE-BDY-JUNE-2015.PDF#page=2"
+    }
+  ],
+  "legacy-aqa-certificates/french": [
+    {
+      "label": "June 2017 grade boundaries (8655)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUN-2017-V1.PDF#page=3"
+    },
+    {
+      "label": "June 2014 grade boundaries (8655)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2014.PDF#page=4"
+    },
+    {
+      "label": "June 2015 grade boundaries (8655)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2015.PDF#page=4"
+    },
+    {
+      "label": "June 2016 grade boundaries (8655)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2016.PDF#page=4"
+    }
+  ],
+  "legacy-aqa-certificates/geography": [
+    {
+      "label": "June 2017 grade boundaries (8031)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUN-2017-V1.PDF#page=4"
+    },
+    {
+      "label": "June 2014 grade boundaries (8031)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2014.PDF#page=4"
+    },
+    {
+      "label": "June 2015 grade boundaries (8031)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2015.PDF#page=4"
+    },
+    {
+      "label": "June 2016 grade boundaries (8031)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2016.PDF#page=4"
+    },
+    {
+      "label": "June 2013 grade boundaries (8031)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GRADE-BDY-JUNE-2013.PDF#page=3"
+    }
+  ],
+  "legacy-aqa-certificates/german": [
+    {
+      "label": "June 2017 grade boundaries (8665)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUN-2017-V1.PDF#page=4"
+    },
+    {
+      "label": "June 2014 grade boundaries (8665)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2014.PDF#page=4"
+    },
+    {
+      "label": "June 2015 grade boundaries (8665)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2015.PDF#page=4"
+    },
+    {
+      "label": "June 2016 grade boundaries (8665)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2016.PDF#page=4"
+    }
+  ],
+  "legacy-aqa-certificates/history": [
+    {
+      "label": "June 2017 grade boundaries (8045)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUN-2017-V1.PDF#page=4"
+    },
+    {
+      "label": "June 2014 grade boundaries (8045)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2014.PDF#page=4"
+    },
+    {
+      "label": "June 2015 grade boundaries (8045)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2015.PDF#page=5"
+    },
+    {
+      "label": "June 2016 grade boundaries (8045)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2016.PDF#page=5"
+    },
+    {
+      "label": "June 2013 grade boundaries (8045)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GRADE-BDY-JUNE-2013.PDF#page=3"
+    }
+  ],
+  "legacy-aqa-certificates/physics": [
+    {
+      "label": "January 2014 grade boundaries (8403)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JAN14.PDF#page=2"
+    },
+    {
+      "label": "June 2017 grade boundaries (8403)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUN-2017-V1.PDF#page=4"
+    },
+    {
+      "label": "June 2014 grade boundaries (8403)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2014.PDF#page=4"
+    },
+    {
+      "label": "June 2015 grade boundaries (8403)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2015.PDF#page=5"
+    },
+    {
+      "label": "June 2016 grade boundaries (8403)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2016.PDF#page=5"
+    },
+    {
+      "label": "June 2013 grade boundaries (8403)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GRADE-BDY-JUNE-2013.PDF#page=4"
+    }
+  ],
+  "legacy-aqa-certificates/preparation-for-working-life-full-course": [
+    {
+      "label": "June 2017 grade boundaries (4801)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-L12-CERT-GDE-BDY-JUN-2017.PDF#page=4"
+    },
+    {
+      "label": "June 2018 grade boundaries (4801)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-L12-CERT-GDE-BDY-JUN-2018.PDF#page=4"
+    },
+    {
+      "label": "June 2019 grade boundaries (4801)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-L12-CERT-GDE-BDY-JUN-2019.PDF#page=3"
+    },
+    {
+      "label": "June 2016 grade boundaries (4801)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-LEVEL-1-2-CERTS-GRADE-BDYS-JUNE-2016.PDF#page=4"
+    },
+    {
+      "label": "June 2014 grade boundaries (4801)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-OTHER-GDE-BDY-JUNE-2014.PDF#page=3"
+    },
+    {
+      "label": "June 2015 grade boundaries (4801)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-OTHER-GDE-BDY-JUNE-2015.PDF#page=3"
+    }
+  ],
+  "legacy-aqa-certificates/preparation-for-working-life-short-course": [
+    {
+      "label": "June 2017 grade boundaries (4800)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-L12-CERT-GDE-BDY-JUN-2017.PDF#page=3"
+    },
+    {
+      "label": "June 2018 grade boundaries (4800)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-L12-CERT-GDE-BDY-JUN-2018.PDF#page=3"
+    },
+    {
+      "label": "June 2019 grade boundaries (4800)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-L12-CERT-GDE-BDY-JUN-2019.PDF#page=2"
+    },
+    {
+      "label": "June 2016 grade boundaries (4800)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-LEVEL-1-2-CERTS-GRADE-BDYS-JUNE-2016.PDF#page=3"
+    },
+    {
+      "label": "June 2014 grade boundaries (4800)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-OTHER-GDE-BDY-JUNE-2014.PDF#page=2"
+    },
+    {
+      "label": "June 2015 grade boundaries (4800)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-OTHER-GDE-BDY-JUNE-2015.PDF#page=2"
+    }
+  ],
+  "legacy-aqa-certificates/science-double-award": [
+    {
+      "label": "January 2014 grade boundaries (8404)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JAN14.PDF#page=2"
+    },
+    {
+      "label": "June 2017 grade boundaries (8404)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUN-2017-V1.PDF#page=4"
+    },
+    {
+      "label": "June 2014 grade boundaries (8404)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2014.PDF#page=5"
+    },
+    {
+      "label": "June 2015 grade boundaries (8404)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2015.PDF#page=5"
+    },
+    {
+      "label": "June 2016 grade boundaries (8404)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2016.PDF#page=5"
+    },
+    {
+      "label": "June 2013 grade boundaries (8404)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GRADE-BDY-JUNE-2013.PDF#page=4"
+    }
+  ],
+  "legacy-aqa-certificates/spanish": [
+    {
+      "label": "June 2017 grade boundaries (8695)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUN-2017-V1.PDF#page=5"
+    },
+    {
+      "label": "June 2014 grade boundaries (8695)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2014.PDF#page=5"
+    },
+    {
+      "label": "June 2015 grade boundaries (8695)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2015.PDF#page=6"
+    },
+    {
+      "label": "June 2016 grade boundaries (8695)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-GDE-BDY-JUNE-2016.PDF#page=6"
+    }
+  ],
+  "legacy-aqa-certificates/use-of-mathematics": [
+    {
+      "label": "June 2014 grade boundaries (4351 \u00b7 Core unit only)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-IN-UOM-GDE-BDY-JUNE-2014.PDF#page=2"
+    },
+    {
+      "label": "June 2015 grade boundaries (4351 \u00b7 Core unit only)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-IN-UOM-GDE-BDY-JUNE-2015.PDF#page=2"
+    },
+    {
+      "label": "June 2013 grade boundaries (4351 \u00b7 Core unit only)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-CERT-IN-UOM-GRADE-BDY-JUNE-2013.PDF#page=2"
+    },
+    {
+      "label": "June 2017 grade boundaries (4351 \u00b7 Core unit only)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-L12-CERT-GDE-BDY-JUN-2017.PDF#page=2"
+    },
+    {
+      "label": "June 2018 grade boundaries (4351 \u00b7 Core unit only)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-L12-CERT-GDE-BDY-JUN-2018.PDF#page=2"
+    },
+    {
+      "label": "June 2016 grade boundaries (4351 \u00b7 Core unit only)",
+      "href": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-LEVEL-1-2-CERTS-GRADE-BDYS-JUNE-2016.PDF#page=2"
+    }
+  ]
+}
