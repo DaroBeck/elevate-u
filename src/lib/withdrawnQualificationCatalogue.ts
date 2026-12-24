@@ -60,6 +60,87 @@ const names = (titles: string[], detail?: string): WithdrawalRecord[] => titles.
 // the same subject, a regional withdrawal only, an upcoming final sitting or BTECs.
 export const withdrawalCollections: readonly WithdrawalCollection[] = [
   {
+    "id": "legacy-ocr-cambridge-nationals",
+    "title": "Earlier OCR Cambridge Nationals (withdrawn 2023\u201324)",
+    "scope": "Level 1/2 \u00b7 OCR Cambridge Nationals",
+    "classification": "superseded-specification",
+    "summary": "The earlier suite was withdrawn after June 2023, with a January 2024 resit-only opportunity for examined units. Award and Certificate routes that share a specification and examined unit are grouped; current redeveloped qualifications remain separate.",
+    "sources": [
+      {
+        "label": "OCR withdrawal notice (June 2022)",
+        "href": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/cambridge-nationals-redevelopment-654717/"
+      }
+    ],
+    "records": [
+      {
+        "title": "Sport Science",
+        "code": "J802 / J812",
+        "date": "June 2023 final assessment; January 2024 examined-unit resit opportunity",
+        "detail": "Earlier Cambridge National specification; examined unit R041. Resit series availability and documents vary by unit. Separate from redeveloped qualifications."
+      },
+      {
+        "title": "Sport Studies",
+        "code": "J803 / J813",
+        "date": "June 2023 final assessment; January 2024 examined-unit resit opportunity",
+        "detail": "Earlier Cambridge National specification; examined unit R051. Resit series availability and documents vary by unit. Separate from redeveloped qualifications."
+      },
+      {
+        "title": "Health and Social Care",
+        "code": "J801 / J811",
+        "date": "June 2023 final assessment; January 2024 examined-unit resit opportunity",
+        "detail": "Earlier Cambridge National specification; examined unit R021. Resit series availability and documents vary by unit. Separate from redeveloped qualifications."
+      },
+      {
+        "title": "Engineering Design",
+        "code": "J831 / J841",
+        "date": "June 2023 final assessment; January 2024 examined-unit resit opportunity",
+        "detail": "Earlier Cambridge National specification; examined unit R105. Resit series availability and documents vary by unit. Separate from redeveloped qualifications."
+      },
+      {
+        "title": "Engineering Manufacture",
+        "code": "J832 / J842",
+        "date": "June 2023 final assessment; January 2024 examined-unit resit opportunity",
+        "detail": "Earlier Cambridge National specification; examined unit R109. Resit series availability and documents vary by unit. Separate from redeveloped qualifications."
+      },
+      {
+        "title": "Principles in Engineering and Engineering Business",
+        "code": "J830 / J840",
+        "date": "June 2023 final assessment; January 2024 examined-unit resit opportunity",
+        "detail": "Earlier Cambridge National specification; examined unit R101. Resit series availability and documents vary by unit. Separate from redeveloped qualifications."
+      },
+      {
+        "title": "Systems Control in Engineering",
+        "code": "J833 / J843",
+        "date": "June 2023 final assessment; January 2024 examined-unit resit opportunity",
+        "detail": "Earlier Cambridge National specification; examined unit R113. Resit series availability and documents vary by unit. Separate from redeveloped qualifications."
+      },
+      {
+        "title": "Creative iMedia",
+        "code": "J807 / J817",
+        "date": "June 2023 final assessment; January 2024 examined-unit resit opportunity",
+        "detail": "Earlier Cambridge National specification; examined unit R081. Resit series availability and documents vary by unit. Separate from redeveloped qualifications."
+      },
+      {
+        "title": "Child Development",
+        "code": "J818",
+        "date": "June 2023 final assessment; January 2024 examined-unit resit opportunity",
+        "detail": "Earlier Cambridge National specification; examined unit R018. Resit series availability and documents vary by unit. Separate from redeveloped qualifications."
+      },
+      {
+        "title": "Enterprise and Marketing",
+        "code": "J819",
+        "date": "June 2023 final assessment; January 2024 examined-unit resit opportunity",
+        "detail": "Earlier Cambridge National specification; examined unit R064. Resit series availability and documents vary by unit. Separate from redeveloped qualifications."
+      },
+      {
+        "title": "Information Technologies",
+        "code": "J808",
+        "date": "June 2023 final assessment; January 2024 examined-unit resit opportunity",
+        "detail": "Earlier Cambridge National specification; examined unit R012. Resit series availability and documents vary by unit. Separate from redeveloped qualifications."
+      }
+    ]
+  },
+  {
     id: "legacy-ib-dp-syllabuses",
     title: "Earlier IB Diploma Programme syllabuses",
     scope: "IB Diploma Programme",
