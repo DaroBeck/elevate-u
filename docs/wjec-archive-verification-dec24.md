@@ -1,0 +1,13 @@
+# WJEC legacy resources: 24 December 2026
+
+Two passes through WJEC’s public English catalogue yielded **692 additional verified resource URLs** plus two new specification URLs, across 22 superseded-specification archive subjects. Five subject pages were newly indexed, each with its official specification. German and Physical Education (Short Course) add new specification URLs; the other three specs had already been recorded elsewhere in the website.
+
+- First pass: 17 archived subjects, 242 deduplicated URL candidates, 239 document responses verified, 234 unique byte hashes. Excluded eight teacher-resource-labelled files rather than treating them as student resources. Added 226 links (208 PDFs, 12 MP3s and 6 ZIPs).
+- Second pass: German (3820QS), Physical Education (3550QS), Short Course (3555QT), Applied Science Single Award (3440QS) and Applied Science Double Award (3445QD). 478 candidate original URLs returned official document bytes; duplicate byte hashes reduced the total to 466 originals (456 PDFs, 6 MP3s, 4 ZIPs).
+- The five specifications were downloaded only for verification; their official making-entries tables and teaching years confirmed the exact codes. They are linked, not rehosted.
+- The public [WJEC German legacy qualification](https://www.wjec.co.uk/qualifications/german-gcse-legacy/) and each specific legacy qualification page were the discovery sources. Assessment metadata came from the public course assessment tab, not guessed file-name sequences. Candidate URLs were compared with the existing website's resource manifests before verification. The actual public response was streamed through SHA-256; no copies of the question papers were committed.
+- Resource labels preserve sitting, component, tier, modified status and the publisher's designation. Byte-identical combined mark schemes are deduplicated, and duplicate-looking distinct exam resources retain their individual source filenames. Companion inserts, listening files, reports, mark schemes and specimen packages are not misrepresented as a complete written question paper.
+- No shadow papers, teacher-only-labelled resources, recent restricted papers or Welsh-medium editions were intentionally added. Official 2026 examiner reports are public on WJEC's own legacy course pages; no 2026 question papers were imported in these passes.
+- The earlier WJEC qualifications are classified as superseded specifications, not as all fully withdrawn: published resit opportunities may remain.
+
+The existing OCR J635 June 2010 archival PDF was also rechecked: the publisher’s own cover identifies Physics A, code J635, units A331–A333. The publisher has redacted some third-party images, so the label now says so, rather than presenting the PDF as complete.

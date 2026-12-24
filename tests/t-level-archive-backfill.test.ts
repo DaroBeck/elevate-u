@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { getExactPastPapers } from "../src/lib/paperCatalog";
 import current from "../src/lib/paperArchives/addons/t-levels-public-assessments-20261220.json";
-import { archiveResourceCollections } from "../src/lib/withdrawnQualificationResources";
+import { archiveResourceCollections, getArchiveResourceEntry, archiveSubjectKey, isArchiveQuestionPaper } from "../src/lib/withdrawnQualificationResources";
 import { resolveSubjectForLevel } from "../src/lib/subjects";
 
 test("T Level papers are visible on exact already-listed courses without opening gated resources", () => {
@@ -28,5 +28,15 @@ test("closed pathways and superseded specifications have distinct archive labels
   assert.equal(closed.classification, "closed-to-new-enrolments");
   assert.equal(legacy.classification, "superseded-specification");
   assert.ok(closed.records.find(r => r.title === "Onsite Construction")?.resources?.length);
-  assert.equal(closed.records.length + legacy.records.length, 5);
+  assert.equal(closed.records.length + legacy.records.length, 7);
+  for (const code of ["603/5830/0", "603/5832/4"]) {
+    const record = legacy.records.find(r => r.code === code);
+    assert.ok(record?.resources?.length);
+    assert.ok(record.detail?.includes("Generation 1"));
+    const entry = getArchiveResourceEntry(legacy.id, archiveSubjectKey(record));
+    assert.ok(entry?.resources.some(r => /Specification/i.test(r.label)));
+    assert.ok(entry?.resources.some(isArchiveQuestionPaper));
+    assert.ok(record.resources.every(r => r.href.startsWith("https://qualifications.pearson.com/content/dam/pdf/") && !r.href.includes("/secure/")));
+    assert.ok(record.resources.filter(r => r.href.endsWith(".zip")).every(r => !isArchiveQuestionPaper(r)));
+  }
 });

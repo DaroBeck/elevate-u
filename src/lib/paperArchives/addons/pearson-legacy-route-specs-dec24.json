@@ -1,0 +1,274 @@
+{
+  "legacy-pearson-igcse-specifications": [
+    {
+      "title": "Accounting",
+      "code": "4AC0",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Accounting/2009/Specification%20and%20sample%20assessments/UG022505-International-GCSE-in-Accounting-4AC0-for-web.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 4AC0",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Accounting/2009/Specification%20and%20sample%20assessments/UG022505-International-GCSE-in-Accounting-4AC0-for-web.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Mathematics A",
+      "code": "4MA0",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Mathematics%20A/2009/Specification%20and%20sample%20assessments/UG022527-International-GCSE-in-Mathematics-Spec-A-for-web.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 4MA0",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Mathematics%20A/2009/Specification%20and%20sample%20assessments/UG022527-International-GCSE-in-Mathematics-Spec-A-for-web.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Human Biology",
+      "code": "4HB0",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Human%20Biology/2009/Specification%20and%20sample%20assessments/UG022524-International-GCSE-in-Human-Biology-4HB0-for-print.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 4HB0",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Human%20Biology/2009/Specification%20and%20sample%20assessments/UG022524-International-GCSE-in-Human-Biology-4HB0-for-print.pdf"
+        }
+      ]
+    }
+  ],
+  "legacy-pearson-gce-2008": [
+    {
+      "title": "Design and Technology Food Technology",
+      "code": "8FT01 / 9FT01",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Food%20Technology/2013/Specification%20and%20sample%20assessments/UA035225_GCE_Lin_DTFooTec_Issue_3.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 8FT01 / 9FT01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Food%20Technology/2013/Specification%20and%20sample%20assessments/UA035225_GCE_Lin_DTFooTec_Issue_3.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Design and Technology Product Design",
+      "code": "8RM01 / 9RM01 · 8GR01 / 9GR01",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Product%20Design/2013/Specification%20and%20sample%20assessments/UA035224_GCE_Lin_DTProDes_Issue_3.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 8RM01 / 9RM01 · 8GR01 / 9GR01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Product%20Design/2013/Specification%20and%20sample%20assessments/UA035224_GCE_Lin_DTProDes_Issue_3.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Global Development",
+      "code": "8GL01",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Global%20Development/2013/UA035254_GCE_Lin_ASiGD_Issue%202.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 8GL01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Global%20Development/2013/UA035254_GCE_Lin_ASiGD_Issue%202.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Physics",
+      "code": "8PH01 / 9PH01",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Specification%20and%20sample%20assessments/9781446910719_GCE_Lin_Physics_Issue_6.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 8PH01 / 9PH01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Physics/2013/Specification%20and%20sample%20assessments/9781446910719_GCE_Lin_Physics_Issue_6.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Italian",
+      "code": "8IN01 / 9IN01",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Italian/2013/UA035240_GCE_Lin_Italian_Issue%203.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 8IN01 / 9IN01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Italian/2013/UA035240_GCE_Lin_Italian_Issue%203.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Psychology",
+      "code": "8PS01 / 9PS01",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Psychology/2013/UA035248_GCE_Lin_Psycho_Issue%204.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 8PS01 / 9PS01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Psychology/2013/UA035248_GCE_Lin_Psycho_Issue%204.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Geography",
+      "code": "8GE01 / 9GE01",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Specification%20and%20sample%20assessments/UA035234_GCE_Lin_Geog_Issue_4.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 8GE01 / 9GE01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Geography/2013/Specification%20and%20sample%20assessments/UA035234_GCE_Lin_Geog_Issue_4.pdf"
+        }
+      ]
+    },
+    {
+      "title": "History",
+      "code": "8HI01 / 9HI01",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/UA035239_GCE_Lin_History_Issue_5.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 8HI01 / 9HI01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/History/2013/UA035239_GCE_Lin_History_Issue_5.pdf"
+        }
+      ]
+    },
+    {
+      "title": "German",
+      "code": "8GN01 / 9GN01",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/German/2013/UA035235_GCE_Lin_German_Issue_3.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 8GN01 / 9GN01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/German/2013/UA035235_GCE_Lin_German_Issue_3.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Spanish",
+      "code": "8SP01 / 9SP01",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2013/UA035251_GCE_Lin_Spanish_Issue%203.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 8SP01 / 9SP01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Spanish/2013/UA035251_GCE_Lin_Spanish_Issue%203.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Mathematics (modular)",
+      "code": "8371 / 9371 · 8372 / 9372 · 8373 / 9373 · 8374 / 9374",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Mathematics/2013/UA035243_GCE_Lin_Maths_Issue_3.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 8371 / 9371 · 8372 / 9372 · 8373 / 9373 · 8374 / 9374",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Mathematics/2013/UA035243_GCE_Lin_Maths_Issue_3.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Chemistry",
+      "code": "8CH01 / 9CH01",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Specification%20and%20sample%20assessments/9781446910696_GCE_Lin_Chemistry_Issue_6.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 8CH01 / 9CH01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Chemistry/2013/Specification%20and%20sample%20assessments/9781446910696_GCE_Lin_Chemistry_Issue_6.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Business Studies and Economics",
+      "code": "8BS01 / 9BS01 · 8EB01 / 9EB01",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Specification%20and%20sample%20assessments/UA035221_GCE_Lin_BuStEcBu_Issue_3.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 8BS01 / 9BS01 · 8EB01 / 9EB01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Business%20Studies/2013/Specification%20and%20sample%20assessments/UA035221_GCE_Lin_BuStEcBu_Issue_3.pdf"
+        }
+      ]
+    },
+    {
+      "title": "French",
+      "code": "8FR01 / 9FR01",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2013/Specification%20and%20sample%20assessments/UA035232_GCE_Lin_French_Issue_3%20(1).pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 8FR01 / 9FR01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/French/2013/Specification%20and%20sample%20assessments/UA035232_GCE_Lin_French_Issue_3%20(1).pdf"
+        }
+      ]
+    }
+  ],
+  "legacy-pearson-ial-2013": [
+    {
+      "title": "Mathematics (modular)",
+      "code": "XMA01 / YMA01 · XFM01 / YFM01 · XPM01 / YPM01",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2013/Specification%20and%20sample%20assessments/9781446925201_IAL_Maths_Iss3.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · XMA01 / YMA01 · XFM01 / YFM01 · XPM01 / YPM01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2013/Specification%20and%20sample%20assessments/9781446925201_IAL_Maths_Iss3.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Accounting",
+      "code": "XAC01 / YAC01",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Accounting/2013/Specification%20and%20sample%20assessments/International%20Advanced%20Levels_Accounting_Spec_iss2.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · XAC01 / YAC01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Accounting/2013/Specification%20and%20sample%20assessments/International%20Advanced%20Levels_Accounting_Spec_iss2.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Law",
+      "code": "YLA0",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Law/2013/Specification%20and%20sample%20assessments/International%20Advanced%20levels_Law_Specification_Issue3.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · YLA0",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Law/2013/Specification%20and%20sample%20assessments/International%20Advanced%20levels_Law_Specification_Issue3.pdf"
+        }
+      ]
+    }
+  ],
+  "legacy-pearson-gcse-specifications": [
+    {
+      "title": "Geography A",
+      "code": "2GA01",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2009/Specification%20and%20sample%20assessments/9781446911907_GCSE_Lin_Geog_A_Issue_5.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 2GA01",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Geography-A/2009/Specification%20and%20sample%20assessments/9781446911907_GCSE_Lin_Geog_A_Issue_5.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Mathematics A",
+      "code": "1MA0",
+      "detail": "Superseded pre-reform specification; only publisher-confirmed documents from the named historical edition.",
+      "source": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Mathematics%20A/2010/Specification%20and%20sample%20assessments/UG029981_GCSE_MathsA_Spec_2012.pdf",
+      "resources": [
+        {
+          "label": "Pearson Edexcel · Official historical specification · 1MA0",
+          "href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Mathematics%20A/2010/Specification%20and%20sample%20assessments/UG029981_GCSE_MathsA_Spec_2012.pdf"
+        }
+      ]
+    }
+  ]
+}

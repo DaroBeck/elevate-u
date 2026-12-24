@@ -13,7 +13,7 @@ import { getArchiveResourceEntry, isArchiveQuestionPaper } from "../src/lib/with
 import type { ArchiveResource } from "../src/lib/withdrawnQualificationCatalogue";
 
 const directory = path.join(process.cwd(), "src/lib/paperArchives/addons");
-const files = readdirSync(directory).filter(name => /^pearson-(?:gcse|gce)-archive-dec24-\d+\.json$/.test(name));
+const files = readdirSync(directory).filter(name => /^pearson-(?:(?:gcse|gce)-archive|deeper-(?:gcse|gce|igcse|ial))-dec24-\d+\.json$/.test(name));
 
 test("verified pre-reform Pearson papers are distinct public documents on the exact archive subjects", () => {
   assert.ok(files.length > 0);
@@ -30,7 +30,7 @@ test("verified pre-reform Pearson papers are distinct public documents on the ex
         const decoded = decodeURIComponent(url.pathname);
         assert.ok(!unique.has(decoded.toLowerCase()), decoded);
         unique.add(decoded.toLowerCase());
-        assert.match(decoded, /^\/content\/dam\/pdf\/(?:GCSE|A Level|A-Level)\/.*\.pdf$/i);
+        assert.match(decoded, /^\/content\/dam\/pdf\/(?:GCSE|A Level|A-Level|International GCSE|International Advanced Level)\/.*\.pdf$/i);
         assert.doesNotMatch(decoded, /\/secure\//i);
         assert.match(doc.label, /^Pearson Edexcel · (?:Question paper|Mark scheme|Examiner report|Specification)/);
         if (!doc.label.startsWith("Pearson Edexcel · Specification")) assert.match(doc.label, / · [A-Za-z]+ 20(?:0\d|1\d|20)/);

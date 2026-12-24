@@ -253,6 +253,18 @@ export function duplicateNotebookNote(state: NotebookState, id: string, now = Da
   const copied = updateNotebookNote(next.state, next.id, { content: source.content, tags: source.tags, links: source.links, ink: source.ink, paperWork: source.paperWork, paperCorrections:source.paperCorrections, sources: source.sources, recall: source.recall?.map(card=>({id:notebookNewId(),prompt:card.prompt,answer:card.answer,createdAt:now,dueAt:now,step:0,attempts:0})) }, now);
   return addResult(source.parentId ? reparentNotebookNote(copied, next.id, source.parentId, now) : copied, next.id);
 }
+/** Resolve the initial page only once per mounted workspace. An explicit empty
+ * selection stays empty; changes in another tab must never retarget page actions. */
+export function notebookInitialPageId(notes: readonly NotebookNote[], selected?: string): string {
+  return selected !== undefined ? selected : [...notes].filter(n => !n.archivedAt).sort((a,b)=>b.updatedAt-a.updatedAt)[0]?.id ?? "";
+}
+
+/** A named page action must still identify the same active, visible page.
+ * Never fall back to a different note or a newly renamed page after a sync. */
+export function trashVisibleNotebookNote(state: NotebookState, target: Pick<NotebookNote,"id"|"title">, now=Date.now()) {
+  const current=state.notes.find(n=>n.id===target.id && n.archivedAt===null);
+  return current?.title===target.title ? trashNotebookNote(state,target.id,now) : state;
+}
 export function trashNotebookNote(state: NotebookState, id: string, now = Date.now()) {
   const current = state.notes.find(note => note.id === id && note.archivedAt === null);
   if (!current) return state;

@@ -100,7 +100,11 @@ export const withdrawalCollections: readonly WithdrawalCollection[] = [
       "Environmental Science","Environmental and Land-based Science","Expressive Arts","General Studies","Health and Social Care","Home Economics: Child Development",
       "Home Economics: Food and Nutrition","Home Economics: Textiles","Hospitality","Human Health and Physiology","Humanities","Information and Communication Technology","Law",
       "Leisure and Tourism","Manufacturing","Performing Arts",
-    ]),
+    ]).concat([{
+      title:"Methods in Mathematics", code:"2MM01", date:"June 2017 final resit",
+      detail:"Pearson Edexcel GCSE Linked Pair Pilot; complementary to Applications of Mathematics (2AM01).",
+      source:"https://qualifications.pearson.com/en/qualifications/edexcel-gcses/gcse-changes/resits-for-legacy-qualifications.html",
+    }]),
   },
   {
     id:"gce-england",title:"Withdrawn AS and A Level subjects in England",scope:"Level 3 · England",

@@ -9,7 +9,7 @@ import type { JSONContent } from "@tiptap/react";
 import {
   checkpointNotebookNote, createNotebook, createNotebookNote, createNotebookSection, createNotebookSubpage, deleteNotebookNote, duplicateNotebookNote,
   moveNotebookNote, notebookBacklinks, notebookNoteLinks, notebookParentChain, reparentNotebookNote, renameNotebook, renameNotebookSection,
-  restoreNotebookNote, restoreNotebookNoteVersion, sanitizeNotebookContent, searchNotebookNotes, trashNotebookNote, updateNotebookNote,
+  restoreNotebookNote, restoreNotebookNoteVersion, sanitizeNotebookContent, searchNotebookNotes, trashVisibleNotebookNote, updateNotebookNote,
 } from "@/lib/notebook";
 import { exportNotebookBackup, exportNotebookMarkdown, importNotebookMarkdown, mergeNotebookBackup, parseNotebookBackup } from "@/lib/notebookStorage";
 import { exportNotebookZip, importNotebookZip } from "@/lib/notebookArchive";
@@ -164,6 +164,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
     ...(tagFilter?{tag:tagFilter}:{}),
   }):[];
   const first=!selected&&view!=="trash"&&!source?listing[0]:undefined;
+  if(!overview&&selected===undefined&&first)setSelected(first.id);
   const note=overview?undefined:activeById??first;
   const recentByDate=allActive.slice().sort((a,b)=>b.updatedAt-a.updatedAt);
   const tags=Array.from(new Set(allActive.flatMap(n=>n.tags))).sort();
@@ -773,7 +774,7 @@ export function MyNotebook({scope, initialNoteId, source, subjects=[], attachmen
           <button type="button" className={styles.smallButton} disabled={copyingPage} onClick={()=>void duplicateFullPage()}><Files size={14} aria-hidden="true"/> {copyingPage?"Copying page…":"Duplicate page and files"}</button>
           <button type="button" className={styles.smallButton} onClick={()=>makeFile(exportNotebookMarkdown(note,state),filename(note.title),"text/markdown;charset=utf-8")}><Download size={14} aria-hidden="true"/> Export Markdown</button>
           <button type="button" className={styles.smallButton} onClick={()=>window.print()}>Print this page</button>
-          <button type="button" className={styles.smallButton} onClick={()=>{update(s=>trashNotebookNote(s,note.id),true);setView("trash");setNotice("Moved to the trash. You can restore it any time.");}}><Trash2 size={14} aria-hidden="true"/> Move to trash</button>
+          <button type="button" className={styles.smallButton} onClick={()=>{const target={id:note.id,title:note.title};if(!window.confirm(`Move “${target.title}” and its subpages to Trash? You can restore them later.`))return;let changed=false;const saved=commit(s=>{const next=trashVisibleNotebookNote(s,target);changed=s!==next;return next;});if(saved&&changed){setView("trash");setNotice(`Moved “${target.title}” to Trash.`);}else if(saved)setNotice("That page changed in another tab. Review it before trying again.");}}><Trash2 size={14} aria-hidden="true"/> Move to trash</button>
         </div>}
       </aside>}
     </div>

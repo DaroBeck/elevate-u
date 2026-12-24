@@ -79,23 +79,23 @@ export function useNotebookSession(scope:string) {
     };
   },[refresh,flush,scope]);
 
-  function update(next:(latest:NotebookState)=>NotebookState, immediate=false) {
-    if(!stateRef.current)return false;
-    const changed=next(stateRef.current);
-    if(changed===stateRef.current)return true;
-    stateRef.current=changed;
-    setState(changed);
-    pending.current=true;
-    setStatus(s=>s.kind==="error"?s:{kind:"dirty"});
-    clearTimeout(tick.current);
-    if(immediate)return flush();
-    tick.current=setTimeout(()=>flush(),650);
-    return true;
-  }
   // Used by portable restores: apply to the visible workspace only after the
   // browser accepted the complete note snapshot. Existing draft edits flush first.
   const commit=useCallback((next:(latest:NotebookState)=>NotebookState,options?:{forgetPrevious?:boolean})=>{
     if(!stateRef.current||!flush())return false;
+    // A clean tab can receive another tab's localStorage write before the
+    // asynchronous storage event reaches React. Never run a visible action
+    // against a stale snapshot or merely replay a closure against a new page.
+    const latest=loadNotebook(scope);
+    if(!latest.ok){setStatus({kind:"error",message:latest.error});return false;}
+    if(latest.revision!==revision.current){
+      revision.current=latest.revision;
+      stateRef.current=latest.state;
+      setState(latest.state);
+      setExternalVersion(v=>v+1);
+      setStatus({kind:"error",message:"This notebook changed in another tab. The latest saved pages are open; check the page before trying again."});
+      return false;
+    }
     const candidate=next(stateRef.current);
     if(candidate===stateRef.current)return true;
     const result=saveNotebook(candidate,scope,revision.current,undefined,options);
@@ -106,6 +106,19 @@ export function useNotebookSession(scope:string) {
     setStatus({kind:"saved"});
     return true;
   },[flush,scope]);
+  function update(next:(latest:NotebookState)=>NotebookState, immediate=false) {
+    if(immediate)return commit(next);
+    if(!stateRef.current)return false;
+    const changed=next(stateRef.current);
+    if(changed===stateRef.current)return true;
+    stateRef.current=changed;
+    setState(changed);
+    pending.current=true;
+    setStatus(s=>s.kind==="error"?s:{kind:"dirty"});
+    clearTimeout(tick.current);
+    tick.current=setTimeout(()=>flush(),650);
+    return true;
+  }
   useEffect(()=>registerNotebookQuickWriter(scope,commit),[scope,commit]);
   return {state,status,update,commit,flush,refresh,externalVersion};
 }

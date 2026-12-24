@@ -1,3 +1,11 @@
+import pearsonGcseArchiveDec24_3 from "./paperArchives/addons/pearson-gcse-archive-dec24-3.json";
+import pearsonGceArchiveDec24_2 from "./paperArchives/addons/pearson-gce-archive-dec24-2.json";
+import pearsonDeeperIgcseDec24_1 from "./paperArchives/addons/pearson-deeper-igcse-dec24-1.json";
+import pearsonDeeperIalDec24_1 from "./paperArchives/addons/pearson-deeper-ial-dec24-1.json";
+import pearsonDeeperGcseDec24_1 from "./paperArchives/addons/pearson-deeper-gcse-dec24-1.json";
+import pearsonDeeperGceDec24_1 from "./paperArchives/addons/pearson-deeper-gce-dec24-1.json";
+import pearsonLinkedPairDec24 from "./paperArchives/addons/pearson-gcse-linked-pair-dec24.json";
+import pearsonGcseArchiveDec24_2 from "./paperArchives/addons/pearson-gcse-archive-dec24-2.json";
 import pearsonGceArchiveDec24_1 from "./paperArchives/addons/pearson-gce-archive-dec24-1.json";
 import pearsonGcseArchiveDec24_1 from "./paperArchives/addons/pearson-gcse-archive-dec24-1.json";
 import wjecLegacyOfficialDec24Extra from "./paperArchives/addons/wjec-legacy-official-dec24-extra.json";
@@ -106,6 +114,14 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...(newlyVerifiedPublisherResources[key] ?? []),
     ...((btecQcfUnitSpecifications as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((btecLegacySupplementDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonGcseArchiveDec24_3 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonGceArchiveDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperIgcseDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperIalDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperGcseDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperGceDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonLinkedPairDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonGcseArchiveDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonGceArchiveDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonGcseArchiveDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((cambridgeArchiveDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),

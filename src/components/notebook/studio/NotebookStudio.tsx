@@ -9,7 +9,7 @@ import type { JSONContent } from "@tiptap/react";
 import {
   createNotebook, createNotebookNote, createNotebookSection, createNotebookSubpage, duplicateNotebookNote, notebookBacklinks,
   notebookContentText, notebookNoteLinks, renameNotebook, renameNotebookSection, restoreNotebookNote, searchNotebookNotes,
-  trashNotebookNote, updateNotebookNote, type NotebookNote, type NotebookState,
+  notebookInitialPageId, trashVisibleNotebookNote, updateNotebookNote, type NotebookNote, type NotebookState,
 } from "@/lib/notebook";
 import { ensureNotebookSubjectShelf, notebookSubjectShelves, type NotebookShelfSubject, type NotebookSubjectShelf } from "@/lib/notebookSubjectShelves";
 import { addNotebookExample } from "@/lib/notebookExample";
@@ -67,7 +67,10 @@ export function NotebookStudio({ scope, initialNoteId, onClassic, subjects=[] }:
   const [ruleOffset, setRuleOffset] = useState(0);
 
   const active = useMemo(() => state?.notes.filter(n => n.archivedAt === null) ?? [], [state]);
-  const note = active.find(n => n.id === noteId) ?? (noteId !== undefined ? undefined : [...active].sort((a, b) => b.updatedAt - a.updatedAt)[0]);
+  // Freeze the first choice before rendering interactive controls. Recomputing
+  // "most recently edited" on every sync can silently switch the visible page.
+  if(state && noteId===undefined)setNoteId(notebookInitialPageId(active));
+  const note = active.find(n => n.id === noteId);
   const section = state?.sections.find(s => s.id === (sectionPick ?? note?.sectionId)) ?? state?.sections[0];
   const book = state?.notebooks.find(b => b.id === section?.notebookId) ?? state?.notebooks[0];
   const ink = useHandwriting(scope, note?.id);
@@ -115,8 +118,8 @@ export function NotebookStudio({ scope, initialNoteId, onClassic, subjects=[] }:
   }
   const act = (fn: (s: NotebookState) => { state: NotebookState; id?: string } | NotebookState, then?: (id: string) => void) => {
     let made = "";
-    update(current => { const r = fn(current); if ("state" in r) { made = r.id ?? ""; return r.state; } return r; }, true);
-    if (made && then) then(made);
+    const saved=commit(current => { const r = fn(current); if ("state" in r) { made = r.id ?? ""; return r.state; } return r; });
+    if (saved && made && then) then(made);
   };
 
   // Typed content can run past the handwriting area; keep the page tall enough to write beside it.
@@ -399,7 +402,7 @@ export function NotebookStudio({ scope, initialNoteId, onClassic, subjects=[] }:
       {openTabs.length>0&&<div aria-label="Open notebook pages" className="flex shrink-0 gap-1 overflow-x-auto border-b border-[var(--surface-border)] bg-[var(--surface)] px-2 py-1">{openTabs.map(tab=><div key={tab.id} className={"flex min-w-0 shrink-0 items-center gap-1 rounded-lg border px-1 "+(tab.id===note?.id?"border-accent bg-[var(--surface-strong)]":"border-[var(--surface-border)]")}><button type="button" aria-current={tab.id===note?.id?"page":undefined} className="max-w-44 min-h-9 truncate px-2 text-left text-xs font-semibold" onClick={()=>open(tab.id)}>{tab.title}</button><button type="button" className="grid size-8 place-items-center rounded-md hover:bg-[var(--surface-strong)]" onClick={()=>closeTab(tab.id)} aria-label={"Close tab: "+tab.title}><X size={13}/></button></div>)}</div>}
       <div className="flex min-h-0 flex-1">
         <div ref={scroller} className="nb-desk min-w-0 flex-1 overflow-y-auto overscroll-contain px-2 py-4 sm:px-6 sm:py-8">
-          {note&&canvasOpen?<div className="mx-auto max-w-[1200px] min-h-[60vh]"><header className="mb-3 flex flex-wrap items-center justify-between gap-2"><div><p className="text-xs text-secondary">Visual workspace</p><h2 className="text-lg font-bold">{note.title}</h2></div><button type="button" className="hub-soft" onClick={()=>showCanvas(false)}>Return to paper</button></header><NotebookCanvas key={scope+":"+note.id} storageKey={notebookWorkspaceCanvasKey(scope,note.id)} notes={active} onOpenNote={open} onCreateNote={addIdeaPage}/></div>:note ? <article className={`nb-paper nb-paper-${paper} @container relative mx-auto max-w-[820px] rounded-sm shadow-[0_1px_2px_rgba(0,0,0,.12),0_12px_40px_-12px_rgba(0,0,0,.35)]`}
+          {note&&canvasOpen?<div className="mx-auto max-w-[1200px] min-h-[60vh]"><header className="mb-3 flex flex-wrap items-center justify-between gap-2"><div><p className="text-xs text-secondary">Visual workspace</p><h2 className="text-lg font-bold">{note.title}</h2></div><button type="button" className="hub-soft" onClick={()=>showCanvas(false)}>Return to paper</button></header><NotebookCanvas key={scope+":"+note.id} storageKey={notebookWorkspaceCanvasKey(scope,note.id)} notes={active} onOpenNote={open} onCreateNote={addIdeaPage}/></div>:note ? <article key={note.id} className={`nb-paper nb-paper-${paper} @container relative mx-auto max-w-[820px] rounded-sm shadow-[0_1px_2px_rgba(0,0,0,.12),0_12px_40px_-12px_rgba(0,0,0,.35)]`}
             style={{ ["--nb-offset" as string]: `${ruleOffset}px` }}>
             <div className="grid">
               <div className="col-start-1 row-start-1" style={{ aspectRatio: `${handwritingPage.width} / ${inkHeight}` }} aria-hidden="true" />
@@ -413,10 +416,18 @@ export function NotebookStudio({ scope, initialNoteId, onClassic, subjects=[] }:
                         <Star className={`size-4 ${note.favorite ? "fill-amber-400 text-amber-400" : ""}`} aria-hidden="true" /></button>
                       <button type="button" onClick={printPage} aria-label="Print page" title="Print or save as PDF" className="grid size-8 place-items-center rounded-md hover:bg-black/5"><Printer className="size-4" aria-hidden="true" /></button>
                       <button type="button" onClick={()=>void duplicatePage()} disabled={copying} aria-label="Duplicate page" title="Duplicate" className="grid size-8 place-items-center rounded-md hover:bg-black/5"><Copy className="size-4" aria-hidden="true" /></button>
-                      <button type="button" onClick={() => { if(!ink.flush()||!flush())return;const saved=commit(s=>trashNotebookNote(s,note.id));if(saved){setTabs(t=>t.filter(id=>id!==note.id));setNoteId(active.find(n => n.id !== note.id && n.sectionId === note.sectionId)?.id ?? "");} }} aria-label="Move page to trash" title="Move to trash" className="grid size-8 place-items-center rounded-md hover:bg-black/5"><Trash2 className="size-4" aria-hidden="true" /></button>
+                      <button type="button" onClick={() => {
+                        const target={id:note.id,title:note.title};
+                        if(!window.confirm(`Move “${target.title}” and its subpages to Trash? You can restore them later.`))return;
+                        if(!ink.flush()||!flush())return;
+                        let changed=false;
+                        const saved=commit(s=>{const next=trashVisibleNotebookNote(s,target);changed=next!==s;return next;});
+                        if(saved&&changed){setTabs(t=>t.filter(id=>id!==target.id));setNoteId("");setNotice(`Moved “${target.title}” to Trash.`);}
+                        else if(saved)setNotice("That page changed in another tab. Review it before trying again.");
+                      }} aria-label={`Move page to trash: ${note.title}`} title={`Move “${note.title}” to Trash`} className="grid size-8 place-items-center rounded-md hover:bg-black/5"><Trash2 className="size-4" aria-hidden="true" /></button>
                     </span>
                   </div>
-                  <input id="studio-title" key={note.id} defaultValue={note.title === "Untitled page" ? "" : note.title} placeholder="Untitled page" aria-label="Page title"
+                  <input id="studio-title" key={note.id+":"+externalVersion} defaultValue={note.title === "Untitled page" ? "" : note.title} placeholder="Untitled page" aria-label="Page title"
                     onChange={e => { const title = e.target.value || "Untitled page"; update(s => updateNotebookNote(s, note.id, { title })); }}
                     className="mt-2 w-full bg-transparent text-[2rem] font-extrabold leading-[3rem] tracking-tight text-[var(--nb-text)] placeholder:text-[var(--nb-muted)] focus:outline-none" />
                   <p className="text-xs leading-8 text-[var(--nb-muted)]">{dateLabel(note.createdAt)}{note.tags.length ? " · " + note.tags.map(t => "#" + t).join(" ") : ""}</p>
