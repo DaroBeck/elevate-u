@@ -1,3 +1,4 @@
+import pearsonEdexcelCertificatesDec24 from "./paperArchives/addons/pearson-edexcel-certificates-dec24.json";
 import pearsonElcDigitalPlscDec24 from "./paperArchives/addons/pearson-elc-digital-plsc-dec24.json";
 import functionalSkillsLegacyDec24 from "./paperArchives/addons/functional-skills-legacy-dec24.json";
 import ocrCambridgeNationalsLegacyDec24 from "./paperArchives/addons/ocr-cambridge-nationals-legacy-dec24.json";
@@ -170,6 +171,7 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...((pearsonGcseArchiveDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonGceArchiveDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonGcseArchiveDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonEdexcelCertificatesDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((pearsonElcDigitalPlscDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((functionalSkillsLegacyDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ocrCambridgeNationalsLegacyDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),

@@ -60,6 +60,115 @@ const names = (titles: string[], detail?: string): WithdrawalRecord[] => titles.
 // the same subject, a regional withdrawal only, an upcoming final sitting or BTECs.
 export const withdrawalCollections: readonly WithdrawalCollection[] = [
   {
+    "id": "legacy-pearson-edexcel-certificates",
+    "title": "Withdrawn Pearson Edexcel Certificates (Level 1/2)",
+    "scope": "Level 1/2 · Pearson Edexcel",
+    "summary": "Domestic Edexcel Certificates were withdrawn. These are distinct from International GCSE, although some published assessments were shared. Certification closure dates are from the Ofqual public register; they are not final sitting dates. Only publicly available original documents are listed.",
+    "sources": [
+      {
+        "label": "Ofqual regulated qualifications register",
+        "href": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "label": "Pearson archived Certificate Mathematics notice",
+        "href": "https://qualifications.pearson.com/en/news-policy/qualifications/edexcel-certificate/edexcel-certificates-in-mathematics-withdrawal-summer-2016.html"
+      }
+    ],
+    "records": [
+      {
+        "title": "Mathematics",
+        "code": "KMA0",
+        "date": "2018-08-31 final certification",
+        "detail": "Withdrawn domestic Level 1/Level 2 Certificate, verified against Ofqual. QN: 600/0475/7.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Biology",
+        "code": "KBI0",
+        "date": "2018-08-31 final certification",
+        "detail": "Withdrawn domestic Level 1/Level 2 Certificate, verified against Ofqual. QN: 600/3247/9.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Chemistry",
+        "code": "KCH0",
+        "date": "2018-08-31 final certification",
+        "detail": "Withdrawn domestic Level 1/Level 2 Certificate, verified against Ofqual. QN: 600/3246/7.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Physics",
+        "code": "KPH0",
+        "date": "2018-08-31 final certification",
+        "detail": "Withdrawn domestic Level 1/Level 2 Certificate, verified against Ofqual. QN: 600/3248/0.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Science (Double Award)",
+        "code": "KSC0",
+        "date": "2018-08-31 final certification",
+        "detail": "Withdrawn domestic Level 1/Level 2 Certificate, verified against Ofqual. QN: 600/3249/2.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "English Language",
+        "code": "KEA0",
+        "date": "2018-08-31 final certification",
+        "detail": "Withdrawn domestic Level 1/Level 2 Certificate, verified against Ofqual. QN: 600/0138/0.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "English Literature",
+        "code": "KET0",
+        "date": "2017-08-31 final certification",
+        "detail": "Withdrawn domestic Level 1/Level 2 Certificate, verified against Ofqual. QN: 600/0141/0.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "History",
+        "code": "KHI0",
+        "date": "2018-08-31 final certification",
+        "detail": "Withdrawn domestic Level 1/Level 2 Certificate, verified against Ofqual. QN: 600/3622/9.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Geography",
+        "code": "KGE0",
+        "date": "2018-08-31 final certification",
+        "detail": "Withdrawn domestic Level 1/Level 2 Certificate, verified against Ofqual. QN: 600/3215/7.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "French",
+        "code": "KFR0",
+        "date": "2018-08-31 final certification",
+        "detail": "Withdrawn domestic Level 1/Level 2 Certificate, verified against Ofqual. QN: 600/4422/6.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "German",
+        "code": "KGN0",
+        "date": "2018-08-31 final certification",
+        "detail": "Withdrawn domestic Level 1/Level 2 Certificate, verified against Ofqual. QN: 600/4518/8.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Spanish",
+        "code": "KSP0",
+        "date": "2018-08-31 final certification",
+        "detail": "Withdrawn domestic Level 1/Level 2 Certificate, verified against Ofqual. QN: 600/4423/8.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      },
+      {
+        "title": "Chinese",
+        "code": "KCN0",
+        "date": "2019-08-31 final certification",
+        "detail": "Withdrawn domestic Level 1/Level 2 Certificate, verified against Ofqual. QN: 600/4419/6.",
+        "source": "https://www.gov.uk/find-a-regulated-qualification"
+      }
+    ]
+  },
+  {
     "id": "legacy-pearson-elc",
     "title": "Earlier Pearson Edexcel Entry Level Certificates",
     "scope": "Entry level · Pearson Edexcel",
