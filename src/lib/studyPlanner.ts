@@ -1,7 +1,8 @@
+import {canopyDeskRoomHref} from "./canopyDesk";
 import {parsePlanResource} from "./planResourceLinks";
 import {isPlannerColor,type PlannerColor} from "./plannerColors";
 import {parseMistakeReviewHref} from "./paperQuestionRetry";
-export type PlannerResourceKind = "topic"|"paper"|"cards";
+export type PlannerResourceKind = "topic"|"paper"|"cards"|"collection";
 export type PlannerEntry = {id:string; title:string; date:string; time:string; duration:number; subjectKey?:string; status?:"planned"|"done"|"skipped"|"moved"; movedFrom?:string; originalDuration?:number; completedOn?:string; reviewStage?:number; reviewHandled?:true; noReview?:true; planKey?:string; sourceHref?:string; color?:PlannerColor; resourceKind?:PlannerResourceKind};
 export type PlannerSubject = { key: string; label: string };
 
@@ -21,11 +22,13 @@ export function parseNotebookHref(value: unknown): string | undefined {
   if (typeof value !== "string" || value.length > 180) return;
   return /^\/hub\?view=notebook&noteId=[a-zA-Z0-9_-]{1,128}$/.test(value) ? value : undefined;
 }
-function cleanPlannerSource(value:unknown,course?:string,kind?:PlannerResourceKind):string|undefined {
+function cleanPlannerSource(value:unknown,course?:string,kind?:PlannerResourceKind,planKey?:string):string|undefined {
   if(typeof value!=="string"||value.length>1400)return;
-  const note=kind===undefined?(parseNotebookHref(value)??parseMistakeReviewHref(value)):undefined;
+  const assignment=kind===undefined&&typeof planKey==="string"?/^assignment:([a-zA-Z0-9_-]{1,128})$/.exec(planKey):null;
+  if(assignment&&value==="/hub?view=assignments&assignmentId="+assignment[1])return value;
+  const note=kind===undefined?(parseNotebookHref(value)??parseMistakeReviewHref(value)??canopyDeskRoomHref(planKey,value)):undefined;
   if(note)return note;
-  const exact=/^(\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+)\/(full-course(?:\?item=[%a-zA-Z0-9+_.~*-]+)?|flashcards)$/.exec(value);
+  const exact=/^(\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]+\/[a-z0-9-]+)\/(full-course(?:\?item=[%a-zA-Z0-9+_.~*-]+)?|flashcards)$/.exec(value);
   if(!exact||(course&&exact[1]!==course))return;
   if(exact[2]==="flashcards")return kind==="cards"&&course?value:undefined;
   return kind===undefined?value:undefined;
@@ -51,10 +54,10 @@ export function parsePlanner(raw:string):PlannerEntry[] {
       if (typeof v.planKey === "string" && v.planKey.length<=691 && !/[\u0000-\u001f]/.test(v.planKey))item.planKey=v.planKey;
       if(isPlannerColor(v.color))item.color=v.color;
       const linked=parsePlanResource({kind:v.resourceKind,label:v.title,href:v.sourceHref},item.subjectKey);
-      const href=linked?.href ?? (v.resourceKind!=="topic"&&v.resourceKind!=="paper" ? cleanPlannerSource(v.sourceHref,item.subjectKey,v.resourceKind) : undefined);
+      const href=linked?.href ?? (v.resourceKind!=="topic"&&v.resourceKind!=="paper" ? cleanPlannerSource(v.sourceHref,item.subjectKey,v.resourceKind,item.planKey) : undefined);
       if(href) {
         item.sourceHref=href;
-        if(v.resourceKind==="topic"||v.resourceKind==="paper"||v.resourceKind==="cards")item.resourceKind=v.resourceKind;
+        if(v.resourceKind==="topic"||v.resourceKind==="paper"||v.resourceKind==="cards"||v.resourceKind==="collection")item.resourceKind=v.resourceKind;
       }
       if (item.status === "done" && typeof v.completedOn === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.completedOn)
         && Number.isFinite(+dayAt(v.completedOn)) && dateKey(dayAt(v.completedOn)) === v.completedOn) item.completedOn = v.completedOn;

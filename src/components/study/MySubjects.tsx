@@ -11,7 +11,7 @@ import { hasSubjectDefaultOptions, studyFormatLabels } from "@/lib/studySubjectD
 import { studyResumeHref, type StudySubject } from "@/lib/studyWorkspace";
 import { examRouteHref } from "@/lib/myExamRoute";
 import { resumeForCourse } from "@/lib/exactStudyResume";
-import { useExactStudyResume } from "./ExactResume";
+import { useExactStudyResume, usePracticeResumes } from "./ExactResume";
 import { SUBJECT_LIMIT, SUBJECT_SUPPORT_HREF } from "@/lib/subjectLimits";
 import { libraryHref } from "@/lib/deskNavigation";
 import { DeskCoursePicker } from "./DeskCoursePicker";
@@ -22,6 +22,7 @@ export function MySubjects({ userId, now, paused, onPause, accountPaths = [], pa
   const { subjects, recent } = useStudy();
   const count = new Set([...accountPaths, ...subjects.map(s=>s.path)]).size;
   const exactResume = useExactStudyResume(now);
+  const practiceResumes = usePracticeResumes();
   const [editing, setEditing] = useState<StudySubject>();
   const [removing, setRemoving] = useState<string>();
   const [status, setStatus] = useState("");
@@ -42,7 +43,7 @@ export function MySubjects({ userId, now, paused, onPause, accountPaths = [], pa
     <ul className="desk-folder-grid mt-4">
       {subjects.map((s,i) => {
         const previous = recent.find(v => v.subject.path === s.path && v.href !== s.path);
-        const exact = resumeForCourse(exactResume,s.path);
+        const exact = resumeForCourse(exactResume,s.path,practiceResumes);
         const defaults = [s.defaults?.tier, s.defaults?.format && studyFormatLabels[s.defaults.format],s.defaults?.specCode].filter(Boolean);
         return <li key={s.path} className={`hub-subject hub-course-card ${["hub-blue","hub-mint","hub-lavender","hub-peach"][i%4]}`}>
           <Link href={s.path} className="flex min-h-11 items-center gap-2 rounded-md hover:underline">

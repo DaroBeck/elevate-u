@@ -1,0 +1,54 @@
+.scene { position: relative; display: grid; place-items: center; min-height: 17rem; isolation: isolate; overflow: hidden; border-radius: 1.1rem; background: #dce9df; }
+.background { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.heroPet { width: min(80%,17rem); align-self: end; margin-bottom: 1rem; }
+.sceneCaption { position: absolute; bottom: .6rem; background: #f9f9e9db; color: #3c5f4d; border-radius: 999px; padding: .3rem .65rem; font-size: .72rem; text-align: center; }
+.options, .accessories, .album { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr)); }
+.speciesOption, .accessory, .discovery { display: grid; align-content: start; justify-items: center; gap: .35rem; padding: .65rem; border-radius: 1rem; border: 1px solid var(--surface-border); text-align: center; min-width: 0; }
+.speciesOption, .accessory { transition: background-color .15s,border-color .15s; }
+.speciesOption:not([aria-pressed="true"]):hover, .accessory:not(:disabled):not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--surface) 86%, #98b7a6); }
+.speciesOption[aria-pressed="true"], .accessory[aria-pressed="true"] { border-color: var(--accent); outline: 1px solid var(--accent); outline-offset: -2px; background: color-mix(in srgb, var(--surface) 92%, #81a792); }
+.speciesOption:focus-visible, .accessory:focus-visible, .input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.speciesOption span, .accessory span, .discovery p { font-size: .75rem; line-height: 1.4; color: var(--text-secondary, inherit); }
+.speciesOption strong,.accessory strong,.discovery strong { font-size: .86rem; }
+.speciesOption .selected, .accessory span { display: flex; align-items: center; justify-content: center; gap: .25rem; }
+.speciesOption .selected { color: var(--accent); font-weight: bold; }
+.accessories,.album { margin-top: 1rem; }
+.accessory:disabled { cursor: not-allowed; background: color-mix(in srgb, var(--surface) 95%, #87938c); }
+.accessory:disabled svg { opacity: .58; }
+.discoveryIcon { display: grid; place-items: center; width: 3.3rem; height: 3.3rem; font-size: 1.8rem; border-radius: 1rem; background: color-mix(in srgb,var(--surface) 78%,#bad7bd); }
+.locked .discoveryIcon { background: color-mix(in srgb,var(--surface) 95%,#87938c); }
+.input { display: block; width: 100%; margin-top: .35rem; border-radius: .7rem; padding: .65rem .8rem; min-height: 2.75rem; border: 1px solid var(--surface-border); background: var(--surface); color: inherit; }
+.progressLabel { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: space-between; margin-top: 1.15rem; font-size: .75rem; font-weight: 600; }
+.progress { appearance: none; display: block; width: 100%; height: .55rem; border-radius: 999px; overflow: hidden; margin-top: .5rem; accent-color: #5ea87f; }
+.progress::-webkit-progress-bar { background: color-mix(in srgb,var(--surface) 84%,#83aa8c); }
+.progress::-webkit-progress-value { background: #5ea87f; border-radius: 999px; }
+.progress::-moz-progress-bar { background: #5ea87f; border-radius: 999px; }
+@media(max-width: 420px) { .options { grid-template-columns: 1fr; } .speciesOption { grid-template-columns: 5rem 1fr; align-items: center; text-align: left; justify-items: start; } .speciesOption svg { grid-row: span 3; width: 5rem; } .speciesOption strong,.speciesOption span { grid-column: 2; } .scene { min-height: 14rem; } }
+@media(prefers-reduced-motion:reduce) { .speciesOption,.accessory { transition:none; } }
+.heroPet svg { width:100%; max-height:17rem; }
+.panelNav,.slotNav { display:flex; gap:.4rem; flex-wrap:wrap; }
+.panelNav { padding:.38rem; border:1px solid var(--surface-border); border-radius:1rem; background:var(--surface); }
+.panelButton { display:flex; align-items:center; justify-content:center; flex:1 1 7rem; min-height:2.75rem; min-width:0; padding:.6rem; gap:.45rem; border-radius:.7rem; font-size:.83rem; font-weight:650; }
+.panelButton[aria-pressed="true"],.slotNav button[aria-pressed="true"] { outline:1px solid var(--accent); outline-offset:-2px; background:color-mix(in srgb,var(--surface) 89%,#89b69d); }
+.panelButton:focus-visible,.overviewTile:focus-visible,.habitatCard:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.slotNav { margin-top:1rem; }
+.slotNav button { padding-inline:.8rem; }
+.interactions { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1rem; }
+.interactions button { flex:1 1 10rem; display:flex; justify-content:center; align-items:center; gap:.45rem; }
+.speech { margin-top:1rem; padding:1rem; background:color-mix(in srgb,var(--surface) 88%,#8db09d); border:1px solid var(--surface-border); border-radius:1rem; font-size:.87rem; text-align:center; }
+.overviewGrid,.habitats { display:grid; margin-top:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.65rem; }
+.overviewTile,.habitatCard { display:grid; align-content:start; justify-items:center; padding:.9rem; border:1px solid var(--surface-border); border-radius:1rem; gap:.35rem; }
+.overviewTile>span:first-child { font-size:1.9rem; }
+.overviewTile progress,.discovery progress { width:100%; max-width:10rem; height:.4rem; accent-color:#5ea87f; }
+.miniHabitat { position:relative; isolation:isolate; width:100%; aspect-ratio:3 / 2; overflow:hidden; border-radius:.75rem; }
+.habitatCard { text-align:center;font-size:.9rem;padding:.65rem; }
+.habitatCard span { font-size:.75rem; }
+.habitatCard[aria-pressed="true"] { outline:1px solid var(--accent); outline-offset:-2px; }
+.habitatCard:disabled,.speciesOption:disabled { cursor:not-allowed; background:color-mix(in srgb,var(--surface) 95%,#87938c); }
+.habitatCard:disabled .miniHabitat,.speciesOption:disabled svg { opacity:.7; }
+.label { display:inline-flex; align-items:center; justify-content:center; gap:.25rem; font-size:.75rem; font-weight:600; }
+.set { border-top:1px solid var(--surface-border); padding-top:1rem; }
+.greeting { animation: companion-greeting .55s ease-in-out; transform-origin:bottom center; }
+@keyframes companion-greeting { 0%,100% { transform:translateY(0) rotate(0); } 42% { transform:translateY(-8px) rotate(-3deg); } 70% { transform:translateY(0) rotate(2deg); } }
+@media(prefers-reduced-motion:reduce) { .greeting { animation:none; } }
+@media(max-width:420px) {.habitats,.overviewGrid{grid-template-columns:repeat(2,minmax(0,1fr));}.habitatCard{font-size:.8rem;}.panelButton{flex-basis:6rem;}.speciesOption:disabled{opacity:.92;} }

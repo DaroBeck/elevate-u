@@ -1,0 +1,337 @@
+{
+  "as-level/biology/cambridge": [
+    {
+      "code": "9700/11",
+      "sitting": "June 2018",
+      "ref": "22",
+      "prompt": "Which row shows the percentage of heavy DNA strands and the percentage of hybrid DNA molecules in the first generatio…",
+      "topics": [
+        "6.1"
+      ]
+    },
+    {
+      "code": "9700/13",
+      "sitting": "November 2018",
+      "ref": "5",
+      "prompt": "The diagram is a drawing from an electron micrograph of a typical animal cell.",
+      "topics": [
+        "1.2"
+      ]
+    },
+    {
+      "code": "9700/13",
+      "sitting": "November 2018",
+      "ref": "30",
+      "prompt": "Which reactions will be taking place in blood that is passing through active tissues?",
+      "topics": [
+        "8.2"
+      ]
+    },
+    {
+      "code": "9700/11",
+      "sitting": "June 2019",
+      "ref": "34",
+      "prompt": "Which row correctly describes the short-term effects of carbon monoxide and nicotine on the body of a smoker?",
+      "topics": [
+        "9.1"
+      ]
+    },
+    {
+      "code": "9700/13",
+      "sitting": "June 2019",
+      "ref": "27",
+      "prompt": "Which row shows the percentage of heavy DNA strands and the percentage of hybrid DNA molecules in the second generati…",
+      "topics": [
+        "6.1"
+      ]
+    },
+    {
+      "code": "9700/13",
+      "sitting": "November 2019",
+      "ref": "22",
+      "prompt": "Which row shows the percentage of light DNA strands and the percentage of hybrid DNA molecules in the first generatio…",
+      "topics": [
+        "6.1"
+      ]
+    },
+    {
+      "code": "9700/13",
+      "sitting": "November 2019",
+      "ref": "37",
+      "prompt": "What was the percentage increase in multidrug resistant infections between 2007 and 2015?",
+      "topics": [
+        "10.2"
+      ]
+    },
+    {
+      "code": "9700/11",
+      "sitting": "June 2020",
+      "ref": "39",
+      "prompt": "Which row correctly describes the type of immunity gained from being injected with an antitoxin?",
+      "topics": [
+        "11.2"
+      ]
+    },
+    {
+      "code": "9700/13",
+      "sitting": "November 2020",
+      "ref": "23",
+      "prompt": "What is the composition of this DNA?",
+      "topics": [
+        "6.1"
+      ]
+    },
+    {
+      "code": "9700/12",
+      "sitting": "June 2021",
+      "ref": "31",
+      "prompt": "Which reactions take place in blood that is passing through active tissues?",
+      "topics": [
+        "8.2"
+      ]
+    },
+    {
+      "code": "9700/11",
+      "sitting": "November 2021",
+      "ref": "4",
+      "prompt": "Which rows could correctly identify the nucleic acids present in two different virus particles in a sample of air?",
+      "topics": [
+        "1.2",
+        "6.1"
+      ]
+    },
+    {
+      "code": "9700/12",
+      "sitting": "March 2021",
+      "ref": "8",
+      "prompt": "Which diagram represents a molecule of -glucose?",
+      "topics": [
+        "2.2"
+      ]
+    },
+    {
+      "code": "9700/11",
+      "sitting": "June 2022",
+      "ref": "22",
+      "prompt": "Which percentage of the DNA molecules produced contain strands with the heavy isotope of nitrogen?",
+      "topics": [
+        "6.1"
+      ]
+    },
+    {
+      "code": "9700/12",
+      "sitting": "November 2022",
+      "ref": "7",
+      "prompt": "Which biological molecule forms a polymer with a structural role in plants?",
+      "topics": [
+        "2.2"
+      ]
+    },
+    {
+      "code": "9700/11",
+      "sitting": "November 2023",
+      "ref": "10",
+      "prompt": "Which molecules would be found in an oil (liquid) more than in a fat (solid)?",
+      "topics": [
+        "2.2"
+      ]
+    },
+    {
+      "code": "9700/11",
+      "sitting": "November 2023",
+      "ref": "16",
+      "prompt": "What is the correct order of surface area : volume ratio for the cylinders, from smallest to largest?",
+      "topics": [
+        "4.2"
+      ]
+    },
+    {
+      "code": "9700/11",
+      "sitting": "November 2023",
+      "ref": "22",
+      "prompt": "Which diagram correctly shows the structure of a piece of DNA?",
+      "topics": [
+        "6.1"
+      ]
+    },
+    {
+      "code": "9700/11",
+      "sitting": "November 2023",
+      "ref": "23",
+      "prompt": "What is the percentage of hybrid DNA?",
+      "topics": [
+        "6.1"
+      ]
+    },
+    {
+      "code": "9700/12",
+      "sitting": "November 2023",
+      "ref": "2",
+      "prompt": "What is the diameter of the labelled virus particle?",
+      "topics": [
+        "1.1"
+      ]
+    },
+    {
+      "code": "9700/13",
+      "sitting": "November 2023",
+      "ref": "19",
+      "prompt": "Which surface area : volume ratio is correct?",
+      "topics": [
+        "4.2"
+      ]
+    },
+    {
+      "code": "9700/11",
+      "sitting": "June 2024",
+      "ref": "3",
+      "prompt": "The diagram shows a typical animal cell.",
+      "topics": [
+        "1.2"
+      ]
+    },
+    {
+      "code": "9700/11",
+      "sitting": "June 2024",
+      "ref": "36",
+      "prompt": "What was the percentage increase in multidrug-resistant infections between 2007 and 2015?",
+      "topics": [
+        "10.2"
+      ]
+    },
+    {
+      "code": "9700/12",
+      "sitting": "June 2024",
+      "ref": "17",
+      "prompt": "Which row shows the correct surface area (SA) to volume (V) ratio for each block and the time taken for the block to …",
+      "topics": [
+        "4.2"
+      ]
+    },
+    {
+      "code": "9700/13",
+      "sitting": "June 2024",
+      "ref": "7",
+      "prompt": "Which structure shows -glucose?",
+      "topics": [
+        "2.2"
+      ]
+    },
+    {
+      "code": "9700/13",
+      "sitting": "June 2024",
+      "ref": "14",
+      "prompt": "Which row shows the correct surface area (SA) to volume (V) ratio for each block, and the time taken for the block to…",
+      "topics": [
+        "4.2"
+      ]
+    },
+    {
+      "code": "9700/11",
+      "sitting": "June 2025",
+      "ref": "11",
+      "prompt": "Which bonds are found in proteins?",
+      "topics": [
+        "2.3"
+      ]
+    },
+    {
+      "code": "9700/12",
+      "sitting": "June 2025",
+      "ref": "3",
+      "prompt": "What is the actual maximum length of the cell?",
+      "topics": [
+        "1.1"
+      ]
+    },
+    {
+      "code": "9700/12",
+      "sitting": "March 2025",
+      "ref": "24",
+      "prompt": "Which diagram correctly represents one of the base pairs of DNA?",
+      "topics": [
+        "6.1"
+      ]
+    },
+    {
+      "code": "9700/12",
+      "sitting": "March 2022",
+      "ref": "40",
+      "prompt": "Which type of immunity does a baby have at birth?",
+      "topics": [
+        "11.2"
+      ]
+    }
+  ],
+  "as-level/biology/ocr-b": [
+    {
+      "code": "H022/01",
+      "sitting": "June 2017",
+      "ref": "17",
+      "prompt": "Which of the options, A to D, is the correct chromosome content in the cells of a male with Down’s syndrome?",
+      "topics": [
+        "3.1.2"
+      ]
+    }
+  ],
+  "a-level/biology/ocr-b": [
+    {
+      "code": "H422/01",
+      "sitting": "June 2023",
+      "ref": "18",
+      "prompt": "What is the number of methicillin-resistant infections reported in 1996?",
+      "topics": [
+        "3.2.3"
+      ]
+    },
+    {
+      "code": "H422/01",
+      "sitting": "November 2021",
+      "ref": "17",
+      "prompt": "Which of the features, A to D, are needed for a good DNA barcode?",
+      "topics": [
+        "3.1.3"
+      ]
+    },
+    {
+      "code": "H422/01",
+      "sitting": "November 2020",
+      "ref": "15",
+      "prompt": "Which of the options, A to D, is an estimate of residual volume in the patient?",
+      "topics": [
+        "2.2.3"
+      ]
+    }
+  ],
+  "as-level/biology/edexcel-ial": [
+    {
+      "code": "WBI12/01",
+      "sitting": "June 2019",
+      "ref": "2(a)",
+      "prompt": "State what is meant by the term species.",
+      "topics": [
+        "4.14"
+      ]
+    },
+    {
+      "code": "WBI12/01",
+      "sitting": "June 2019",
+      "ref": "2(b)",
+      "prompt": "Explain the relationship between the concentration of herbicide and the mean number of species of insects in the thre…",
+      "topics": [
+        "4.17"
+      ]
+    }
+  ],
+  "a-level/biology/edexcel-ial": [
+    {
+      "code": "WBI14/01",
+      "sitting": "October 2020",
+      "ref": "6(c)",
+      "prompt": "Suggest how ground squirrels evolved pouches.",
+      "topics": [
+        "5.23"
+      ]
+    }
+  ]
+}

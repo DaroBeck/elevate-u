@@ -9,10 +9,12 @@ export function SubjectBoardSelector({
   level,
   levelHref,
   subjects,
+  pastPapersOnly = false,
 }: {
   level: Level;
   levelHref: string;
   subjects: string[];
+  pastPapersOnly?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const [openSubjects, setOpenSubjects] = useState<Set<string>>(new Set());
@@ -79,7 +81,7 @@ export function SubjectBoardSelector({
                     {examBoardsFor(level, subject).map((board) => (
                       <Link
                         key={board.code}
-                        href={`${levelHref}/${subjectSlug}/${board.code}`}
+                        href={`${levelHref}/${subjectSlug}/${board.code}${pastPapersOnly ? "/past-papers" : ""}`}
                         className="rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-secondary hover:border-accent hover:text-accent transition-colors"
                       >
                         {board.name}

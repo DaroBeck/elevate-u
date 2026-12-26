@@ -19,14 +19,25 @@ from collections import Counter
 import sys
 
 import pymupdf
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageDraw
+from crop_quality import possible_clipped_edges
 
 ZOOM = 2.0
 
 
 class Pages:
     def __init__(self):
-        self.docs, self.cache, self.lines, self.draws = {}, {}, {}, {}
+        self.docs, self.cache, self.lines, self.draws, self.marks = {}, {}, {}, {}, {}
+
+    def page(self, path, pno):
+        if path not in self.docs:
+            self.docs[path] = pymupdf.open(path)
+        return self.docs[path][pno]
+
+    def furniture(self, path, pno):
+        if (path, pno) not in self.marks:
+            self.marks[path, pno] = furniture(self.page(path, pno))
+        return self.marks[path, pno]
 
     def image(self, path, pno):
         key = (path, pno)
@@ -74,7 +85,70 @@ def trim(img, bars=True):
     return img.crop((0, max(0, box[1] - pad), img.width, min(img.height, box[3] + pad)))
 
 
-def strip(pages, path, region, kind):
+PAPER_CODE = re.compile(r"\d{4}/\d{2}/")
+
+
+def barcode(text):
+    """Whether a tiny line of "text" is really a barcode: a run of control and accented characters."""
+    return len(text) >= 8 and sum(ord(c) < 32 or ord(c) > 126 for c in text) > len(text) / 2
+
+
+def footer_line(r, text, H):
+    """A Cambridge page's footer: the © line, the paper's code, "[Turn over", a barcode."""
+    return r.y0 > 0.9 * H and bool(FOOTER.search(text) or "Turn over" in text or PAPER_CODE.match(text)
+                                   or (r.height < 9 and barcode(text)))
+
+
+def furniture(page):
+    """What a Cambridge page prints around its questions: the footer and, from 2024, marks
+    for the scanners (corner brackets, a black square, lines of barcode set as text)."""
+    W, H = page.rect.width, page.rect.height
+    found = []
+    for d in page.get_drawings():
+        r = d["rect"]
+        corner = (r.y0 < 0.04 * H or r.y1 > 0.96 * H) and (r.x0 < 0.07 * W or r.x1 > 0.93 * W)
+        if corner and min(r.width, r.height) < 2 and 15 < max(r.width, r.height) < 25:
+            pen = d.get("width") or 0       # (a heavy stroke reaches past its path)
+            found.append(r + (-pen, -pen, pen, pen))
+        if r.y1 < 0.08 * H and r.x0 > 0.88 * W and 8 < r.width < 20 and 8 < r.height < 20:
+            found.append(r)
+    for b in page.get_text("dict")["blocks"]:
+        for l in b.get("lines", []):
+            r = pymupdf.Rect(l["bbox"])
+            text = "".join(sp["text"] for sp in l["spans"]).strip()
+            if text and (footer_line(r, text, H) or (r.y1 < 0.13 * H and r.height < 9 and barcode(text))):
+                found.append(r)
+    return found
+
+
+def widen(pages, path, pno, image, box):
+    """A Cambridge figure's labels and table borders can sit outside the usual margins: take
+    them in, but not the "do not write" strip down the edge of the page."""
+    left, top, right, bottom = box
+    page = pages.page(path, pno)
+    lo, hi = 12 * ZOOM, image.width - 12 * ZOOM
+    for b in page.get_text("dict")["blocks"]:
+        for l in b.get("lines", []):
+            if "DO NOT WRITE" in "".join(sp["text"] for sp in l["spans"]):
+                x0, x1 = l["bbox"][0], l["bbox"][2]
+                if x0 > page.rect.width / 2:
+                    hi = min(hi, (x0 - 8) * ZOOM)
+                else:
+                    lo = max(lo, (x1 + 8) * ZOOM)
+    lo, hi = int(lo), int(hi)
+    ink = image.crop((lo, top, hi, bottom)).convert("L").point(lambda v: 255 if v < 160 else 0).getbbox()
+    if ink:
+        if lo + ink[0] < left:
+            left = max(lo, lo + ink[0] - int(9 * ZOOM))
+        if lo + ink[2] > right:
+            right = min(hi, lo + ink[2] + int(9 * ZOOM))
+    return left, top, right, bottom
+
+
+def strip(pages, path, region, kind, cambridge=False):
+    """cambridge: a Cambridge question paper, which has no page frames or page bars. Looking
+    for them cuts into the question: a large graph is taken for a frame, a table's border
+    for a bar."""
     pno, top, bottom = region
     page = pages.image(path, pno)
     W, H = page.size
@@ -83,20 +157,28 @@ def strip(pages, path, region, kind):
     else:
         # QP_RIGHT: Pearson frames its pages with a box at 0.94 of the width
         left, right = 0.06 * W, float(os.environ.get("QP_RIGHT", 0.95)) * W
-        frame = page_frame(pages, path, pno) if os.environ.get("QP_FRAME") else None
+        frame = page_frame(pages, path, pno) if os.environ.get("QP_FRAME") and not cambridge else None
         if frame:                                   # inside the page's drawn frame, wherever it sits
             left, right = (frame[0] + 3) * ZOOM, (frame[1] - 3) * ZOOM
     box = (int(left), int(max(0, top * ZOOM)), int(right), int(min(H, bottom * ZOOM)))
     if box[3] - box[1] < 6:
         return None
+    if cambridge:
+        marks = pages.furniture(path, pno)
+        if marks:                                   # paint them out, wherever the strip ends
+            page = page.copy()
+            for r in marks:
+                ImageDraw.Draw(page).rectangle(
+                    [r.x0 * ZOOM - 2, r.y0 * ZOOM - 2, r.x1 * ZOOM + 2, r.y1 * ZOOM + 2], fill="white")
+        box = widen(pages, path, pno, page, box)
     # Mark-scheme tables have full-width rules that are not page bars.
-    return trim(page.crop(box), bars=kind != "scheme")
+    return trim(page.crop(box), bars=kind != "scheme" and not cambridge)
 
 
 FOOTER = re.compile(r"\*P\d{4,}[A-Z0-9]*\*|^Turn over$|^©|^END OF QUESTION PAPER$|^Turn over for the next question$|^END OF QUESTIONS$")
 
 
-def edges(pages, path, region, kind):
+def edges(pages, path, region, kind, cambridge=False):
     """A strip's top and bottom moved off anything they would slice: a question strip
     stops above the page's footer (Pearson's barcode and page number, "Turn over",
     the copyright line), and an edge that would show only a sliver of a line beyond it
@@ -116,6 +198,8 @@ def edges(pages, path, region, kind):
                     found.append((r, text))
         cache[path, pno] = found
     lines = cache[path, pno]
+    if cambridge:   # the footer is painted out of the picture, so it neither limits nor slices it
+        lines = [(r, t) for r, t in lines if not footer_line(r, t, H)]
     if kind == "scheme":
         # Pearson's registered-office line at the foot of a mark scheme's last page
         foot = [r.y0 for r, t in lines if r.y0 > 0.8 * H and t.startswith("Pearson Education Limited")]
@@ -130,24 +214,51 @@ def edges(pages, path, region, kind):
         bars = [r for r in draws if r.y0 > 0.86 * H and r.width < 4 and 10 < r.height < 60]
         # a barcode's bars all share one top edge (a mark box's sides beside an answer do not)
         tops = Counter(round(r.y0) for r in bars)
-        if tops and tops.most_common(1)[0][1] >= 8:
+        # (not on Cambridge's pages, where it is a table's column borders that match)
+        if tops and tops.most_common(1)[0][1] >= 8 and not cambridge:
             y = tops.most_common(1)[0][0] - 0.5
             rules = [r.y0 for r in draws if y - 25 <= r.y0 < y and r.height < 2.5 and r.width > 0.5 * W]
             foot.append(min(rules + [y]))
+        # ocr_split stops a page that a question runs on from at 91.5% of its height. Cambridge's
+        # footer is lower, so a table's last rows or a figure's caption can lie below that.
+        if cambridge and abs(region[2] - 0.915 * H) < 0.5:
+            pics = [pymupdf.Rect(i["bbox"]) * M for i in page.get_image_info()]
+            rest = [r.y1 for r, t in lines if top <= r.y0 < 0.94 * H and bottom < r.y1 <= 0.955 * H and r.height >= 7]
+            rest += [r.y1 for r in draws + pics
+                     if r.y0 >= top and bottom < r.y1 <= 0.945 * H and 0.1 * W < r.x1 and r.x0 < 0.9 * W]
+            if rest:
+                bottom = max(rest) + 1
         if foot and min(foot) < bottom:
             bottom = min(bottom, min(foot) - 2)
         # The paper's end, or a page left blank, is not part of any question
         end = [r.y0 for r, t in lines if re.fullmatch(r"END OF (THE )?(PAPER|QUESTIONS|EXAMINATION)|BLANK PAGE", t.strip(" .").upper())]
+        if cambridge:       # nor is the publisher's notice after a paper's last question, or the rule above it
+            notice = [r.y0 for r, t in lines if t.startswith("Permission to reproduce")]
+            end += notice + [r.y0 for r, t in lines if t.upper().startswith("TURN OVER FOR QUESTION")]
+            end += [d.y0 for d in draws if d.height < 2 and d.width > 0.7 * W and any(0 <= n - d.y0 < 25 for n in notice)]
         if any(re.fullmatch(r"BLANK PAGE", t.strip(" .").upper()) for r, t in lines):
             return top, top
-        if end and top < min(end) < bottom:
-            bottom = min(end) - 2
+        if cambridge:       # (a strip that starts on the notice holds no question at all)
+            end = [y for y in end if y > top - 8]
+        if end and top - (8 if cambridge else 0) < min(end) < bottom:
+            bottom = max(top, min(end) - 2) if cambridge else min(end) - 2
         # A running header (a centred page number, the paper's code, "Examiner only",
         # a black bar) at the top of the page is not part of any question.
         HEADER = r"\d{1,2}|\(?\d{4}[A-Z0-9]{2,4}(-\d+)?\)?|Examiner(\s+only)?|only"
-        head = [r.y1 for r, t in lines if r.y1 < 0.13 * H and re.fullmatch(HEADER, t) and (
+        # Cambridge's page number is right at the top: a centred number further down is a figure's
+        # label, and starting below it loses the question's opening.
+        depth = 0.08 if cambridge else 0.13
+        head = [r.y1 for r, t in lines if r.y1 < depth * H and re.fullmatch(HEADER, t) and (
             not t.isdigit() or abs((r.x0 + r.x1) / 2 - W / 2) < 0.1 * W) and "Examiner" not in t and t != "only"]
-        head += [r.y1 for r in draws if r.y1 < 0.1 * H and r.width > 0.5 * W and r.height > 4]
+        if cambridge:
+            # From 2024: a barcode set in a font of its own (its "text" is control characters)
+            # and a black scanning square in the corner, where they reach into the strip.
+            # Cambridge has no header bars.
+            marks = [r for r, t in lines if r.y1 < 0.13 * H and r.height < 9 and barcode(t)]
+            marks += [r for r in draws if r.y1 < 0.08 * H and r.x0 > 0.88 * W and 8 < r.width < 20 and 8 < r.height < 20]
+            head += [r.y1 for r in marks if r.y1 > top]
+        else:
+            head += [r.y1 for r in draws if r.y1 < 0.1 * H and r.width > 0.5 * W and r.height > 4]
         if head and top < max(head) + 1:
             top = max(head) + 1
         # A strip at the top of a page with nothing in it but the running header
@@ -279,14 +390,39 @@ def answer_crop(header, row):
     return img.crop((left, 0, min(W, right + 3), H))
 
 
+def place(pages, path, src, region, kind, rev, cambridge=False):
+    """A strip's region after edges(), and the key that names its image."""
+    top, bottom = edges(pages, path, region, kind, cambridge)
+    if (round(top, 1), round(bottom, 1)) != (round(region[1], 1), round(region[2], 1)):
+        rev += f"|edges {top:.1f} {bottom:.1f}"       # a new key: the old image stays as it was
+        region = [region[0], top, bottom]
+    return region, hashlib.sha1((f"{src}|{region[0]}|{region[1]:.1f}|{region[2]:.1f}" + rev).encode()).hexdigest()[:16]
+
+
+def place_cambridge(pages, path, src, region, kind, rev):
+    """A Cambridge question strip. The bank was first drawn with the other boards' clean-ups,
+    which cut into tables, figures and opening lines. A strip that comes out the same without
+    them keeps its name; one that differs is named anew, so no stored image is overwritten."""
+    old_region, old_key = place(pages, path, src, region, kind, rev)
+    new_region, new_key = place(pages, path, src, region, kind, rev + "|whole", cambridge=True)
+    old = strip(pages, path, old_region, kind)
+    new = strip(pages, path, new_region, kind, cambridge=True)
+    same = (old is None and new is None) or (
+        old is not None and new is not None and old.size == new.size and old.tobytes() == new.tobytes())
+    return new_region, old_key if same else new_key
+
+
 def main(parts_path, out_dir, prefix):
     parts = json.load(open(parts_path))
     papers = {p["qp"]: p for p in json.load(open(os.environ.get("PAPERS", "qb/papers.json")))}
     os.makedirs(out_dir, exist_ok=True)
     pages = Pages()
     made = 0
+    edge_checks = {}
+    cambridge = prefix.rsplit("/", 1)[-1].startswith("cambridge-")
     for n, part in enumerate(parts):
         paper = papers[part["qp"]]
+        part["cropQuality"] = []
         for field, kind, path, src in (("stemRegions", "stem", paper["qp_file"], paper["qp"]),
                                        ("ownRegions", "own", paper["qp_file"], paper["qp"]),
                                        ("schemeRegions", "scheme", paper["ms_file"], paper["ms"]),
@@ -296,13 +432,14 @@ def main(parts_path, out_dir, prefix):
             for region in part.get(field, []):
                 redrawn = paper.get("redrawn") if kind in ("stem", "own") else None
                 rev = f"|{redrawn['rev']}" if redrawn and region[0] in redrawn["pages"] else ""
-                if os.environ.get("QP_FRAME") and kind != "scheme":
+                whole = cambridge and kind != "scheme"
+                # (Cambridge's names include "|frame": the bank was first drawn with QP_FRAME set)
+                if (os.environ.get("QP_FRAME") or cambridge) and kind != "scheme":
                     rev += "|frame"
-                top, bottom = edges(pages, path, region, kind)
-                if (round(top, 1), round(bottom, 1)) != (round(region[1], 1), round(region[2], 1)):
-                    rev += f"|edges {top:.1f} {bottom:.1f}"       # a new key: the old image stays as it was
-                    region = [region[0], top, bottom]
-                key = hashlib.sha1((f"{src}|{region[0]}|{region[1]:.1f}|{region[2]:.1f}" + ("|answer" if answer else "") + rev).encode()).hexdigest()[:16]
+                if whole:
+                    region, key = place_cambridge(pages, path, src, region, kind, rev)
+                else:
+                    region, key = place(pages, path, src, region, kind, ("|answer" if answer else "") + rev)
                 file = os.path.join(out_dir, key + ".webp")
                 size_file = file + ".size"
                 img = None
@@ -311,7 +448,7 @@ def main(parts_path, out_dir, prefix):
                     if os.environ.get("RECHECK"):
                         # Trimming changed since the image was made: if it now comes out
                         # differently, it gets a key of its own (the old image stays as it was).
-                        img = strip(pages, path, region, kind)
+                        img = strip(pages, path, region, kind, whole)
                         if img is not None and answer:
                             head = header_region(pages, path, region[0])
                             img = answer_crop(head and strip(pages, path, head, kind), img)
@@ -328,7 +465,7 @@ def main(parts_path, out_dir, prefix):
                             open(size_file, "w").write(f"{w} {h}")
                             made += 1
                 else:
-                    img = strip(pages, path, region, kind)
+                    img = strip(pages, path, region, kind, whole)
                     if img is None:
                         continue
                     if answer:
@@ -338,6 +475,11 @@ def main(parts_path, out_dir, prefix):
                     w, h = img.size
                     open(size_file, "w").write(f"{w} {h}")
                     made += 1
+                if kind in ("stem", "own", "insert") and os.path.exists(file):
+                    if key not in edge_checks:
+                        with Image.open(file) as saved:
+                            edge_checks[key] = possible_clipped_edges(saved)
+                    part["cropQuality"].extend(f"{key} {edge}" for edge in edge_checks[key])
                 out.append([f"{prefix}/{key}.webp", w, h])
             part[kind] = out
         if n % 200 == 0:

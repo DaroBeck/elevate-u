@@ -7,6 +7,7 @@ import { StudentHub } from "@/components/hub/StudentHub";
 import { coursePlanIdPattern } from "@/lib/coursePlan";
 import { canopyIdPattern } from "@/lib/canopy";
 import { canopyEnabled } from "@/lib/canopyConfig";
+import { revisionDuelsEnabled } from "@/lib/revisionDuelsConfig";
 import { isClerkConfigured } from "@/lib/clerk";
 import { isNotebookId, notebookSource } from "@/lib/notebookContext";
 import { parseSelections, subjectChangeStatus } from "@/lib/onboarding";
@@ -38,7 +39,7 @@ export default async function HubPage({searchParams}: {searchParams: Promise<Rec
   const updatedAt = user?.publicMetadata?.subjectsUpdatedAt;
   const status = subjectChangeStatus(typeof updatedAt === "number" ? updatedAt : undefined);
   const referenceCourse=params.view==="notebook"?notebookRevisionCoursePath(params.revisionCourse):undefined;
-  return <StudentHub accountsEnabled={isClerkConfigured} canopyAvailable={realCanopy&&!canopyDemo} canopyDemo={canopyDemo} canopyRoom={typeof params.room === "string" && canopyIdPattern.test(params.room) ? params.room : undefined} userId={user?.id ?? "visitor"} firstName={user?.firstName || user?.username || undefined} accountSubjects={accountSubjects}
+  return <StudentHub arcadeInitialGame={typeof params.game==="string"?params.game:undefined} duelsAvailable={revisionDuelsEnabled()} studyWorldPreview={isPreview} accountsEnabled={isClerkConfigured} canopyAvailable={realCanopy&&!canopyDemo} canopyDemo={canopyDemo} canopyRoom={typeof params.room === "string" && canopyIdPattern.test(params.room) ? params.room : undefined} userId={user?.id ?? "visitor"} firstName={user?.firstName || user?.username || undefined} accountSubjects={accountSubjects}
     notebookView={params.view==="notebook"?<NotebookDeskEntry scope={user?.id??"visitor"} accountSubjects={accountSubjects}
       initialNoteId={isNotebookId(params.noteId)?params.noteId:undefined}
       attachmentLink={isNotebookId(params.noteId)&&isNotebookId(params.attachment)}

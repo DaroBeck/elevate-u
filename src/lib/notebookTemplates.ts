@@ -42,6 +42,22 @@ export const notebookTemplates: NotebookTemplate[] = [
     content: () => doc(p("Question:"), h(2, "My argument in one line"), p(), h(2, "Plan"), table(["Part", "Point", "Evidence", "Analysis"], 4, ["Intro", "1", "2", "3"]), h(2, "Conclusion"), p()),
   },
   {
+    id:"worked",name:"Worked example",description:"Record the method, check your reasoning and try a second example.",title:"Worked example",
+    content:()=>doc(p("Topic: "),h(2,"Question and information"),p(),h(2,"My method"),table(["Step","Working and why"],4,["1","2","3","4"]),h(2,"Check"),tasks("Check units / constraints","Substitute or verify the answer"),h(2,"Try again independently"),p()),
+  },
+  {
+    id:"practical",name:"Practical investigation",description:"Plan, method, results, analysis and evaluation.",title:"Practical investigation",
+    content:()=>doc(p("Investigation:"),h(2,"Aim and hypothesis"),p(),h(2,"Variables and controls"),table(["Variable","How to measure or control"],3,["Independent","Dependent","Control"]),h(2,"Method and safety"),bullets(""),h(2,"Results"),table(["Trial","Measurement","Notes"],4),h(2,"Analysis and conclusions"),p(),h(2,"Evaluation and improvements"),bullets("")),
+  },
+  {
+    id:"compare",name:"Compare and contrast",description:"Organise similarities, differences and a supported conclusion.",title:"Compare and contrast",
+    content:()=>doc(p("Ideas / examples:"),table(["Feature","First idea","Second idea"],5),h(2,"Similarities"),bullets(""),h(2,"Differences"),bullets(""),h(2,"What matters most and why"),p()),
+  },
+  {
+    id:"recall",name:"Retrieval practice",description:"Recall without notes, reveal gaps, and plan your next check.",title:"Retrieval practice",
+    content:()=>doc(p("Topic or syllabus reference:"),h(2,"From memory"),p(),h(2,"Check against my notes"),table(["What I recalled","Gap or correction"],4),h(2,"Questions for next time"),bullets(""),h(2,"Next action"),tasks("Practise a weak skill","Explain the corrected concept from memory")),
+  },
+  {
     id: "week", name: "Weekly review", description: "What went well, what didn’t and next week’s focus.", title: "Weekly review",
     content: () => doc(h(2, "What went well"), bullets(""), h(2, "What was hard"), bullets(""), h(2, "Topics to revisit"), tasks(""), h(2, "Next week’s focus"), p()),
   },

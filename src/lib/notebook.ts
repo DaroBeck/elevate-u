@@ -56,7 +56,7 @@ export interface NotebookSearchOptions {
   onlyTrash?: boolean; favorite?: boolean; tag?: string; parentId?: string | null; now?:number;
 }
 
-const notebookCoursePattern = /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+$/;
+const notebookCoursePattern = /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]+\/[a-z0-9-]+$/;
 export function notebookCoursePath(value: unknown): string | undefined {
   return typeof value === "string" && value.length <= 210 && notebookCoursePattern.exec(value)?.[0] === value ? value : undefined;
 }
@@ -253,6 +253,18 @@ export function duplicateNotebookNote(state: NotebookState, id: string, now = Da
   const copied = updateNotebookNote(next.state, next.id, { content: source.content, tags: source.tags, links: source.links, ink: source.ink, paperWork: source.paperWork, paperCorrections:source.paperCorrections, sources: source.sources, recall: source.recall?.map(card=>({id:notebookNewId(),prompt:card.prompt,answer:card.answer,createdAt:now,dueAt:now,step:0,attempts:0})) }, now);
   return addResult(source.parentId ? reparentNotebookNote(copied, next.id, source.parentId, now) : copied, next.id);
 }
+/** Resolve the initial page only once per mounted workspace. An explicit empty
+ * selection stays empty; changes in another tab must never retarget page actions. */
+export function notebookInitialPageId(notes: readonly NotebookNote[], selected?: string): string {
+  return selected !== undefined ? selected : [...notes].filter(n => !n.archivedAt).sort((a,b)=>b.updatedAt-a.updatedAt)[0]?.id ?? "";
+}
+
+/** A named page action must still identify the same active, visible page.
+ * Never fall back to a different note or a newly renamed page after a sync. */
+export function trashVisibleNotebookNote(state: NotebookState, target: Pick<NotebookNote,"id"|"title">, now=Date.now()) {
+  const current=state.notes.find(n=>n.id===target.id && n.archivedAt===null);
+  return current?.title===target.title ? trashNotebookNote(state,target.id,now) : state;
+}
 export function trashNotebookNote(state: NotebookState, id: string, now = Date.now()) {
   const current = state.notes.find(note => note.id === id && note.archivedAt === null);
   if (!current) return state;
@@ -340,7 +352,7 @@ export function searchNotebookNotes(state: NotebookState, query: string, options
     if (operators.has("has:ink") && !note.ink?.length) continue;
     if (activeParents && !activeParents.has(note.id)) continue;
     if (operators.has("has:cards") && !note.recall?.length) continue;
-    if (operators.has("is:due") && !note.recall?.some(card=>card.dueAt<=now)) continue;
+    if (operators.has("is:due") && !note.recall?.some(card=>!card.suspended&&card.dueAt<=now)) continue;
     if (operators.has("is:daily") && !note.dailyDate) continue;
     if (options.parentId !== undefined && (note.parentId ?? null) !== options.parentId) continue;
     if (options.favorite !== undefined && note.favorite !== options.favorite) continue;

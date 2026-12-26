@@ -1,3 +1,4 @@
+import { apBrowseGroups, ibBrowseGroups } from "@/lib/qualificationBrowseGroups";
 import { appliedFamily } from "@/lib/qualificationFamilies";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { officialIbSubjectList } from "@/lib/ibLanguageRoutes";
@@ -9,11 +10,10 @@ import { isScottishLevel, sqaBoard, sqaCategoriesFor } from "@/lib/sqaCourses";
 import {
   OTHER_SUBJECTS_LABEL,
   allSubjectsForLevel,
-  apCategories,
-  ibGroups,
   ibLevelsFor,
   levelLabels,
   slugify,
+  subjectsForLevel,
   type Level,
 } from "@/lib/subjects";
 
@@ -56,7 +56,7 @@ export default async function LevelPage({
         </p>
 
         <div className="mt-8 space-y-8">
-          {apCategories.map((category) => (
+          {apBrowseGroups.map((category) => (
             <section key={category.name}>
               <h2 className="text-lg font-bold text-foreground">
                 {category.name}
@@ -68,7 +68,7 @@ export default async function LevelPage({
                       href={`/ap/${slugify(subject)}/collegeboard`}
                       className="flex min-h-11 items-center px-4 py-3 text-sm font-medium text-foreground hover:bg-white/5 transition-colors"
                     >
-                      {subject}
+                      {subject.replace(/^AP /, "")}
                       {subject === "AP Networking" && (
                         <span className="ml-2 rounded-full border border-white/15 px-2 py-0.5 text-xs text-secondary">Pilot · wider launch 2027</span>
                       )}
@@ -144,66 +144,33 @@ export default async function LevelPage({
           </div>
         </section>
         <div className="mt-8 space-y-8">
-          {ibGroups.map((group) => {
-            const namedLanguageGroup = group.name.startsWith("Named languages:");
-            const list = (
-              <ul className="mt-3 flex flex-col divide-y divide-white/10 rounded-2xl border border-white/10">
-                {group.subjects.map((subject) => {
-                  const slug = slugify(subject.name);
-                  const boards = ibLevelsFor(subject.name);
-                  const isCore =
-                    boards.length === 1 && boards[0].code === "core";
-                  return (
-                    <li
-                      key={subject.name}
-                      className="flex min-h-11 flex-wrap items-center justify-between gap-3 px-4 py-3"
-                    >
-                      {isCore ? (
-                        <Link
-                          href={`/ib/${slug}/core`}
-                          className="text-sm font-medium text-foreground hover:text-accent transition-colors"
-                        >
-                          {subject.name}
-                        </Link>
-                      ) : (
-                        <>
-                          <span className="text-sm font-medium text-foreground">
-                            {subject.name}
-                          </span>
-                          <span className="flex gap-2">
-                            {boards.map((board) => (
-                              <Link
-                                key={board.code}
-                                href={`/ib/${slug}/${board.code}`}
-                                className="rounded-full border border-white/15 px-3 py-1 text-xs font-semibold text-secondary hover:border-accent hover:text-accent transition-colors"
-                              >
-                                {board.name}
-                              </Link>
-                            ))}
-                          </span>
-                        </>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            );
-            return namedLanguageGroup ? (
-              <details key={group.name} id={group.name.includes("— Literature") ? "ib-named-languages" : undefined}
-                className="scroll-mt-36 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-4">
-                <summary className="cursor-pointer text-sm font-bold text-foreground">
-                  {group.name.replace("Named languages: ", "")}
-                  <span className="ml-2 text-xs font-medium text-secondary">{group.subjects.length} subjects</span>
-                </summary>
-                {list}
-              </details>
-            ) : (
-              <section key={group.name}>
-                <h2 className="text-lg font-bold text-foreground">{group.name}</h2>
-                {list}
-              </section>
-            );
-          })}
+          {ibBrowseGroups().map(group => (
+            <section key={group.key}>
+              <h2 className="text-lg font-bold text-foreground">{group.name}</h2>
+              {group.sections.map(section => {
+                const list = (
+                  <ul className="mt-3 flex flex-col divide-y divide-[var(--surface-border)] rounded-2xl border border-[var(--surface-border)]">
+                    {section.subjects.map(subject => {
+                      const slug = slugify(subject);
+                      const boards = ibLevelsFor(subject);
+                      const isCore = boards.length === 1 && boards[0].code === "core";
+                      return <li key={subject} className="flex min-h-11 flex-wrap items-center justify-between gap-3 px-4 py-3">
+                        {isCore ? <Link href={`/ib/${slug}/core`} className="text-sm font-medium text-foreground hover:text-accent transition-colors">{subject}</Link> :
+                          <><span className="text-sm font-medium text-foreground">{subject}</span>
+                            <span className="flex gap-2">{boards.map(board => <Link key={board.code} href={`/ib/${slug}/${board.code}`}
+                              aria-label={`${subject} ${board.name}`} className="rounded-full border border-[var(--surface-border)] px-3 py-1 text-xs font-semibold text-secondary hover:border-accent hover:text-accent transition-colors">{board.name}</Link>)}</span></>}
+                      </li>;
+                    })}
+                  </ul>
+                );
+                return section.label ? <details key={section.label} id={section.label === "Language A — Literature" ? "ib-named-languages" : undefined}
+                  className="mt-3 scroll-mt-36 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-4">
+                  <summary className="cursor-pointer text-sm font-bold text-foreground">{section.label}<span className="ml-2 text-xs font-medium text-secondary">{section.subjects.length} subjects</span></summary>
+                  {list}
+                </details> : <div key="main">{list}</div>;
+              })}
+            </section>
+          ))}
         </div>
       </div>
     );
@@ -215,6 +182,11 @@ export default async function LevelPage({
   const subjects = allSubjectsForLevel(level).filter(
     (subject) => subject !== OTHER_SUBJECTS_LABEL && !appliedFamily(subject),
   );
+
+  const curated = ["gcse", "igcse", "as-level", "a-level"].includes(level);
+  const featured = new Set(subjectsForLevel(level));
+  const mainSubjects = curated ? subjects.filter(subject => featured.has(subject)) : subjects;
+  const otherSubjects = curated ? subjects.filter(subject => !featured.has(subject)) : [];
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
@@ -239,9 +211,16 @@ export default async function LevelPage({
         <SubjectBoardSelector
           level={level}
           levelHref={`/${level}`}
-          subjects={subjects}
+          subjects={mainSubjects}
         />
       </div>
+      {otherSubjects.length > 0 && (
+        <section id="other-subjects" className="scroll-mt-32 mt-10" aria-labelledby="other-subjects-heading">
+          <h2 id="other-subjects-heading" className="text-xl font-bold text-foreground">Other Subjects (Past Papers only)</h2>
+          <p className="mt-1 mb-5 text-sm text-secondary">Choose a subject and exam board to open its past papers.</p>
+          <SubjectBoardSelector level={level} levelHref={`/${level}`} subjects={otherSubjects} pastPapersOnly />
+        </section>
+      )}
     </div>
   );
 }

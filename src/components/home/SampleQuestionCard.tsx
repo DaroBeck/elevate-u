@@ -1,5 +1,6 @@
 "use client";
 
+import { useAccountOwner } from "@/components/auth/AccountStatus";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Eye, RotateCcw } from "lucide-react";
@@ -18,7 +19,9 @@ const SCHEME_WIDTH = 1550;
 /** One real past-paper question on the home page: try it, open the mark scheme,
  *  record a mark. The mark is the question bank's own, so it shows on the Today page. */
 export function SampleQuestionCard({ id, marks, base, question, scheme, source, course, bankHref, topicHref }: Props) {
+  const owner = useAccountOwner();
   const [open, setOpen] = useState(false);
+  const [status, setStatus] = useState("");
   const scores = useQuestionScores();
   const scored = scores[id];
   const crop = ([key, w, h]: BankImage, full: number, alt: string) => (
@@ -47,12 +50,13 @@ export function SampleQuestionCard({ id, marks, base, question, scheme, source, 
             <span className="mr-1 text-sm text-secondary">Your mark:</span>
             {Array.from({ length: marks + 1 }, (_, n) => (
               <button key={n} type="button" aria-pressed={scored?.awarded === n}
-                onClick={() => writeQuestionScore(id, { awarded: n, max: marks, method: "self" })}
+                disabled={!owner} onClick={() => setStatus(writeQuestionScore(id, { awarded: n, max: marks, method: "self" }, owner) ? "" : "Your mark could not be saved in this browser.")}
                 className={`min-h-11 min-w-11 rounded-full border px-3 text-sm font-semibold ${scored?.awarded === n ? "border-accent bg-accent text-white" : "border-white/20 text-foreground hover:border-accent"}`}>
                 {n}
               </button>
             ))}
           </div>
+          {status && <p role="alert" className="mt-2 text-xs text-secondary">{status}</p>}
           {scored && (
             <p className="mt-3 flex items-center gap-2 text-sm text-secondary">
               {scored.awarded === scored.max ? <Check className="size-4 text-accent" aria-hidden="true" /> : <RotateCcw className="size-4 text-brain" aria-hidden="true" />}

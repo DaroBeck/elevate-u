@@ -23,6 +23,10 @@ export type BankQuestionRef = {
   // (an id of the past-paper archive's legacy eras); a current-specification question has neither.
   legacySpec?: string;
   era?: string;
+  /** Verified source-paper metadata, independent of question response format. */
+  qualificationFormat?: string;
+  componentDurationMinutes?: number;
+  componentMaxMarks?: number;
   ref: string;
   marks: number;
   difficulty?: BankDifficulty;
@@ -38,12 +42,15 @@ export type BankQuestionRef = {
   answerLines?: boolean;
   skills: string[];
   codes: string[];
+  /** One-based source PDF page, or 0 if not verified. */
   questionPage: number;
   contextPage: number;
   schemePage: number;
   questionPdf: string;
   schemePdf: string;
   images?: BankQuestionImages;
+  /** Heuristic edge-ink signals from crop rendering, for admin visual review. */
+  cropQuality?: string[];
   // A listening question's recording (MFL), played on the card.
   audio?: string;
   // The same question printed on the other tier's paper in the same sitting.
@@ -73,7 +80,8 @@ export function bankQuestionStyles(q: Pick<BankQuestionRef, "skills" | "format">
 }
 
 export function questionPdfPage(url: string, page: number) {
-  return `${url.split("#")[0]}#page=${page}`;
+  const original = url.split("#")[0];
+  return Number.isSafeInteger(page) && page > 0 ? `${original}#page=${page}` : original;
 }
 
 export const indexedMarkBands = [{ id: "1", label: "1 mark", min: 1, max: 1 }, ...markBands] as const;
@@ -128,10 +136,17 @@ export function bankQuestionEra(q: Pick<BankQuestionRef, "era" | "legacySpec">) 
   return q.era ?? (q.legacySpec ? "legacy" : "current");
 }
 
-export function filterBankQuestionRefs(rows: BankQuestionRef[], outline: BankOutline | undefined, filters: BankQuestionFilter) {
-  const index=bankTopicCodeIndex(outline);
-  const codes = new Set([...index].filter(([,entry])=>[...entry.leaves].some(id=>filters.topicIds.has(id))).map(([code])=>code));
+// Reuse the expensive numeric collation object instead of constructing one for
+// every question-number comparison (several thousand per large bank render).
+const questionRefCompare = new Intl.Collator("en", { numeric: true }).compare;
+
+export function filterBankQuestionRefs(rows: BankQuestionRef[], outline: BankOutline | undefined, filters: BankQuestionFilter, options: { sort?: boolean } = {}) {
   const words = searchTerms(filters.search);
+  const matchTopics = !filters.ignoreTopics && filters.topicIds.size > 0;
+  const index = matchTopics || words.length ? bankTopicCodeIndex(outline) : new Map<string, { title: string; leaves: Set<string> }>();
+  const codes = matchTopics ? new Set([...index].filter(([,entry])=>[...entry.leaves].some(id=>filters.topicIds.has(id))).map(([code])=>code)) : undefined;
+  const skillRules = Object.entries(filters.skillRules ?? {});
+  const bands = filters.bands.length ? indexedMarkBands.filter(band => filters.bands.includes(band.id)) : [];
   const matching = rows.filter(q => {
     // One specification at a time: the current one unless a legacy era is chosen.
     if (bankQuestionEra(q) !== (filters.era || "current")) return false;
@@ -139,30 +154,34 @@ export function filterBankQuestionRefs(rows: BankQuestionRef[], outline: BankOut
     if (filters.tier !== "all" && q.tier !== filters.tier) return false;
     if (filters.paper !== "all" && q.paperId !== filters.paper) return false;
     if (filters.sitting !== "all" && q.sitting !== filters.sitting) return false;
-    if (!filters.ignoreTopics && filters.topicIds.size && !q.codes.some(code => codes.has(code))) return false;
+    if (codes && !q.codes.some(code => codes.has(code))) return false;
     if (filters.schoolYear && filters.schoolYear !== "all" && filters.yearOf && filters.yearOf(q) !== filters.schoolYear) return false;
     if (filters.questionTypes?.length && !filters.questionTypes.includes(bankQuestionType(q))) return false;
-    for (const [skill, rule] of Object.entries(filters.skillRules ?? {})) {
+    for (const [skill, rule] of skillRules) {
       const has = bankQuestionStyles(q).includes(skill);
       if (rule === "only" && !has) return false;
       if (rule === "exclude" && has) return false;
     }
-    if (filters.bands.length && !indexedMarkBands.some(band =>
-      filters.bands.includes(band.id) && q.marks >= band.min && q.marks <= band.max)) return false;
+    if (filters.bands.length && !bands.some(band => q.marks >= band.min && q.marks <= band.max)) return false;
     if (filters.formats.length && !filters.formats.includes(q.format)) return false;
     if (filters.difficulties?.length && (!q.difficulty || !filters.difficulties.includes(q.difficulty))) return false;
-    const matchingSkills = filters.skills.some(skill => q.skills.includes(skill));
-    if (filters.skills.length && (filters.skillMode === "exclude" ? matchingSkills : !matchingSkills)) return false;
+    if (filters.skills.length) {
+      const matchingSkills = filters.skills.some(skill => q.skills.includes(skill));
+      if (filters.skillMode === "exclude" ? matchingSkills : !matchingSkills) return false;
+    }
+    if (!words.length) return true;
     const haystack = [q.title,q.paperTitle,q.ref,`Q${q.ref}`,q.paperCode,q.paperLabel,q.sitting,q.tier,...q.codes.map(code => index.get(code)?.title),...q.skills].join(" ").toLowerCase();
     return words.every(word => haystack.includes(word));
   });
   const visibleHigher = filters.tier === "all" && filters.hideRepeats
     ? new Set(matching.filter(q => q.tier === "higher").map(q => q.id))
     : undefined;
-  return matching.filter(q => q.tier !== "foundation" || !q.twin || !visibleHigher?.has(q.twin.id)).sort((a,b) => {
+  const visible = visibleHigher ? matching.filter(q => q.tier !== "foundation" || !q.twin || !visibleHigher.has(q.twin.id)) : matching;
+  if (options.sort === false) return visible;
+  return visible.sort((a,b) => {
     const year = filters.sort === "oldest" ? a.year-b.year : b.year-a.year;
     const marks = filters.sort === "marks-low" ? a.marks-b.marks : filters.sort === "marks-high" ? b.marks-a.marks : 0;
-    return marks || year || a.paperCode.localeCompare(b.paperCode) || a.ref.localeCompare(b.ref,"en",{numeric:true});
+    return marks || year || a.paperCode.localeCompare(b.paperCode) || questionRefCompare(a.ref,b.ref);
   });
 }
 
@@ -173,7 +192,7 @@ export function groupBankQuestionRefs(rows: BankQuestionRef[], whole: boolean): 
     const key = `${q.sitting}:${q.paperCode}:${q.ref.split(/[.(]/)[0]}`;
     groups.set(key,[...(groups.get(key) ?? []),q]);
   }
-  return [...groups.values()].map(group => group.sort((a,b) => a.ref.localeCompare(b.ref,"en",{numeric:true})));
+  return [...groups.values()].map(group => group.sort((a,b) => questionRefCompare(a.ref,b.ref)));
 }
 
 export type BankResultTag = { code: string; title: string; number?: string; parent: string; ids: string[] };

@@ -19,9 +19,9 @@ export const scottishLegacyHigherPapers: readonly WithdrawalCollection[] =
       { label: "Scottish Government · Curriculum for Excellence qualification changes", href: scopeSource },
       { label: "Education Scotland · Transition to new qualifications (2014)", href: "https://education.gov.scot/media/hqxjg2dz/sqacfeparentsguidejun14.pdf#page=6" },
     ],
-    records: Object.entries(records[id] ?? {}).map(([title, resources]) => ({
+    records: Array.from(new Set([...Object.keys(records[id] ?? {}), ...Object.keys(legacyArrangements[id] ?? {})])).map(title => ({
       title,
       detail: "Verified historical Scottish Qualifications Authority documents. Course arrangements open on the awarding body’s site. Papers and marking instructions may be originals retained in a public archive.",
-      resources: [...(legacyArrangements[id]?.[title] ?? []), ...resources],
+      resources: [...(legacyArrangements[id]?.[title] ?? []), ...(records[id]?.[title] ?? [])],
     })),
   }));

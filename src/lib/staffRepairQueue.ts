@@ -3,6 +3,9 @@ import type { BankImage, BankQuestionRef } from "./questionBankIndex";
 
 export const repairCategories = {
   crop: "Question crops and answer boxes",
+  quality: "Question Bank quality checks",
+  topic: "Missing topic tags",
+  scheme: "Missing mark-scheme crops",
   tier: "Tier matches",
   insert: "Inserts and supporting documents",
   link: "Source links",
@@ -10,7 +13,7 @@ export const repairCategories = {
 export type RepairCategory = keyof typeof repairCategories;
 export type RepairFinding = {
   id: string; category: RepairCategory; page: string; item: string; evidence: string;
-  status: "confirmed" | "review"; reportIds: string[]; href?: string;
+  status: "confirmed" | "review" | "unavailable"; reportIds: string[]; href?: string;
 };
 
 const coursePage = /^\/[a-z0-9-]{1,16}\/[a-z0-9-]{1,120}\/[a-z0-9-]{1,40}\/[a-z0-9-]{1,40}$/;
@@ -41,6 +44,8 @@ export function reportedRepairs(
     let category: RepairCategory | undefined;
     if (section === "question-bank" && /\b(?:tier|foundation|higher)\b/i.test(claim) &&
       /\b(?:wrong|mismatch|match|repeat|different|duplicate|twin|suppressed)\b/i.test(claim)) category = "tier";
+    else if (section === "question-bank" && /\b(?:topic tags?|topic classification|topic mapping)\b/i.test(claim)) category = "topic";
+    else if (section === "question-bank" && /\bmark[ -]scheme\b/i.test(claim) && /\b(?:missing|crop|unavailable)\b/i.test(claim)) category = "scheme";
     else if (section === "question-bank" && /\b(?:crops?|answer box(?:es)?|clipped|cut off)\b/i.test(claim)) category = "crop";
     else if (report.kind === "Missing resource" && /\b(?:inserts?|data booklet|formulae? (?:sheet|booklet)|source (?:pack|booklet)|answer booklet)\b/i.test(claim)) category = "insert";
     else if (report.kind === "Broken resource") category = "link";
@@ -75,13 +80,23 @@ export function indexedRepairs(page: string, questions: readonly BankQuestionRef
   const byId = new Map(questions.map(question => [question.id, question]));
   const found: RepairFinding[] = [];
   for (const q of questions) {
-    const push = (category: RepairCategory, evidence: string) => found.push({
+    const push = (category: RepairCategory, evidence: string, status: RepairFinding["status"] = "review") => found.push({
       id: category + ":" + q.id, category, page, item: `${q.sitting} · ${q.paperCode} · Q${q.ref}`,
-      status: "review", evidence, reportIds: [], href: repairQuestionHref(page, q.id),
+      status, evidence, reportIds: [], href: repairQuestionHref(page, q.id),
     });
     const images = q.images;
     if (images && (!images.question.length || [...images.question, ...images.stem, ...images.scheme].some(invalidCrop))) {
       push("crop", "Question Bank index has a missing crop or invalid crop dimensions; check the original question.");
+    }
+    // Reference-only banks intentionally have no crops. Don't imply their
+    // mark schemes are missing, or that a missing crop means a wrong answer.
+    if (images && q.codes.length === 0) {
+      push("topic", "No topic tag is indexed. Check the question and its original context against the course specification before classifying.", "unavailable");
+    }
+    if (images && !images.scheme.length) {
+      push("scheme", q.schemePdf
+        ? (q.schemePage > 1 ? `No mark-scheme crop is indexed. The matching scheme is on verified PDF page ${q.schemePage}; the original PDF remains available.` : "No mark-scheme crop is indexed. An original mark-scheme PDF is listed; verify and crop the exact question before adding it.")
+        : "No mark-scheme crop or original PDF is indexed. Confirm source availability before attempting a repair.", "unavailable");
     }
     const expected = codeTier(page, q.paperCode);
     const twin = q.twin && byId.get(q.twin.id);

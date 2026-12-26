@@ -1,4 +1,7 @@
 export const canopyDurations = [15, 25, 45] as const;
+// Longer group sessions can be tried in the isolated browser demo. The existing
+// SQL constraints still need an authorized migration for hosted rooms.
+export const canopyPreviewDurations = [15,25,45,50,75,100] as const;
 export const canopyInvitePattern = /^[a-f0-9]{24}$/;
 export function parseCanopyInvite(input: string): string | undefined {
   const value=input.trim().toLowerCase();

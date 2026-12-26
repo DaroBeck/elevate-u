@@ -6,8 +6,8 @@ import { addStudyMistake, appendStudyMistakeReason, removeStudyMistake, useStudy
 import { exactBankItem } from "@/lib/savedRevision";
 import { questionPdfPage, type BankQuestionRef } from "@/lib/questionBankIndex";
 
-// The usual reasons marks go: one tap saves the question with its reason.
-export const mistakeReasons = ["Didn’t know it", "Misread the question", "Careless slip", "Missed a key word", "Ran out of time"];
+import { mistakeReasons } from "@/lib/mistakePatterns";
+export { mistakeReasons } from "@/lib/mistakePatterns";
 
 export function BankMistakeActions({question,coursePath,control,prompt}:{
   question: BankQuestionRef; coursePath: string; control: string;

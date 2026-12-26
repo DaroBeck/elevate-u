@@ -1,0 +1,66 @@
+{
+  "as-level/biology/wjec": [
+    {
+      "code": "2400U10",
+      "sitting": "June 2016",
+      "ref": "4(b)(iv)",
+      "prompt": "Determine the maximum concentration of glucose produced during the investigation at pH 7.",
+      "url": "https://papers.tryplumi.app/wjec/WJEC-2400U10-1-MS-JUN16.pdf",
+      "page": 11
+    }
+  ],
+  "a-level/biology/wjec": [
+    {
+      "code": "1400U30",
+      "sitting": "June 2024",
+      "ref": "3(b)(iii)(II)",
+      "prompt": "Explain how the design of the road closure experiment could be changed to take account of these findings.",
+      "url": "https://pastpapers.download.wjec.co.uk/S24/S24-1400U30-1-ms.pdf",
+      "page": 10
+    },
+    {
+      "code": "1400U40",
+      "sitting": "June 2017",
+      "ref": "4(a)(ii)(IV)",
+      "prompt": "IV.",
+      "url": "https://papers.tryplumi.app/wjec/WJEC-1400U40-1-MS-JUN17.pdf",
+      "page": 9
+    }
+  ],
+  "as-level/biology/eduqas": [
+    {
+      "code": "B400U10",
+      "sitting": "June 2025",
+      "ref": "6",
+      "prompt": "Identify the main transport methods shown in Image 6 and state which molecules are transported by each method.",
+      "url": "https://pastpapers.download.wjec.co.uk/S25/S25-B400U10-1-ms.pdf",
+      "page": 14
+    }
+  ],
+  "a-level/biology/eduqas": [
+    {
+      "code": "A400U20",
+      "sitting": "November 2020",
+      "ref": "6(b)(iv)",
+      "prompt": "Suggest how you could modify the method to estimate the length of this DNA fragment more accurately.",
+      "url": "https://pastpapers.download.wjec.co.uk/A20/a20-A400U20-1-ms.pdf",
+      "page": 16
+    },
+    {
+      "code": "A400U20",
+      "sitting": "November 2020",
+      "ref": "7",
+      "prompt": "Use the information provided and your own knowledge to explain how evolution could have resulted in the appearance of…",
+      "url": "https://pastpapers.download.wjec.co.uk/A20/a20-A400U20-1-ms.pdf",
+      "page": 17
+    },
+    {
+      "code": "A400U30",
+      "sitting": "November 2021",
+      "ref": "9(a)(ii)(II)",
+      "prompt": "Explain why this tissue has a nerve supply from both the parasympathetic and the sympathetic branch of the autonomic …",
+      "url": "https://pastpapers.download.wjec.co.uk/A21/a21-A400U30-1-ms.pdf",
+      "page": 21
+    }
+  ]
+}

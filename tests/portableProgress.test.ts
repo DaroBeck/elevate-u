@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { scopedStudyPrefix, studyDataKey, paperRecordPrefix } from "../src/lib/accountStudyScope";
 import { buildSyncBatch, progressData, accountBaseline } from "../src/components/study/accountProgressDevice";
+import { bankStorageKey, bankBucket } from "../src/lib/questionBankStorage";
 import { clearPortableProgress, exportPortableProgress, type BrowserProgressStore } from "../src/lib/portableProgress";
 
 const first = scopedStudyPrefix("fictional-test-user-1"), second = scopedStudyPrefix("fictional-test-user-2");
@@ -99,11 +100,16 @@ test("unavailable storage reports failure instead of pretending deletion succeed
 
 test("Question Bank marks export independently and clear without removing saved papers", () => {
   const { store } = fixture();
-  const key = "elevateu:question-scores:v1";
+  const key = bankStorageKey("user_a", "scores", bankBucket("q1"));
+  const other = bankStorageKey("user_b", "scores", bankBucket("q1"));
   store.setItem(key, JSON.stringify({ q1: { awarded: 1, max: 2, method: "self", at: 600, answer: "not exported" } }));
-  const data = exportPortableProgress(store, new Set(["bankScores"]), null, new Date(1000));
+  store.setItem(other, JSON.stringify({ q1: { awarded: 2, max: 2, method: "self" } }));
+  store.setItem("elevateu:question-scores:v1", JSON.stringify({ q2: { awarded: 2, max: 2, method: "self" } }));
+  const data = exportPortableProgress(store, new Set(["bankScores"]), null, new Date(1000), "user_a");
   assert.deepEqual(data.questionBankMarks, { q1: { awarded: 1, max: 2, method: "self", at: 600 } });
-  assert.equal(clearPortableProgress(store, new Set(["bankScores"]), null), 1);
+  assert.equal(clearPortableProgress(store, new Set(["bankScores"]), null, "user_a"), 1);
+  assert.ok(store.getItem(other));
+  assert.ok(store.getItem("elevateu:question-scores:v1"));
   assert.equal(store.getItem(key), null);
   assert.ok(store.getItem(scores));
 });

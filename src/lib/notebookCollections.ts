@@ -32,7 +32,7 @@ const presetIds = new Set(presets.map(item => item.id));
 const normalize = (input: string) => input.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
 const titleLimit = 80, tagLimit = 16, phraseLimit = 180;
 const tidy = (text: string, limit: number) => text.trim().replace(/\s+/g, " ").slice(0, limit);
-const subjectPattern = /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|pre-u|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+$/;
+const subjectPattern = /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|pre-u|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]+\/[a-z0-9-]+$/;
 
 export function parseCollectionTags(value: string): string[] {
   return [...new Set(value.split(",").map(s => normalize(s.replace(/^\s*#/, "")).slice(0,40)).filter(Boolean))].slice(0,tagLimit);
@@ -134,11 +134,12 @@ export function notebookCollectionRows(state: NotebookState): NotebookCollection
     const section = sections.get(note.sectionId);
     const notebookId = section?.notebookId ?? "";
     let text: string[] | undefined;
+    const activeReviewCards=(note.recall??[]).filter(card=>!card.suspended);
     return {
       note, notebookId, subjectPath:notebookCollectionSubjectPath(note.resource?.href),
       location:[notebooks.get(notebookId),section?.title].filter(Boolean).join(" / "),
       tags:new Set(note.tags.map(normalize)),
-      firstDue:note.recall?.length ? Math.min(...note.recall.map(card=>card.dueAt)) : undefined,
+      firstDue:activeReviewCards.length ? Math.min(...activeReviewCards.map(card=>card.dueAt)) : undefined,
       contains:(phrase:string)=>{
         text ??= [note.title, notebookContentText(note.content), note.resource?.title ?? ""].map(normalize);
         return text.some(field=>field.includes(phrase));

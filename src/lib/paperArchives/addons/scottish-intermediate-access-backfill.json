@@ -19,6 +19,14 @@
   ],
   "scottish-access-3/german": [
     {
+      "label": "SQA course arrangements · October 2007",
+      "href": "https://www.sqa.org.uk/files/nq/ModLangC24809_ED4.pdf"
+    },
+    {
+      "label": "SQA course arrangements · November 2008",
+      "href": "https://www.sqa.org.uk/files/nq/ModLang_C24809_ED5.pdf"
+    },
+    {
       "label": "SQA course arrangements · November 1999",
       "href": "https://www.sqa.org.uk/files/nq/German_Access_3.pdf"
     }
@@ -37,11 +45,23 @@
   ],
   "scottish-access-3/russian": [
     {
+      "label": "SQA course arrangements · October 2007",
+      "href": "https://www.sqa.org.uk/files/nq/ModLangC24809_ED4.pdf"
+    },
+    {
+      "label": "SQA course arrangements · November 2008",
+      "href": "https://www.sqa.org.uk/files/nq/ModLang_C24809_ED5.pdf"
+    },
+    {
       "label": "SQA course arrangements · November 1999",
       "href": "https://www.sqa.org.uk/files/nq/Russian_Access_3.pdf"
     }
   ],
   "scottish-intermediate-1/business-management": [
+    {
+      "label": "SQA course arrangements · December 1999",
+      "href": "https://www.sqa.org.uk/files/nq/Business%20Management_Int1_ed3.pdf"
+    },
     {
       "label": "SQA course arrangements · March 2006",
       "href": "https://www.sqa.org.uk/files/nq/Business_Management_Int1.pdf"
@@ -60,6 +80,10 @@
     }
   ],
   "scottish-intermediate-1/computing-studies": [
+    {
+      "label": "SQA course arrangements · April 2004",
+      "href": "https://www.sqa.org.uk/files/nq/CompStud_Int1.pdf"
+    },
     {
       "label": "2013 · SQA question paper (archived copy) · X207/10/01",
       "href": "https://freeexampapers.com/exam-papers/SQA/Computing-Studies/Int1_Computing-Studies_all_2013.pdf"
@@ -82,6 +106,14 @@
     }
   ],
   "scottish-intermediate-1/drama": [
+    {
+      "label": "SQA course arrangements · January 2006",
+      "href": "https://www.sqa.org.uk/files/nq/Drama_Int1_7th_edition.pdf"
+    },
+    {
+      "label": "SQA course arrangements · December 1999",
+      "href": "https://www.sqa.org.uk/files/nq/Drama_Int1_ed3.pdf"
+    },
     {
       "label": "2013 · SQA question paper (archived copy) · X037/10/02",
       "href": "https://freeexampapers.com/exam-papers/SQA/Drama/Int1_Drama_all_2013.pdf"
@@ -131,6 +163,14 @@
   ],
   "scottish-intermediate-1/french": [
     {
+      "label": "SQA course arrangements · November 2008",
+      "href": "https://www.sqa.org.uk/files/nq/ModLang_C06210_ED8.pdf"
+    },
+    {
+      "label": "SQA course arrangements · March 2001",
+      "href": "https://www.sqa.org.uk/files/nq/French_Intermediate_1.pdf"
+    },
+    {
       "label": "2013 · SQA question paper (archived copy) · X059/10/01",
       "href": "https://freeexampapers.com/exam-papers/SQA/French/Int1_French_all_2013.pdf"
     },
@@ -165,6 +205,14 @@
   ],
   "scottish-intermediate-1/german": [
     {
+      "label": "SQA course arrangements · November 2008",
+      "href": "https://www.sqa.org.uk/files/nq/ModLang_C06210_ED8.pdf"
+    },
+    {
+      "label": "SQA course arrangements · March 2001",
+      "href": "https://www.sqa.org.uk/files/nq/French_Intermediate_1.pdf"
+    },
+    {
       "label": "2009 · SQA question paper (archived copy) · X060/101",
       "href": "https://freeexampapers.com/exam-papers/SQA/German/Int1_German_all_2009.pdf"
     }
@@ -181,6 +229,14 @@
   ],
   "scottish-intermediate-1/history": [
     {
+      "label": "SQA course arrangements · May 2004",
+      "href": "https://www.sqa.org.uk/files/nq/History_Int1_4th_edition.pdf"
+    },
+    {
+      "label": "SQA course arrangements · November 1999",
+      "href": "https://www.sqa.org.uk/files/nq/History_Int1_ed3.pdf"
+    },
+    {
       "label": "2010 · SQA marking instructions (archived copy)",
       "href": "https://freeexampapers.com/exam-papers/SQA/History/mi_Int1_History_all_2010.pdf"
     },
@@ -190,6 +246,14 @@
     }
   ],
   "scottish-intermediate-1/italian": [
+    {
+      "label": "SQA course arrangements · November 2008",
+      "href": "https://www.sqa.org.uk/files/nq/ModLang_C06210_ED8.pdf"
+    },
+    {
+      "label": "SQA course arrangements · March 2001",
+      "href": "https://www.sqa.org.uk/files/nq/French_Intermediate_1.pdf"
+    },
     {
       "label": "2009 · SQA question paper (archived copy) · X061/101",
       "href": "https://freeexampapers.com/exam-papers/SQA/Italian/Int1_Italian_all_2009.pdf"
@@ -261,6 +325,10 @@
   ],
   "scottish-intermediate-1/modern-studies": [
     {
+      "label": "SQA course arrangements · March 2006",
+      "href": "https://www.sqa.org.uk/files/nq/Mod_Studies_%28Int_1%29.pdf"
+    },
+    {
       "label": "2013 · SQA question paper (archived copy) · X236/10/01",
       "href": "https://freeexampapers.com/exam-papers/SQA/Modern-Studies/Int1_Modern-Studies_all_2013.pdf"
     },
@@ -317,11 +385,23 @@
   ],
   "scottish-intermediate-1/physical-education": [
     {
+      "label": "SQA course arrangements · March 2005",
+      "href": "https://www.sqa.org.uk/files/nq/PE_Int1_05.pdf"
+    },
+    {
       "label": "SQA course arrangements",
       "href": "https://www.sqa.org.uk/files/nq/Physical_Education_Int1.pdf"
     }
   ],
   "scottish-intermediate-1/spanish": [
+    {
+      "label": "SQA course arrangements · November 2008",
+      "href": "https://www.sqa.org.uk/files/nq/ModLang_C06210_ED8.pdf"
+    },
+    {
+      "label": "SQA course arrangements · March 2001",
+      "href": "https://www.sqa.org.uk/files/nq/French_Intermediate_1.pdf"
+    },
     {
       "label": "2012 · SQA question paper (archived copy) · X063/10/01",
       "href": "https://freeexampapers.com/exam-papers/SQA/Spanish/Int1_Spanish_All_2012.pdf"
@@ -342,6 +422,10 @@
     }
   ],
   "scottish-intermediate-2/biology": [
+    {
+      "label": "SQA course arrangements · December 1999",
+      "href": "https://www.sqa.org.uk/files/nq/Biology_Int2_ed3.pdf"
+    },
     {
       "label": "2013 · SQA question paper (archived copy) · X007/11/02",
       "href": "https://freeexampapers.com/exam-papers/SQA/Biology/Int2_Biology_all_2013.pdf"
@@ -372,6 +456,10 @@
     }
   ],
   "scottish-intermediate-2/biotechnology": [
+    {
+      "label": "SQA course arrangements · June 2002",
+      "href": "https://www.sqa.org.uk/files/nq/BiotechnologyInt2.pdf"
+    },
     {
       "label": "2013 · SQA question paper (archived copy) · X008/11/02",
       "href": "https://freeexampapers.com/exam-papers/SQA/Biotechnology/Int2_Biotechnology_all_2013.pdf"
@@ -435,6 +523,10 @@
   ],
   "scottish-intermediate-2/chemistry": [
     {
+      "label": "SQA course arrangements · June 2002",
+      "href": "https://www.sqa.org.uk/files/nq/ChemistryInt2.pdf"
+    },
+    {
       "label": "2013 · SQA question paper (archived copy) · X012/11/02",
       "href": "https://freeexampapers.com/exam-papers/SQA/Chemistry/Int2_Chemistry_all_2013.pdf"
     }
@@ -483,6 +575,14 @@
   ],
   "scottish-intermediate-2/classical-greek": [
     {
+      "label": "SQA course arrangements · April 2003",
+      "href": "https://www.sqa.org.uk/files/nq/Latin_Classical_Greek_Int2.pdf"
+    },
+    {
+      "label": "SQA course arrangements · November 1999",
+      "href": "https://www.sqa.org.uk/files/nq/C015_11_3rd.pdf"
+    },
+    {
       "label": "2013 · SQA question paper (archived copy) · X015/11/01",
       "href": "https://freeexampapers.com/exam-papers/SQA/Classical-Greek/Int2_Classical-Greek_all_2013.pdf"
     },
@@ -500,6 +600,10 @@
     }
   ],
   "scottish-intermediate-2/classical-studies": [
+    {
+      "label": "SQA course arrangements · December 1999",
+      "href": "https://www.sqa.org.uk/files/nq/Classical%20Studies_Int2_ed3.pdf"
+    },
     {
       "label": "2013 · SQA marking instructions (archived copy)",
       "href": "https://freeexampapers.com/exam-papers/SQA/Classical-Studies/mi_Int2_Classical-Studies_all_2013.pdf"
@@ -539,6 +643,10 @@
   ],
   "scottish-intermediate-2/drama": [
     {
+      "label": "SQA course arrangements · June 2005",
+      "href": "https://www.sqa.org.uk/files/nq/Drama_Int2ed6.pdf"
+    },
+    {
       "label": "SQA course arrangements · June 2006",
       "href": "https://www.sqa.org.uk/files/nq/Drama_Int2.pdf"
     },
@@ -571,6 +679,10 @@
   ],
   "scottish-intermediate-2/english": [
     {
+      "label": "SQA course arrangements · June 2002",
+      "href": "https://www.sqa.org.uk/files/nq/C11512Eng_Int_2.pdf"
+    },
+    {
       "label": "2013 · SQA question paper (archived copy) · X270/11/01",
       "href": "https://freeexampapers.com/exam-papers/SQA/English/Int2_English_all_2013.pdf"
     },
@@ -585,6 +697,10 @@
   ],
   "scottish-intermediate-2/english-for-speakers-of-other-languages": [
     {
+      "label": "SQA course arrangements · May 2007",
+      "href": "https://www.sqa.org.uk/files/nq/English_for_Speakers_of_Other_Languages_Intermediate2.pdf"
+    },
+    {
       "label": "2012 · SQA question paper (archived copy) · X222/11/01",
       "href": "https://freeexampapers.com/exam-papers/SQA/English-for-Speakers-of-Other-Languages/Int2_English-for-Speakers-of-Other-Languages_All_2012.pdf"
     },
@@ -594,6 +710,14 @@
     }
   ],
   "scottish-intermediate-2/french": [
+    {
+      "label": "SQA course arrangements · October 2006",
+      "href": "https://www.sqa.org.uk/files/nq/ModLangC06211_ED6.pdf"
+    },
+    {
+      "label": "SQA course arrangements · November 1999",
+      "href": "https://www.sqa.org.uk/files/nq/french_int2_3ed.pdf"
+    },
     {
       "label": "2013 · SQA question paper (archived copy) · X059/11/01",
       "href": "https://freeexampapers.com/exam-papers/SQA/French/Int2_French_all_2013.pdf"
@@ -622,6 +746,10 @@
     }
   ],
   "scottish-intermediate-2/geography": [
+    {
+      "label": "SQA course arrangements · April 2004",
+      "href": "https://www.sqa.org.uk/files/nq/Geography%20Int%202.pdf"
+    },
     {
       "label": "2013 · SQA marking instructions (archived copy)",
       "href": "https://freeexampapers.com/exam-papers/SQA/Geography/mi_Int2_Geography_all_2013.pdf"
@@ -659,11 +787,23 @@
   ],
   "scottish-intermediate-2/graphic-communication": [
     {
+      "label": "SQA course arrangements · December 1999",
+      "href": "https://www.sqa.org.uk/files/nq/Graphic%20Communication_Int2_ed3.pdf"
+    },
+    {
       "label": "2013 · SQA marking instructions (archived copy)",
       "href": "https://freeexampapers.com/exam-papers/SQA/Graphic-Communication/mi_Int2_Graphic-Communication_all_2013.pdf"
     }
   ],
   "scottish-intermediate-2/history": [
+    {
+      "label": "SQA course arrangements · January 2004",
+      "href": "https://www.sqa.org.uk/files/nq/History_Int2_5th_ed.pdf"
+    },
+    {
+      "label": "SQA course arrangements · June 2002",
+      "href": "https://www.sqa.org.uk/files/nq/HistoryInt2.pdf"
+    },
     {
       "label": "2009 · SQA question paper (archived copy) · X044/201",
       "href": "https://freeexampapers.com/exam-papers/SQA/History/Int2_History_all_2009.pdf"
@@ -676,6 +816,14 @@
     }
   ],
   "scottish-intermediate-2/latin": [
+    {
+      "label": "SQA course arrangements · April 2003",
+      "href": "https://www.sqa.org.uk/files/nq/Latin_Classical_Greek_Int2.pdf"
+    },
+    {
+      "label": "SQA course arrangements · November 1999",
+      "href": "https://www.sqa.org.uk/files/nq/C015_11_3rd.pdf"
+    },
     {
       "label": "SQA course arrangements · October 2006",
       "href": "https://www.sqa.org.uk/files/nq/Latin_Int2.pdf"
@@ -801,6 +949,14 @@
   ],
   "scottish-intermediate-2/physical-education": [
     {
+      "label": "SQA course arrangements · March 2005",
+      "href": "https://www.sqa.org.uk/files/nq/PE_Int2_05.pdf"
+    },
+    {
+      "label": "SQA course arrangements · March 2004",
+      "href": "https://www.sqa.org.uk/files/nq/Physical_Education_Int2.pdf"
+    },
+    {
       "label": "2013 · SQA marking instructions (archived copy)",
       "href": "https://freeexampapers.com/exam-papers/SQA/Physical-Education/mi_Int2_Physical-Education_all_2013.pdf"
     },
@@ -853,6 +1009,10 @@
   ],
   "scottish-intermediate-2/sociology": [
     {
+      "label": "SQA course arrangements · November 1999",
+      "href": "https://www.sqa.org.uk/files/nq/Sociology_Int2_ed3.pdf"
+    },
+    {
       "label": "2013 · SQA marking instructions (archived copy)",
       "href": "https://freeexampapers.com/exam-papers/SQA/Sociology/mi_Int2_Sociology_all_2013.pdf"
     },
@@ -866,6 +1026,14 @@
     }
   ],
   "scottish-intermediate-2/spanish": [
+    {
+      "label": "SQA course arrangements · October 2006",
+      "href": "https://www.sqa.org.uk/files/nq/ModLangC06211_ED6.pdf"
+    },
+    {
+      "label": "SQA course arrangements · November 1999",
+      "href": "https://www.sqa.org.uk/files/nq/french_int2_3ed.pdf"
+    },
     {
       "label": "2012 · SQA question paper (archived copy) · X063/11/01",
       "href": "https://freeexampapers.com/exam-papers/SQA/Spanish/Int2_Spanish_All_2012.pdf"
@@ -905,6 +1073,208 @@
     {
       "label": "2010 · SQA marking instructions (archived copy)",
       "href": "https://freeexampapers.com/exam-papers/SQA/Travel-and-Tourism/mi_Int2_Travel-and-Tourism_all_2010.pdf"
+    }
+  ],
+  "scottish-intermediate-1/accounting": [
+    {
+      "label": "SQA course arrangements · 2004",
+      "href": "https://www.sqa.org.uk/files/nq/Accounting%28Int1%29.pdf"
+    }
+  ],
+  "scottish-intermediate-1/administration": [
+    {
+      "label": "SQA course arrangements · 2005",
+      "href": "https://www.sqa.org.uk/files/nq/Adminstration%28Intermediate1%29.pdf"
+    }
+  ],
+  "scottish-intermediate-1/art-and-design": [
+    {
+      "label": "SQA course arrangements · August 2006",
+      "href": "https://www.sqa.org.uk/files/nq/Art%20%26%20Design%20Int%201%20050506..pdf"
+    }
+  ],
+  "scottish-intermediate-1/biology": [
+    {
+      "label": "SQA course arrangements · December 1999",
+      "href": "https://www.sqa.org.uk/files/nq/Biology_Int1_ed3.pdf"
+    }
+  ],
+  "scottish-intermediate-1/chemistry": [
+    {
+      "label": "SQA course arrangements · December 1999",
+      "href": "https://www.sqa.org.uk/files/nq/Chemistry_Int1_ed3.pdf"
+    }
+  ],
+  "scottish-intermediate-1/geography": [
+    {
+      "label": "SQA course arrangements · April 2004",
+      "href": "https://www.sqa.org.uk/files/nq/Geography%20Int%201.pdf"
+    }
+  ],
+  "scottish-intermediate-1/latin": [
+    {
+      "label": "SQA course arrangements · June 2002",
+      "href": "https://www.sqa.org.uk/files/nq/LatinInt1.pdf"
+    }
+  ],
+  "scottish-intermediate-1/psychology": [
+    {
+      "label": "SQA course arrangements · July 2001",
+      "href": "https://www.sqa.org.uk/files/nq/Psychology_Intermediate_1.pdf"
+    },
+    {
+      "label": "SQA course arrangements · October 2007",
+      "href": "https://www.sqa.org.uk/files/nq/Psychology_Int_1.pdf"
+    }
+  ],
+  "scottish-intermediate-1/religious-moral-and-philosophical-studies": [
+    {
+      "label": "SQA course arrangements · 2005",
+      "href": "https://www.sqa.org.uk/files/nq/RMPS_Int1_Course_Spec.pdf"
+    }
+  ],
+  "scottish-intermediate-2/art-and-design": [
+    {
+      "label": "SQA course arrangements · December 1999",
+      "href": "https://www.sqa.org.uk/files/nq/Art%20and%20Design_Int2_ed3.pdf"
+    }
+  ],
+  "scottish-intermediate-2/information-systems": [
+    {
+      "label": "SQA course arrangements · 2005",
+      "href": "https://www.sqa.org.uk/files/nq/InformationSystems_Int2.pdf"
+    }
+  ],
+  "scottish-intermediate-2/psychology": [
+    {
+      "label": "SQA course arrangements · October 2007",
+      "href": "https://www.sqa.org.uk/files/nq/Psychology_Int_2.pdf"
+    }
+  ],
+  "scottish-intermediate-2/religious-moral-and-philosophical-studies": [
+    {
+      "label": "SQA course arrangements · 2005",
+      "href": "https://www.sqa.org.uk/files/nq/RMPS_Int2_.pdf"
+    }
+  ],
+  "scottish-intermediate-1/russian": [
+    {
+      "label": "SQA course arrangements · November 2008",
+      "href": "https://www.sqa.org.uk/files/nq/ModLang_C06210_ED8.pdf"
+    },
+    {
+      "label": "SQA course arrangements · March 2001",
+      "href": "https://www.sqa.org.uk/files/nq/French_Intermediate_1.pdf"
+    }
+  ],
+  "scottish-intermediate-1/chinese-languages": [
+    {
+      "label": "SQA course arrangements · November 2008",
+      "href": "https://www.sqa.org.uk/files/nq/ModLang_C06210_ED8.pdf"
+    }
+  ],
+  "scottish-intermediate-2/german": [
+    {
+      "label": "SQA course arrangements · October 2006",
+      "href": "https://www.sqa.org.uk/files/nq/ModLangC06211_ED6.pdf"
+    },
+    {
+      "label": "SQA course arrangements · November 1999",
+      "href": "https://www.sqa.org.uk/files/nq/french_int2_3ed.pdf"
+    }
+  ],
+  "scottish-intermediate-2/italian": [
+    {
+      "label": "SQA course arrangements · October 2006",
+      "href": "https://www.sqa.org.uk/files/nq/ModLangC06211_ED6.pdf"
+    },
+    {
+      "label": "SQA course arrangements · November 1999",
+      "href": "https://www.sqa.org.uk/files/nq/french_int2_3ed.pdf"
+    }
+  ],
+  "scottish-intermediate-2/russian": [
+    {
+      "label": "SQA course arrangements · October 2006",
+      "href": "https://www.sqa.org.uk/files/nq/ModLangC06211_ED6.pdf"
+    },
+    {
+      "label": "SQA course arrangements · November 1999",
+      "href": "https://www.sqa.org.uk/files/nq/french_int2_3ed.pdf"
+    }
+  ],
+  "scottish-access-3/french": [
+    {
+      "label": "SQA course arrangements · October 2007",
+      "href": "https://www.sqa.org.uk/files/nq/ModLangC24809_ED4.pdf"
+    },
+    {
+      "label": "SQA course arrangements · November 2008",
+      "href": "https://www.sqa.org.uk/files/nq/ModLang_C24809_ED5.pdf"
+    }
+  ],
+  "scottish-access-3/italian": [
+    {
+      "label": "SQA course arrangements · October 2007",
+      "href": "https://www.sqa.org.uk/files/nq/ModLangC24809_ED4.pdf"
+    },
+    {
+      "label": "SQA course arrangements · November 2008",
+      "href": "https://www.sqa.org.uk/files/nq/ModLang_C24809_ED5.pdf"
+    }
+  ],
+  "scottish-access-3/spanish": [
+    {
+      "label": "SQA course arrangements · October 2007",
+      "href": "https://www.sqa.org.uk/files/nq/ModLangC24809_ED4.pdf"
+    },
+    {
+      "label": "SQA course arrangements · November 2008",
+      "href": "https://www.sqa.org.uk/files/nq/ModLang_C24809_ED5.pdf"
+    }
+  ],
+  "scottish-access-3/chinese-languages": [
+    {
+      "label": "SQA course arrangements · October 2007",
+      "href": "https://www.sqa.org.uk/files/nq/ModLangC24809_ED4.pdf"
+    },
+    {
+      "label": "SQA course arrangements · November 2008",
+      "href": "https://www.sqa.org.uk/files/nq/ModLang_C24809_ED5.pdf"
+    }
+  ],
+  "scottish-access-3/biology": [
+    {
+      "label": "SQA course arrangements · November 1999",
+      "href": "https://www.sqa.org.uk/files/nq/Biology_Access3.pdf"
+    }
+  ],
+  "scottish-access-3/chemistry": [
+    {
+      "label": "SQA course arrangements · November 1999",
+      "href": "https://www.sqa.org.uk/files/nq/Chemistry_Access3.pdf"
+    }
+  ],
+  "scottish-access-3/english": [
+    {
+      "label": "SQA course arrangements · June 2002",
+      "href": "https://www.sqa.org.uk/files/nq/EnglishAcc3.pdf"
+    }
+  ],
+  "scottish-access-2/computing-studies": [
+    {
+      "label": "SQA course arrangements · August 2009",
+      "href": "https://www.sqa.org.uk/files/nq/Computing_Studies_Access%202.pdf"
+    }
+  ],
+  "scottish-intermediate-1/economics": [
+    {
+      "label": "SQA course arrangements · December 1999 (third edition)",
+      "href": "https://www.sqa.org.uk/files/nq/Economics_Int1_ed3.pdf"
+    },
+    {
+      "label": "SQA course arrangements · valid for 2009 and 2010 diets only",
+      "href": "https://www.sqa.org.uk/files/nq/Economics__Int1_valid_until_July_2010_only.pdf"
     }
   ]
 }

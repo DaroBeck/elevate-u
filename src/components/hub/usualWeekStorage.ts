@@ -33,12 +33,18 @@ export function useUsualWeek(userId: string) {
   const timetable = useSyncExternalStore(subscribe, read, empty);
   const save = useCallback((next: UsualWeek) => {
     try {
+      const raw=window.localStorage.getItem(key);
+      if(raw!==null){const previous:unknown=JSON.parse(raw);if(!previous||typeof previous!=="object"||Array.isArray(previous)||!("slots" in previous)||!Array.isArray(previous.slots))return false;}
+      // A stale form or import must not overwrite a timetable changed in another tab.
+      if(snapshot(key)!==timetable)return false;
       const clean = parseUsualWeek(JSON.stringify(next));
-      if (clean.slots.length !== next.slots.length || clean.mode !== next.mode) return false;
+      if (clean.slots.length !== next.slots.length || clean.mode !== next.mode || clean.cycleLength!==next.cycleLength ||
+        (clean.terms?.length??0)!==(next.terms?.length??0)||(clean.holidays?.length??0)!==(next.holidays?.length??0)||(clean.exceptions?.length??0)!==(next.exceptions?.length??0)) return false;
+      if(window.localStorage.getItem(key)!==raw)return false;
       window.localStorage.setItem(key, JSON.stringify(clean));
       window.dispatchEvent(new Event(changed));
       return true;
     } catch { return false; }
-  }, [key]);
+  }, [key,timetable]);
   return { timetable, save };
 }

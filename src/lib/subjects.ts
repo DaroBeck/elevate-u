@@ -818,6 +818,26 @@ const curatedBoardSubjects: Partial<Record<string, Set<string>>> = {
   "eduqas/a-level": new Set(EDUQAS_ASA_SUBJECTS),
 };
 
+// Keep board identity (the URL code) independent of its student-facing label.
+export function internationalExamBoardRank(level: Level, code: string): number {
+  const internationalLevel = level === "igcse" || level === "as-level" || level === "a-level";
+  if (!internationalLevel) return 0;
+  if (code === "edexcel-ial" || (level === "igcse" && code === "edexcel")) return 1;
+  if (code === "cambridge") return 2;
+  if (code === "oxfordaqa") return 3;
+  return 0;
+}
+
+function standardExamBoardOptions(level: Level, boards: ExamBoard[]): ExamBoard[] {
+  const labels = ["", "International Edexcel", "International Cambridge", "International Oxford AQA"];
+  return boards
+    .map(board => {
+      const rank = internationalExamBoardRank(level, board.code);
+      return rank ? { ...board, name: labels[rank] } : board;
+    })
+    .sort((a, b) => internationalExamBoardRank(level, a.code) - internationalExamBoardRank(level, b.code));
+}
+
 export function examBoardsFor(level: Level, subjectName: string): ExamBoard[] {
   // IB uses SL/HL (or "core") in the board slot, chosen per subject.
   const slug = slugify(subjectName);
@@ -867,7 +887,7 @@ export function examBoardsFor(level: Level, subjectName: string): ExamBoard[] {
     .flatMap((board) => variants?.[board.code] ?? [board]);
   const options = new Map(boards.map(board => [board.code, board]));
   for (const row of extra) if (!options.has(row.board.code)) options.set(row.board.code, row.board);
-  return [...options.values()].filter(active);
+  return standardExamBoardOptions(level, [...options.values()].filter(active));
 }
 
 export const OTHER_SUBJECTS_LABEL = "Other Subjects";

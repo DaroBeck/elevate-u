@@ -6,14 +6,14 @@ export const canopyActivities = {
 export type StudyActivity = keyof typeof canopyActivities;
 export type StudyLog = {
   id:string; subject:string; activity:StudyActivity; detail:string; shared:boolean; source:"timer"|"manual";
-  seconds:number; startedAt:string; runningAt:string|null; completedAt:string|null;
+  seconds:number; outcome?:string; startedAt:string; runningAt:string|null; completedAt:string|null;
 };
-export type StudyFeedItem = Omit<StudyLog,"detail"|"shared"> & { seat:number; you:boolean; kudos:number; cheered:boolean };
+export type StudyFeedItem = Omit<StudyLog,"detail"|"shared"|"outcome"> & { seat:number; you:boolean; kudos:number; cheered:boolean };
 export type StudyWeekRow = {day:string;subject:string;seconds:number};
 export type StudyWeek = {startsOn:string;offset:number;rows:StudyWeekRow[]};
 export type StudyGoal = {subject:string;sessions:number};
 export type GroupStudy = {
-  custom:string[]; mine: StudyLog[]; open:StudyLog|null; openGroup:{id:string;name:string}|null; feed: StudyFeedItem[];
+  reflectionAvailable?:boolean; custom:string[]; mine: StudyLog[]; open:StudyLog|null; openGroup:{id:string;name:string}|null; feed: StudyFeedItem[];
   totals:{seat:number;you:boolean;today:number;week:number;active:boolean;goalCount:number}[]; today:number; week:number; studyWeek:StudyWeek; goal:StudyGoal|null; canManageGoal:boolean; serverTime:number;
 };
 export function activityKind(value:unknown): value is StudyActivity {

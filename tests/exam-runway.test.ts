@@ -15,7 +15,7 @@ test("official data maps each id to exactly one real course and final publisher 
     const subject=resolveSubjectForLevel(level as Level,slug);
     assert.ok(subject&&examBoardsFor(level as Level,subject).some(b=>b.code===board),r.subjectPath);
     const source=verified.sources[r.source as keyof typeof verified.sources];
-    assert.match(source,/^https:\/\/(www\.aqa\.org\.uk|www\.ocr\.org\.uk|qualifications\.pearson\.com)\//);
+    assert.match(source,/^https:\/\/(www\.aqa\.org\.uk|www\.ocr\.org\.uk|qualifications\.pearson\.com|www\.sqa\.org\.uk|apstudents\.collegeboard\.org)\//);
     assert.equal(cleanExam({...r,done:[]})?.date,r.date);
   }
 });

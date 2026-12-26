@@ -18,14 +18,14 @@ export type PenColour = keyof typeof penColours;
 export type HighlighterColour = keyof typeof highlighterColours;
 
 export type HandwritingStroke =
-  | { id: string; tool: "pen"; colour: PenColour; size: number; pts: number[] }
+  | { id: string; tool: "pen"; colour: PenColour; size: number; pts: number[]; shape?:Exclude<HandwritingShape,"freehand"> }
   | { id: string; tool: "highlighter"; colour: HighlighterColour; size: number; pts: number[] };
 export type Handwriting = { v: 1; height: number; strokes: HandwritingStroke[] };
 
 export const emptyHandwriting = (): Handwriting => ({ v: 1, height: handwritingPage.minHeight, strokes: [] });
 
 export function handwritingKey(scope: string, noteId: string) {
-  return `elevateu:notebook-handwriting:v1:${scope.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 80) || "visitor"}:${noteId.replace(/[^A-Za-z0-9-]/g, "").slice(0, 60)}`;
+  return `elevateu:notebook-handwriting:v1:${encodeURIComponent(scope || "visitor")}:${encodeURIComponent(noteId)}`;
 }
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
@@ -37,9 +37,10 @@ export function parseHandwriting(raw: string | null): Handwriting {
     const value = JSON.parse(raw);
     if (!value || value.v !== 1 || !Array.isArray(value.strokes)) return emptyHandwriting();
     const strokes: HandwritingStroke[] = [];
+    const ids=new Set<string>();
     let total = 0;
     for (const s of value.strokes.slice(0, handwritingLimits.strokes)) {
-      if (!s || typeof s.id !== "string" || !/^[A-Za-z0-9-]{1,40}$/.test(s.id) || !Array.isArray(s.pts)) continue;
+      if (!s || typeof s.id !== "string" || !/^[A-Za-z0-9-]{1,40}$/.test(s.id) || !Array.isArray(s.pts)||ids.has(s.id)) continue;
       const okColour = s.tool === "pen" ? Object.hasOwn(penColours, s.colour) : s.tool === "highlighter" ? Object.hasOwn(highlighterColours, s.colour) : false;
       if (!okColour || !Number.isFinite(s.size)) continue;
       const pts: number[] = [];
@@ -49,12 +50,59 @@ export function parseHandwriting(raw: string | null): Handwriting {
         pts.push(Math.round(clamp(x, 0, handwritingPage.width) * 10) / 10, Math.round(clamp(y, 0, handwritingPage.maxHeight) * 10) / 10, Math.round(clamp(p, 0, 100)));
       }
       if (!pts.length || total + pts.length / 3 > handwritingLimits.points) continue;
-      total += pts.length / 3;
-      strokes.push({ id: s.id, tool: s.tool, colour: s.colour, size: clamp(s.size, 1, 48), pts } as HandwritingStroke);
+      total += pts.length / 3;ids.add(s.id);
+      strokes.push({ id: s.id, tool: s.tool, colour: s.colour, size: clamp(s.size, 1, 48), pts, ...(s.tool==="pen"&&handwritingShapes.includes(s.shape)&&s.shape!=="freehand"?{shape:s.shape}:{}) } as HandwritingStroke);
     }
     const height = Number.isFinite(value.height) ? clamp(value.height, handwritingPage.minHeight, handwritingPage.maxHeight) : handwritingPage.minHeight;
-    return { v: 1, height, strokes };
+    return { v: 1, height:Math.min(handwritingPage.maxHeight,Math.max(height,Math.ceil(inkBottom(strokes)))), strokes };
   } catch { return emptyHandwriting(); }
+}
+
+/** Backup manifests must never silently turn malformed handwriting into an empty page. */
+export function portableHandwriting(value:unknown):Handwriting|undefined{
+  if(!value||typeof value!=="object")return;
+  const raw=value as Record<string,unknown>;
+  if(raw.v!==1||!Array.isArray(raw.strokes)||raw.strokes.length>handwritingLimits.strokes||typeof raw.height!=="number"||!Number.isFinite(raw.height))return;
+  const entries=raw.strokes;
+  const data=parseHandwriting(JSON.stringify(value));
+  if(data.strokes.length!==entries.length||data.strokes.some((stroke,i)=>stroke.pts.length!==(entries[i] as {pts?:unknown[]}).pts?.length))return;
+  return data;
+}
+export type HandwritingShape="freehand"|"line"|"rectangle"|"ellipse"|"triangle";
+export const handwritingShapes:readonly HandwritingShape[]=["freehand","line","rectangle","ellipse","triangle"];
+/** Geometric guides become ordinary editable ink strokes; no proprietary shape format. */
+export function handwritingShapePoints(shape:Exclude<HandwritingShape,"freehand">,start:readonly [number,number],end:readonly [number,number],constrain=false):number[]{
+  const sx=clamp(start[0],0,handwritingPage.width),sy=clamp(start[1],0,handwritingPage.maxHeight);
+  let ex=clamp(end[0],0,handwritingPage.width),ey=clamp(end[1],0,handwritingPage.maxHeight);
+  if(constrain&&shape==="line"){
+    const angle=Math.round(Math.atan2(ey-sy,ex-sx)/(Math.PI/4))*Math.PI/4;
+    const d=Math.hypot(ex-sx,ey-sy); ex=sx+d*Math.cos(angle);ey=sy+d*Math.sin(angle);
+  }else if(constrain){
+    const d=Math.min(Math.abs(ex-sx),Math.abs(ey-sy));
+    ex=sx+Math.sign(ex-sx)*d;ey=sy+Math.sign(ey-sy)*d;
+  }
+  ex=clamp(ex,0,handwritingPage.width);ey=clamp(ey,0,handwritingPage.maxHeight);
+  if(Math.hypot(ex-sx,ey-sy)<1)return [sx,sy,78];
+  const point=(x:number,y:number)=>[x,y,78];
+  if(shape==="line")return [...point(sx,sy),...point(ex,ey)];
+  const left=Math.min(sx,ex),right=Math.max(sx,ex),top=Math.min(sy,ey),bottom=Math.max(sy,ey);
+  if(shape==="rectangle")return [...point(left,top),...point(right,top),...point(right,bottom),...point(left,bottom),...point(left,top)];
+  if(shape==="triangle")return [...point((left+right)/2,top),...point(right,bottom),...point(left,bottom),...point((left+right)/2,top)];
+  const cx=(left+right)/2,cy=(top+bottom)/2,rx=(right-left)/2,ry=(bottom-top)/2;
+  return Array.from({length:49},(_,i)=>{const angle=i/48*2*Math.PI;return point(cx+rx*Math.cos(angle),cy+ry*Math.sin(angle));}).flat();
+}
+export function recolourHandwriting(strokes:readonly HandwritingStroke[],selected:ReadonlySet<string>,pen:PenColour,highlighter:HighlighterColour){
+  return strokes.map(stroke=>selected.has(stroke.id)?stroke.tool==="pen"?{...stroke,colour:pen}:{...stroke,colour:highlighter}:stroke);
+}
+export function scaleHandwritingSelection(strokes:readonly HandwritingStroke[],selected:ReadonlySet<string>,scale:number):HandwritingStroke[]{
+  const bounds=selectionBox(strokes,selected);
+  if(!bounds||!Number.isFinite(scale)||scale<=0)return [...strokes];
+  const cx=bounds.x+bounds.width/2,cy=bounds.y+bounds.height/2;
+  return strokes.map(stroke=>{
+    if(!selected.has(stroke.id))return stroke;
+    const pts=stroke.pts.slice();for(let i=0;i<pts.length;i+=3){pts[i]=f(clamp(cx+(pts[i]-cx)*scale,0,handwritingPage.width));pts[i+1]=f(clamp(cy+(pts[i+1]-cy)*scale,0,handwritingPage.maxHeight));}
+    return {...stroke,pts,size:clamp(stroke.size*scale,1,48)};
+  });
 }
 
 export function pointCount(strokes: readonly HandwritingStroke[]) {

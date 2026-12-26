@@ -1,3 +1,5 @@
+import {cleanPlanting,type Planting} from "./focusPlant";
+import {addInterval,cleanIntervals,type FocusInterval} from "./focusTracking";
 import { cleanFocusDetails, type FocusDetails } from "./focusDetails";
 import { parsePlanResource } from "./planResourceLinks";
 import { dateKey, dayAt, parsePlanner, type PlannerEntry } from "./studyPlanner";
@@ -8,10 +10,10 @@ export const plannerStorageKey = (owner: string) => "elevateu:study-planner:v1:"
 export const plannerChanged = "elevateu:study-planner";
 export const plannedRunKey = (owner: string) => "elevateu:planned-study:v1:" + owner;
 export const plannedStudyChanged = "elevateu:planned-study";
-export type PlannedReceipt = { endedAt: number; seconds: number };
+export type PlannedReceipt = { endedAt: number; seconds: number; intervals?:FocusInterval[] };
 export type PlannedRun = {
   id: string; block: PlannerEntry; details?: FocusDetails; examDates: string[];
-  deadline: number | null; remainingMs: number; receipt?: PlannedReceipt;
+  deadline: number | null; remainingMs: number; receipt?: PlannedReceipt; intervals?:FocusInterval[]; planting?:Planting;
 };
 
 export function plannedPaperKey(block: PlannerEntry): string | undefined {
@@ -42,9 +44,10 @@ export function parsePlannedRun(raw: string | null): PlannedRun | undefined {
       typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(+dayAt(date)) && dateKey(dayAt(date)) === date).slice(0, 360))] : [];
     const receipt = row.receipt && Number.isSafeInteger(row.receipt.endedAt) && row.receipt.endedAt > 0 &&
       Number.isInteger(row.receipt.seconds) && row.receipt.seconds >= 0 && row.receipt.seconds <= 108_000 ? {
-        endedAt: row.receipt.endedAt, seconds: row.receipt.seconds,
+        endedAt: row.receipt.endedAt, seconds: row.receipt.seconds, ...(cleanIntervals(row.receipt.intervals)?{intervals:cleanIntervals(row.receipt.intervals)}:{}),
       } : undefined;
-    return {id: row.id, block, details, examDates, deadline: row.deadline, remainingMs: row.remainingMs, receipt};
+    const planting=cleanPlanting(row.planting);
+    return {id: row.id, block, details, examDates, deadline: row.deadline, remainingMs: row.remainingMs, receipt,...(planting&&planting.goalMs===block.duration*60000&&!plannedPaperKey(block)?{planting}:{}),...(cleanIntervals(row.intervals)?{intervals:cleanIntervals(row.intervals)}:{})};
   } catch { return; }
 }
 
@@ -53,7 +56,7 @@ export function plannedRemaining(run: PlannedRun, now: number) {
 }
 
 export function pausePlannedClock(run: PlannedRun, now: number): PlannedRun {
-  return run.deadline === null ? run : {...run, deadline: null, remainingMs: plannedRemaining(run, now)};
+  return run.deadline === null ? run : {...run, deadline: null, remainingMs: plannedRemaining(run, now),intervals:addInterval(run.intervals,run.deadline-run.remainingMs,Math.max(run.deadline-run.remainingMs,Math.min(now,run.deadline)))};
 }
 
 export function resumePlannedClock(run: PlannedRun, now: number): PlannedRun {
@@ -61,7 +64,8 @@ export function resumePlannedClock(run: PlannedRun, now: number): PlannedRun {
 }
 
 export function plannedFocusReceipt(run: PlannedRun, now: number): PlannedReceipt {
-  return {endedAt: run.deadline === null ? now : Math.min(now, run.deadline), seconds: Math.floor((run.block.duration * 60_000 - plannedRemaining(run, now)) / 1000)};
+  const intervals=run.deadline===null?run.intervals:addInterval(run.intervals,run.deadline-run.remainingMs,Math.max(run.deadline-run.remainingMs,Math.min(now,run.deadline)));
+  return {endedAt: run.deadline === null ? now : Math.min(now, run.deadline), seconds: Math.floor((run.block.duration * 60_000 - plannedRemaining(run, now)) / 1000),...(intervals?{intervals}:{})};
 }
 
 export function matchPlannedPaper(run: PlannedRun | undefined, params: URLSearchParams, coursePath: string) {

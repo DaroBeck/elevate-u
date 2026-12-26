@@ -1,0 +1,37 @@
+.scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--plot-grass);
+  border: 1px solid var(--plot-edge);
+  border-radius: 1.1rem;
+  padding: clamp(4.4rem, 16vw, 7.4rem) max(.6rem, 3%) 1rem;
+}
+.landscape { display: block; position: absolute; inset: 0 0 auto; width: 100%; height: 8.8rem; z-index: -1; }
+.sign { position: absolute; top: .65rem; left: .65rem; display: flex; align-items: center; gap: .35rem; padding: .5rem .7rem; font-weight: 700; font-size: .75rem; color: #354d3b; background: #fffcecdb; border-radius: .65rem; box-shadow: 0 2px 4px #3f53452a; }
+.plot { position: relative; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 3px; width: min(100%,31rem); margin: 0 auto; border: 5px solid var(--plot-soil); border-radius: .8rem; padding: 3px; background: var(--plot-edge); box-shadow: 0 5px 0 #7a6449, 0 12px 15px #30482e32; }
+.cell { position: relative; display: grid; place-items: center; aspect-ratio: 1.15; min-height: 44px; min-width: 0; padding: 0; border-radius: .35rem; background: var(--plot-grass); border: 1px solid color-mix(in srgb, var(--plot-edge) 75%, transparent); color: #365d36; overflow: hidden; transition: box-shadow .12s ease, background .12s ease; }
+.cell:nth-child(even) { background: var(--plot-other); }
+.cell[data-placement="true"][data-empty="true"] { border: 1px dashed #477e43; }
+.cell[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #6c4e93; background: #e4d9c8; }
+.cell:hover:not(:disabled), .cell:focus-visible { outline: 2px solid #37583f; outline-offset: -2px; z-index: 1; }
+.cell:focus-visible { box-shadow: inset 0 0 0 4px #fcfae2; }
+.grassMark { position: absolute; bottom: .12rem; left: .2rem; font-size: .8rem; opacity: .45; user-select: none; }
+.art { position: relative; width: 94%; height: 100%; pointer-events: none; filter: drop-shadow(0 2px 1px #26402b24); }
+.banner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem; border-radius: .9rem; color: #304f3c; background: linear-gradient(115deg, #e8ecd8, #d7e7cd); border: 1px solid #c4d9b5; }
+.specimen { background: linear-gradient(#e5efe0,#cfdbb6); border-radius: .7rem; }
+.bed { display:flex; align-items:center; min-height: 3rem; border-radius: .7rem; background: linear-gradient(#e4ecd9 50%,#dfccad 50%); }
+@media(max-width: 420px){.scene {padding-inline: .45rem;} .plot{border-width:3px;gap:2px;} .cell{aspect-ratio: auto; min-height:45px;} .art{max-height: 3.1rem;} }
+@media(prefers-reduced-motion: reduce){.cell{transition:none;}}
+.studioHeading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:1.1rem; padding:clamp(1rem,3vw,1.6rem); border:1px solid #bfd0b3; border-radius:1rem; background:radial-gradient(ellipse at 100% 100%,#c6dbb5 0%,transparent 60%),linear-gradient(130deg,#ebeddb,#dce8cf); color:#31503d; }
+.metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem; width:min(100%,25rem); }
+.metrics div { display:grid; align-content:start; min-width:0; text-align:center; gap:.2rem; padding:.5rem .3rem; border:1px solid #c1cfb8; background:#fffbeacc; border-radius:.65rem; }
+.metrics strong { font-size:clamp(.95rem,2.4vw,1.25rem); line-height:1.2; white-space:nowrap; }
+.metrics span { font-size:.65rem; font-weight:600; }
+.inventoryShelf { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem; max-height:33rem; overflow-y:auto; padding:.3rem; margin:.5rem -.15rem 0; scrollbar-gutter:stable; }
+.scene[data-light="golden"] { --plot-other:color-mix(in srgb,var(--plot-grass) 83%,#d5a66a)!important; }
+.scene[data-light="night"] .plot { background:color-mix(in srgb,var(--plot-edge) 80%,#48566c); }
+.scene[data-light="night"] .cell { background:color-mix(in srgb,var(--plot-grass) 76%,#7591a2); }
+.scene[data-light="night"] .cell:nth-child(even) { background:color-mix(in srgb,var(--plot-other) 75%,#607e8d); }
+.plot:focus-visible { outline:3px solid #5c7950; outline-offset:4px; }
+@media(max-width:650px){ .inventoryShelf{max-height:20rem;grid-template-columns:repeat(3,minmax(0,1fr));} }

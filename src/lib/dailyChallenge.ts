@@ -7,14 +7,14 @@ import { officialPaperLink } from "./studyWorkspace";
 export type DailyLane="warm-up"|"stretch";
 export const dailyLanes=[["warm-up","Warm-up",10],["stretch","Stretch",20]] as const;
 type OriginalQuestion={kind:"original";id:string;prompt:string;options:string[];correct:number;explanation:string;max:number};
-type SourceQuestion={kind:"source";id:string;prompt:string;question:string;scheme:string;max:number;tier?:string;objective?:BankObjectiveKey};
+type SourceQuestion={kind:"source";id:string;prompt:string;question:string;scheme:string;max:number;tier?:string;paperCode?:string;sitting?:string;twin?:{questionPdf?:string};objective?:BankObjectiveKey};
 export type DailyQuestion=OriginalQuestion|SourceQuestion;
 export type DailyResult={id:string;awarded:number;max:number;choices:number[];method:"checked"|"self"};
 export type DailyLedger=Record<string,DailyResult>;
 export const emptyLedger:DailyLedger={};
 const dayFormat=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"});
 const dayMatch=/^20\d{2}-\d{2}-\d{2}$/;
-const routeMatch=/^\/(gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+$/;
+const routeMatch=/^\/(gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]+\/[a-z0-9-]+$/;
 export function dailyDate(timestamp:number) {
   const parts=dayFormat.formatToParts(timestamp);
   return ["year","month","day"].map(type=>parts.find(p=>p.type===type)?.value).join("-");
@@ -51,7 +51,7 @@ function buildPool(route:string,lane:DailyLane) {
     seen.add(identity);
     const objective=row.objective&&checkBankChoices(row.objective,row.objective.answers,row.marks)?row.objective:undefined;
     pool.push({kind:"source",id:row.id,prompt:`${row.sitting} · ${row.paperLabel} · Question ${row.ref}`,
-      question:url.href,scheme:scheme.href,max:row.marks,tier:row.tier,objective});
+      question:url.href,scheme:scheme.href,max:row.marks,tier:row.tier,paperCode:row.paperCode,sitting:row.sitting,twin:row.twin,objective});
   }
   // Freeze order for this pool by course and lane, then rotate daily. No
   // account ID, device time zone, other pinned subject, or session is a seed.

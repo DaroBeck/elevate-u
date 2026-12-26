@@ -166,6 +166,10 @@
     ],
     "History": [
       {
+        "label": "SQA course arrangements · November 1999",
+        "href": "https://www.sqa.org.uk/files/nq/HistoryH4th.pdf"
+      },
+      {
         "label": "SQA course arrangements · March 2007",
         "href": "https://www.sqa.org.uk/files/nq/History_Higher.pdf"
       }
@@ -220,6 +224,64 @@
       {
         "label": "SQA course arrangements · March 2001",
         "href": "https://www.sqa.org.uk/files/nq/Spanish_Higher.pdf"
+      }
+    ],
+    "Biology": [
+      {
+        "label": "SQA course arrangements · December 1999",
+        "href": "https://www.sqa.org.uk/files/nq/Biology_Higher_ed4.pdf"
+      }
+    ],
+    "Physics": [
+      {
+        "label": "SQA course arrangements · June 2002",
+        "href": "https://www.sqa.org.uk/files/nq/PhysicsH5th.pdf"
+      },
+      {
+        "label": "SQA course arrangements · May 1999",
+        "href": "https://www.sqa.org.uk/files/nq/Physics_Higher_ed4.pdf"
+      }
+    ],
+    "Chemistry": [
+      {
+        "label": "SQA course arrangements · December 1999",
+        "href": "https://www.sqa.org.uk/files/nq/Chemistry_Higher_ed4.pdf"
+      }
+    ],
+    "Geography": [
+      {
+        "label": "SQA course arrangements · 2004",
+        "href": "https://www.sqa.org.uk/files/nq/Geography%28H%29.pdf"
+      }
+    ],
+    "Music": [
+      {
+        "label": "SQA course arrangements · March 2002",
+        "href": "https://www.sqa.org.uk/files/nq/C09112.pdf"
+      }
+    ],
+    "Economics": [
+      {
+        "label": "SQA course arrangements · December 1999",
+        "href": "https://www.sqa.org.uk/files/nq/Economic_Higher_ed4.pdf"
+      }
+    ],
+    "Classical Studies": [
+      {
+        "label": "SQA course arrangements · December 1999",
+        "href": "https://www.sqa.org.uk/files/nq/Classical%20Studies_Higher_ed4.pdf"
+      }
+    ],
+    "Home Economics: Health and Food Technology": [
+      {
+        "label": "SQA course arrangements · September 2006",
+        "href": "https://www.sqa.org.uk/files/nq/HE_Health_and_Food_Technology_Higher.pdf"
+      }
+    ],
+    "Electrical Engineering": [
+      {
+        "label": "SQA course arrangements · December 1999 (third edition; C026 12)",
+        "href": "https://www.sqa.org.uk/files/nq/Electrical%20Engineering_Higher_ed3.pdf"
       }
     ]
   }

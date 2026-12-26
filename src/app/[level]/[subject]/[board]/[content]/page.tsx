@@ -62,11 +62,14 @@ import { getMembershipStatus, getRevisionNotesAccess } from "@/lib/membership.se
 import { flattenSubtopics, noteIndicesForChoice, revisionReaderData } from "@/lib/revisionNotes";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { RevisionNotesView } from "@/components/revision/RevisionNotesView";
+import bankStyles from "@/components/topical/QuestionBankFoundation.module.css";
 import { QuestionBankFoundation } from "@/components/topical/QuestionBankFoundation";
 import { getCourseOverview } from "@/lib/courseOverview";
 import { buildBankOutline, buildBankPaperFilters, buildBankQuestionStyles } from "@/lib/questionBank";
 import { getRolloutQuestionRefs } from "@/lib/questionBankRollout";
 import { getIndexedQuestionRefs, hasIndexedQuestions } from "@/lib/questionBankIndexed";
+import { enrichBankPaperMetadata } from "@/lib/questionBankPaper";
+import { packQuestionRefs } from "@/lib/questionBankWire";
 import { getQuestionBankPilot } from "@/lib/questionBankPilot";
 import { getBankSpecificationDetails } from "@/lib/questionBankSpecDetails";
 import { TopicPracticeCatalogue } from "@/components/topical/TopicPracticeCatalogue";
@@ -195,7 +198,11 @@ export default async function SubjectContentPage({
     : legacyErasFor(bankFullArchive.legacySpecs ?? [], bankArchive.filter(paper => paper.legacy));
   // Legacy-specification questions go under the archive's era for their specification.
   const eraOf = (spec: string) => archiveEras.find(era => era.matches({ legacySpec: spec } as PastPaper))?.id ?? "legacy";
-  const bankRefs = allBankRefs.map(q => q.legacySpec ? { ...q, era: eraOf(q.legacySpec) } : q);
+  const bankEraRefs = allBankRefs.map(q => q.legacySpec ? { ...q, era: eraOf(q.legacySpec) } : q);
+  // AS companion banks may be merged into an A Level route. Their own archive
+  // is included only for matching the exact source component.
+  const bankMetadataArchive = isQuestionBank && bankAs ? [...bankArchive, ...(getPastPapers("as-level", subject, board)?.papers ?? []).map(p => ({ ...p, qualificationLevel: "as-level" as const }))] : bankArchive;
+  const bankRefs = isQuestionBank ? enrichBankPaperMetadata(bankEraRefs, bankMetadataArchive, studySubject.path) : bankEraRefs;
   const currentBankRefs = allBankRefs.filter(q => !q.legacySpec);
   const bankLegacyEras = !bankFullArchive ? [] : usesFsmqLegacyPeriods(`${level}/${subject}/${board}`)
     ? fsmqLegacyPeriods.map(({ id, label }) => ({ id, label }))
@@ -248,7 +255,7 @@ export default async function SubjectContentPage({
   const setupSpecs = [...new Map((getCourseOverview(level, subject, board) ?? []).filter(v => v.code).map(v => [v.code, { code: v.code, name: v.name }])).values()];
 
   return (
-    <div className="mx-auto grid max-w-[90rem] gap-5 px-4 pt-8 pb-28 sm:px-6 sm:pt-12 xl:pb-12 xl:grid-cols-[13.5rem_minmax(0,1fr)] xl:gap-7">
+    <div className={`mx-auto grid max-w-[90rem] gap-5 px-4 pt-8 pb-28 sm:px-6 sm:pt-12 xl:pb-12 xl:grid-cols-[13.5rem_minmax(0,1fr)] xl:gap-7 ${isQuestionBank?bankStyles.focusPage:""}`}>
       <Suspense fallback={null}><SubjectResourceNavigation
         coursePath={studySubject.path}
         courseName={subjectName}
@@ -259,7 +266,7 @@ export default async function SubjectContentPage({
         ap={level === "ap"}
         hasArchiveFilters={Boolean(displayedArchive?.papers.length)}
       /></Suspense>
-      <div className="min-w-0">
+      <div className="min-w-0" data-qbank-course-content={isQuestionBank?true:undefined}>
         <SubjectPageHeading resource levelHref={`/${level}`} levelLabel={levelLabel} courseHref={studySubject.path}
           courseName={level === "ap" ? subjectName : `${subjectName} · ${examBoard.name}`}
           title={displayLabel} description={isPastPapers ? "" : contentType.description}
@@ -298,7 +305,7 @@ export default async function SubjectContentPage({
             level={level}
             hasAs={bankAs}
             subjectPath={studySubject.path}
-            questionRefs={bankRefs}
+            questionRefs={packQuestionRefs(bankRefs)}
             questionStyles={buildBankQuestionStyles(subject, bankCourses, bankArchive)}
             {...buildBankPaperFilters(bankArchive, `${level}/${subject}/${board}`, bankCourses)}
           />

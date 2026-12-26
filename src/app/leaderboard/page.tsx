@@ -1,4 +1,8 @@
 import { Trophy } from "lucide-react";
+import Link from "next/link";
+import { StudyLeaguePanel } from "@/components/rewards/StudyLeaguePanel";
+import { isClerkConfigured } from "@/lib/clerk";
+import { isPreviewDeployment } from "@/lib/siteDiscovery";
 import type { Metadata } from "next";
 import { currentUser } from "@clerk/nextjs/server";
 import { getLeaderboard } from "@/lib/masteryStore";
@@ -12,9 +16,13 @@ const MEDALS = ["🥇", "🥈", "🥉"];
 export default async function LeaderboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ timeframe?: string; subject?: string }>;
+  searchParams: Promise<{ timeframe?: string; subject?: string; board?:string }>;
 }) {
   const sp = await searchParams;
+  const study = sp.board === "study";
+  const tabs = <nav aria-label="Leaderboard boards" className="mt-5 mb-5 flex flex-wrap gap-2">{[["/leaderboard","Subject Mastery",!study],["/leaderboard?board=study","Study World",study]].map(([href,label,active])=><Link key={String(href)} href={String(href)} aria-current={active?"page":undefined} className={`rounded-full border border-[var(--surface-border)] px-4 py-3 text-sm font-semibold ${active?"bg-[var(--site-action)] text-white":"text-secondary"}`}>{label}</Link>)}</nav>;
+  // eslint-disable-next-line react-hooks/purity -- timestamp comes from the server request
+  if(study)return <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14"><h1 className="flex items-center gap-3 text-3xl font-bold"><Trophy className="text-gold size-8"/>Leaderboard</h1>{tabs}<StudyLeaguePanel preview={isPreviewDeployment()} now={Date.now()}/></div>;
   const timeframe = sp.timeframe === "weekly" ? "weekly" : "all-time";
   const subject = (sp.subject ?? "").trim() || undefined;
 
@@ -35,7 +43,7 @@ export default async function LeaderboardPage({
     }
   }
 
-  const me = await currentUser();
+  const me = isClerkConfigured ? await currentUser() : null;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
@@ -50,6 +58,7 @@ export default async function LeaderboardPage({
         subject, this week or all-time.
       </p>
 
+      {tabs}
       <LeaderboardControls subjects={subjects} />
 
       <div className="mt-6 overflow-hidden rounded-2xl border border-white/10">

@@ -16,8 +16,8 @@ import { dateKey, dayAt, googleCalendarUrl, parseNotebookHref, parsePlanner, stu
 import { nextSpacedReview, openSpacedReviews } from "@/lib/spacedReview";
 import {asMinutes,copyWeekPlan,displayDays,monday,moveDay,plannerColors,seriesDays,subjectCalendarColor,type PlannerColor,type CalendarView} from "@/lib/plannerCalendar";
 import {isPlannerColor} from "@/lib/plannerColors";
-import {projectUsualWeek,usualWeekLetter} from "@/lib/usualWeek";
-import {readUsualWeek,useUsualWeek} from "./usualWeekStorage";
+import {projectUsualWeek,usualWeekCycleLabel} from "@/lib/usualWeek";
+import {useUsualWeek} from "./usualWeekStorage";
 import {UsualWeekEditor} from "./UsualWeekEditor";
 import {PlannerDialog,StudyCalendarGrid} from "./StudyCalendarGrid";
 import {PlanResourcePicker,type PlanStudyResource} from "./PlanResourcePicker";
@@ -30,28 +30,17 @@ import {PlanTemplatesPanel,SavePlanTemplate,usePlanTemplates} from "./PlanTempla
 import {StudyInbox} from "./StudyInbox";
 import {CalendarConnect,CalendarList} from "./CalendarConnect";
 import {parseQuickAdd} from "@/lib/quickAdd";
+import {assignmentClosed} from "@/lib/studentAssignments";
+import {readAssignments,subscribeAssignments,emptyAssignmentSnapshot} from "@/lib/studentAssignmentsStorage";
+import {schoolDayBusyBlocks,useSchoolDayBusyBlocks} from "@/lib/schoolDayStorage";
 import {refreshCalendars,useExternalCalendars,visibleExternal} from "./externalCalendars";
 import {inboxItemDetails, parseStudyInbox, readStudyInboxSnapshot, removeStudyInboxItem, restoreStudyInboxItem, type StudyInboxItem} from "@/lib/studyInboxStorage";
 
 import { plannedPaperKey, plannedRunHref, plannerChanged as changed, plannerStorageKey as storageKey } from "@/lib/plannedStudy";
 import { preparePlannedStudy, usePlannedStudy } from "./plannedStudyStorage";
 import { quickFocus } from "./FocusTimer";
-const empty:PlannerEntry[]=[];
-function subscribe(listener:()=>void) {
-  window.addEventListener("storage",listener);
-  window.addEventListener(changed,listener);
-  return () => {window.removeEventListener("storage",listener);window.removeEventListener(changed,listener);};
-}
-const cache=new Map<string,{raw:string;entries:PlannerEntry[]}>();
-function snapshot(key:string) {
-  let raw:string;
-  try {raw=localStorage.getItem(key)||"[]";} catch {return empty;}
-  const existing=cache.get(key);
-  if(existing?.raw===raw) return existing.entries;
-  const entries=parsePlanner(raw);
-  cache.set(key,{raw,entries});
-  return entries;
-}
+import {plannerSnapshot as snapshot,subscribePlanner as subscribe,usePlannerEntries} from "./plannerStorage";
+export {usePlannerEntries,addPrepSessions} from "./plannerStorage";
 const fallbackColors:Record<string,PlannerColor>={};
 const colorCache=new Map<string,{raw:string;colors:Record<string,PlannerColor>}>();
 function readColors(key:string){
@@ -64,24 +53,6 @@ function readColors(key:string){
     const colors=Object.fromEntries(Object.entries(value).filter(([path,val])=>path.startsWith("/")&&isPlannerColor(val))) as Record<string,PlannerColor>;
     colorCache.set(key,{raw,colors});return colors;
   }catch{return fallbackColors;}
-}
-export function usePlannerEntries(userId:string) {
-  const key=storageKey(userId);
-  const read=useCallback(()=>snapshot(key),[key]);
-  return useSyncExternalStore(subscribe,read,()=>empty);
-}
-export function addPrepSessions(userId:string, drafts: readonly Omit<PlannerEntry,"id">[], now:number){
-  try {
-    const existing=snapshot(storageKey(userId));
-    const routine=projectUsualWeek(readUsualWeek(userId),[...new Set(drafts.map(slot=>slot.date))]).filter(x=>x.kind!=="free").map(x=>({...x,time:x.start}));
-    const available=drafts.filter(slot=>+new Date(slot.date+"T"+slot.time)>now && !existing.some(entry=>entry.status!=="skipped"&&slotsOverlap(slot,entry)) && !routine.some(block=>slotsOverlap(slot,block)));
-    const valid=parsePlanner(JSON.stringify(available.map(slot=>({...slot,id:crypto.randomUUID()}))));
-    if(valid.length){
-      localStorage.setItem(storageKey(userId),JSON.stringify([...existing,...valid]));
-      window.dispatchEvent(new Event(changed));
-    }
-    return valid.length;
-  }catch{return -1;}
 }
 const frame="rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)]";
 const control="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] px-3 text-sm font-semibold text-foreground hover:bg-[var(--surface-strong)]";
@@ -119,6 +90,8 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
   const [findOpen,setFindOpen]=useState(false);
   const [connectOpen,setConnectOpen]=useState(false);
   const externalCalendars=useExternalCalendars(userId);
+  const schoolBusy=useSchoolDayBusyBlocks(userId);
+  const assignmentRows=useSyncExternalStore(subscribeAssignments,useCallback(()=>readAssignments(userId),[userId]),emptyAssignmentSnapshot);
   useEffect(()=>{void refreshCalendars(userId);const t=window.setInterval(()=>void refreshCalendars(userId),30*60_000);return ()=>window.clearInterval(t);},[userId]);
   const [templatesOpen,setTemplatesOpen]=useState(false);
   const templates=usePlanTemplates(userId);
@@ -151,8 +124,8 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
   const visibleDays=displayDays(view,selected);
   const routine=projectUsualWeek(timetable,visibleDays);
   function usualConflicts(days:readonly string[]):PlannerEntry[]{
-    return projectUsualWeek(timetable,days).filter(e=>e.kind!=="free")
-      .map(e=>({date:e.date,time:e.start,title:e.title,duration:e.duration,id:e.id}));
+    return [...projectUsualWeek(timetable,days).filter(e=>e.kind!=="free")
+      .map(e=>({date:e.date,time:e.start,title:e.title,duration:e.duration,id:e.id})),...schoolDayBusyBlocks(userId).filter(e=>days.includes(e.date))];
   }
   function subjectColor(path:string,color:PlannerColor){
     const next={...colors,[path]:color};
@@ -268,7 +241,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
     const days=seriesDays(from,7);
     const routine=projectUsualWeek(timetable,[moveDay(from,-1),...days]);
     setSlots(findOpenStudySlots({from,duration:entry.duration,now,availability:readPlanPreferences(userId).availability,
-      busy:[...snapshot(storageKey(userId)).filter(e=>e.id!==entry.id&&e.status!=="skipped"),...routine.filter(e=>e.kind!=="free").map(e=>({...e,time:e.start}))],
+      busy:[...snapshot(storageKey(userId)).filter(e=>e.id!==entry.id&&e.status!=="skipped"),...routine.filter(e=>e.kind!=="free").map(e=>({...e,time:e.start})),...schoolDayBusyBlocks(userId)],
       free:routine.filter(e=>e.kind==="free").map(e=>({...e,time:e.start})),examDays:examDates}));
   }
   function save(event:FormEvent<HTMLFormElement>) {
@@ -299,7 +272,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
       }
     }
     if((!previous||previous.date!==valid.date||previous.time!==valid.time||previous.duration!==valid.duration)&&usualConflicts([valid.date]).some(block=>slotsOverlap(valid,block))){
-      setError("This block overlaps a lesson or commitment in My usual week. Pick another time.");return;
+      setError("This block overlaps a class, school exam or commitment. Pick another time.");return;
     }
     if(valid.planKey&&!previous&&(existing.some(entry=>entry.planKey===valid.planKey&&entry.status!=="skipped") || existing.some(entry=>entry.status!=="skipped"&&slotsOverlap(entry,valid)))) {setError("This topic is already scheduled, or this slot overlaps another session.");return;}
     if(valid.planKey&&!previous&&(+new Date(valid.date+"T"+valid.time)<=Date.now()||coursePlanningRunway.some(exam=>exam.exam.date===valid.date))) {setError("Choose an upcoming day without a scheduled exam.");return;}
@@ -433,7 +406,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
     setInboxDraft({id,itemId:item.id});
   }
   const original=draft&&entries.find(e=>e.id===draft.id);
-  const selectedResource=draft?.sourceHref&&(draft.resourceKind==="topic"||draft.resourceKind==="paper"||draft.resourceKind==="cards")
+  const selectedResource=draft?.sourceHref&&(draft.resourceKind==="topic"||draft.resourceKind==="paper"||draft.resourceKind==="cards"||draft.resourceKind==="collection")
     ? {kind:draft.resourceKind,href:draft.sourceHref,label:draft.title} : undefined;
   const copyDate=/^\d{4}-\d{2}-\d{2}$/.test(copyTarget)&&Number.isFinite(+dayAt(copyTarget))&&dateKey(dayAt(copyTarget))===copyTarget?copyTarget:undefined;
   const copyResult=copyOpen&&copyDate ? copyWeekPlan(selected,copyDate,entries,usualConflicts(seriesDays(monday(copyDate),7)),examDates):undefined;
@@ -464,10 +437,10 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
         else newSession(date,time,duration);}}
       inbox={<StudyInbox key={userId} userId={userId} subjects={subjects} entries={entries} onSchedule={item=>scheduleInbox(item.id)}/>}
       onInboxDrop={scheduleInbox}
-      external={visibleExternal(externalCalendars)} calendars={<CalendarList owner={userId} calendars={externalCalendars} onConnect={()=>setConnectOpen(true)}/>}
+      external={[...visibleExternal(externalCalendars),...schoolBusy.map(e=>({uid:e.id,title:e.title,date:e.date,time:e.time,duration:e.duration,allDay:e.duration===1440,calendarId:"school-planner",calendarName:"School planner",color:"lavender" as const})),...assignmentRows.filter(a=>!assignmentClosed(a)&&a.dueDate).map(a=>({uid:a.id,title:(a.dueTime?"Due "+a.dueTime+": ":"Due: ")+a.title,date:a.dueDate!,time:"00:00",duration:1440,allDay:true,calendarId:"assignment-deadlines",calendarName:"Assignment deadline (not a time block)",color:"peach" as const})),...assignmentRows.filter(a=>!assignmentClosed(a)&&a.task?.workDate).map(a=>({uid:"work-"+a.id,title:(a.task?.workTime?"Work on "+a.task.workTime+": ":"Work on: ")+a.title,date:a.task!.workDate!,time:"00:00",duration:1440,allDay:true,calendarId:"task-work-dates",calendarName:"Intended work date (not a time block)",color:"blue" as const}))]} calendars={<CalendarList owner={userId} calendars={externalCalendars} onConnect={()=>setConnectOpen(true)}/>}
       onEdit={editSession} onAdjust={adjustOnGrid} onFind={()=>setFindOpen(true)} onTemplates={()=>setTemplatesOpen(true)} onUndo={undo?undoLast:undefined}
       preferences={preferences} statusFilter={statusFilter} onStatusFilter={setStatusFilter} onUsualVisibility={usual=>savePreferences({usual})} onUsual={eventId=>setUsualOpen({eventId})} onSettings={()=>setSettings(true)} onCopy={()=>{setCopyTarget(moveDay(monday(selected),7));setCopyOpen(true);}}
-      subjectColors={colors} onSubjectColor={subjectColor} notice={notice} rotation={timetable.mode==="alternating"?usualWeekLetter(selected,timetable.anchor):undefined}
+      subjectColors={colors} onSubjectColor={subjectColor} notice={notice} rotation={timetable.mode==="alternating"?usualWeekCycleLabel(timetable,selected):undefined}
       headerExtra={calendarTopic?<div className="planner-notice flex flex-wrap items-center gap-2"><p>Pick a time for <strong>{calendarTopic.unit.title}</strong>.</p>
         <button type="button" className="planner-button" onClick={()=>scheduleTopic(calendarTopic.request,calendarTopic.unit)}>Choose time on {dateName}</button>
         <button type="button" className="planner-button" onClick={()=>setCalendarTopic(undefined)}>Cancel</button></div>:undefined}/>
@@ -596,7 +569,7 @@ export function StudyPlanner({userId,subjects=[],savedSubjects=subjects,exactSub
             onClick={()=>{update({date:slot.date,time:slot.time});setSlots(undefined);}}>{format(slot.date,{weekday:"short",day:"numeric",month:"short"})} · {slot.time}{slot.preferred?" · Free period":""}</button>):<p className="text-xs text-secondary" role="status">No matching time in the next seven days. Try a shorter block or check your availability.</p>}</div>}
         </div>
         <PlanResourcePicker coursePath={draft.subjectKey} value={selectedResource} onChange={chooseResource}/>
-        {draft.sourceHref&&<Link href={draft.sourceHref} className="hub-link min-h-9 text-xs">Open {draft.resourceKind==="paper"?"past paper":draft.resourceKind==="cards"?"flashcards":parseNotebookHref(draft.sourceHref)?"notebook page":"course topic"} <ExternalLink size={13} aria-hidden/></Link>}
+        {draft.sourceHref&&<Link href={draft.sourceHref} className="hub-link min-h-9 text-xs">Open {draft.resourceKind==="paper"?"past paper":draft.resourceKind==="cards"?"flashcards":draft.resourceKind==="collection"?"practice collection":parseNotebookHref(draft.sourceHref)?"notebook page":"course topic"} <ExternalLink size={13} aria-hidden/></Link>}
         <label className="block space-y-1 text-sm font-medium">Block name<input required maxLength={100} className={input} value={draft.title} placeholder="e.g. Chemistry homework" onChange={e=>update({title:e.target.value})}/></label>
         <fieldset><legend className="mb-1 text-sm font-medium">Block colour</legend><div className="planner-color-pick">
           {plannerColors.map(color=><button type="button" key={color} aria-pressed={color===(draft.color??colors[draft.subjectKey??""]??subjectCalendarColor(draft.subjectKey??""))}

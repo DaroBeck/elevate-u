@@ -1,3 +1,6 @@
+import pearsonEarlierGceMathsDec24 from "./paperArchives/addons/pearson-earlier-gce-maths-dec24.json";
+import pearsonEarlyIgcsesDec24 from "./paperArchives/addons/pearson-early-igcse-2003-dec24.json";
+import pearsonLegacyRouteSpecsDec24 from "./paperArchives/addons/pearson-legacy-route-specs-dec24.json";
 import legacySpecificationsPass2 from "./paperArchives/addons/legacy-ocr-wjec-specification-pass2.json";
 import pearsonLegacyGceDec20 from "./paperArchives/addons/legacy-publisher-1220-1.json";
 import publisherLegacyAdditionalDec20 from "./paperArchives/addons/legacy-publisher-1220-2.json";
@@ -35,10 +38,15 @@ const cambridgeDomesticSamples = [
 
 export const historicalArchiveSubjects: readonly WithdrawalCollection[] = [
   ...cambridgeDomesticSamples,
-  ...(pearsonLegacyGceDec20 as readonly WithdrawalCollection[]),
+  ...(pearsonEarlierGceMathsDec24 as readonly WithdrawalCollection[]),
+  ...(pearsonEarlyIgcsesDec24 as readonly WithdrawalCollection[]),
+  ...(pearsonLegacyGceDec20 as readonly WithdrawalCollection[]).map(group => ({
+    ...group,
+    records: [...group.records, ...((pearsonLegacyRouteSpecsDec24 as Readonly<Record<string, readonly WithdrawalRecord[]>>)[group.id] ?? [])],
+  })),
   ...(publisherLegacyAdditionalDec20 as readonly WithdrawalCollection[]).map(group => ({
     ...group,
-    records: [...group.records, ...((legacySpecificationsPass2.appendRecords as Readonly<Record<string, readonly WithdrawalRecord[]>>)[group.id] ?? [])],
+    records: [...group.records, ...((legacySpecificationsPass2.appendRecords as Readonly<Record<string, readonly WithdrawalRecord[]>>)[group.id] ?? []), ...((pearsonLegacyRouteSpecsDec24 as Readonly<Record<string, readonly WithdrawalRecord[]>>)[group.id] ?? [])],
   })),
   ...(legacySpecificationsPass2.newCollections as readonly WithdrawalCollection[]),
   {
@@ -112,7 +120,7 @@ export const historicalArchiveSubjects: readonly WithdrawalCollection[] = [
       {label:"SQA subject entries (2015)", href:"https://www.sqa.org.uk/sqa/files_ccc/ASR2015_Intermediate1.xls"},
       {label:"Scottish Government qualification timeline", href:scottishTimeline},
     ],
-    records: records(["Accounting", "Administration", "Applied Practical Electronics", "Art and Design", "Biology", "Business Management", "Care", "Chemistry", "Chinese Languages", "Classical Studies", "Computing Studies", "Drama", "Engineering Craft Skills", "English", "French", "Gaelic (Learners)", "Gàidhlig", "Geography", "Geology", "German", "Graphic Communication", "History", "Home Economics: Fashion and Textile Technology", "Home Economics: Health and Food Technology", "Home Economics: Lifestyle and Consumer Technology", "Hospitality: Practical Cookery", "Italian", "Latin", "Managing Environmental Resources", "Mathematics", "Media Studies", "Modern Studies", "Music", "Physical Education", "Physics", "Psychology", "Religious, Moral and Philosophical Studies", "Russian", "Spanish", "Travel and Tourism", "Woodworking Skills"]),
+    records: records(["Accounting", "Administration", "Applied Practical Electronics", "Art and Design", "Biology", "Business Management", "Care", "Chemistry", "Chinese Languages", "Classical Studies", "Computing Studies", "Drama", "Engineering Craft Skills", "English", "French", "Gaelic (Learners)", "Gàidhlig", "Geography", "Geology", "German", "Graphic Communication", "History", "Home Economics: Fashion and Textile Technology", "Home Economics: Health and Food Technology", "Home Economics: Lifestyle and Consumer Technology", "Hospitality: Practical Cookery", "Italian", "Latin", "Managing Environmental Resources", "Mathematics", "Media Studies", "Modern Studies", "Music", "Physical Education", "Physics", "Psychology", "Religious, Moral and Philosophical Studies", "Russian", "Spanish", "Travel and Tourism", "Woodworking Skills"]).concat([{title:"Economics", code:"C038 10", date:"2010 final diet", source:"https://www.sqa.org.uk/files/nq/Economics__Int1_valid_until_July_2010_only.pdf", detail:"SQA removed this course from the NQ Catalogue after diet 2010, before the rest of the Intermediate 1 family."}]),
   },
   {
     id:"scottish-intermediate-2", title:"Scottish Intermediate 2", scope:"Scotland · SQA",

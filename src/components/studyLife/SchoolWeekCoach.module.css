@@ -1,0 +1,25 @@
+.board{padding:1rem;border:1px solid var(--surface-border);border-radius:1.5rem;background:var(--surface);display:grid;gap:.9rem;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.eyebrow{text-transform:uppercase;font-size:.68rem;font-weight:750;letter-spacing:.1em;color:var(--accent)}
+.pill{font-size:.72rem;border:1px solid var(--surface-border);border-radius:999px;padding:.3rem .55rem;white-space:normal}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.card{display:flex;flex-direction:column;gap:.55rem;align-items:flex-start;padding:.9rem;border-radius:1.1rem;min-width:0;border:1px solid var(--surface-border);background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.card:nth-child(2){background:color-mix(in srgb,#e39a50 10%,var(--surface))}
+.card:nth-child(3){background:color-mix(in srgb,#43a88d 9%,var(--surface))}
+.label{display:flex;gap:.35rem;align-items:center;font-size:.75rem;font-weight:650;color:var(--accent)}
+.card h4{font-size:1.05rem;font-weight:750;overflow-wrap:anywhere}
+.card p{font-size:.76rem;line-height:1.45;min-height:2rem;color:var(--text-secondary)}
+.card a,.card button{margin-top:auto}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.4rem}
+.day{display:flex;align-items:center;flex-direction:column;gap:.24rem;text-align:center;min-height:112px;border:1px solid var(--surface-border);border-radius:.8rem;padding:.5rem .15rem;min-width:0;overflow-wrap:anywhere;font-size:.72rem;background:var(--surface)}
+.day[data-today=true]{border-color:var(--accent)}
+.day[data-pressure=true]{background:color-mix(in srgb,#e39a50 10%,var(--surface))}
+.day strong{font-size:1.1rem}
+.day small{font-size:.65rem}
+.dayBars{width:80%;min-height:9px;display:grid;gap:3px}
+.dayBars i{display:block;height:3px;border-radius:1rem;background:#7b91df}
+.dayBars i:nth-child(2){background:#45ab99}
+.detail{border:1px solid var(--surface-border);border-radius:1rem;padding:.8rem}
+.blocks{display:grid;gap:.35rem;max-height:20rem;overflow:auto;padding:.4rem;border:1px solid var(--surface-border);border-radius:.75rem}
+@media(max-width:780px){.cards{grid-template-columns:1fr}.card p{min-height:0}}
+@media(max-width:510px){.strip{grid-template-columns:repeat(4,minmax(0,1fr))}.board{padding:.65rem}.day{min-height:98px}}

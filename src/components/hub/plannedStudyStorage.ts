@@ -1,6 +1,9 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
+import {getTimer} from "@/components/studyTimer/studyTimerStore";
+import {cleanPlanting,plantingReceipt,validSpecies} from "@/lib/focusPlant";
+import {speciesFor} from "@/lib/forest";
 import { cleanFocusDetails } from "@/lib/focusDetails";
 import { weekStart } from "@/lib/hubWeek";
 import {
@@ -48,16 +51,19 @@ function writeRun(owner: string, run?: PlannedRun) {
   } catch { return false; }
 }
 
-export function preparePlannedStudy(owner: string, block: PlannerEntry, subject: string, examDates: readonly string[], now = Date.now()) {
+export function preparePlannedStudy(owner: string, block: PlannerEntry, subject: string, examDates: readonly string[], now = Date.now(),species?:number) {
   const existing = readPlannedStudy(owner);
   if (existing) return existing.block.id === block.id && !existing.receipt ? {ok:true as const, run:existing} : {ok:false as const, reason:"busy" as const};
+  if (getTimer(owner).session) return {ok:false as const,reason:"busy" as const};
   if (block.status === "done" || block.status === "skipped") return {ok:false as const, reason:"unavailable" as const};
   try {
     const remainingMs = block.duration * 60_000;
+    const planting=plannedPaperKey(block)?undefined:cleanPlanting({species:validSpecies(species)?species:speciesFor(subject),goalMs:remainingMs});
     const run: PlannedRun = {
       id: crypto.randomUUID(), block, examDates: [...new Set(examDates)].slice(0, 360), remainingMs,
       deadline: plannedPaperKey(block) ? null : now + remainingMs,
-      details: cleanFocusDetails({subject, subjectKey:block.subjectKey, activity:plannedPaperKey(block) ? "Past paper" : block.title}),
+      ...(plannedPaperKey(block)?{}:{intervals:[]}),...(planting?{planting}:{}),
+      details: cleanFocusDetails({subject, subjectKey:block.subjectKey, activity:plannedPaperKey(block) ? "Past paper" : block.title,taskId:block.planKey?.startsWith("assignment:")?block.planKey.slice(11):undefined}),
     };
     if (writeRun(owner, run)) return {ok:true as const, run};
   } catch { /* Device storage or crypto may be unavailable. */ }
@@ -124,9 +130,9 @@ export function finishPlannedStudy(owner: string, id: string, receipt: PlannedRe
   if (!run.receipt && !writeRun(owner, {...run, receipt: savedReceipt})) return "storage";
   const paper = Boolean(plannedPaperKey(run.block));
   if (savedReceipt.seconds > 0 && !saveHubActivity({
-    ...savedReceipt, id: "plan:" + id, kind: paper ? "paper" : "focus",
-    ...(paper ? {paperDetails: run.details} : {details: run.details}),
-  })) return "storage";
+    endedAt:savedReceipt.endedAt,seconds:savedReceipt.seconds,id: "plan:" + id, kind: paper ? "paper" : "focus",
+    ...(paper ? {paperDetails: run.details} : {details:run.details?{...run.details,...(savedReceipt.intervals?{intervals:savedReceipt.intervals}:{}),...(run.planting?{planting:plantingReceipt(run.planting,savedReceipt.seconds*1000)}:{})}:undefined}),
+  }, owner)) return "storage";
 
   try {
     const key = plannerStorageKey(owner), existing = parsePlanner(localStorage.getItem(key) ?? "[]");

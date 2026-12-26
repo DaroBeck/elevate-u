@@ -5,7 +5,7 @@ export const NOTEBOOK_STUDY_CAPTURE_URL = "/hub?view=notebook&studyCapture=1";
 export const notebookStudyCaptureTtl = 2 * 60 * 60 * 1000;
 const captureSizeLimit = 95_000;
 const captureKey = "elevateu:notebook-study-capture:v1:";
-const coursePath = /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]{1,128}\/[a-z0-9-]{1,84}$/;
+const coursePath = /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]{1,128}\/[a-z0-9-]{1,84}$/;
 const catalogueKey = /^[\w.()/-]{1,250}$/;
 const privateLimit = 12_000;
 type CaptureStorage = Pick<Storage,"getItem"|"setItem"|"removeItem">;

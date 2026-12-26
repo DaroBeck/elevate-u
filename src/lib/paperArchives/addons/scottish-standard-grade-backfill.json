@@ -93,6 +93,10 @@
   ],
   "scottish-standard-grade/business-management": [
     {
+      "label": "SQA course arrangements · April 2000",
+      "href": "https://www.sqa.org.uk/files/nq/Business%20Management.pdf"
+    },
+    {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Business-Management/mi_SC_Business-Management_all_2013.pdf",
       "label": "2013 · Credit · SQA marking instructions (archived copy)"
     },
@@ -161,6 +165,14 @@
   ],
   "scottish-standard-grade/classical-greek": [
     {
+      "label": "SQA course arrangements · 2010–2011 diets",
+      "href": "https://www.sqa.org.uk/files/nq/Classical_Greek_Standard_Grade_valid_until_July_2011_only.pdf"
+    },
+    {
+      "label": "SQA course arrangements · November 2009",
+      "href": "https://www.sqa.org.uk/files/nq/Classical_Greek_Standard_Grade.pdf"
+    },
+    {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Classical-Greek/SC_Classical-Greek_All_2011.pdf",
       "label": "2011 · Credit · SQA question paper (archived copy)"
     },
@@ -178,6 +190,10 @@
     }
   ],
   "scottish-standard-grade/classical-studies": [
+    {
+      "label": "SQA course arrangements · April 2000",
+      "href": "https://www.sqa.org.uk/files/nq/Classical%20Studies.pdf"
+    },
     {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Classical-Studies/SG_Classical-Studies_all_2013.pdf",
       "label": "2013 · General · SQA question paper (archived copy)"
@@ -208,6 +224,10 @@
     }
   ],
   "scottish-standard-grade/computing-studies": [
+    {
+      "label": "SQA course arrangements · 1991",
+      "href": "https://www.sqa.org.uk/files/nq/SG_Computing.pdf"
+    },
     {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Computing-Studies/mi_SC_Computing-Studies_all_2013.pdf",
       "label": "2013 · Credit · SQA marking instructions (archived copy)"
@@ -405,6 +425,10 @@
   ],
   "scottish-standard-grade/french": [
     {
+      "label": "SQA course arrangements · December 2006",
+      "href": "https://www.sqa.org.uk/files/nq/ModLang100001_ed2.pdf"
+    },
+    {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/French/SC_French_all_2013.pdf",
       "label": "2013 · Credit · SQA question paper (archived copy)"
     },
@@ -493,6 +517,10 @@
   ],
   "scottish-standard-grade/german": [
     {
+      "label": "SQA course arrangements · December 2006",
+      "href": "https://www.sqa.org.uk/files/nq/ModLang100001_ed2.pdf"
+    },
+    {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/German/SF_German_All_2012.pdf",
       "label": "2012 · Foundation · SQA question paper (archived copy)"
     },
@@ -561,6 +589,10 @@
   ],
   "scottish-standard-grade/history": [
     {
+      "label": "SQA course arrangements · April 2000",
+      "href": "https://www.sqa.org.uk/files/nq/SG_History.pdf"
+    },
+    {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/History/SF_History_all_2013.pdf",
       "label": "2013 · Foundation · SQA question paper (archived copy)"
     },
@@ -590,6 +622,10 @@
     }
   ],
   "scottish-standard-grade/home-economics": [
+    {
+      "label": "SQA course arrangements · 1994",
+      "href": "https://www.sqa.org.uk/files/nq/Home%20Economics.pdf"
+    },
     {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Home-Economics/mi_SC_Home-Economics_all_2013.pdf",
       "label": "2013 · Credit · SQA marking instructions (archived copy)"
@@ -637,6 +673,10 @@
   ],
   "scottish-standard-grade/italian": [
     {
+      "label": "SQA course arrangements · December 2006",
+      "href": "https://www.sqa.org.uk/files/nq/ModLang100001_ed2.pdf"
+    },
+    {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Italian/SF_Italian_all_2012.pdf",
       "label": "2012 · Foundation · SQA question paper (archived copy)"
     },
@@ -659,11 +699,19 @@
   ],
   "scottish-standard-grade/latin": [
     {
+      "label": "SQA course arrangements · 1989 arrangements",
+      "href": "https://www.sqa.org.uk/files/nq/Latin.pdf"
+    },
+    {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Latin/SF_Latin_all_2012.pdf",
       "label": "2012 · Foundation · SQA question paper (archived copy)"
     }
   ],
   "scottish-standard-grade/mathematics": [
+    {
+      "label": "SQA course arrangements · April 2000",
+      "href": "https://www.sqa.org.uk/files/nq/Mathematics.pdf"
+    },
     {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Maths/mi_SC_Mathematics_all_2013.pdf",
       "label": "2013 · Credit · SQA marking instructions (archived copy)"
@@ -686,6 +734,10 @@
     }
   ],
   "scottish-standard-grade/modern-studies": [
+    {
+      "label": "SQA course arrangements · 1997",
+      "href": "https://www.sqa.org.uk/files/nq/Modern%20Studies.pdf"
+    },
     {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Modern-Studies/SG_Modern-Studies_all_2013.pdf",
       "label": "2013 · General · SQA question paper (archived copy)"
@@ -771,6 +823,14 @@
   ],
   "scottish-standard-grade/physical-education": [
     {
+      "label": "SQA course arrangements · 2004",
+      "href": "https://www.sqa.org.uk/files/nq/S_Grade_PE_sept04.pdf"
+    },
+    {
+      "label": "SQA course arrangements · 1988",
+      "href": "https://www.sqa.org.uk/files/nq/physical%20education.pdf"
+    },
+    {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Physical-Education/SC_Physical-Education_all_2013.pdf",
       "label": "2013 · Credit · SQA question paper (archived copy)"
     },
@@ -796,6 +856,10 @@
     }
   ],
   "scottish-standard-grade/physics": [
+    {
+      "label": "SQA course arrangements · April 2000",
+      "href": "https://www.sqa.org.uk/files/nq/SG_Physics.pdf"
+    },
     {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Physics/mi_SC_Physics_all_2009.pdf",
       "label": "2009 · Credit · SQA marking instructions (archived copy)"
@@ -917,6 +981,10 @@
   ],
   "scottish-standard-grade/spanish": [
     {
+      "label": "SQA course arrangements · December 2006",
+      "href": "https://www.sqa.org.uk/files/nq/ModLang100001_ed2.pdf"
+    },
+    {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Spanish/SG_Spanish_all_2012.pdf",
       "label": "2012 · General · SQA question paper (archived copy)"
     },
@@ -926,6 +994,14 @@
     }
   ],
   "scottish-standard-grade/technological-studies": [
+    {
+      "label": "SQA course arrangements · May 2001",
+      "href": "https://www.sqa.org.uk/files/nq/SG_tech_studs_jun01.pdf"
+    },
+    {
+      "label": "SQA course arrangements · 1988",
+      "href": "https://www.sqa.org.uk/files/nq/Technological%20Studies.pdf"
+    },
     {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Technological-Studies/mi_SC_Technological-Studies_all_2013.pdf",
       "label": "2013 · Credit · SQA marking instructions (archived copy)"
@@ -969,12 +1045,22 @@
   ],
   "scottish-standard-grade/urdu": [
     {
+      "label": "SQA course arrangements · December 2006",
+      "href": "https://www.sqa.org.uk/files/nq/ModLang100001_ed2.pdf"
+    },
+    {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Urdu/SC_Urdu_all_2013.pdf",
       "label": "2013 · Credit · SQA question paper (archived copy)"
     },
     {
       "href": "https://www.freeexampapers.com/exam-papers/SQA/Urdu/SF_Urdu_all_2013.pdf",
       "label": "2013 · Foundation · SQA question paper (archived copy)"
+    }
+  ],
+  "scottish-standard-grade/russian": [
+    {
+      "label": "SQA course arrangements · December 2006",
+      "href": "https://www.sqa.org.uk/files/nq/ModLang100001_ed2.pdf"
     }
   ]
 }

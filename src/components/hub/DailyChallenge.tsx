@@ -1,5 +1,7 @@
 "use client";
 
+import { useProtectedPapers } from "@/components/study/useProtectedPapers";
+import { isProtectedQuestion } from "@/lib/protectedPapers";
 import { MathText } from "@/components/shared/MathText";
 
 import { DocumentLink } from "@/components/shared/DocumentLink";
@@ -92,6 +94,8 @@ function DailyPrompt({q,label,lane,maximum,result,submit,hidePoints}:{q:DailyQue
 
 export function DailyChallenge({subjects,userId,now,display=defaultHubDisplay}:{subjects:readonly StudySubject[];userId:string;now:number;display?:HubDisplay}){
   const [selection,setSelection]=useState("");
+  const protectedPapers=useProtectedPapers(userId);
+  const [revealed,setRevealed]=useState<string[]>([]);
   const supported=subjects.filter(s=>isDailySupported(s.path));
   const courses=subjects.length&&supported.length?subjects:[...subjects,demo];
   const subject=courses.find(s=>s.path===selection)??supported[0]??demo;
@@ -129,6 +133,8 @@ export function DailyChallenge({subjects,userId,now,display=defaultHubDisplay}:{
       <div className="grid items-start gap-3 xl:grid-cols-2">
         {dailyLanes.map(([lane,label,maximum],i)=>{
           const q=dailyQuestion(day,subject.path,lane);
+          const key=resultKey(day,subject.path,lane);
+          if(q?.kind==="source" && isProtectedQuestion(protectedPapers,{questionPdf:q.question,paperCode:q.paperCode,sitting:q.sitting,twin:q.twin},subject.path) && !revealed.includes(key))return <article key={key} className="hub-card p-4"><h3 className="font-bold">{label}</h3><p className="my-2 text-sm text-secondary">Today’s question is from a paper you reserved for a mock. It won’t be revealed unless you choose to see it.</p><button type="button" className="hub-soft" onClick={()=>setRevealed(v=>[...v,key])}>Reveal anyway</button></article>;
           return q&&<DailyPrompt key={resultKey(day,subject.path,lane)} q={q} label={label} lane={lane} hidePoints={display.hidePoints} maximum={maximum} result={played[i]} submit={r=>save(userId,day,subject.path,lane,r)}/>;
         })}
       </div>

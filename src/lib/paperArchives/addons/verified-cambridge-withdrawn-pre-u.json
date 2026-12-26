@@ -1,32 +1,598 @@
 {
-"cambridge-international/igcse-development-studies":[{"href":"https://www.cambridgeinternational.org/Images/414131-2020-2021-syllabus.pdf","label":"Cambridge · 2020–2021 syllabus · 0453"},{"href":"https://www.cambridgeinternational.org/Images/525177-2020-2021-syllabus-update.pdf","label":"Cambridge · 2020–2021 syllabus update · 0453"},{"href":"https://www.cambridgeinternational.org/Images/646662-cambridge-igcse-development-studies-0453-grade-threshold-document.pdf","label":"Cambridge · November 2021 grade thresholds · 0453"},{"href":"https://www.cambridgeinternational.org/Images/646363-november-2020-question-paper-01.pdf","label":"Cambridge · November 2020 question paper · 0453/01"},{"href":"https://www.cambridgeinternational.org/Images/646369-november-2020-question-paper-02.pdf","label":"Cambridge · November 2020 question paper · 0453/02"},{"href":"https://www.cambridgeinternational.org/Images/646357-november-2020-examiner-report.pdf","label":"Cambridge · November 2020 examiner report · 0453"},{"href":"https://www.cambridgeinternational.org/Images/607570-development-studies-grade-threshold-table-0453-november-2020.pdf","label":"Cambridge · November 2020 grade thresholds · 0453"},{"href":"https://www.cambridgeinternational.org/Images/521268-november-2019-mark-scheme-paper-1.pdf","label":"Cambridge · November 2019 mark scheme · 0453/01"},{"href":"https://www.cambridgeinternational.org/Images/153842-november-2012-examiner-report.pdf","label":"Cambridge · November 2012 examiner report · 0453"}],
-"cambridge-international/igcse-dutch-foreign-language":[{"href":"https://www.cambridgeinternational.org/Images/569340-june-2018-mark-scheme-01.pdf","label":"Cambridge · June 2018 mark scheme · 0515/01"},{"href":"https://www.cambridgeinternational.org/Images/551721-dutch-foreign-language-grade-threshold-document-0515-.pdf","label":"Cambridge · June 2019 grade thresholds · 0515"},{"href":"https://www.cambridgeinternational.org/images/252307-dutch-foreign-language-0515-grade-thresholds-june-2015.pdf","label":"Cambridge · June 2015 grade thresholds · 0515"}],
-"cambridge-international/igcse-first-language-dutch":[{"href":"https://www.cambridgeinternational.org/Images/203223-2017-2019-syllabus.pdf","label":"Cambridge · 2017–2019 syllabus · 0503"},{"href":"https://www.cambridgeinternational.org/Images/164324-2016-syllabus.pdf","label":"Cambridge · 2016 syllabus · 0503"},{"href":"https://www.cambridgeinternational.org/Images/500913-dutch-0503-june-2018.pdf","label":"Cambridge · June 2018 grade thresholds · 0503"},{"href":"https://www.cambridgeinternational.org/Images/252281-first-language-dutch-0503-grade-thresholds-june-2015.pdf","label":"Cambridge · June 2015 grade thresholds · 0503"}],
-"cambridge-international/igcse-first-language-english-us":[{"href":"https://www.cambridgeinternational.org/Images/603016-june-2022-insert-paper-13.pdf","label":"Cambridge · June 2022 paper insert · 0524/13"},{"href":"https://www.cambridgeinternational.org/Images/603020-june-2022-mark-scheme-paper-13.pdf","label":"Cambridge · June 2022 mark scheme · 0524/13"},{"href":"https://www.cambridgeinternational.org/Images/603022-june-2022-question-paper-13.pdf","label":"Cambridge · June 2022 question paper · 0524/13"},{"href":"https://www.cambridgeinternational.org/Images/603016-june-2023-insert-paper-13.pdf","label":"Cambridge · June 2023 paper insert · 0524/13"},{"href":"https://www.cambridgeinternational.org/Images/603020-june-2023-mark-scheme-paper-13.pdf","label":"Cambridge · June 2023 mark scheme · 0524/13"},{"href":"https://www.cambridgeinternational.org/Images/603022-june-2023-question-paper-13.pdf","label":"Cambridge · June 2023 question paper · 0524/13"},{"href":"https://www.cambridgeinternational.org/Images/603016-june-2024-insert-paper-13.pdf","label":"Cambridge · June 2024 paper insert · 0524/13"},{"href":"https://www.cambridgeinternational.org/Images/633121-cambridge-igcse-english-first-language-us-grade-threshold-table-0524-june-2021.pdf","label":"Cambridge · June 2021 grade thresholds · 0524"}],
-"cambridge-international/igcse-first-language-korean":[{"href":"https://www.cambridgeinternational.org/Images/414315-2020-2021-syllabus.pdf","label":"Cambridge · 2020–2021 syllabus · 0521"},{"href":"https://www.cambridgeinternational.org/Images/633119-cambridge-igcse-korean-first-language-grade-threshold-table-0521-june-2021.pdf","label":"Cambridge · June 2021 grade thresholds · 0521"},{"href":"https://www.cambridgeinternational.org/Images/551725-korean-first-language-grade-threshold-table-document-0521.pdf","label":"Cambridge · June 2019 grade thresholds · 0521"},{"href":"https://www.cambridgeinternational.org/Images/569809-june-2019-question-paper-11.pdf","label":"Cambridge · June 2019 question paper · 0521/11"},{"href":"https://www.cambridgeinternational.org/Images/343132-june-2015-question-paper-1.pdf","label":"Cambridge · June 2015 question paper · 0521/01"},{"href":"https://www.cambridgeinternational.org/Images/216210-2015-syllabus-update.pdf","label":"Cambridge · 2015 syllabus update · 0521"},{"label":"Cambridge · June 2019 question paper · 0521/21","href":"https://www.cambridgeinternational.org/Images/603768-june-2019-question-paper-21.pdf"}],
-"cambridge-international/igcse-first-language-russian":[{"href":"https://www.cambridgeinternational.org/Images/414315-2020-2021-syllabus.pdf","label":"Cambridge · 2020–2021 syllabus · 0516"},{"href":"https://www.cambridgeinternational.org/Images/633116-cambridge-igcse-russian-first-language-grade-threshold-table-0516-june-2021.pdf","label":"Cambridge · June 2021 grade thresholds · 0516"},{"href":"https://www.cambridgeinternational.org/Images/551722-russian-first-language-grade-threshold-document-0516-.pdf","label":"Cambridge · June 2019 grade thresholds · 0516"},{"href":"https://www.cambridgeinternational.org/Images/570067-june-2019-paper-01-mark-scheme.pdf","label":"Cambridge · June 2019 mark scheme · 0516/01"},{"href":"https://www.cambridgeinternational.org/Images/522028-june-2017-insert-paper-1.pdf","label":"Cambridge · June 2017 paper insert · 0516/01"},{"href":"https://www.cambridgeinternational.org/Images/208051-2016-paper-1-specimen-insert.pdf","label":"Cambridge · paper insert (specimen) · 0516/01 · from 2016"},{"href":"https://www.cambridgeinternational.org/Images/208049-2016-paper-2-specimen-mark-scheme.pdf","label":"Cambridge · specimen mark scheme · 0516/02 · from 2016"},{"label":"Cambridge · June 2016 question paper · 0516/01","href":"https://www.cambridgeinternational.org/images/424426-june-2016-question-paper-1.pdf"}],
-"cambridge-international/igcse-india-studies":[{"href":"https://www.cambridgeinternational.org/images/203288-2017-2019-syllabus.pdf","label":"Cambridge · 2017–2019 syllabus · 0447"},{"href":"https://www.cambridgeinternational.org/Images/199201-june-2014-question-paper.pdf","label":"Cambridge · June 2014 question paper · 0447/01"},{"href":"https://www.cambridgeinternational.org/Images/194342-june-2013-question-paper-2.pdf","label":"Cambridge · June 2013 question paper · 0447/02"},{"href":"https://www.cambridgeinternational.org/images/CS_0447_03.pdf","label":"Cambridge · coursework assessment form · 0447/03"}],
-"cambridge-international/igcse-physical-science":[{"href":"https://www.cambridgeinternational.org/Images/693169-2025-2026-syllabus-update.pdf","label":"Cambridge · 2025–2026 syllabus update · 0652"},{"href":"https://www.cambridgeinternational.org/Images/569957-november-2022-examiner-report.pdf","label":"Cambridge · November 2022 examiner report · 0652"},{"href":"https://www.cambridgeinternational.org/Images/569974-november-2022-question-paper-11.pdf","label":"Cambridge · November 2022 question paper · 0652/11"},{"href":"https://www.cambridgeinternational.org/Images/569962-november-2022-mark-scheme-paper-11.pdf","label":"Cambridge · November 2022 mark scheme · 0652/11"},{"href":"https://www.cambridgeinternational.org/Images/569975-november-2022-question-paper-21.pdf","label":"Cambridge · November 2022 question paper · 0652/21"},{"href":"https://www.cambridgeinternational.org/Images/569963-november-2022-mark-scheme-paper-21.pdf","label":"Cambridge · November 2022 mark scheme · 0652/21"},{"href":"https://www.cambridgeinternational.org/Images/671365-november-2022-question-paper-31.pdf","label":"Cambridge · November 2022 question paper · 0652/31"},{"href":"https://www.cambridgeinternational.org/Images/671355-november-2022-mark-scheme-paper-31.pdf","label":"Cambridge · November 2022 mark scheme · 0652/31"},{"href":"https://www.cambridgeinternational.org/Images/671366-november-2022-question-paper-41.pdf","label":"Cambridge · November 2022 question paper · 0652/41"},{"href":"https://www.cambridgeinternational.org/Images/671356-november-2022-mark-scheme-paper-41.pdf","label":"Cambridge · November 2022 mark scheme · 0652/41"},{"href":"https://www.cambridgeinternational.org/Images/671367-november-2022-question-paper-51.pdf","label":"Cambridge · November 2022 question paper · 0652/51"},{"href":"https://www.cambridgeinternational.org/Images/671368-november-2022-question-paper-61.pdf","label":"Cambridge · November 2022 question paper · 0652/61"},{"href":"https://www.cambridgeinternational.org/Images/671358-november-2022-mark-scheme-paper-61.pdf","label":"Cambridge · November 2022 mark scheme · 0652/61"},{"href":"https://www.cambridgeinternational.org/Images/569974-november-2023-question-paper-11.pdf","label":"Cambridge · November 2023 question paper · 0652/11"},{"href":"https://www.cambridgeinternational.org/Images/569962-november-2023-mark-scheme-paper-11.pdf","label":"Cambridge · November 2023 mark scheme · 0652/11"},{"href":"https://www.cambridgeinternational.org/Images/569975-november-2023-question-paper-21.pdf","label":"Cambridge · November 2023 question paper · 0652/21"},{"href":"https://www.cambridgeinternational.org/Images/569963-november-2023-mark-scheme-paper-21.pdf","label":"Cambridge · November 2023 mark scheme · 0652/21"},{"href":"https://www.cambridgeinternational.org/Images/671365-november-2023-question-paper-31.pdf","label":"Cambridge · November 2023 question paper · 0652/31"},{"href":"https://www.cambridgeinternational.org/Images/671355-november-2023-mark-scheme-paper-31.pdf","label":"Cambridge · November 2023 mark scheme · 0652/31"},{"href":"https://www.cambridgeinternational.org/Images/671366-november-2023-question-paper-41.pdf","label":"Cambridge · November 2023 question paper · 0652/41"},{"href":"https://www.cambridgeinternational.org/Images/671356-november-2023-mark-scheme-paper-41.pdf","label":"Cambridge · November 2023 mark scheme · 0652/41"},{"href":"https://www.cambridgeinternational.org/Images/671367-november-2023-question-paper-51.pdf","label":"Cambridge · November 2023 question paper · 0652/51"},{"href":"https://www.cambridgeinternational.org/Images/671357-november-2023-mark-scheme-paper-51.pdf","label":"Cambridge · November 2023 mark scheme · 0652/51"},{"href":"https://www.cambridgeinternational.org/Images/671368-november-2023-question-paper-61.pdf","label":"Cambridge · November 2023 question paper · 0652/61"},{"href":"https://www.cambridgeinternational.org/Images/671358-november-2023-mark-scheme-paper-61.pdf","label":"Cambridge · November 2023 mark scheme · 0652/61"},{"href":"https://www.cambridgeinternational.org/Images/569957-november-2023-examiner-report.pdf","label":"Cambridge · November 2023 examiner report · 0652"}],
-"cambridge-international/igcse-portuguese-foreign-language":[{"href":"https://www.cambridgeinternational.org/Images/414367-2020-2021-syllabus.pdf","label":"Cambridge · 2020–2021 syllabus · 0540"},{"href":"https://www.cambridgeinternational.org/Images/203377-2017-2019-syllabus.pdf","label":"Cambridge · 2017–2019 syllabus · 0540"},{"href":"https://www.cambridgeinternational.org/Images/94744-june-2011-question-paper-2.pdf","label":"Cambridge · June 2011 question paper · 0540/02"}],
-"cambridge-international/international-a-level-afrikaans":[{"href":"https://www.cambridgeinternational.org/Images/329320-2019-syllabus.pdf","label":"Cambridge · 2019 syllabus · 9679"},{"href":"https://www.cambridgeinternational.org/Images/672499-afrikaans-a-level-9679-november-2022-grade-threshold-table.pdf","label":"Cambridge · November 2022 grade thresholds · 9679"},{"href":"https://www.cambridgeinternational.org/Images/566488-november-2021-mark-scheme-paper-02.pdf","label":"Cambridge · November 2021 mark scheme · 9679/02"}],
-"cambridge-international/international-as-level-nepal-studies":[{"href":"https://www.cambridgeinternational.org/Images/329296-2019-2020-syllabus.pdf","label":"Cambridge · 2019–2020 syllabus · 8024"},{"href":"https://www.cambridgeinternational.org/Images/525144-june-2017-examiner-report.pdf","label":"Cambridge · June 2017 examiner report · 8024"}],
-"cambridge-international/o-level-french":[{"href":"https://www.cambridgeinternational.org/Images/557142-2022-2024-syllabus.pdf","label":"Cambridge · 2022–2024 syllabus · 3015"},{"href":"https://www.cambridgeinternational.org/Images/596491-2022-2024-syllabus-update.pdf","label":"Cambridge · 2022–2024 syllabus update · 3015"},{"href":"https://www.cambridgeinternational.org/Images/716014-french-3015-june-2024-grade-threshold-table.pdf","label":"Cambridge · June 2024 grade thresholds · 3015"},{"href":"https://www.cambridgeinternational.org/Images/570495-june-2023-question-paper-01.pdf","label":"Cambridge · June 2023 question paper · 3015/01"},{"href":"https://www.cambridgeinternational.org/Images/646830-june-2023-question-paper-02.pdf","label":"Cambridge · June 2023 question paper · 3015/02"},{"href":"https://www.cambridgeinternational.org/Images/646831-june-2023-question-paper-04.pdf","label":"Cambridge · June 2023 question paper · 3015/04"},{"href":"https://www.cambridgeinternational.org/Images/646829-june-2023-mark-scheme-paper-04.pdf","label":"Cambridge · June 2023 mark scheme · 3015/04"},{"href":"https://www.cambridgeinternational.org/Images/333301-2019-specimen-markscheme-paper-2.pdf","label":"Cambridge · specimen mark scheme · 3015/02 · from 2019"},{"href":"https://www.cambridgeinternational.org/Images/333303-2019-specimen-markscheme-paper-4.pdf","label":"Cambridge · specimen mark scheme · 3015/04 · from 2019"},{"href":"https://www.cambridgeinternational.org/Images/671676-june-2023-examiner-report.pdf","label":"Cambridge · June 2023 examiner report · 3015"},{"href":"https://www.cambridgeinternational.org/Images/647981-june-2023-teachers-note-paper-03.pdf","label":"Cambridge · June 2023 speaking assessment materials (teacher notes) · 3015/03"}],
-"cambridge-international/o-level-human-and-social-biology":[{"href":"https://www.cambridgeinternational.org/images/80801-syllabus-updates-for-cambridge-schools-2013.pdf#page=76","label":"Cambridge · November 2013 withdrawal and syllabus update · 5096"}],
-"cambridge-international/o-level-marine-science":[{"href":"https://www.cambridgeinternational.org/Images/597229-2023-syllabus.pdf","label":"Cambridge · 2023 syllabus · 5180"},{"href":"https://www.cambridgeinternational.org/Images/706210-cambridge-o-level-marine-science-5180-grade-threshold-table.pdf","label":"Cambridge · November 2023 grade thresholds · 5180"},{"href":"https://www.cambridgeinternational.org/Images/692863-marine-science-5180-june-2023-grade-threshold-table.pdf","label":"Cambridge · June 2023 grade thresholds · 5180"},{"href":"https://www.cambridgeinternational.org/Images/570564-june-2023-question-paper-01.pdf","label":"Cambridge · June 2023 question paper · 5180/01"},{"href":"https://www.cambridgeinternational.org/Images/570563-june-2023-mark-scheme-paper-01.pdf","label":"Cambridge · June 2023 mark scheme · 5180/01"},{"href":"https://www.cambridgeinternational.org/Images/647023-june-2023-question-paper-02.pdf","label":"Cambridge · June 2023 question paper · 5180/02"},{"href":"https://www.cambridgeinternational.org/Images/570562-june-2023-examiner-report.pdf","label":"Cambridge · June 2023 examiner report · 5180"},{"href":"https://www.cambridgeinternational.org/Images/647024-june-2023-question-paper-03.pdf","label":"Cambridge · June 2023 question paper · 5180/03"}],
-"pre-u/art-history":[{"href":"https://www.cambridgeinternational.org/images/474087-2020-specimen-paper-1-mark-scheme.pdf","label":"Cambridge · Specimen mark scheme · 2020 · 9799/01"},{"href":"https://www.cambridgeinternational.org/images/707678-june-2022-question-paper-02.pdf","label":"Cambridge · Question paper · June 2022 · 9799/02"},{"href":"https://www.cambridgeinternational.org/images/93425-2013-2015-syllabus.pdf","label":"Cambridge · Syllabus · 2013–2015 · 9799"}],
-"pre-u/biology":[{"href":"https://www.cambridgeinternational.org/images/329608-2019-2021-syllabus.pdf","label":"Cambridge · Syllabus · 2019–2021 · 9790"},{"href":"https://www.cambridgeinternational.org/images/576670-2023-2024-syllabus.pdf","label":"Cambridge · Syllabus · 2023–2024 · 9790"}],
-"pre-u/business-and-management":[{"href":"https://www.cambridgeinternational.org/Images/565448-june-2022-insert-paper-01.pdf","label":"Cambridge · June 2022 paper insert · 9771/01"}],
-"pre-u/chemistry":[{"href":"https://www.cambridgeinternational.org/Images/552003-chemistry-grade-threshold-table-9791-.pdf","label":"Cambridge · June 2019 grade thresholds · 9791"}],
-"pre-u/economics":[{"href":"https://www.cambridgeinternational.org/Images/565547-june-2022-question-paper-02.pdf","label":"Cambridge · June 2022 question paper · 9772/02"}],
-"pre-u/french-short-course":[{"href":"https://www.cambridgeinternational.org/images/148628-specimen-papers.pdf","label":"Cambridge · Specimen papers and mark schemes · for use from 2008 · 1342"}],
-"pre-u/geography":[{"href":"https://www.cambridgeinternational.org/images/597901-june-2022-question-paper-02.pdf","label":"Cambridge · Question paper · June 2022 · 9768/02"}],
-"pre-u/german":[{"href":"https://www.cambridgeinternational.org/images/607709-june-2019-question-paper-04.pdf","label":"Cambridge · Question paper · June 2019 · 9780/04"},{"href":"https://www.cambridgeinternational.org/images/707171-june-2022-question-paper-04.pdf","label":"Cambridge · Question paper · June 2022 · 9780/04"}],
-"pre-u/latin":[{"href":"https://www.cambridgeinternational.org/images/93594-2013-syllabus.pdf","label":"Cambridge · Syllabus · 2013–2015 · 9788"}],
-"pre-u/mandarin-chinese":[{"href":"https://www.cambridgeinternational.org/images/566115-june-2022-transcript-paper-02.pdf","label":"Cambridge · Transcript · June 2022 · 9778/02"}],
-"pre-u/mathematics":[{"href":"https://www.cambridgeinternational.org/Images/565676-june-2022-question-paper-02.pdf","label":"Cambridge · June 2022 question paper · 9794/02"},{"href":"https://www.cambridgeinternational.org/Images/565677-june-2022-question-paper-03.pdf","label":"Cambridge · June 2022 question paper · 9794/03"},{"href":"https://www.cambridgeinternational.org/Images/565674-june-2022-mark-scheme-paper-03.pdf","label":"Cambridge · June 2022 mark scheme · 9794/03"},{"href":"https://www.cambridgeinternational.org/Images/503334-2020-specimen-paper-2.pdf","label":"Cambridge · specimen question paper · 9794/02 · from 2020"},{"href":"https://www.cambridgeinternational.org/Images/503328-2020-specimen-paper-2-markscheme.pdf","label":"Cambridge · specimen mark scheme · 9794/02 · from 2020"}],
-"pre-u/music":[{"href":"https://www.cambridgeinternational.org/images/152709-2016-2018-syllabus.pdf","label":"Cambridge · Syllabus · 2016–2018 · 9800"}],
-"pre-u/physics":[{"href":"https://www.cambridgeinternational.org/Images/503301-2020-specimen-paper-2-markscheme.pdf","label":"Cambridge · specimen mark scheme · 9792/02 · from 2020"}],
-"pre-u/russian":[{"href":"https://www.cambridgeinternational.org/Images/597916-june-2022-question-paper-02.pdf","label":"Cambridge · June 2022 question paper · 9782/02"},{"href":"https://www.cambridgeinternational.org/Images/597918-june-2022-question-paper-04.pdf","label":"Cambridge · June 2022 question paper · 9782/04"}],
-"pre-u/spanish":[{"href":"https://www.cambridgeinternational.org/images/501559-2020-specimen-paper-2.pdf","label":"Cambridge · Specimen paper · 2020 · 9781/02"},{"href":"https://www.cambridgeinternational.org/Images/597855-june-2022-question-paper-04.pdf","label":"Cambridge · June 2022 question paper · 9781/04"}],
-"pre-u/spanish-short-course":[{"href":"https://www.cambridgeinternational.org/images/348423-june-2015-mark-scheme-2.pdf","label":"Cambridge · Mark scheme · June 2015 · 1344"}]
+  "cambridge-international/igcse-development-studies": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/414131-2020-2021-syllabus.pdf",
+      "label": "Cambridge · 2020–2021 syllabus · 0453"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/525177-2020-2021-syllabus-update.pdf",
+      "label": "Cambridge · 2020–2021 syllabus update · 0453"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/646662-cambridge-igcse-development-studies-0453-grade-threshold-document.pdf",
+      "label": "Cambridge · November 2021 grade thresholds · 0453"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/646363-november-2020-question-paper-01.pdf",
+      "label": "Cambridge · November 2020 question paper · 0453/01"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/646369-november-2020-question-paper-02.pdf",
+      "label": "Cambridge · November 2020 question paper · 0453/02"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/646357-november-2020-examiner-report.pdf",
+      "label": "Cambridge · November 2020 examiner report · 0453"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/607570-development-studies-grade-threshold-table-0453-november-2020.pdf",
+      "label": "Cambridge · November 2020 grade thresholds · 0453"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/521268-november-2019-mark-scheme-paper-1.pdf",
+      "label": "Cambridge · November 2019 mark scheme · 0453/01"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/153842-november-2012-examiner-report.pdf",
+      "label": "Cambridge · November 2012 examiner report · 0453"
+    }
+  ],
+  "cambridge-international/igcse-dutch-foreign-language": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/569340-june-2018-mark-scheme-01.pdf",
+      "label": "Cambridge · June 2018 mark scheme · 0515/01"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/551721-dutch-foreign-language-grade-threshold-document-0515-.pdf",
+      "label": "Cambridge · June 2019 grade thresholds · 0515"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/images/252307-dutch-foreign-language-0515-grade-thresholds-june-2015.pdf",
+      "label": "Cambridge · June 2015 grade thresholds · 0515"
+    }
+  ],
+  "cambridge-international/igcse-first-language-dutch": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/203223-2017-2019-syllabus.pdf",
+      "label": "Cambridge · 2017–2019 syllabus · 0503"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/164324-2016-syllabus.pdf",
+      "label": "Cambridge · 2016 syllabus · 0503"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/500913-dutch-0503-june-2018.pdf",
+      "label": "Cambridge · June 2018 grade thresholds · 0503"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/252281-first-language-dutch-0503-grade-thresholds-june-2015.pdf",
+      "label": "Cambridge · June 2015 grade thresholds · 0503"
+    }
+  ],
+  "cambridge-international/igcse-first-language-english-us": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/603016-june-2022-insert-paper-13.pdf",
+      "label": "Cambridge · June 2022 paper insert · 0524/13"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/603020-june-2022-mark-scheme-paper-13.pdf",
+      "label": "Cambridge · June 2022 mark scheme · 0524/13"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/603022-june-2022-question-paper-13.pdf",
+      "label": "Cambridge · June 2022 question paper · 0524/13"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/603016-june-2023-insert-paper-13.pdf",
+      "label": "Cambridge · June 2023 paper insert · 0524/13"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/603020-june-2023-mark-scheme-paper-13.pdf",
+      "label": "Cambridge · June 2023 mark scheme · 0524/13"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/603022-june-2023-question-paper-13.pdf",
+      "label": "Cambridge · June 2023 question paper · 0524/13"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/603016-june-2024-insert-paper-13.pdf",
+      "label": "Cambridge · June 2024 paper insert · 0524/13"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/633121-cambridge-igcse-english-first-language-us-grade-threshold-table-0524-june-2021.pdf",
+      "label": "Cambridge · June 2021 grade thresholds · 0524"
+    }
+  ],
+  "cambridge-international/igcse-first-language-korean": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/414315-2020-2021-syllabus.pdf",
+      "label": "Cambridge · 2020–2021 syllabus · 0521"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/633119-cambridge-igcse-korean-first-language-grade-threshold-table-0521-june-2021.pdf",
+      "label": "Cambridge · June 2021 grade thresholds · 0521"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/551725-korean-first-language-grade-threshold-table-document-0521.pdf",
+      "label": "Cambridge · June 2019 grade thresholds · 0521"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/569809-june-2019-question-paper-11.pdf",
+      "label": "Cambridge · June 2019 question paper · 0521/11"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/343132-june-2015-question-paper-1.pdf",
+      "label": "Cambridge · June 2015 question paper · 0521/01"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/216210-2015-syllabus-update.pdf",
+      "label": "Cambridge · 2015 syllabus update · 0521"
+    },
+    {
+      "label": "Cambridge · June 2019 question paper · 0521/21",
+      "href": "https://www.cambridgeinternational.org/Images/603768-june-2019-question-paper-21.pdf"
+    }
+  ],
+  "cambridge-international/igcse-first-language-russian": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/414315-2020-2021-syllabus.pdf",
+      "label": "Cambridge · 2020–2021 syllabus · 0516"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/633116-cambridge-igcse-russian-first-language-grade-threshold-table-0516-june-2021.pdf",
+      "label": "Cambridge · June 2021 grade thresholds · 0516"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/551722-russian-first-language-grade-threshold-document-0516-.pdf",
+      "label": "Cambridge · June 2019 grade thresholds · 0516"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/570067-june-2019-paper-01-mark-scheme.pdf",
+      "label": "Cambridge · June 2019 mark scheme · 0516/01"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/522028-june-2017-insert-paper-1.pdf",
+      "label": "Cambridge · June 2017 paper insert · 0516/01"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/208051-2016-paper-1-specimen-insert.pdf",
+      "label": "Cambridge · paper insert (specimen) · 0516/01 · from 2016"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/208049-2016-paper-2-specimen-mark-scheme.pdf",
+      "label": "Cambridge · specimen mark scheme · 0516/02 · from 2016"
+    },
+    {
+      "label": "Cambridge · June 2016 question paper · 0516/01",
+      "href": "https://www.cambridgeinternational.org/images/424426-june-2016-question-paper-1.pdf"
+    }
+  ],
+  "cambridge-international/igcse-india-studies": [
+    {
+      "href": "https://www.cambridgeinternational.org/images/203288-2017-2019-syllabus.pdf",
+      "label": "Cambridge · 2017–2019 syllabus · 0447"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/199201-june-2014-question-paper.pdf",
+      "label": "Cambridge · June 2014 question paper · 0447/01"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/194342-june-2013-question-paper-2.pdf",
+      "label": "Cambridge · June 2013 question paper · 0447/02"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/images/CS_0447_03.pdf",
+      "label": "Cambridge · coursework assessment form · 0447/03"
+    }
+  ],
+  "cambridge-international/igcse-physical-science": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/693169-2025-2026-syllabus-update.pdf",
+      "label": "Cambridge · 2025–2026 syllabus update · 0652"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/569957-november-2022-examiner-report.pdf",
+      "label": "Cambridge · November 2022 examiner report · 0652"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/569974-november-2022-question-paper-11.pdf",
+      "label": "Cambridge · November 2022 question paper · 0652/11"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/569962-november-2022-mark-scheme-paper-11.pdf",
+      "label": "Cambridge · November 2022 mark scheme · 0652/11"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/569975-november-2022-question-paper-21.pdf",
+      "label": "Cambridge · November 2022 question paper · 0652/21"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/569963-november-2022-mark-scheme-paper-21.pdf",
+      "label": "Cambridge · November 2022 mark scheme · 0652/21"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/671365-november-2022-question-paper-31.pdf",
+      "label": "Cambridge · November 2022 question paper · 0652/31"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/671355-november-2022-mark-scheme-paper-31.pdf",
+      "label": "Cambridge · November 2022 mark scheme · 0652/31"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/671366-november-2022-question-paper-41.pdf",
+      "label": "Cambridge · November 2022 question paper · 0652/41"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/671356-november-2022-mark-scheme-paper-41.pdf",
+      "label": "Cambridge · November 2022 mark scheme · 0652/41"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/671367-november-2022-question-paper-51.pdf",
+      "label": "Cambridge · November 2022 question paper · 0652/51"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/671368-november-2022-question-paper-61.pdf",
+      "label": "Cambridge · November 2022 question paper · 0652/61"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/671358-november-2022-mark-scheme-paper-61.pdf",
+      "label": "Cambridge · November 2022 mark scheme · 0652/61"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/569974-november-2023-question-paper-11.pdf",
+      "label": "Cambridge · November 2023 question paper · 0652/11"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/569962-november-2023-mark-scheme-paper-11.pdf",
+      "label": "Cambridge · November 2023 mark scheme · 0652/11"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/569975-november-2023-question-paper-21.pdf",
+      "label": "Cambridge · November 2023 question paper · 0652/21"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/569963-november-2023-mark-scheme-paper-21.pdf",
+      "label": "Cambridge · November 2023 mark scheme · 0652/21"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/671365-november-2023-question-paper-31.pdf",
+      "label": "Cambridge · November 2023 question paper · 0652/31"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/671355-november-2023-mark-scheme-paper-31.pdf",
+      "label": "Cambridge · November 2023 mark scheme · 0652/31"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/671366-november-2023-question-paper-41.pdf",
+      "label": "Cambridge · November 2023 question paper · 0652/41"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/671356-november-2023-mark-scheme-paper-41.pdf",
+      "label": "Cambridge · November 2023 mark scheme · 0652/41"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/671367-november-2023-question-paper-51.pdf",
+      "label": "Cambridge · November 2023 question paper · 0652/51"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/671357-november-2023-mark-scheme-paper-51.pdf",
+      "label": "Cambridge · November 2023 mark scheme · 0652/51"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/671368-november-2023-question-paper-61.pdf",
+      "label": "Cambridge · November 2023 question paper · 0652/61"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/671358-november-2023-mark-scheme-paper-61.pdf",
+      "label": "Cambridge · November 2023 mark scheme · 0652/61"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/569957-november-2023-examiner-report.pdf",
+      "label": "Cambridge · November 2023 examiner report · 0652"
+    }
+  ],
+  "cambridge-international/igcse-portuguese-foreign-language": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/414367-2020-2021-syllabus.pdf",
+      "label": "Cambridge · 2020–2021 syllabus · 0540"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/203377-2017-2019-syllabus.pdf",
+      "label": "Cambridge · 2017–2019 syllabus · 0540"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/94744-june-2011-question-paper-2.pdf",
+      "label": "Cambridge · June 2011 question paper · 0540/02"
+    }
+  ],
+  "cambridge-international/international-a-level-afrikaans": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/329320-2019-syllabus.pdf",
+      "label": "Cambridge · 2019 syllabus · 9679"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/672499-afrikaans-a-level-9679-november-2022-grade-threshold-table.pdf",
+      "label": "Cambridge · November 2022 grade thresholds · 9679"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/566488-november-2021-mark-scheme-paper-02.pdf",
+      "label": "Cambridge · November 2021 mark scheme · 9679/02"
+    }
+  ],
+  "cambridge-international/international-as-level-nepal-studies": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/329296-2019-2020-syllabus.pdf",
+      "label": "Cambridge · 2019–2020 syllabus · 8024"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/525144-june-2017-examiner-report.pdf",
+      "label": "Cambridge · June 2017 examiner report · 8024"
+    }
+  ],
+  "cambridge-international/o-level-french": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/557142-2022-2024-syllabus.pdf",
+      "label": "Cambridge · 2022–2024 syllabus · 3015"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/596491-2022-2024-syllabus-update.pdf",
+      "label": "Cambridge · 2022–2024 syllabus update · 3015"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/716014-french-3015-june-2024-grade-threshold-table.pdf",
+      "label": "Cambridge · June 2024 grade thresholds · 3015"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/570495-june-2023-question-paper-01.pdf",
+      "label": "Cambridge · June 2023 question paper · 3015/01"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/646830-june-2023-question-paper-02.pdf",
+      "label": "Cambridge · June 2023 question paper · 3015/02"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/646831-june-2023-question-paper-04.pdf",
+      "label": "Cambridge · June 2023 question paper · 3015/04"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/646829-june-2023-mark-scheme-paper-04.pdf",
+      "label": "Cambridge · June 2023 mark scheme · 3015/04"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/333301-2019-specimen-markscheme-paper-2.pdf",
+      "label": "Cambridge · specimen mark scheme · 3015/02 · from 2019"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/333303-2019-specimen-markscheme-paper-4.pdf",
+      "label": "Cambridge · specimen mark scheme · 3015/04 · from 2019"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/671676-june-2023-examiner-report.pdf",
+      "label": "Cambridge · June 2023 examiner report · 3015"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/647981-june-2023-teachers-note-paper-03.pdf",
+      "label": "Cambridge · June 2023 speaking assessment materials (teacher notes) · 3015/03"
+    }
+  ],
+  "cambridge-international/o-level-human-and-social-biology": [
+    {
+      "href": "https://www.cambridgeinternational.org/images/80801-syllabus-updates-for-cambridge-schools-2013.pdf#page=76",
+      "label": "Cambridge · November 2013 withdrawal and syllabus update · 5096"
+    }
+  ],
+  "cambridge-international/o-level-marine-science": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/597229-2023-syllabus.pdf",
+      "label": "Cambridge · 2023 syllabus · 5180"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/706210-cambridge-o-level-marine-science-5180-grade-threshold-table.pdf",
+      "label": "Cambridge · November 2023 grade thresholds · 5180"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/692863-marine-science-5180-june-2023-grade-threshold-table.pdf",
+      "label": "Cambridge · June 2023 grade thresholds · 5180"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/570564-june-2023-question-paper-01.pdf",
+      "label": "Cambridge · June 2023 question paper · 5180/01"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/570563-june-2023-mark-scheme-paper-01.pdf",
+      "label": "Cambridge · June 2023 mark scheme · 5180/01"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/647023-june-2023-question-paper-02.pdf",
+      "label": "Cambridge · June 2023 question paper · 5180/02"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/570562-june-2023-examiner-report.pdf",
+      "label": "Cambridge · June 2023 examiner report · 5180"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/647024-june-2023-question-paper-03.pdf",
+      "label": "Cambridge · June 2023 question paper · 5180/03"
+    }
+  ],
+  "pre-u/art-history": [
+    {
+      "href": "https://www.cambridgeinternational.org/images/474087-2020-specimen-paper-1-mark-scheme.pdf",
+      "label": "Cambridge · Specimen mark scheme · 2020 · 9799/01"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/images/707678-june-2022-question-paper-02.pdf",
+      "label": "Cambridge · Question paper · June 2022 · 9799/02"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/images/93425-2013-2015-syllabus.pdf",
+      "label": "Cambridge · Syllabus · 2013–2015 · 9799"
+    }
+  ],
+  "pre-u/biology": [
+    {
+      "href": "https://www.cambridgeinternational.org/images/329608-2019-2021-syllabus.pdf",
+      "label": "Cambridge · Syllabus · 2019–2021 · 9790"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/images/576670-2023-2024-syllabus.pdf",
+      "label": "Cambridge · Syllabus · 2023–2024 · 9790"
+    }
+  ],
+  "pre-u/business-and-management": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/565448-june-2022-insert-paper-01.pdf",
+      "label": "Cambridge · June 2022 paper insert · 9771/01"
+    }
+  ],
+  "pre-u/chemistry": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/552003-chemistry-grade-threshold-table-9791-.pdf",
+      "label": "Cambridge · June 2019 grade thresholds · 9791"
+    }
+  ],
+  "pre-u/economics": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/565547-june-2022-question-paper-02.pdf",
+      "label": "Cambridge · June 2022 question paper · 9772/02"
+    }
+  ],
+  "pre-u/french-short-course": [
+    {
+      "href": "https://www.cambridgeinternational.org/images/148628-specimen-papers.pdf",
+      "label": "Cambridge · Specimen papers and mark schemes · for use from 2008 · 1342"
+    },
+    {
+      "label": "June 2016 examiner report",
+      "href": "https://www.cambridgeinternational.org/Images/427085-june-2016-examiner-report.pdf"
+    }
+  ],
+  "pre-u/geography": [
+    {
+      "href": "https://www.cambridgeinternational.org/images/597901-june-2022-question-paper-02.pdf",
+      "label": "Cambridge · Question paper · June 2022 · 9768/02"
+    }
+  ],
+  "pre-u/german": [
+    {
+      "href": "https://www.cambridgeinternational.org/images/607709-june-2019-question-paper-04.pdf",
+      "label": "Cambridge · Question paper · June 2019 · 9780/04"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/images/707171-june-2022-question-paper-04.pdf",
+      "label": "Cambridge · Question paper · June 2022 · 9780/04"
+    },
+    {
+      "label": "2019–2021 syllabus · Modern Foreign Languages (Principal)",
+      "href": "https://www.cambridgeinternational.org/images/337803-2019-2021-syllabus.pdf"
+    }
+  ],
+  "pre-u/latin": [
+    {
+      "href": "https://www.cambridgeinternational.org/images/93594-2013-syllabus.pdf",
+      "label": "Cambridge · Syllabus · 2013–2015 · 9788"
+    }
+  ],
+  "pre-u/mandarin-chinese": [
+    {
+      "href": "https://www.cambridgeinternational.org/images/566115-june-2022-transcript-paper-02.pdf",
+      "label": "Cambridge · Transcript · June 2022 · 9778/02"
+    }
+  ],
+  "pre-u/mathematics": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/565676-june-2022-question-paper-02.pdf",
+      "label": "Cambridge · June 2022 question paper · 9794/02"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/565677-june-2022-question-paper-03.pdf",
+      "label": "Cambridge · June 2022 question paper · 9794/03"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/565674-june-2022-mark-scheme-paper-03.pdf",
+      "label": "Cambridge · June 2022 mark scheme · 9794/03"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/503334-2020-specimen-paper-2.pdf",
+      "label": "Cambridge · specimen question paper · 9794/02 · from 2020"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/503328-2020-specimen-paper-2-markscheme.pdf",
+      "label": "Cambridge · specimen mark scheme · 9794/02 · from 2020"
+    }
+  ],
+  "pre-u/music": [
+    {
+      "href": "https://www.cambridgeinternational.org/images/152709-2016-2018-syllabus.pdf",
+      "label": "Cambridge · Syllabus · 2016–2018 · 9800"
+    }
+  ],
+  "pre-u/physics": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/503301-2020-specimen-paper-2-markscheme.pdf",
+      "label": "Cambridge · specimen mark scheme · 9792/02 · from 2020"
+    }
+  ],
+  "pre-u/russian": [
+    {
+      "href": "https://www.cambridgeinternational.org/Images/597916-june-2022-question-paper-02.pdf",
+      "label": "Cambridge · June 2022 question paper · 9782/02"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/597918-june-2022-question-paper-04.pdf",
+      "label": "Cambridge · June 2022 question paper · 9782/04"
+    },
+    {
+      "label": "2019–2021 syllabus · Modern Foreign Languages (Principal)",
+      "href": "https://www.cambridgeinternational.org/images/337803-2019-2021-syllabus.pdf"
+    }
+  ],
+  "pre-u/spanish": [
+    {
+      "href": "https://www.cambridgeinternational.org/images/501559-2020-specimen-paper-2.pdf",
+      "label": "Cambridge · Specimen paper · 2020 · 9781/02"
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/Images/597855-june-2022-question-paper-04.pdf",
+      "label": "Cambridge · June 2022 question paper · 9781/04"
+    },
+    {
+      "label": "2019–2021 syllabus · Modern Foreign Languages (Principal)",
+      "href": "https://www.cambridgeinternational.org/images/337803-2019-2021-syllabus.pdf"
+    }
+  ],
+  "pre-u/spanish-short-course": [
+    {
+      "href": "https://www.cambridgeinternational.org/images/348423-june-2015-mark-scheme-2.pdf",
+      "label": "Cambridge · Mark scheme · June 2015 · 1344"
+    }
+  ],
+  "pre-u/art-and-design": [
+    {
+      "label": "June 2022 examiner report",
+      "href": "https://www.cambridgeinternational.org/Images/707718-june-2022-examiner-report.pdf"
+    },
+    {
+      "label": "June 2019 examiner report",
+      "href": "https://www.cambridgeinternational.org/Images/565388-june-2019-examiner-report.pdf"
+    }
+  ],
+  "pre-u/literature-in-english": [
+    {
+      "label": "2020 specimen mark scheme · Paper 1",
+      "href": "https://www.cambridgeinternational.org/Images/500774-2020-specimen-paper-mark-scheme-1.pdf"
+    }
+  ],
+  "pre-u/french": [
+    {
+      "label": "2019–2021 syllabus · Modern Foreign Languages (Principal)",
+      "href": "https://www.cambridgeinternational.org/images/337803-2019-2021-syllabus.pdf"
+    }
+  ],
+  "pre-u/italian": [
+    {
+      "label": "2019–2021 syllabus · Modern Foreign Languages (Principal)",
+      "href": "https://www.cambridgeinternational.org/images/337803-2019-2021-syllabus.pdf"
+    }
+  ]
 }

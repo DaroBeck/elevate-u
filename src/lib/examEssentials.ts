@@ -3,6 +3,8 @@ import type { BoardExam } from "./examRunway";
 import type { CourseOverviewVariant } from "./courseOverview/model";
 import type { PastPaper } from "./pastPapers";
 
+import { officialTimetableLink, timetableVerification } from "./examTimetableSources";
+
 const timetableSources: Record<string, string> = timetable.sources;
 const officialHosts = [
   "aqa.org.uk", "ocr.org.uk", "pearson.com", "cambridgeinternational.org", "cambridge.org",
@@ -22,8 +24,8 @@ export function isOfficialEssentialsSource(value: string) {
 export function officialExamsForPath(path: string) {
   return (timetable.exams as BoardExam[])
     .filter(exam => exam.subjectPath === path && isOfficialEssentialsSource(timetableSources[exam.source] ?? ""))
-    .map(exam => ({ ...exam, sourceUrl: timetableSources[exam.source] }))
-    .sort((a, b) => a.date.localeCompare(b.date) || a.session.localeCompare(b.session) || a.title.localeCompare(b.title));
+    .map(exam => ({ ...exam, sourceUrl: officialTimetableLink(exam) ?? timetableSources[exam.source], sourceVerification:timetableVerification(exam.source) }))
+    .sort((a, b) => a.date.localeCompare(b.date) || a.session.localeCompare(b.session) || (a.publishedStart??"").localeCompare(b.publishedStart??"") || a.title.localeCompare(b.title));
 }
 
 const matchingRequirement = /\b(?:equipment|materials|calculators?|formulae?|booklets?|coursework|nea|practicals?|practical endorsement|fieldwork|oral|speaking|performance|portfolio|assignments?)\b/i;

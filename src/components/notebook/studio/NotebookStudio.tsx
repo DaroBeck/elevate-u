@@ -1,20 +1,25 @@
 "use client";
 
 import {
-  BookPlus, CalendarDays, LayoutTemplate, Printer, ChevronDown, ChevronRight, Copy, Eraser, Hand, FilePlus2, Hash, Highlighter, Lasso, Link2, Maximize2, Menu,
-  Minimize2, PanelRight, PenLine, Plus, Redo2, RotateCcw, Search, Settings2, Sparkles, Star, Trash2, Type, Undo2, X,
+  BookPlus, CalendarDays, LayoutTemplate, Printer, Workflow, Shapes, ChevronDown, ChevronRight, Copy, Eraser, Hand, FilePlus2, Hash, Highlighter, Lasso, Link2, Maximize2, Menu,
+  Minimize2, NotebookPen, PanelRight, PenLine, Plus, Redo2, RotateCcw, Search, Settings2, Sparkles, Star, Trash2, Type, Undo2, X,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { JSONContent } from "@tiptap/react";
 import {
   createNotebook, createNotebookNote, createNotebookSection, createNotebookSubpage, duplicateNotebookNote, notebookBacklinks,
   notebookContentText, notebookNoteLinks, renameNotebook, renameNotebookSection, restoreNotebookNote, searchNotebookNotes,
-  trashNotebookNote, updateNotebookNote, type NotebookNote, type NotebookState,
+  notebookInitialPageId, trashVisibleNotebookNote, updateNotebookNote, type NotebookNote, type NotebookState,
 } from "@/lib/notebook";
+import { ensureNotebookSubjectShelf, notebookSubjectShelves, type NotebookShelfSubject, type NotebookSubjectShelf } from "@/lib/notebookSubjectShelves";
 import { addNotebookExample } from "@/lib/notebookExample";
 import { notebookTemplates, type NotebookTemplate } from "@/lib/notebookTemplates";
 import { getOrCreateNotebookDay, localNotebookDay } from "@/lib/notebookDaily";
-import { handwritingPage, highlighterColours, penColours, type HandwritingStroke, type HighlighterColour, type PenColour } from "@/lib/notebookHandwriting";
+import { handwritingPage, highlighterColours, penColours, handwritingShapes, type HandwritingShape, type HandwritingStroke, type HighlighterColour, type PenColour } from "@/lib/notebookHandwriting";
+import { NotebookCanvas } from "../NotebookCanvas";
+import { duplicateNotebookWorkspaceParts, notebookWorkspaceCanvasKey } from "@/lib/notebookWorkspaceBundle";
+import { retargetCopiedPdfLinks } from "@/lib/notebookCitations";
+import { revealNotebookToggleAncestors } from "../notebookEditing";
 import { NotebookEditor } from "../NotebookEditor";
 import { useNotebookSession } from "../useNotebookSession";
 import { HandwritingLayer, type WriteTool } from "./HandwritingLayer";
@@ -31,17 +36,23 @@ const shortDate = (t: number) => {
 const iconBtn = "grid size-9 shrink-0 place-items-center rounded-lg text-secondary hover:bg-[var(--surface-strong)] hover:text-foreground disabled:opacity-35 aria-pressed:bg-[var(--surface-strong)] aria-pressed:text-foreground";
 
 function headings(content: JSONContent) {
-  return (content.content ?? []).filter(n => n.type === "heading").map((n, i) => ({ i, level: Number(n.attrs?.level ?? 1), text: notebookContentText(n).trim() || "Untitled heading" })).slice(0, 60);
+  const result:{level:number;text:string}[]=[];
+  function visit(node:JSONContent){if(node.type==="heading")result.push({level:Number(node.attrs?.level??1),text:notebookContentText(node).trim()||"Untitled heading"});for(const child of node.content??[])visit(child);}
+  visit(content);return result.slice(0,60);
 }
 function snippet(note: NotebookNote) { return notebookContentText(note.content).replace(/\s+/g, " ").trim().slice(0, 90); }
 
 type Rename = { kind: "notebook" | "section"; id: string; value: string };
 
 /** My Notebook as a full workspace: notebooks and sections down the side, pages you can type and write on. */
-export function NotebookStudio({ scope, initialNoteId, onClassic }: { scope: string; initialNoteId?: string; onClassic: () => void }) {
-  const { state, status, update } = useNotebookSession(scope);
+export function NotebookStudio({ scope, initialNoteId, onClassic, subjects=[] }: { scope: string; initialNoteId?: string; onClassic: (noteId?:string) => void; subjects?:readonly NotebookShelfSubject[] }) {
+  const { state, status, update, commit, flush, externalVersion } = useNotebookSession(scope);
   const prefs = useStudioPrefs();
   const [noteId, setNoteId] = useState(initialNoteId);
+  const [tabs,setTabs]=useState<string[]>(initialNoteId?[initialNoteId]:[]);
+  const [pageViews,setPageViews]=useState<Record<string,"paper"|"canvas">>({});
+  const [shape,setShape]=useState<HandwritingShape>("freehand"),[constrain,setConstrain]=useState(false);
+  const [copying,setCopying]=useState(false),[notice,setNotice]=useState("");
   const [sectionPick, setSectionPick] = useState<string>();
   const [query, setQuery] = useState("");
   const [view, setView] = useState<"pages" | "starred" | "trash">("pages");
@@ -56,19 +67,59 @@ export function NotebookStudio({ scope, initialNoteId, onClassic }: { scope: str
   const [ruleOffset, setRuleOffset] = useState(0);
 
   const active = useMemo(() => state?.notes.filter(n => n.archivedAt === null) ?? [], [state]);
-  const note = active.find(n => n.id === noteId) ?? (noteId ? undefined : [...active].sort((a, b) => b.updatedAt - a.updatedAt)[0]);
+  // Freeze the first choice before rendering interactive controls. Recomputing
+  // "most recently edited" on every sync can silently switch the visible page.
+  if(state && noteId===undefined)setNoteId(notebookInitialPageId(active));
+  const note = active.find(n => n.id === noteId);
   const section = state?.sections.find(s => s.id === (sectionPick ?? note?.sectionId)) ?? state?.sections[0];
   const book = state?.notebooks.find(b => b.id === section?.notebookId) ?? state?.notebooks[0];
   const ink = useHandwriting(scope, note?.id);
+  const flushInk=ink.flush;
   const paper = (note && prefs.pages[note.id]) || prefs.paper;
-  const writing = tool !== "type";
+  const canvasOpen=note&&pageViews[note.id]==="canvas";
+  const writing = !canvasOpen&&tool !== "type";
   const history = useMemo(() => undo.id === note?.id ? undo : { id: note?.id, past: [] as HandwritingStroke[][], future: [] as HandwritingStroke[][] }, [undo, note?.id]);
 
-  const open = useCallback((id: string) => { setNoteId(id); setSectionPick(undefined); setNavOpen(false); setTool(t => t === "lasso" ? "pen" : t); scroller.current?.scrollTo({ top: 0 }); }, []);
+  const open = useCallback((id: string) => {
+    if(!flushInk()||!flush()){setNotice("Couldn’t save this page. Your changes are still open.");return;}
+    setNoteId(id);setTabs(t=>{const previous=noteId===undefined?note?.id:noteId;const base=[...new Set([...t,...(previous?[previous]:[])])];return base.includes(id)?base:[...base.slice(-11),id];});setSectionPick(undefined);setNavOpen(false);setTool(t=>t==="lasso"?"pen":t);scroller.current?.scrollTo({top:0});
+  }, [flushInk,flush,noteId,note?.id]);
+  const showCanvas=(open:boolean)=>{
+    if(!note||!ink.flush()||!flush())return;
+    setPageViews(v=>({...v,[note.id]:open?"canvas":"paper"}));
+    setTool("type");
+  };
+  const addIdeaPage=(title:string,body:string)=>{
+    if(!note||!flush())return;
+    let id="";
+    const saved=commit(current=>{
+      const result=createNotebookNote(current,note.sectionId,title);
+      id=result.id;
+      if(!id)return current;
+      const paragraphs=body.split(/\r?\n/).map(line=>line?{type:"paragraph",content:[{type:"text",text:line}]}:{type:"paragraph"});
+      return updateNotebookNote(result.state,id,{content:{type:"doc",content:paragraphs.length?paragraphs:[{type:"paragraph"}]}});
+    });
+    if(saved&&id){setTabs(t=>[...t.filter(s=>s!==id).slice(-11),id]);return id;}
+  };
+  async function duplicatePage(){
+    if(!note||copying||!ink.flush()||!flush())return;
+    setCopying(true);setNotice("");
+    try{
+      let id="";
+      const source=note.id,saved=commit(current=>{
+        const result=duplicateNotebookNote(current,source);id=result.id;
+        const copy=result.state.notes.find(n=>n.id===id);
+        return copy?updateNotebookNote(result.state,id,{content:retargetCopiedPdfLinks(copy.content,source,id)}):result.state;
+      });
+      if(!saved||!id){setNotice("Couldn’t copy this page. The original is unchanged.");return;}
+      const extras=await duplicateNotebookWorkspaceParts(scope,source,id);
+      open(id);setNotice(extras.failures?"Page copied, but some local tools could not be copied. Original unchanged.":"Page copied with local handwriting, files and tools.");
+    }finally{setCopying(false);}
+  }
   const act = (fn: (s: NotebookState) => { state: NotebookState; id?: string } | NotebookState, then?: (id: string) => void) => {
     let made = "";
-    update(current => { const r = fn(current); if ("state" in r) { made = r.id ?? ""; return r.state; } return r; }, true);
-    if (made && then) then(made);
+    const saved=commit(current => { const r = fn(current); if ("state" in r) { made = r.id ?? ""; return r.state; } return r; });
+    if (saved && made && then) then(made);
   };
 
   // Typed content can run past the handwriting area; keep the page tall enough to write beside it.
@@ -83,7 +134,7 @@ export function NotebookStudio({ scope, initialNoteId, onClassic }: { scope: str
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, [note?.id]);
+  }, [note?.id,canvasOpen]);
 
   // Shortcuts in write mode: P pen, H highlighter, E eraser, L lasso, T type, Ctrl+Z / Ctrl+Shift+Z.
   const doUndo = useCallback(() => {
@@ -102,15 +153,17 @@ export function NotebookStudio({ scope, initialNoteId, onClassic }: { scope: str
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
       if (target.closest("input, textarea, select, [contenteditable='true']")) return;
+      if(e.key==="Escape"&&prefs.full){setStudioPrefs({full:false});return;}
+      if(canvasOpen)return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && writing) { e.preventDefault(); if (e.shiftKey) doRedo(); else doUndo(); return; }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const map: Record<string, WriteTool> = { p: "pen", h: "highlighter", e: "eraser", l: "lasso", t: "type" };
       if (map[e.key.toLowerCase()]) setTool(map[e.key.toLowerCase()]);
-      if (e.key === "Escape" && prefs.full) setStudioPrefs({ full: false });
+
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [writing, doUndo, doRedo, prefs.full]);
+  }, [writing, doUndo, doRedo, prefs.full,canvasOpen]);
 
   useEffect(() => {
     document.documentElement.classList.toggle("notebook-full", prefs.full);
@@ -130,6 +183,24 @@ export function NotebookStudio({ scope, initialNoteId, onClassic }: { scope: str
       .sort((a, b) => a.createdAt - b.createdAt)
       .flatMap(n => [{ note: n, depth }, ...(depth < 6 ? tree(n.id, depth + 1) : [])]);
   const list = tree();
+  const shelves=notebookSubjectShelves(state,subjects);
+  function chooseShelf(shelf:NotebookSubjectShelf){
+    if(!flushInk()||!flush())return;
+    let sectionId:string|undefined,bookId:string|undefined;
+    const saved=commit(current=>{const resolved=ensureNotebookSubjectShelf(current,shelf.subject);sectionId=resolved.sectionId;bookId=resolved.notebookId;return resolved.state;});
+    if(!saved||!sectionId){setNotice("Couldn’t open that subject shelf.");return;}
+    const candidate=active.find(n=>n.sectionId===sectionId);
+    if(candidate)open(candidate.id);else{setNoteId("");setSectionPick(sectionId);}
+    if(bookId)setOpenBooks(current=>new Set(current).add(bookId!));
+    setQuery("");setView("pages");setNavOpen(!candidate);
+  }
+  const openTabs=[...new Set([...tabs,...(note?[note.id]:[])])].map(id=>active.find(n=>n.id===id)).filter((n):n is NotebookNote=>Boolean(n));
+  function closeTab(id:string){
+    if(!flush()||!ink.flush())return;
+    const next=openTabs.filter(n=>n.id!==id);
+    if(note?.id===id){const before=openTabs.findIndex(n=>n.id===id);const target=next[Math.min(Math.max(0,before-1),next.length-1)];if(target){setNoteId(target.id);setSectionPick(undefined);scroller.current?.scrollTo({top:0});}else setNoteId("");}
+    setTabs(next.map(n=>n.id));
+  }
   const colourOf = (sectionId: string) => {
     const s = state.sections.find(x => x.id === sectionId);
     const siblings = state.sections.filter(x => x.notebookId === s?.notebookId);
@@ -150,6 +221,7 @@ export function NotebookStudio({ scope, initialNoteId, onClassic }: { scope: str
     }, id => { open(id); setView("pages"); });
   };
   const printPage = () => {
+    if(!flushInk()||!flush())return;
     const root = document.documentElement;
     root.classList.add("nb-printing");
     const done = () => { root.classList.remove("nb-printing"); window.removeEventListener("afterprint", done); };
@@ -183,6 +255,10 @@ export function NotebookStudio({ scope, initialNoteId, onClassic }: { scope: str
     </div>
     <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-3">
       {!searching && view === "pages" && <>
+        <details className="mb-2 rounded-xl border border-[var(--surface-border)] p-2" open={shelves.some(sh=>sh.subject?.path===section?.coursePath)}>
+          <summary className="min-h-9 cursor-pointer text-xs font-semibold">My subject shelves</summary>
+          <ul className="space-y-1">{shelves.map(s=><li key={s.key}><button type="button" className="flex min-h-9 w-full items-center justify-between gap-2 rounded-lg px-2 text-left text-xs hover:bg-[var(--surface-strong)] aria-current:bg-[var(--surface-strong)]" aria-current={s.sectionId===section?.id?"page":undefined} onClick={()=>chooseShelf(s)}><span className="min-w-0"><strong className="block truncate">{s.title}</strong>{s.subject&&<small className="text-secondary">{s.subject.level} · {s.subject.board}</small>}</span><span className="text-secondary">{s.noteCount}</span></button></li>)}</ul>
+        </details>
         <p className="flex items-center justify-between px-2 pb-1 pt-2 text-[0.68rem] font-bold uppercase tracking-wider text-secondary">Notebooks
           <button type="button" onClick={() => act(s => { const b = createNotebook(s, "New notebook"); const sec = createNotebookSection(b.state, b.id, "Notes"); return { state: sec.state, id: b.id && sec.id ? `${b.id} ${sec.id}` : "" }; }, ids => { const [bid, sid] = ids.split(" "); setOpenBooks(o => new Set(o).add(bid)); setSectionPick(sid); setRename({ kind: "notebook", id: bid, value: "New notebook" }); })} aria-label="New notebook" className="grid size-6 place-items-center rounded hover:bg-[var(--surface-strong)]"><BookPlus className="size-3.5" aria-hidden="true" /></button>
         </p>
@@ -254,11 +330,15 @@ export function NotebookStudio({ scope, initialNoteId, onClassic }: { scope: str
 
   const toolbar = <div className="flex shrink-0 items-center gap-0.5 overflow-x-auto border-b border-[var(--surface-border)] bg-primary-light/80 px-2 py-1.5 backdrop-blur">
     <button type="button" className={`${iconBtn} lg:hidden`} onClick={() => setNavOpen(true)} aria-label="Show notebooks and pages"><Menu className="size-4" aria-hidden="true" /></button>
-    <div role="radiogroup" aria-label="Type or write" className="flex rounded-xl bg-[var(--surface-strong)] p-0.5">
+    {note&&<div className="flex shrink-0 gap-1" role="group" aria-label="Notebook studio surface">
+      <button type="button" aria-pressed={!canvasOpen} className={iconBtn} onClick={()=>showCanvas(false)} title="Typed and handwritten page" aria-label="Paper page"><NotebookPen size={16}/></button>
+      <button type="button" aria-pressed={!!canvasOpen} className={iconBtn} onClick={()=>showCanvas(true)} title="Idea Canvas" aria-label="Open Idea Canvas"><Workflow size={16}/></button>
+    </div>}
+    {!canvasOpen&&<div role="radiogroup" aria-label="Type or write" className="flex rounded-xl bg-[var(--surface-strong)] p-0.5">
       {tools.map(([id, label, Icon]) => <button key={id} type="button" role="radio" aria-checked={tool === id} title={label} aria-label={label} onClick={() => setTool(id)}
         className={`grid size-8 place-items-center rounded-lg ${tool === id ? "bg-primary-light text-foreground shadow-sm" : "text-secondary hover:text-foreground"}`}><Icon className="size-4" aria-hidden="true" /></button>)}
-    </div>
-    {(tool === "pen" || tool === "highlighter") && <div className="flex items-center gap-1 pl-1">
+    </div>}
+    {!canvasOpen&&(tool === "pen" || tool === "highlighter") && <div className="flex items-center gap-1 pl-1">
       {tool === "pen"
         ? (Object.keys(penColours) as PenColour[]).map(c => <Swatch key={c} colour={penColours[c]} label={c === "ink" ? "Ink" : c} on={prefs.penColour === c} pick={() => setStudioPrefs({ penColour: c })} />)
         : (Object.keys(highlighterColours) as HighlighterColour[]).map(c => <Swatch key={c} colour={highlighterColours[c]} label={c} on={prefs.hlColour === c} pick={() => setStudioPrefs({ hlColour: c })} />)}
@@ -270,7 +350,9 @@ export function NotebookStudio({ scope, initialNoteId, onClassic }: { scope: str
         </button>;
       })}
     </div>}
-    {tool === "eraser" && <div className="flex items-center gap-1 pl-1 text-xs text-secondary">Size
+    {!canvasOpen&&tool === "pen"&&<label className="flex shrink-0 items-center gap-1 px-2 text-xs font-semibold" title="Draw precise geometry"><Shapes size={16}/><select value={shape} onChange={e=>setShape(e.target.value as HandwritingShape)} aria-label="Pen shape" className="min-h-9 rounded-md bg-primary-light px-1 text-foreground">{handwritingShapes.map(s=><option value={s} key={s}>{s[0].toUpperCase()+s.slice(1)}</option>)}</select></label>}
+    {!canvasOpen&&tool==="pen"&&shape!=="freehand"&&<label className="flex shrink-0 items-center gap-1 px-1 text-xs"><input type="checkbox" checked={constrain} onChange={e=>setConstrain(e.target.checked)}/> Lock proportions/angle</label>}
+    {!canvasOpen&&tool === "eraser" && <div className="flex items-center gap-1 pl-1 text-xs text-secondary">Size
       {[12, 22, 40].map(w => <button key={w} type="button" aria-pressed={prefs.eraserSize === w} onClick={() => setStudioPrefs({ eraserSize: w })} className={iconBtn} aria-label={`Eraser size ${w}`}><span className="rounded-full border border-current" style={{ width: w / 2.5, height: w / 2.5 }} /></button>)}
     </div>}
     {writing && <>
@@ -280,18 +362,18 @@ export function NotebookStudio({ scope, initialNoteId, onClassic }: { scope: str
     <div className="ml-auto flex shrink-0 items-center gap-1">
       {writing && <label className="flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2 text-xs text-secondary hover:bg-[var(--surface-strong)]" title="Only a stylus writes; fingers scroll. Turns on by itself when a pen is used.">
         <input type="checkbox" checked={prefs.penOnly} onChange={e => setStudioPrefs({ penOnly: e.target.checked })} className="size-3.5 accent-[var(--color-accent)]" /><span className="hidden 2xl:inline">Pen only</span><Hand className="size-4 2xl:hidden" aria-label="Pen only" /></label>}
-      <PaperPicker paper={paper} onPick={p => note && setStudioPrefs({ paper: p, pages: { ...prefs.pages, [note.id]: p } })} />
+      {!canvasOpen&&<PaperPicker paper={paper} onPick={p => note && setStudioPrefs({ paper: p, pages: { ...prefs.pages, [note.id]: p } })} />}
       <button type="button" className={`${iconBtn} hidden xl:grid`} aria-pressed={prefs.side} onClick={() => setStudioPrefs({ side: !prefs.side })} aria-label="Outline and links" title="Outline and links"><PanelRight className="size-4" aria-hidden="true" /></button>
       <button type="button" className={iconBtn} onClick={() => setStudioPrefs({ full: !prefs.full })} aria-label={prefs.full ? "Leave full screen" : "Full screen"} title={prefs.full ? "Leave full screen (Esc)" : "Full screen"}>
         {prefs.full ? <Minimize2 className="size-4" aria-hidden="true" /> : <Maximize2 className="size-4" aria-hidden="true" />}</button>
-      <button type="button" className={iconBtn} onClick={onClassic} aria-label="All notebook tools" title="All notebook tools: attachments, canvas, databases, study cards, history, import and export"><Settings2 className="size-4" aria-hidden="true" /></button>
+      <button type="button" className={iconBtn} onClick={()=>{if(ink.flush()&&flush())onClassic(note?.id);}} aria-label="All notebook tools" title="All notebook tools: attachments, canvas, databases, study cards, history, import and export"><Settings2 className="size-4" aria-hidden="true" /></button>
     </div>
   </div>;
 
   const sidePanel = note && prefs.side && <aside aria-label="About this page" className="hidden w-64 shrink-0 overflow-y-auto border-l border-[var(--surface-border)] bg-[var(--surface)] p-4 text-sm xl:block">
     <SideBlock title="Outline">
       {outline.length ? <ul className="space-y-1">{outline.map((h, i) => <li key={i} style={{ paddingLeft: (h.level - 1) * 10 }}>
-        <button type="button" className="truncate text-left text-[0.8rem] text-secondary hover:text-foreground" onClick={() => pageBody.current?.querySelectorAll("h1, h2, h3, h4, h5, h6")[i]?.scrollIntoView({ behavior: "smooth", block: "start" })}>{h.text}</button>
+        <button type="button" className="truncate text-left text-[0.8rem] text-secondary hover:text-foreground" onClick={() => {showCanvas(false);requestAnimationFrame(()=>requestAnimationFrame(()=>{const heading=pageBody.current?.querySelectorAll<HTMLElement>(".ProseMirror h1, .ProseMirror h2, .ProseMirror h3, .ProseMirror h4, .ProseMirror h5, .ProseMirror h6")[i];if(heading){revealNotebookToggleAncestors(heading);heading.scrollIntoView({block:"start"});}}));}}>{h.text}</button>
       </li>)}</ul> : <p className="text-xs text-secondary">Headings you add appear here. Type <kbd className="rounded bg-[var(--surface-strong)] px-1">/</kbd> then “Heading”.</p>}
     </SideBlock>
     <SideBlock title={`Linked from (${backlinks.length})`}>
@@ -317,9 +399,10 @@ export function NotebookStudio({ scope, initialNoteId, onClassic }: { scope: str
     </div>}
     <section className="flex min-w-0 flex-1 flex-col" aria-label="Page">
       {toolbar}
+      {openTabs.length>0&&<div aria-label="Open notebook pages" className="flex shrink-0 gap-1 overflow-x-auto border-b border-[var(--surface-border)] bg-[var(--surface)] px-2 py-1">{openTabs.map(tab=><div key={tab.id} className={"flex min-w-0 shrink-0 items-center gap-1 rounded-lg border px-1 "+(tab.id===note?.id?"border-accent bg-[var(--surface-strong)]":"border-[var(--surface-border)]")}><button type="button" aria-current={tab.id===note?.id?"page":undefined} className="max-w-44 min-h-9 truncate px-2 text-left text-xs font-semibold" onClick={()=>open(tab.id)}>{tab.title}</button><button type="button" className="grid size-8 place-items-center rounded-md hover:bg-[var(--surface-strong)]" onClick={()=>closeTab(tab.id)} aria-label={"Close tab: "+tab.title}><X size={13}/></button></div>)}</div>}
       <div className="flex min-h-0 flex-1">
         <div ref={scroller} className="nb-desk min-w-0 flex-1 overflow-y-auto overscroll-contain px-2 py-4 sm:px-6 sm:py-8">
-          {note ? <article className={`nb-paper nb-paper-${paper} @container relative mx-auto max-w-[820px] rounded-sm shadow-[0_1px_2px_rgba(0,0,0,.12),0_12px_40px_-12px_rgba(0,0,0,.35)]`}
+          {note&&canvasOpen?<div className="mx-auto max-w-[1200px] min-h-[60vh]"><header className="mb-3 flex flex-wrap items-center justify-between gap-2"><div><p className="text-xs text-secondary">Visual workspace</p><h2 className="text-lg font-bold">{note.title}</h2></div><button type="button" className="hub-soft" onClick={()=>showCanvas(false)}>Return to paper</button></header><NotebookCanvas key={scope+":"+note.id} storageKey={notebookWorkspaceCanvasKey(scope,note.id)} notes={active} onOpenNote={open} onCreateNote={addIdeaPage}/></div>:note ? <article key={note.id} className={`nb-paper nb-paper-${paper} @container relative mx-auto max-w-[820px] rounded-sm shadow-[0_1px_2px_rgba(0,0,0,.12),0_12px_40px_-12px_rgba(0,0,0,.35)]`}
             style={{ ["--nb-offset" as string]: `${ruleOffset}px` }}>
             <div className="grid">
               <div className="col-start-1 row-start-1" style={{ aspectRatio: `${handwritingPage.width} / ${inkHeight}` }} aria-hidden="true" />
@@ -332,23 +415,31 @@ export function NotebookStudio({ scope, initialNoteId, onClassic }: { scope: str
                       <button type="button" onClick={() => act(s => updateNotebookNote(s, note.id, { favorite: !note.favorite }))} aria-pressed={note.favorite} aria-label={note.favorite ? "Unstar page" : "Star page"} className="grid size-8 place-items-center rounded-md hover:bg-black/5">
                         <Star className={`size-4 ${note.favorite ? "fill-amber-400 text-amber-400" : ""}`} aria-hidden="true" /></button>
                       <button type="button" onClick={printPage} aria-label="Print page" title="Print or save as PDF" className="grid size-8 place-items-center rounded-md hover:bg-black/5"><Printer className="size-4" aria-hidden="true" /></button>
-                      <button type="button" onClick={() => act(s => duplicateNotebookNote(s, note.id), open)} aria-label="Duplicate page" title="Duplicate" className="grid size-8 place-items-center rounded-md hover:bg-black/5"><Copy className="size-4" aria-hidden="true" /></button>
-                      <button type="button" onClick={() => { act(s => trashNotebookNote(s, note.id)); setNoteId(active.find(n => n.id !== note.id && n.sectionId === note.sectionId)?.id ?? ""); }} aria-label="Move page to trash" title="Move to trash" className="grid size-8 place-items-center rounded-md hover:bg-black/5"><Trash2 className="size-4" aria-hidden="true" /></button>
+                      <button type="button" onClick={()=>void duplicatePage()} disabled={copying} aria-label="Duplicate page" title="Duplicate" className="grid size-8 place-items-center rounded-md hover:bg-black/5"><Copy className="size-4" aria-hidden="true" /></button>
+                      <button type="button" onClick={() => {
+                        const target={id:note.id,title:note.title};
+                        if(!window.confirm(`Move “${target.title}” and its subpages to Trash? You can restore them later.`))return;
+                        if(!ink.flush()||!flush())return;
+                        let changed=false;
+                        const saved=commit(s=>{const next=trashVisibleNotebookNote(s,target);changed=next!==s;return next;});
+                        if(saved&&changed){setTabs(t=>t.filter(id=>id!==target.id));setNoteId("");setNotice(`Moved “${target.title}” to Trash.`);}
+                        else if(saved)setNotice("That page changed in another tab. Review it before trying again.");
+                      }} aria-label={`Move page to trash: ${note.title}`} title={`Move “${note.title}” to Trash`} className="grid size-8 place-items-center rounded-md hover:bg-black/5"><Trash2 className="size-4" aria-hidden="true" /></button>
                     </span>
                   </div>
-                  <input id="studio-title" key={note.id} defaultValue={note.title === "Untitled page" ? "" : note.title} placeholder="Untitled page" aria-label="Page title"
+                  <input id="studio-title" key={note.id+":"+externalVersion} defaultValue={note.title === "Untitled page" ? "" : note.title} placeholder="Untitled page" aria-label="Page title"
                     onChange={e => { const title = e.target.value || "Untitled page"; update(s => updateNotebookNote(s, note.id, { title })); }}
                     className="mt-2 w-full bg-transparent text-[2rem] font-extrabold leading-[3rem] tracking-tight text-[var(--nb-text)] placeholder:text-[var(--nb-muted)] focus:outline-none" />
                   <p className="text-xs leading-8 text-[var(--nb-muted)]">{dateLabel(note.createdAt)}{note.tags.length ? " · " + note.tags.map(t => "#" + t).join(" ") : ""}</p>
                 </header>
                 <div className="nb-editor text-[var(--nb-text)]">
-                  <NotebookEditor key={note.id} variant="page" noteId={note.id} content={note.content} contentVersion={note.id}
+                  <NotebookEditor key={note.id} variant="page" noteId={note.id} content={note.content} contentVersion={externalVersion}
                     onChange={content => update(s => updateNotebookNote(s, note.id, { content }))}
                     onWikiLink={id => open(id)} knownNotes={active.map(({ id, title }) => ({ id, title }))} />
                 </div>
               </div>
             </div>
-            {ink.ready && <HandwritingLayer data={{ ...ink.data, height: inkHeight }} onChange={next => { ink.change(next); }} tool={tool}
+            {ink.ready && <HandwritingLayer key={note.id} shape={shape} constrain={constrain} data={{ ...ink.data, height: inkHeight }} onChange={next => { ink.change(next); }} tool={tool}
               settings={prefs} penOnly={prefs.penOnly} onPenSeen={() => { if (!prefs.penOnly) setStudioPrefs({ penOnly: true }); }}
               scroller={scroller} history={{ push: before => setUndo({ id: note.id, past: [...history.past.slice(-49), before], future: [] }) }} />}
           </article> : <Welcome onNew={() => newPage()} onExample={() => act(s => { const r = addNotebookExample(s); return { state: r.state, id: r.id }; }, open)} />}
@@ -363,6 +454,7 @@ export function NotebookStudio({ scope, initialNoteId, onClassic }: { scope: str
       <footer className="flex items-center gap-2 border-t border-[var(--surface-border)] px-3 py-1 text-[0.7rem] text-secondary">
         <span className={`size-1.5 rounded-full ${status.kind === "error" ? "bg-red-500" : status.kind === "dirty" ? "bg-amber-400" : "bg-emerald-500"}`} aria-hidden="true" />
         <span role="status">{status.kind === "error" ? status.message : status.kind === "dirty" ? "Saving…" : "Saved on this device"}</span>
+        {notice&&<span role="status" className="text-xs">{notice}</span>}
         <span className="ml-auto hidden sm:inline">{active.length} page{active.length === 1 ? "" : "s"} · {state.notebooks.length} notebook{state.notebooks.length === 1 ? "" : "s"}</span>
       </footer>
     </section>

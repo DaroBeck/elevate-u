@@ -6,15 +6,15 @@ import { MathText } from "./MathText";
 const fractionPrefix="\\(\\frac{";
 const fractionSuffix="}{denominator}\\)";
 
-export function MathTextarea({label,value,onValue,placeholder,rows=3,maxLength,maxLineLength,name,className=""}:{
-  label:string;value:string;onValue:(value:string)=>void;placeholder?:string;rows?:number;maxLength:number;maxLineLength?:number;name?:string;className?:string;
+export function MathTextarea({label,value,onValue,placeholder,rows=3,maxLength,maxLineLength,name,className="",readOnly=false}:{
+  label:string;value:string;onValue:(value:string)=>void;placeholder?:string;rows?:number;maxLength:number;maxLineLength?:number;name?:string;className?:string;readOnly?:boolean;
 }) {
   const id=useId();
   const input=useRef<HTMLTextAreaElement>(null);
   const withMath=/[⁄/½¼⅓⅔]|\\(?:\(|frac|sqrt)/.test(value);
   function insertFraction() {
     const field=input.current;
-    if(!field)return;
+    if(!field||readOnly)return;
     const start=field.selectionStart, end=field.selectionEnd;
     const selected=value.slice(start,end);
     const safeNumerator=selected && !/[{}\r\n]/.test(selected) ? selected : "numerator";
@@ -34,9 +34,9 @@ export function MathTextarea({label,value,onValue,placeholder,rows=3,maxLength,m
     <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
       <label className="font-semibold" htmlFor={id}>{label}</label>
       <button type="button" className="min-h-9 rounded-lg border border-[var(--surface-border)] px-3 text-xs font-semibold text-accent focus-visible:outline-2 focus-visible:outline-accent"
-        onClick={insertFraction}>Insert fraction</button>
+        disabled={readOnly} onClick={insertFraction}>Insert fraction</button>
     </div>
-    <textarea ref={input} id={id} name={name} rows={rows} value={value} maxLength={maxLength} placeholder={placeholder} className={className}
+    <textarea ref={input} id={id} name={name} readOnly={readOnly} rows={rows} value={value} maxLength={maxLength} placeholder={placeholder} className={className}
       onChange={event=>onValue(event.target.value)}/>
     <details className="mt-1 text-xs text-secondary">
       <summary className="w-fit cursor-pointer rounded focus-visible:outline-2 focus-visible:outline-accent">Math notation</summary>

@@ -4,7 +4,7 @@ import { useStudy } from "@/components/study/studyStorage";
 import { questionBankDefaultFormat, questionBankDefaultTier } from "@/lib/studySubjectDefaults";
 
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, Minus, Plus, Search, SlidersHorizontal } from "lucide-react";
 import {
   bankGroupsForTier, bankLeafIds, bankSelectionState, getBankPickerLabels, markBands, toggleBankSelection,
@@ -13,6 +13,8 @@ import {
 import {
   bankQuestionEra, bankQuestionStyles, bankQuestionType, bankQuestionTypes, filterBankQuestionRefs, getBankResultTags, indexedMarkBands, type BankQuestionFilter, type BankQuestionRef,
 } from "@/lib/questionBankIndex";
+import { parseShortcutFilters, type ShortcutFilters } from "@/lib/revisionShortcuts";
+import { unpackQuestionRefs, type PackedQuestionRefs } from "@/lib/questionBankWire";
 import { QuestionBankResults } from "./QuestionBankResults";
 import styles from "./QuestionBankFoundation.module.css";
 
@@ -201,7 +203,7 @@ type Props = {
   outlines: BankOutline[]; level: string; hasAs: boolean; alternateOutlines: BankOutline[];
   papers: BankFilterOption[]; sittings: BankFilterOption[]; tiers: BankFilterOption[];
   subjectPath: string;
-  questionRefs?: BankQuestionRef[];
+  questionRefs?: PackedQuestionRefs;
   questionStyles: ReturnType<typeof buildBankQuestionStyles>;
   /** Legacy eras of this course's past-paper archive, newest first. */
   legacyEras?: { id: string; label: string }[];
@@ -236,7 +238,23 @@ function countBy(rows: BankQuestionRef[], key: (q: BankQuestionRef) => readonly 
   return out;
 }
 
-export function QuestionBankFoundation({ outlines, alternateOutlines, level, hasAs, papers, sittings, tiers, subjectPath, questionRefs = [], questionStyles, legacyEras = [] }: Props) {
+function paperTopicsFor(outline: BankOutline | undefined, labels = getBankPickerLabels(outline?.groups ?? [])) {
+  return (outline?.groups ?? []).flatMap(group => group.topics.map(topic => {
+    const leaves: BankTopic[] = [];
+    const walk = (t: BankTopic) => t.children?.length ? t.children.forEach(walk) : leaves.push(t);
+    walk(topic);
+    const codes = leaves.flatMap(t => t.displayNumber ? [t.displayNumber] : []);
+    return {
+      key: topic.id, number: labels.topics.get(topic.id)?.number ?? "", title: labels.topics.get(topic.id)?.title ?? topic.title,
+      module: group.id, moduleTitle: labels.sections.get(group.id)?.title ?? group.title,
+      codes, ids: leaves.map(t => t.id),
+    };
+  })).filter(t => t.codes.length);
+}
+
+
+export function QuestionBankFoundation({ outlines, alternateOutlines, level, hasAs, papers, sittings, tiers, subjectPath, questionRefs: packedRefs, questionStyles, legacyEras = [] }: Props) {
+  const questionRefs=useMemo(()=>packedRefs?unpackQuestionRefs(packedRefs):[],[packedRefs]);
   const aLevel = level === "a-level";
   const [examLevel, setExamLevel] = useState("all");
   const [schoolYear, setSchoolYear] = useState("all");
@@ -285,52 +303,63 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
     setExamLevel(examLevel); setSpec(match.outline.id); setChosen(new Set(bankLeafIds(match.topic))); setOpenGroups([match.group.id]);
   }, [outlines,alternateOutlines,aLevel,hasAs]);
   const indexed = questionRefs.length > 0;
-  const pictured = questionRefs.some(q => q.images);
-  const labelsForFormat: Record<string,string> = {
-    "multiple-choice":"Multiple choice", "short-answer":"Short answer", structured:"Structured question", "extended-response":"Extended response",
-  };
-  const knownFormats = indexed ? [...new Set(questionRefs.map(q=>q.format))].map(id=>({id,label:labelsForFormat[id] ?? id})) : questionStyles.formats;
-  const knownSkills = indexed ? [...new Set(questionRefs.flatMap(bankQuestionStyles))]
+  const pictured = useMemo(() => questionRefs.some(q => q.images), [questionRefs]);
+  const knownFormats = useMemo(() => {
+    const labelsForFormat: Record<string,string> = {
+      "multiple-choice":"Multiple choice", "short-answer":"Short answer", structured:"Structured question", "extended-response":"Extended response",
+    };
+    return indexed ? [...new Set(questionRefs.map(q=>q.format))].map(id=>({id,label:labelsForFormat[id] ?? id})) : questionStyles.formats;
+  }, [indexed, questionRefs, questionStyles.formats]);
+  const knownSkills = useMemo(() => indexed ? [...new Set(questionRefs.flatMap(bankQuestionStyles))]
     .sort((a, b) => (styleOrder.indexOf(a) + 1 || 99) - (styleOrder.indexOf(b) + 1 || 99))
-    .map(id=>({id,label:skillNames[id] ?? id})) : questionStyles.skills;
-  const indexedAtLevel = questionRefs.filter(q => bankQuestionEra(q) === specEra && (examLevel === "all" || q.qualLevel === examLevel));
-  const relevant = indexedAtLevel.filter(q => tier === "all" || q.tier === tier);
-  const paperOptions = indexed ? [...new Map(relevant.map(q => [q.paperId, {
+    .map(id=>({id,label:skillNames[id] ?? id})) : questionStyles.skills, [indexed, questionRefs, questionStyles.skills]);
+  const indexedAtLevel = useMemo(() => questionRefs.filter(q => bankQuestionEra(q) === specEra && (examLevel === "all" || q.qualLevel === examLevel)), [questionRefs, specEra, examLevel]);
+  const paperOptions = useMemo(() => indexed ? [...new Map(indexedAtLevel.filter(q => tier === "all" || q.tier === tier).map(q => [q.paperId, {
     id:q.paperId, label:[q.paperLabel ?? q.paperCode, q.paperTitle].filter(Boolean).join(" · "),
   }])).values()].sort((a,b) => a.label.localeCompare(b.label)) : papers.filter(p => (examLevel === "all" || !p.level || p.level === examLevel) &&
-    (tier === "all" || !p.tiers || p.tiers.includes(tier)));
-  const availableSittings = indexed ? [...new Set(indexedAtLevel.map(q=>q.sitting))]
+    (tier === "all" || !p.tiers || p.tiers.includes(tier))), [indexed, indexedAtLevel, tier, papers, examLevel]);
+  const availableSittings = useMemo(() => indexed ? [...new Set(indexedAtLevel.map(q=>q.sitting))]
     .sort((a,b)=>sittingYear(b)-sittingYear(a) || a.localeCompare(b, "en", { numeric: true }))
-    .map(id=>({id,label:id})) : sittings;
+    .map(id=>({id,label:id})) : sittings, [indexed, indexedAtLevel, sittings]);
   const { above, years } = useMemo(() => topicIndex(outline), [outline]);
-  const yearOf = (q: BankQuestionRef) => q.qualLevel === "as-level" ? "12" : q.codes.map(c => years.get(c)).find(Boolean);
+  const yearOf = useCallback((q: BankQuestionRef) => q.qualLevel === "as-level" ? "12" : q.codes.map(c => years.get(c)).find(Boolean), [years]);
   const hasYears = pictured && aLevel && years.size > 0;
+  const hasTwins = useMemo(() => questionRefs.some(q => q.twin), [questionRefs]);
 
-  const filters: BankQuestionFilter = {
+  const filters = useMemo<BankQuestionFilter>(() => ({
     topicIds: chosen, tier, paper, sitting, era: specEra, formats, skills: [], skillMode: "include", skillRules, bands, search, sort,
     difficulties: difficultyChoice, examLevel, questionTypes: types, schoolYear, yearOf, hideRepeats,
-  };
-  const run = (change: Partial<BankQuestionFilter>) => filterBankQuestionRefs(questionRefs, outline, { ...filters, ...change });
-  const matches = indexed ? run({}) : [];
-  // Counts next to each choice: what choosing it would give, with every other filter kept.
-  const topicCounts = pictured ? countBy(run({ ignoreTopics: true }), q => q.codes.flatMap(c => above.get(c) ?? [])) : undefined;
-  const yearCounts = hasYears ? (() => {
-    const rows = run({ schoolYear: "all" });
+  }), [chosen, tier, paper, sitting, specEra, formats, skillRules, bands, search, sort, difficultyChoice, examLevel, types, schoolYear, yearOf, hideRepeats]);
+  const matches = useMemo(() => indexed ? filterBankQuestionRefs(questionRefs, outline, filters) : [], [indexed, questionRefs, outline, filters]);
+  // Counts need the identical set of rows, but not a sorted copy. Reuse the
+  // already-computed result whenever an override wouldn't change its membership.
+  const runCount = useCallback((change: Partial<BankQuestionFilter>) => filterBankQuestionRefs(questionRefs, outline, { ...filters, ...change }, { sort: false }),
+    [questionRefs, outline, filters]);
+  const topicCounts = useMemo(() => pictured ? countBy(chosen.size ? runCount({ ignoreTopics: true }) : matches, q => q.codes.flatMap(c => above.get(c) ?? [])) : undefined,
+    [pictured, chosen, matches, runCount, above]);
+  const yearCounts = useMemo(() => {
+    if (!hasYears) return undefined;
+    const rows = schoolYear === "all" ? matches : runCount({ schoolYear: "all" });
     return new Map([["all", rows.length], ...countBy(rows, yearOf)]);
-  })() : undefined;
-  const levelCounts = pictured && aLevel && hasAs ? (() => {
-    const rows = run({ examLevel: "all" });
+  }, [hasYears, schoolYear, matches, runCount, yearOf]);
+  const levelCounts = useMemo(() => {
+    if (!pictured || !aLevel || !hasAs) return undefined;
+    const rows = examLevel === "all" ? matches : runCount({ examLevel: "all" });
     return new Map([["all", rows.length], ...countBy(rows, q => q.qualLevel)]);
-  })() : undefined;
-  const difficultyCounts = pictured ? countBy(run({ difficulties: [] }), q => q.difficulty) : undefined;
+  }, [pictured, aLevel, hasAs, examLevel, matches, runCount]);
+  const difficultyCounts = useMemo(() => pictured ? countBy(difficultyChoice.length ? runCount({ difficulties: [] }) : matches, q => q.difficulty) : undefined,
+    [pictured, difficultyChoice, matches, runCount]);
   // Each specification's count: its questions, with every other filter that applies to it kept.
-  const eraCounts = pictured && legacyEras.length ? new Map(["current", ...legacyEras.map(era => era.id)]
-    .map(era => [era, run({ era, paper: era === specEra ? paper : "all", sitting: era === specEra ? sitting : "all" }).length] as const)) : undefined;
-  const typeCounts = pictured ? countBy(run({ questionTypes: [] }), bankQuestionType) : undefined;
-  const skillCounts = pictured ? countBy(run({ skillRules: {} }), bankQuestionStyles) : undefined;
+  const eraCounts = useMemo(() => pictured && legacyEras.length ? new Map(["current", ...legacyEras.map(era => era.id)]
+    .map(era => [era, era === specEra ? matches.length : runCount({ era, paper: "all", sitting: "all" }).length] as const)) : undefined,
+    [pictured, legacyEras, specEra, matches, runCount]);
+  const typeCounts = useMemo(() => pictured ? countBy(types.length ? runCount({ questionTypes: [] }) : matches, bankQuestionType) : undefined,
+    [pictured, types, matches, runCount]);
+  const skillCounts = useMemo(() => pictured ? countBy(Object.keys(skillRules).length ? runCount({ skillRules: {} }) : matches, bankQuestionStyles) : undefined,
+    [pictured, skillRules, matches, runCount]);
   // Questions printed on both tiers' papers that are listed once (with both tiers shown).
-  const repeatCount = tier === "all" ? run({ hideRepeats: false }).length - matches.length : 0;
-  const hasTwins = questionRefs.some(q => q.twin);
+  const repeatCount = useMemo(() => tier === "all" && hideRepeats && hasTwins ? runCount({ hideRepeats: false }).length - matches.length : 0,
+    [tier, hideRepeats, hasTwins, matches, runCount]);
   const first = questionRefs[0];
   const subjectTitle = [first?.boardName, first?.qualLevel === "as-level" ? "AS Level" : first?.qualLevel ? "A Level" : undefined, first?.subjectName]
     .filter(Boolean).join(" ") || "Practice paper";
@@ -343,9 +372,10 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
     })} />;
 
   const showLevel = aLevel || level === "as-level";
-  const activeTiers = indexed ? tiers.filter(t => questionRefs.some(q => q.tier === t.id)) : tiers;
-  const extraTiers = indexed ? [...new Set(questionRefs.flatMap(q => q.tier ? [q.tier] : []))]
-    .filter(t => !activeTiers.some(x => x.id === t)).map(id => ({id,label:id[0].toUpperCase()+id.slice(1)})) : [];
+  const availableTierIds = useMemo(() => new Set(questionRefs.flatMap(q => q.tier ? [q.tier] : [])), [questionRefs]);
+  const activeTiers = useMemo(() => indexed ? tiers.filter(t => availableTierIds.has(t.id)) : tiers, [indexed, availableTierIds, tiers]);
+  const extraTiers = useMemo(() => indexed ? [...availableTierIds]
+    .filter(t => !activeTiers.some(x => x.id === t)).map(id => ({id,label:id[0].toUpperCase()+id.slice(1)})) : [], [indexed, availableTierIds, activeTiers]);
   const showTier = !showLevel && (activeTiers.length + extraTiers.length > 0);
   const savedDefaults = useStudy().subjects.find(s => s.path === subjectPath)?.defaults;
   const savedTier = savedDefaults?.tier, savedFormat = savedDefaults?.format;
@@ -370,21 +400,27 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
     for (const name of ["item", "topicId", "topic", "spec", "group"]) url.searchParams.delete(name);
     if (url.href !== window.location.href) window.history.replaceState(null, "", url);
   }
+  useEffect(() => {
+    const saved = parseShortcutFilters(new URLSearchParams(window.location.search).get("shortcutFilters"));
+    if (!saved) return;
+    const options = saved.examLevel === "as-level" && aLevel ? alternateOutlines : outlines;
+    if (!options.some(option=>option.id===saved.spec)) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restore only an explicitly pinned filter profile
+    setExamLevel(saved.examLevel); setSchoolYear(saved.schoolYear); setSpec(saved.spec);
+    setChosen(new Set(saved.topics)); setDifficulty(saved.difficulties); setBands(saved.bands); setTypes(saved.types);
+    setPaper(saved.paper); setSitting(saved.sitting); setTier(saved.tier); setSpecEra(saved.era);
+    setFormats(saved.formats); setSkillRules(saved.skillRules); setSearch(saved.search); setSort(saved.sort);
+    setShow(saved.show); setHideRepeats(saved.hideRepeats);
+  }, [outlines, alternateOutlines, aLevel, savedTier, savedFormat]);
+  const shortcutFilters: ShortcutFilters = {topics:[...chosen].sort(),examLevel,schoolYear,spec:outline?.id??"",tier,paper,sitting,era:specEra,difficulties:difficultyChoice,bands,types,formats,skillRules,search,sort,show,hideRepeats};
   const unfilteredGroups = useMemo(() => outline?.groups ?? [], [outline]);
   const labels = useMemo(() => getBankPickerLabels(unfilteredGroups), [unfilteredGroups]);
-  const resultTags = getBankResultTags(outline, labels);
+  const resultTags = useMemo(() => getBankResultTags(outline, labels), [outline, labels]);
   // The spec's topics (2.1 Cell structure…) with their leaf codes, for making papers.
-  const paperTopics = useMemo(() => (outline?.groups ?? []).flatMap(group => group.topics.map(topic => {
-    const leaves: BankTopic[] = [];
-    const walk = (t: BankTopic) => t.children?.length ? t.children.forEach(walk) : leaves.push(t);
-    walk(topic);
-    const codes = leaves.flatMap(t => t.displayNumber ? [t.displayNumber] : []);
-    return {
-      key: topic.id, number: labels.topics.get(topic.id)?.number ?? "", title: labels.topics.get(topic.id)?.title ?? topic.title,
-      module: group.id, moduleTitle: labels.sections.get(group.id)?.title ?? group.title,
-      codes, ids: leaves.map(t => t.id),
-    };
-  })).filter(t => t.codes.length), [outline, labels]);
+  const paperTopics = useMemo(() => paperTopicsFor(outline, labels), [outline, labels]);
+  const asLevelPaperTopics = useMemo(() => aLevel && examLevel === "all"
+    ? paperTopicsFor(alternateOutlines.find(option => option.id === spec) ?? alternateOutlines[0])
+    : undefined, [aLevel, alternateOutlines, examLevel, spec]);
   // The filters in words, for naming a paper made from these questions.
   const filterInfo = (() => {
     const topics: { number: string; title: string }[] = [];
@@ -408,7 +444,11 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
       ...Object.entries(skillRules).map(([id, rule]) => `${rule === "only" ? "Only" : "No"} ${(skillNames[id] ?? id).toLowerCase()}`),
       search.trim() && `Matching “${search.trim()}”`,
     ].filter((x): x is string => Boolean(x));
-    return { topics, others };
+    return { topics, others, asLevelTopics: asLevelPaperTopics, scope: {
+      subjectPath, tier, era: specEra, examLevel: level === "as-level" ? "as-level" : examLevel, paperId: paper, sitting,
+      qualificationFormat: ["linear", "modular", "9-1", "a-star-g"].includes(outline?.id ?? "") ? outline?.id : undefined,
+      schoolYear, yearOf,
+    } };
   })();
   const groups = bankGroupsForTier(unfilteredGroups, tier).filter(g => g.topics.length)
     .filter(g => schoolYear === "all" || !hasYears || g.topics.some(t => !t.year || t.year === schoolYear));
@@ -422,8 +462,8 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
     setFormats([]); setSkillRules({}); setSearch(""); setShow("parts"); setSort("newest"); setHideRepeats(true);
   }
   const scrollToPanel = () => { setHidden(false); panel.current?.scrollIntoView({ behavior: "smooth", block: "start" }); };
-  return <div className="mt-5">
-    {pictured && panelOut !== undefined && <div style={{ top: panelOut }} className={`fixed inset-x-0 z-30 border-b ${line} bg-primary/95 backdrop-blur`}>
+  return <div data-qbank-foundation className="mt-5">
+    {pictured && panelOut !== undefined && <div data-qbank-chrome style={{ top: panelOut }} className={`fixed inset-x-0 z-30 border-b ${line} bg-primary/95 backdrop-blur`}>
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2 text-sm">
         <span className="min-w-0 truncate font-semibold">{subjectTitle}</span>
         <span className="text-secondary">· {matches.length.toLocaleString()} {matches.length === 1 ? "question" : "questions"}</span>
@@ -431,7 +471,7 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
           <SlidersHorizontal className="size-4" aria-hidden="true" /> Filters</button>
       </div>
     </div>}
-    <section ref={panel} aria-label="Question Bank filters" className={`scroll-mt-20 rounded-xl border ${line} ${styles.panel} p-3 sm:p-5`}>
+    <section data-qbank-chrome ref={panel} aria-label="Question Bank filters" className={`scroll-mt-20 rounded-xl border ${line} ${styles.panel} p-3 sm:p-5`}>
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" aria-expanded={!hidden} aria-controls="bank-filter-body" onClick={() => setHidden(!hidden)}
           className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border ${line} bg-primary-light px-3 text-sm font-medium hover:bg-[var(--surface)] ${focus}`}>
@@ -573,8 +613,8 @@ export function QuestionBankFoundation({ outlines, alternateOutlines, level, has
       </div>
       </div>
     </section>
-    {indexed ? <QuestionBankResults key={matches.length + ":" + (matches[0]?.id ?? "")} matches={matches} rows={questionRefs} whole={show === "whole"} subjectPath={subjectPath}
-      tags={resultTags} picked={chosen} selectTag={tag => setChosen(new Set(tag.ids))} subject={subjectTitle} filterInfo={filterInfo} paperTopics={paperTopics} />
+    {indexed ? <QuestionBankResults key={subjectPath} matches={matches} rows={questionRefs} whole={show === "whole"} subjectPath={subjectPath}
+      tags={resultTags} picked={chosen} selectTag={tag => setChosen(new Set(tag.ids))} subject={subjectTitle} shortcutFilters={shortcutFilters} filterInfo={filterInfo} paperTopics={paperTopics} />
       : <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg px-1 py-1 text-sm text-secondary">
       <p>No questions with verified mark schemes yet.</p>
       <Link href={`${subjectPath}/past-papers`} className="rounded font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">View whole past papers →</Link>

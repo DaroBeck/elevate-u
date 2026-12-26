@@ -101,6 +101,59 @@ PRACTICAL = None
 TOPICS = {code: terms for code, (_, terms) in SUBTOPICS.items()}
 
 
+# Parts whose wording names no topic keyword, filed by reading the question:
+# (paper, session, part) -> codes.
+TOPIC_OVERRIDES = {
+    ("9700/12", "June 2017", "18"): ["6.1"],                  # semi-conservative replication
+    ("9700/12", "March 2017", "26"): ["6.1"],                 # semi-conservative replication
+    ("9700/12", "November 2017", "24"): ["6.1"],              # semi-conservative replication
+    ("9700/11", "June 2018", "22"): ["6.1"],                  # semi-conservative replication (Meselson and Stahl)
+    ("9700/11", "June 2018", "33"): ["9.1"],                  # nicotine narrows blood vessels
+    ("9700/12", "June 2018", "6"): ["2.1"],                   # Benedict's test by proportional dilution
+    ("9700/13", "June 2018", "14"): ["3.1"],                  # timing a catalase reaction
+    ("9700/12", "March 2018", "7"): ["2.1"],                  # serial dilution of glucose
+    ("9700/11", "November 2018", "17"): ["4.2"],              # diffusion into agar blocks
+    ("9700/13", "November 2018", "5"): ["1.2"],               # nucleic acid in an animal cell
+    ("9700/13", "November 2018", "30"): ["8.2"],              # haemoglobin in active tissues
+    ("9700/11", "June 2019", "34"): ["9.1", "8.2"],           # nicotine and carbon monoxide
+    ("9700/13", "June 2019", "27"): ["6.1"],                  # semi-conservative replication
+    ("9700/43", "June 2019", "7"): ["18.2"],                  # mark-release-recapture
+    ("9700/13", "November 2019", "2"): ["1.1"],               # nanometres in a millimetre
+    ("9700/13", "November 2019", "22"): ["6.1"],              # semi-conservative replication
+    ("9700/13", "November 2019", "37"): ["10.2"],             # percentage rise in resistant infections
+    ("9700/11", "June 2020", "39"): ["11.2"],                 # immunity from an antitoxin
+    ("9700/13", "November 2020", "23"): ["6.1"],              # semi-conservative replication
+    ("9700/12", "June 2021", "24"): ["7.2"],                  # trunk diameter and transpiration
+    ("9700/12", "June 2021", "31"): ["8.2"],                  # haemoglobin in active tissues
+    ("9700/13", "June 2021", "16"): ["4.2"],                  # diffusion into agar blocks
+    ("9700/13", "June 2021", "25"): ["7.2"],                  # water uptake and loss in a plant
+    ("9700/12", "March 2021", "8"): ["2.2"],                  # structure of α-glucose
+    ("9700/11", "November 2021", "4"): ["1.2"],               # nucleic acids in viruses
+    ("9700/11", "June 2022", "17"): ["4.2"],                  # diffusion into agar blocks
+    ("9700/11", "June 2022", "22"): ["6.1"],                  # semi-conservative replication
+    ("9700/12", "March 2022", "40"): ["11.2"],                # immunity at birth
+    ("9700/11", "November 2022", "18"): ["5.1"],              # mitosis makes identical cells
+    ("9700/12", "November 2022", "7"): ["2.2"],               # the monomer of cellulose
+    ("9700/13", "November 2022", "16"): ["4.2"],              # movement through dialysis tubing
+    ("9700/13", "November 2022", "24"): ["6.1"],              # semi-conservative replication
+    ("9700/11", "November 2023", "10"): ["2.2"],              # fatty acids in oils and fats
+    ("9700/11", "November 2023", "16"): ["4.2"],              # surface area : volume ratio
+    ("9700/11", "November 2023", "22"): ["6.1"],              # structure of DNA
+    ("9700/11", "November 2023", "23"): ["6.1"],              # semi-conservative replication
+    ("9700/12", "November 2023", "2"): ["1.1"],               # size from a micrograph
+    ("9700/13", "November 2023", "19"): ["4.2"],              # surface area : volume ratio
+    ("9700/11", "June 2024", "3"): ["1.2"],                   # nucleic acid in an animal cell
+    ("9700/11", "June 2024", "36"): ["10.2"],                 # percentage rise in resistant infections
+    ("9700/12", "June 2024", "17"): ["4.2"],                  # surface area : volume and diffusion
+    ("9700/13", "June 2024", "7"): ["2.2"],                   # structure of glucose
+    ("9700/13", "June 2024", "14"): ["4.2"],                  # surface area : volume and diffusion
+    ("9700/11", "June 2025", "11"): ["2.3"],                  # bonds in proteins
+    ("9700/12", "June 2025", "3"): ["1.1"],                   # size from a micrograph
+    ("9700/12", "March 2025", "24"): ["6.1"],                 # DNA base pairs
+    ("9700/12", "November 2025", "19"): ["4.2"],              # surface area : volume and diffusion
+}
+
+
 def topic_of(code):
     return code.split(".")[0]
 

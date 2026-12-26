@@ -2,26 +2,28 @@
 
 import { LockKeyhole, Trophy } from "lucide-react";
 import { useId, useState, useSyncExternalStore } from "react";
+import { useAccountOwner } from "@/components/auth/AccountStatus";
 import { rankCanopyMembers, type CanopyRankingPeriod, type GroupStudy } from "@/lib/canopyStudy";
 
 const seatName=(seat:number,you:boolean)=>you?"You":seat===1?"Host":`Study buddy ${seat-1}`;
 export type SeatNamer=(seat:number,you:boolean)=>string;
 // Nicknames for group members stay on this browser: only you see them, and nothing is sent to the group.
-const nicknameKey=(room:string)=>"elevateu:canopy-nicknames:v1:"+room;
+const nicknameKey=(room:string,owner:string)=>"elevateu:canopy-nicknames:v1:"+room+(owner==="visitor"?"":":"+encodeURIComponent(owner));
 const nicknameEvent="elevateu:canopy-nicknames";
 function nicknameSubscribe(callback:()=>void) {
   window.addEventListener("storage",callback);window.addEventListener(nicknameEvent,callback);
   return ()=>{window.removeEventListener("storage",callback);window.removeEventListener(nicknameEvent,callback);};
 }
 export function useNicknames(room:string) {
-  const raw=useSyncExternalStore(nicknameSubscribe,()=>{try{return localStorage.getItem(nicknameKey(room))??"{}";}catch{return "{}";}},()=>"{}");
+  const owner=useAccountOwner();
+  const raw=useSyncExternalStore(nicknameSubscribe,()=>{try{return owner?localStorage.getItem(nicknameKey(room,owner))??"{}":"{}";}catch{return "{}";}},()=>"{}");
   let names:Record<string,string>={};
   try{const value:unknown=JSON.parse(raw);if(value&&typeof value==="object"&&!Array.isArray(value))names=Object.fromEntries(Object.entries(value).filter(([,v])=>typeof v==="string"&&v.length<=20)) as Record<string,string>;}catch{/* none saved */}
   const name:SeatNamer=(seat,you)=>you?"You":names[seat]?.trim()||seatName(seat,false);
   function rename(seat:number,value:string) {
     const next:Record<string,string>={...names,[seat]:value.slice(0,20)};
     if(!value.trim())delete next[seat];
-    try{localStorage.setItem(nicknameKey(room),JSON.stringify(next));window.dispatchEvent(new Event(nicknameEvent));}catch{/* optional */}
+    try{if(owner)localStorage.setItem(nicknameKey(room,owner),JSON.stringify(next));window.dispatchEvent(new Event(nicknameEvent));}catch{/* optional */}
   }
   return {names,name,rename};
 }

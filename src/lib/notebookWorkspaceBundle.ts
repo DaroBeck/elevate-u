@@ -1,5 +1,6 @@
 import { addNotebookAttachments, exportNotebookAttachmentPack, importNotebookAttachmentPack, listNotebookAttachmentGroups, listNotebookAttachments, type NotebookAttachmentFile } from "./notebookAttachments";
 import { exportNotebookBackup, parseNotebookBackup } from "./notebookBackup";
+import { handwritingKey, portableHandwriting, type Handwriting } from "./notebookHandwriting";
 import { parseNotebookCanvas, type NotebookCanvasData } from "./notebookCanvas";
 import { loadNotebookDatabase, parseNotebookDatabase, remapDatabaseNoteRelations, saveNotebookDatabase, serializeNotebookDatabase, type NotebookDatabaseState } from "./notebookDatabase";
 import { loadNotebookCollections, mergeNotebookCollections, readNotebookCollections, serializeNotebookCollections, updateNotebookCollections, type NotebookCollection } from "./notebookCollections";
@@ -10,8 +11,8 @@ const encoder=new TextEncoder(), decoder=new TextDecoder("utf-8",{fatal:true});
 const headerSize=signature.length+4;
 const metaLimit=18_000_000;
 export const notebookWorkspaceBundleLimit=64_000_000;
-type ExportParts={noteId:string;canvas?:NotebookCanvasData;database?:NotebookDatabaseState;attachments?:Blob};
-type ImportParts={noteId:string;canvas?:NotebookCanvasData;database?:NotebookDatabaseState;attachments?:NotebookAttachmentFile[]};
+type ExportParts={noteId:string;canvas?:NotebookCanvasData;database?:NotebookDatabaseState;handwriting?:Handwriting;attachments?:Blob};
+type ImportParts={noteId:string;canvas?:NotebookCanvasData;database?:NotebookDatabaseState;handwriting?:Handwriting;attachments?:NotebookAttachmentFile[]};
 type BundleRead={ok:true;state:NotebookState;parts:ImportParts[];collections:NotebookCollection[]}|{ok:false;error:string};
 
 export const notebookWorkspaceCanvasKey=(scope:string,noteId:string)=>"elevateu:notebook-canvas:v1:"+encodeURIComponent(scope)+":"+noteId;
@@ -26,7 +27,7 @@ export function writeNotebookWorkspaceBundle(state:NotebookState,parts:readonly 
     const attachments=p.attachments?.size??0;
     if(p.attachments&&attachments){sum+=attachments;bytes.push(p.attachments);}
     if(sum>notebookWorkspaceBundleLimit)throw Error("This workspace is too large for one backup. Export attachment packs separately.");
-    return {noteId:p.noteId,...p.canvas&&{canvas:p.canvas},...p.database&&{database:serializeNotebookDatabase(p.database)},...attachments&&{attachmentBytes:attachments}};
+    return {noteId:p.noteId,...p.canvas&&{canvas:p.canvas},...p.database&&{database:serializeNotebookDatabase(p.database)},...p.handwriting&&{handwriting:p.handwriting},...attachments&&{attachmentBytes:attachments}};
   });
   const collectionPayload=collections.length?serializeNotebookCollections(collections):undefined;
   if(collections.length&&!collectionPayload)throw Error("Saved collections are invalid and could not be included.");
@@ -49,11 +50,14 @@ export async function collectNotebookWorkspaceBundle(scope:string,state:Notebook
     const candidate=parseNotebookCanvas(localStorage.getItem(notebookWorkspaceCanvasKey(scope,note.id)));
     const canvas=candidate??undefined;
     const files=assets.get(note.id);
-    if(!db&&!canvas&&!files?.length)continue;
+    const rawInk=localStorage.getItem(handwritingKey(scope,note.id));
+    const handwriting=rawInk?portableHandwriting(JSON.parse(rawInk)):undefined;
+    if(rawInk&&!handwriting)throw Error("A saved handwritten page is unreadable; keep the current browser data until it can be recovered.");
+    if(!db&&!canvas&&!files?.length&&!handwriting)continue;
     const fileBytes=files?.reduce((sum,file)=>sum+file.size,0)??0;
     budget+=fileBytes;
     if(budget*1.34>notebookWorkspaceBundleLimit)throw Error("Attachment packs are too large for one workspace backup. Export individual pages’ attachments instead.");
-    parts.push({noteId:note.id,canvas,database:db,attachments:files?.length?await exportNotebookAttachmentPack(files):undefined});
+    parts.push({noteId:note.id,canvas,database:db,handwriting,attachments:files?.length?await exportNotebookAttachmentPack(files):undefined});
   }
   const collections=loadNotebookCollections(scope);
   if(!collections.ok)throw Error(collections.error);
@@ -81,11 +85,12 @@ export async function readNotebookWorkspaceBundle(file:Blob):Promise<BundleRead>
       seen.add(entry.noteId);
       const canvas=entry.canvas===undefined?undefined:parseNotebookCanvas(JSON.stringify(entry.canvas));
       const database=entry.database===undefined?undefined:typeof entry.database==="string"?parseNotebookDatabase(entry.database):undefined;
-      if(canvas===null||(entry.database!==undefined&&!database))throw Error("One of the boards or databases is invalid.");
+      const handwriting=entry.handwriting===undefined?undefined:portableHandwriting(entry.handwriting);
+      if(canvas===null||(entry.database!==undefined&&!database)||(entry.handwriting!==undefined&&!handwriting))throw Error("One of the boards, databases or handwritten pages is invalid.");
       const size=entry.attachmentBytes??0;
       if(typeof size!=="number"||!Number.isSafeInteger(size)||size<0||position+size>file.size)throw Error("An attachment range is unreadable.");
       const attachments=size?await importNotebookAttachmentPack(file.slice(position,position+size)):undefined;
-      parts.push({noteId:entry.noteId,canvas,database,attachments});
+      parts.push({noteId:entry.noteId,canvas,database,handwriting,attachments});
       position+=size;
     }
     if(position!==file.size)throw Error("Data beyond the end of the backup was not imported.");
@@ -101,7 +106,7 @@ export function remapWorkspaceCanvas(board:NotebookCanvasData,noteIds:ReadonlyMa
 
 /** The caller has already saved the new notes. Sidecar failures are reported, never blamed on successful note contents. */
 export async function restoreNotebookWorkspaceParts(scope:string,parts:readonly ImportParts[],noteIds:ReadonlyMap<string,string>,collectionData:readonly NotebookCollection[]=[],bookIds:ReadonlyMap<string,string>=new Map()){
-  let attachments=0, boards=0, databases=0, failures=0, collections=0;
+  let attachments=0, boards=0, databases=0, handwritings=0, failures=0, collections=0;
   for(const part of parts){
     const noteId=noteIds.get(part.noteId);
     if(!noteId){failures++;continue;}
@@ -111,6 +116,10 @@ export async function restoreNotebookWorkspaceParts(scope:string,parts:readonly 
     }
     if(part.database){
       if(saveNotebookDatabase(scope,noteId,remapDatabaseNoteRelations(part.database,noteIds,true)))databases++;else failures++;
+    }
+    if(part.handwriting){
+      try {const key=handwritingKey(scope,noteId);if(localStorage.getItem(key)!==null)failures++;else {localStorage.setItem(key,JSON.stringify(part.handwriting));handwritings++;}}
+      catch{failures++;}
     }
     if(part.attachments?.length){
       try{attachments+=(await addNotebookAttachments(scope,noteId,part.attachments,{preservePortableIds:true})).length;}
@@ -129,7 +138,7 @@ export async function restoreNotebookWorkspaceParts(scope:string,parts:readonly 
     });
     if(!saved.ok){failures++;collections=0;}
   }
-  return {attachments,boards,databases,collections,failures};
+  return {attachments,boards,databases,handwritings,collections,failures};
 }
 
 // The copied note has already been persisted under a fresh ID. Copy each tool
@@ -147,6 +156,10 @@ export async function duplicateNotebookWorkspaceParts(scope:string,from:string,t
   try{
     const db=loadNotebookDatabase(scope,from);
     if(db?.revision&&!saveNotebookDatabase(scope,to,remapDatabaseNoteRelations(db.state,new Map([[from,to]]))))failures++;
+  }catch{failures++;}
+  try{
+    const raw=localStorage.getItem(handwritingKey(scope,from));
+    if(raw){const ink=portableHandwriting(JSON.parse(raw));if(!ink)failures++;else localStorage.setItem(handwritingKey(scope,to),JSON.stringify(ink));}
   }catch{failures++;}
   return {failures};
 }

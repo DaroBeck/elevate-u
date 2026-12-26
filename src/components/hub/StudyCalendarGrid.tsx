@@ -9,7 +9,7 @@ import {asMinutes,atMinute,calendarViews,displayDays,layoutCalendarBlocks,moveCa
 import {matchesCalendarStatus,type CalendarStatus,type StudyCalendarPreferences} from "@/lib/calendarEnhancements";
 import {InteractiveStudyBlock} from "./InteractiveStudyBlock";
 import {readStudyInboxDrop, STUDY_INBOX_DRAG_TYPE} from "@/lib/studyInboxStorage";
-import type {UsualWeekEvent} from "@/lib/usualWeek";
+import type {UsualWeekEvent,UsualWeekLetter} from "@/lib/usualWeek";
 import type {ExternalBlock} from "./externalCalendars";
 import "./study-calendar.css";
 
@@ -85,7 +85,7 @@ function DayLane({day,blocks,nowMinute,onCreate,onEdit,onUsual,onAdjust,onInboxD
     {nowMinute!==undefined&&<div className="planner-now" aria-hidden="true" style={{top:nowMinute/1440*100+"%"}}/>}
     {layoutCalendarBlocks(blocks).map(({entry:b,lane,columns})=>{
       const clipped=Math.min(1440-asMinutes(b.time),b.duration);
-      const name=(b.external?b.external.calendarName+": ":b.usual?b.usual.kind==="free"?"Free period: ":"Usual week: ":"")+b.title+(b.external?.location?" ("+b.external.location+")":"");
+      const name=(b.external?b.external.calendarName+": ":b.usual?b.usual.changed?"Moved timetable occurrence: ":b.usual.kind==="free"?"Free period: ":"Usual week: ":"")+b.title+(b.external?.location?" ("+b.external.location+")":"");
       const blockLabel=name+", "+longDay(day)+", "+b.time+" to "+endTime(b.time,b.duration);
       const title=name+" · "+b.time+"–"+endTime(b.time,b.duration);
       const style={top:asMinutes(b.time)/1440*100+"%",height:clipped/1440*100+"%",left:`calc(${lane/columns*100}% + 2px)`,width:`calc(${100/columns}% - 4px)`};
@@ -107,7 +107,7 @@ export function StudyCalendarGrid({date,view,setDate,setView,today,entries,subje
   onUsual:(id?:string)=>void;onCopy:()=>void;onSettings:()=>void;settings?:ReactNode;notice?:string;
   onAdjust:AdjustBlock;onFind:()=>void;onTemplates:()=>void;onUndo?:()=>void;
   preferences:StudyCalendarPreferences;statusFilter:CalendarStatus;onStatusFilter:(value:CalendarStatus)=>void;onUsualVisibility:(value:boolean)=>void;
-  subjectColors:Record<string,PlannerColor>;onSubjectColor:(key:string,color:PlannerColor)=>void;headerExtra?:ReactNode;rotation?:"A"|"B";inbox?:ReactNode;onInboxDrop?:OnInboxDrop;
+  subjectColors:Record<string,PlannerColor>;onSubjectColor:(key:string,color:PlannerColor)=>void;headerExtra?:ReactNode;rotation?:UsualWeekLetter;inbox?:ReactNode;onInboxDrop?:OnInboxDrop;
 }) {
   const [hidden,setHidden]=useState<string[]>([]);
   const showUsual=preferences.usual;

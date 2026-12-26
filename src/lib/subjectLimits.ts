@@ -1,7 +1,7 @@
 export const SUBJECT_LIMIT = 15;
 export const SUBJECT_CHANGE_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
 export const SUBJECT_SUPPORT_HREF = "/contact";
-const courseKey = /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9-]+\/[a-z0-9-]+$/;
+const courseKey = /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9-]+\/[a-z0-9-]+$/;
 export type SubjectRemoval = { path: string; at: number };
 export type SubjectAddBlock = { reason: "limit" } | { reason: "cooldown"; until: number };
 

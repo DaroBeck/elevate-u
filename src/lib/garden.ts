@@ -57,7 +57,7 @@ export function parseGrove(raw: string | null): GroveTree[] {
     const value: unknown = JSON.parse(raw ?? "[]");
     if (!Array.isArray(value)) return [];
     return value.filter((t): t is GroveTree => Boolean(t) && typeof t.id === "string" && typeof t.room === "string"
-      && typeof t.name === "string" && typeof t.at === "number").slice(0, 500);
+      && typeof t.name === "string" && Number.isFinite(t.at));
   } catch { return []; }
 }
 

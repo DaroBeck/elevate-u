@@ -1,8 +1,14 @@
 "use client";
 
 import { Pause, Play, Plus, Square } from "lucide-react";
+import {PlantPicker,GrowingPlant} from "./FocusPlant";
+import {speciesFor} from "@/lib/forest";
 import { useState } from "react";
-import { useHubActivity } from "@/components/hub/hubActivityStorage";
+import Link from "next/link";
+import {useAccountOwner} from "@/components/auth/AccountStatus";
+import {useLegacyFocusRun} from "@/components/hub/FocusTimer";
+import {usePlannedStudy} from "@/components/hub/plannedStudyStorage";
+import { useOwnedHubActivity } from "@/components/hub/hubActivityStorage";
 import {
   addDays, customSubject, elapsedMs, formatClock, formatDuration, questionsOn, remainingMs, startOfDay, subjectColour, subjectTotals,
   type TimerMode, type TimerSubject,
@@ -18,14 +24,18 @@ const modes: { id: TimerMode; label: string; note: string }[] = [
 
 export function TimerTab() {
   const timer = useTimer();
-  const rows = useHubActivity();
+  const owner=useAccountOwner(),legacy=useLegacyFocusRun(owner??""),planned=usePlannedStudy(owner??"");
+  const busy=Boolean(legacy||planned);
+  const rows = useOwnedHubActivity();
   const choices = useSubjectChoices();
   const actions = useTimerActions();
   const session = timer.session;
   const running = Boolean(session?.runningSince);
   const now = useNow(Boolean(session));
+  const [seed,setSeed]=useState<number>(),[seedGoal,setSeedGoal]=useState(10);
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState("");
+  const [finishError,setFinishError]=useState("");
   const subject = session?.subject ?? choices[0];
   const mode = modes.find(m => m.id === timer.mode)!;
   const remaining = session ? remainingMs(session, now) : undefined;
@@ -65,29 +75,37 @@ export function TimerTab() {
         <select className="min-h-8 rounded-lg border border-[var(--surface-border)] bg-primary px-2 text-foreground"
           value={timer.mode === "countdown" ? timer.countdownMinutes : timer.focusMinutes}
           onChange={e => actions.setMinutes(timer.mode === "countdown" ? { countdownMinutes: Number(e.target.value) } : { focusMinutes: Number(e.target.value) })}>
-          {(timer.mode === "countdown" ? [10, 15, 20, 30, 45, 60, 90, 120] : [15, 20, 25, 30, 45, 50]).map(n => <option key={n} value={n}>{n}</option>)}
+          {(timer.mode === "countdown" ? [...new Set([5,10,15,20,25,30,45,60,90,120,timer.countdownMinutes])].sort((a,b)=>a-b) : [...new Set([5,10,15,20,25,30,45,50,60,timer.focusMinutes])].sort((a,b)=>a-b)).map(n => <option key={n} value={n}>{n}</option>)}
         </select>
         {timer.mode === "pomodoro" && <>Break<select className="min-h-8 rounded-lg border border-[var(--surface-border)] bg-primary px-2 text-foreground" value={timer.breakMinutes}
           onChange={e => actions.setMinutes({ breakMinutes: Number(e.target.value) })}>{[3, 5, 10, 15].map(n => <option key={n} value={n}>{n}</option>)}</select></>}
       </label>}
+      {!session&&timer.mode==="pomodoro"&&<div className="flex flex-wrap gap-2 justify-center mt-2 text-xs"><label>Long break <select className="min-h-9 rounded-lg border border-[var(--surface-border)] bg-primary" value={timer.longBreakMinutes??15} onChange={e=>actions.setMinutes({longBreakMinutes:Number(e.target.value)})}>{[10,15,20,30].map(n=><option key={n}>{n}</option>)}</select> min</label><label>Every <select className="min-h-9 rounded-lg border border-[var(--surface-border)] bg-primary" value={timer.longBreakEvery??4} onChange={e=>actions.setMinutes({longBreakEvery:Number(e.target.value)})}>{[2,3,4,5,6].map(n=><option key={n}>{n}</option>)}</select> rounds</label></div>}
+      {!session&&<PlantPicker compact species={seed} automatic={speciesFor(subject?.name??"")} onChange={setSeed} goalMinutes={seedGoal} onGoalChange={setSeedGoal} stopwatch={timer.mode==="stopwatch"}/>}
+      {session?.planting&&<div className="mt-2"><GrowingPlant compact plant={session.planting} activeMs={elapsedMs(session,now)} paused={!running} onBreak={onBreak}/></div>}
+      {session?.rounds!==undefined&&<p className="text-xs text-secondary mt-2">{session.rounds} completed rounds</p>}
+      {session?.activity&&<p className="text-sm font-semibold break-words">{session.activity}</p>}{session?.resourceHref&&<Link className="text-xs text-accent underline" href={session.resourceHref}>Open current task</Link>}
+      {finishError&&<p role="alert" className="text-xs text-amber-600">{finishError}</p>}
       <div className="mt-4 grid grid-cols-2 gap-2">
         {session ? <>
           <button type="button" onClick={() => running ? actions.pause() : actions.resume()}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-foreground text-sm font-bold text-primary hover:opacity-90">
             {running ? <><Pause className="size-4" aria-hidden="true" />Pause</> : <><Play className="size-4" aria-hidden="true" />{onBreak ? "Start next block" : "Resume"}</>}
           </button>
-          <button type="button" onClick={() => actions.finish()}
+          <button type="button" onClick={() => {if(!actions.finish())setFinishError("Could not save this session. Try finishing again.");else setFinishError("");}}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--surface-border-strong)] text-sm font-bold hover:bg-[var(--surface-strong)]">
             <Square className="size-3.5 fill-current" aria-hidden="true" />Finish
           </button>
-        </> : <button type="button" disabled={!subject} onClick={() => subject && actions.start(subject)}
+        </> : <button type="button" disabled={!subject||busy} onClick={() => subject && actions.start(subject,undefined,undefined,undefined,{species:seed,goalMinutes:seedGoal})}
           className="col-span-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-foreground text-sm font-bold text-primary hover:opacity-90 disabled:opacity-50">
-          <Play className="size-4" aria-hidden="true" />{subject ? `Start ${subject.name}` : "Pick a subject below"}
+          <Play className="size-4" aria-hidden="true" />{busy?"Another focus session is active":subject ? `Start ${subject.name}` : "Pick a subject below"}
         </button>}
       </div>
+      {busy&&!session&&<p className="mt-2 text-xs text-secondary">Finish your current session first. <Link href="/hub?view=focus" className="text-accent underline">Open focus controls</Link></p>}
     </section>
 
     <section>
+      <Link href="/hub?view=focus" className="hub-link text-sm">Open full study tracker & task-linked timer</Link>
       <div className="flex items-baseline justify-between">
         <h3 className="text-sm font-bold">Today <span className="ml-1 text-lg">{formatDuration(todaySeconds)}</span></h3>
         <p className="text-xs text-secondary">{questionsOn(rows, now)} questions</p>
@@ -101,7 +119,7 @@ export function TimerTab() {
           const live = current && running;
           const colour = subjectColour(item.key, order);
           return <li key={item.key} className={`flex items-center gap-3 rounded-xl px-2 py-2 ${current ? "bg-[var(--surface-strong)]" : "hover:bg-[var(--surface)]"}`}>
-            <button type="button" onClick={() => live ? actions.pause() : actions.start(item)} aria-label={live ? `Pause ${item.name}` : `Study ${item.name}`}
+            <button type="button" disabled={busy&&!live} onClick={() => live ? actions.pause() : actions.start(item,undefined,undefined,undefined,{species:seed,goalMinutes:seedGoal})} aria-label={live ? `Pause ${item.name}` : `Study ${item.name}`}
               className="grid size-9 shrink-0 place-items-center rounded-full" style={{ background: colour + (live ? "" : "26"), color: live ? "#fff" : colour }}>
               {live ? <Pause className="size-4" aria-hidden="true" /> : <Play className="ml-0.5 size-4" aria-hidden="true" />}
             </button>
@@ -113,7 +131,7 @@ export function TimerTab() {
           </li>;
         })}
       </ul>
-      {adding ? <form className="mt-2 flex gap-2" onSubmit={e => { e.preventDefault(); const s = customSubject(name); if (s) { actions.start(s); setName(""); setAdding(false); } }}>
+      {adding ? <form className="mt-2 flex gap-2" onSubmit={e => { e.preventDefault(); const s = customSubject(name); if (s&&!busy) { actions.start(s,undefined,undefined,undefined,{species:seed,goalMinutes:seedGoal}); setName(""); setAdding(false); } }}>
         <label className="sr-only" htmlFor="timer-custom-subject">Subject name</label>
         <input id="timer-custom-subject" autoFocus value={name} onChange={e => setName(e.target.value)} maxLength={40} placeholder="e.g. Homework"
           className="min-h-10 min-w-0 flex-1 rounded-xl border border-[var(--surface-border)] bg-primary px-3 text-sm" />

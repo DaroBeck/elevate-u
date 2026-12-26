@@ -1,0 +1,940 @@
+{
+  "legacy-wjec-gcse-2015-2021-specifications/art-and-design": [
+    {
+      "label": "GCSE Art and Design Examiners' Report Summer 2026",
+      "href": "https://www.wjec.co.uk/media/ruhfubqn/wjec-gcse-art-and-design-legacy-report-s26-e.pdf"
+    }
+  ],
+  "legacy-wjec-gcse-2015-2021-specifications/business": [
+    {
+      "label": "GCSE Business Examiners Report Summer 2026",
+      "href": "https://www.wjec.co.uk/media/4kpmdjdm/wjec-gcse-business-legacy-report-s26-e.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Modified Paper · Business Unit 2 Business Perceptions:Business Perceptions [Paper size: A3 Font size: 36] [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/z22-3510u20-1a-mlp-a3-36.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Modified Paper · Business Unit 2 Business Perceptions:Business Perceptions [Paper size: A4 Font size: 18] [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/z22-3510u20-1a-mlp-a4-18.pdf"
+    }
+  ],
+  "legacy-wjec-gcse-2015-2021-specifications/computer-science": [
+    {
+      "label": "GCSE Computer Science Examiners Report Summer 2026",
+      "href": "https://www.wjec.co.uk/media/bx2pfjbw/wjec-gcse-computer-science-legacy-report-s26-e.pdf"
+    },
+    {
+      "label": "Instructions for Candidates - On-screen Assessment",
+      "href": "https://www.wjec.co.uk/media/jrojgqvm/instructions-for-candidates.pdf"
+    }
+  ],
+  "legacy-wjec-gcse-2015-2021-specifications/design-and-technology": [
+    {
+      "label": "GCSE Design and Technology Examiners Report Summer 2026",
+      "href": "https://www.wjec.co.uk/media/awafc2jj/wjec-gcse-design-and-technology-legacy-report-s26-e.pdf"
+    }
+  ],
+  "legacy-wjec-gcse-2015-2021-specifications/digital-technology": [
+    {
+      "label": "GCSE Digital Technology Examiners' Report Summer 2026",
+      "href": "https://www.wjec.co.uk/media/u1vpoxzb/wjec-gcse-digital-technology-report-s26-e.pdf"
+    },
+    {
+      "label": "Unit 2 SAMs website",
+      "href": "https://www.wjec.co.uk/media/hdbe2iyl/unit-2-sam-website.zip"
+    },
+    {
+      "label": "Unit 3 SAMs website",
+      "href": "https://www.wjec.co.uk/media/pcbfjmkv/unit-3-sam-website.zip"
+    }
+  ],
+  "legacy-wjec-gcse-2015-2021-specifications/drama": [
+    {
+      "label": "Examiners' Report 2026",
+      "href": "https://www.wjec.co.uk/media/555j4mgh/wjec-gcse-drama-legacy-report-s26-e.pdf"
+    },
+    {
+      "label": "Examiners' Report 2025",
+      "href": "https://www.wjec.co.uk/media/u5opgeyd/wjec-gcse-drama-report-s25-e.pdf"
+    },
+    {
+      "label": "Examiners' Report 2024",
+      "href": "https://www.wjec.co.uk/media/nwibsgrc/wjec-gcse-drama-final-report-s24-e.pdf"
+    },
+    {
+      "label": "Examiners' Report 2023",
+      "href": "https://www.wjec.co.uk/media/ag2mffsv/wjec-gcse-drama-report-s23-e.pdf"
+    },
+    {
+      "label": "Examiners' Report 2022",
+      "href": "https://www.wjec.co.uk/media/g3ypjeyr/gcse-drama-examiners-report-2022.pdf"
+    }
+  ],
+  "legacy-wjec-gcse-2015-2021-specifications/english-language": [
+    {
+      "label": "GCSE English Language Examiners' Report Summer 2026 (Legacy)",
+      "href": "https://www.wjec.co.uk/media/2nqdvijv/wjec-gcse-english-language-legacy-report-s26-e.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Modified Paper · English Language Unit 2 Description:Reading and Writing: Description, Narration and Exposition [Paper size: A3 Font size: 36] [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/z22-3700u20-1a-mlp-a3-36.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Modified Paper · English Language Unit3 Argumentation:Reading & Writing: Argumentation Persuasion & Instructional [Paper size: A3 Font size: 36] [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/z22-3700u30-1a-mlp-a3-36.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Modified Paper · English Language Unit3 Argumentation:Reading & Writing: Argumentation Persuasion & Instructional [Paper size: A4 Font size: 18] [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/z22-3700u30-1a-mlp-a4-18.pdf"
+    },
+    {
+      "label": "2020 paper insert or companion · November 2020 · Past Paper · English Language Unit 1 Oracy:Oracy [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/O20/o20-3700U10-1A.pdf"
+    },
+    {
+      "label": "2020 paper insert or companion · November 2020 · Past Paper · English Language Unit 3 Argumentation:Reading & Writing: Argumentation Persuasion & Instructional [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/A20/a20-3700U30-1A.pdf"
+    },
+    {
+      "label": "2018 paper insert or companion · June 2018 · Past Paper · English Language Unit 3 Argumentation:Reading & Writing: Argumentation Persuasion & Instructional [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/s18-3700u30-1a.pdf"
+    },
+    {
+      "label": "2018 paper insert or companion · November 2018 · Modified Paper · English Language Unit 2 Description:Reading and Writing: Description, Narration and Exposition [ Paper size: A3 Font size: 36] [RESOURCE]",
+      "href": "https://pastpapers.download.wjec.co.uk/a18-3700u20-1a-36-mlpa3.pdf"
+    },
+    {
+      "label": "2018 paper insert or companion · November 2018 · Modified Paper · English Language Unit 2 Description:Reading and Writing: Description, Narration and Exposition [ Paper size: A4 Font size: 18] [RESOURCE]",
+      "href": "https://pastpapers.download.wjec.co.uk/a18-3700u20-1a-18-mlp.pdf"
+    },
+    {
+      "label": "2018 paper insert or companion · November 2018 · Modified Paper · English Language Unit3 Argumentation:Reading & Writing: Argumentation Persuasion & Instructional [ Paper size: A4 Font size: 18] [RESOURCE]",
+      "href": "https://pastpapers.download.wjec.co.uk/a18-3700u30-1a-18-mlp.pdf"
+    }
+  ],
+  "legacy-wjec-gcse-2015-2021-specifications/english-literature": [
+    {
+      "label": "WJEC GCSE English Literature Examiners' Report January 2026",
+      "href": "https://www.wjec.co.uk/media/xawnbjod/wjec-gcse-english-literature-report-j26-e.pdf"
+    },
+    {
+      "label": "WJEC GCSE English Literature Examiners' Report Summer 2026",
+      "href": "https://www.wjec.co.uk/media/lgtk4ins/wjec-gcse-english-literature-report-s26-e.pdf"
+    },
+    {
+      "label": "June 2017 · Question paper · Eng Lit Unit 2A Higher: Written:Literary heritage drama and contemporary prose - Higher Tier",
+      "href": "https://pastpapers.download.wjec.co.uk/s17-3722-03-181.5-mlp.pdf"
+    },
+    {
+      "label": "GCSE English Literature (From 2015) Examiners' Report Summer 2018",
+      "href": "https://www.wjec.co.uk/media/wcod51x4/gcse-english-literature-from-2015-examiners-report-summer-2018.pdf"
+    }
+  ],
+  "legacy-wjec-gcse-2015-2021-specifications/food-and-nutrition": [
+    {
+      "label": "GCSE Food and Nutrition Examiners' Report Summer 2026",
+      "href": "https://www.wjec.co.uk/media/efkpy2vp/wjec-gcse-food-and-nutrition-report-s26-e.pdf"
+    }
+  ],
+  "legacy-wjec-gcse-2015-2021-specifications/french": [
+    {
+      "label": "GCSE French Examiners' Report Summer 2026",
+      "href": "https://www.wjec.co.uk/media/tm4p4tds/wjec-gcse-french-legacy-report-s26-e.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Modified Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Paper size: A4 Font size: 18] [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3800U10-1A-MLP-A4-18.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Modified Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Paper size: A3 Font size: 36] [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3800UA0-1B-MLP-A3-36.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Modified Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Paper size: A4 Font size: 18] [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3800UA0-1B-MLP-A4-18.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S25-3800U10-1A",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3800U10-1A.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S25-3800U10-1B",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3800U10-1B.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S25-3800U10-1C",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3800U10-1C.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S25-3800U10-1D",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3800U10-1D.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S25-3800U10-1E",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3800U10-1E.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S25-3800U10-1F",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3800U10-1F.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S25-3800UA0-1A",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3800UA0-1A.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S25-3800UA0-1B-WD-MLP-A4-18",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3800UA0-1B-WD-MLP-A4-18.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S25-3800UA0-1B",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3800UA0-1B.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S25-3800UA0-1C",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3800UA0-1C.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S25-3800UA0-1D",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3800UA0-1D.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S25-3800UA0-1E",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3800UA0-1E.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S25-3800UA0-1F",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3800UA0-1F.pdf"
+    },
+    {
+      "label": "June 2025 · Mark Scheme · French Unit 1 Foundation: Speaking:Speaking - Foundation",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3800U10-1-ms.pdf"
+    },
+    {
+      "label": "June 2025 · Mark Scheme · French Unit 1 Higher: Speaking:Speaking - Higher",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3800UA0-1-ms.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S24-3800U10-1A",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3800U10-1A.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S24-3800U10-1B",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3800U10-1B.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S24-3800U10-1C",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3800U10-1C.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S24-3800U10-1D",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3800U10-1D.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S24-3800U10-1E",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3800U10-1E.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S24-3800U10-1F",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3800U10-1F.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S24-3800UA0-1A",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3800UA0-1A.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S24-3800UA0-1B",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3800UA0-1B.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S24-3800UA0-1C",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3800UA0-1C.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S24-3800UA0-1D",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3800UA0-1D.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S24-3800UA0-1E",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3800UA0-1E.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S24-3800UA0-1F",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3800UA0-1F.pdf"
+    },
+    {
+      "label": "June 2024 · Mark Scheme · French Unit 1 Foundation: Speaking:Speaking - Foundation",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3800U10-1-ms.pdf"
+    },
+    {
+      "label": "June 2024 · Mark Scheme · French Unit 1 Higher: Speaking:Speaking - Higher",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3800UA0-1-ms.pdf"
+    },
+    {
+      "label": "2023 paper insert or companion · June 2023 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/S23/s23-3800U10-1A.pdf"
+    },
+    {
+      "label": "2023 paper insert or companion · June 2023 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/S23/s23-3800UA0-1A.pdf"
+    },
+    {
+      "label": "June 2023 · Mark Scheme · French Unit 1 Foundation: Speaking:Speaking - Foundation",
+      "href": "https://pastpapers.download.wjec.co.uk/S23/s23-3800u10-1-ms.pdf"
+    },
+    {
+      "label": "June 2023 · Mark Scheme · French Unit 1 Higher: Speaking:Speaking - Higher",
+      "href": "https://pastpapers.download.wjec.co.uk/S23/s23-3800ua0-1-ms.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · Z22-3800U10-1A",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3800U10-1A.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · Z22-3800U10-1B",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3800U10-1B.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · Z22-3800U10-1C",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3800U10-1C.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · Z22-3800U10-1D",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3800U10-1D.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · Z22-3800U10-1E",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3800U10-1E.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · Z22-3800U10-1F",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3800U10-1F.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · Z22-3800U10-1T",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3800U10-1T.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · Z22-3800UA0-1A",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3800UA0-1A.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · Z22-3800UA0-1B",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3800UA0-1B.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · Z22-3800UA0-1C",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3800UA0-1C.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · Z22-3800UA0-1D",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3800UA0-1D.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · Z22-3800UA0-1E",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3800UA0-1E.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · Z22-3800UA0-1F",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3800UA0-1F.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [Resource] · Z22-3800UA0-1T",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3800UA0-1T.pdf"
+    },
+    {
+      "label": "June 2022 · Mark Scheme · French Unit 1 Foundation: Speaking:Speaking - Foundation",
+      "href": "https://pastpapers.download.wjec.co.uk/S22/s22-3800U10-1-ms.pdf"
+    },
+    {
+      "label": "June 2022 · Mark Scheme · French Unit 1 Higher: Speaking:Speaking - Higher",
+      "href": "https://pastpapers.download.wjec.co.uk/S22/s22-3800UA0-1-ms.pdf"
+    },
+    {
+      "label": "GCSE French Unit 2 Foundation Tier 2019",
+      "href": "https://www.wjec.co.uk/media/to3bzdxs/3800u20-1-140519.mp3"
+    },
+    {
+      "label": "GCSE French Unit 2 Higher Tier 2019",
+      "href": "https://www.wjec.co.uk/media/j5ef1a5j/3800ub0-1-140519.mp3"
+    },
+    {
+      "label": "June 2019 · Mark Scheme · French Unit 2 Foundation: Listening:Listening - Foundation · s19-3800u20-1 wjec gcse french - unit 2 ft ms s-ms",
+      "href": "https://pastpapers.download.wjec.co.uk/s19-3800u20-1%20wjec%20gcse%20french%20-%20unit%202%20ft%20ms%20s-ms.pdf"
+    },
+    {
+      "label": "June 2019 · Mark Scheme · French Unit 2 Foundation: Listening:Listening - Foundation · s19-3800u20-1 wjec gcse french - unit 2 ft tape-ms",
+      "href": "https://pastpapers.download.wjec.co.uk/s19-3800u20-1%20wjec%20gcse%20french%20-%20unit%202%20ft%20tape-ms.pdf"
+    },
+    {
+      "label": "June 2019 · Mark Scheme · French Unit 2 Higher: Listening:Listening - Higher · s19-3800ub0-1 wjec gcse french - unit 2 ht ms s-ms",
+      "href": "https://pastpapers.download.wjec.co.uk/s19-3800ub0-1%20wjec%20gcse%20french%20-%20unit%202%20ht%20ms%20s-ms.pdf"
+    },
+    {
+      "label": "June 2019 · Mark Scheme · French Unit 2 Higher: Listening:Listening - Higher · s19-3800ub0-1 wjec gcse french - unit 2 ht tape-ms",
+      "href": "https://pastpapers.download.wjec.co.uk/s19-3800ub0-1%20wjec%20gcse%20french%20-%20unit%202%20ht%20tape-ms.pdf"
+    },
+    {
+      "label": "2018 paper insert or companion · June 2018 · Past Paper · French Unit 1 Foundation: Speaking:Speaking - Foundation [RESOURCE]",
+      "href": "https://pastpapers.download.wjec.co.uk/s18-3800u10-1-gcse-french-u1-ft-resources.zip"
+    },
+    {
+      "label": "2018 paper insert or companion · June 2018 · Past Paper · French Unit 1 Higher: Speaking:Speaking - Higher [RESOURCE]",
+      "href": "https://pastpapers.download.wjec.co.uk/s18-3800uA0-1-gcse-french-u1-ht-resources.zip"
+    },
+    {
+      "label": "GCSE French Unit 2 2018 Foundation Tier",
+      "href": "https://www.wjec.co.uk/media/tofbg1ff/wjec-gcse-french-u2-ft-2018.mp3"
+    },
+    {
+      "label": "GCSE French Unit 2 2018 Higher Tier",
+      "href": "https://www.wjec.co.uk/media/4cojlle4/wjec-gcse-french-u2-ht-2018.mp3"
+    },
+    {
+      "label": "June 2018 · Mark Scheme · French Unit 1 Foundation: Speaking:Speaking - Foundation",
+      "href": "https://pastpapers.download.wjec.co.uk/s18-3800u10-1-gcse-french-u1-ft-ms.pdf"
+    },
+    {
+      "label": "June 2018 · Mark Scheme · French Unit 1 Higher: Speaking:Speaking - Higher",
+      "href": "https://pastpapers.download.wjec.co.uk/s18-3800uA0-1-gcse-french-u1-ht-ms.pdf"
+    },
+    {
+      "label": "June 2018 · Mark Scheme · French Unit 2 Foundation: Listening:Listening - Foundation · s18-french2-ms",
+      "href": "https://pastpapers.download.wjec.co.uk/s18-french2-ms.pdf"
+    },
+    {
+      "label": "June 2018 · Mark Scheme · French Unit 2 Foundation: Listening:Listening - Foundation · s18-french3-ms",
+      "href": "https://pastpapers.download.wjec.co.uk/s18-french3-ms.pdf"
+    },
+    {
+      "label": "June 2018 · Mark Scheme · French Unit 2 Higher: Listening:Listening - Higher · s18-french8-ms",
+      "href": "https://pastpapers.download.wjec.co.uk/s18-french8-ms.pdf"
+    },
+    {
+      "label": "June 2018 · Mark Scheme · French Unit 2 Higher: Listening:Listening - Higher · s18-french7-ms",
+      "href": "https://pastpapers.download.wjec.co.uk/s18-french7-ms.pdf"
+    },
+    {
+      "label": "2017 French GCSE FT",
+      "href": "https://www.wjec.co.uk/media/sg3bhkym/2017-french-gcse-ft.mp3"
+    },
+    {
+      "label": "2017 French GCSE HT",
+      "href": "https://www.wjec.co.uk/media/cb2pkpy1/2017-french-gcse-ht.mp3"
+    }
+  ],
+  "legacy-wjec-gcse-2015-2021-specifications/geography": [
+    {
+      "label": "GCSE Geography Examiners' Report Summer 2026",
+      "href": "https://www.wjec.co.uk/media/jy5ahdmr/wjec-gcse-geography-legacy-report-s26-e.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Modified Paper · Geography Unit 1:Changing Physical and Human Landscapes [Paper size: A4 Font size: 18] [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/z22-3110u10-1a-mlp-a4-18.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Modified Paper · Geography Unit 1:Changing Physical and Human Landscapes [Paper size: A4 Font size: 24] [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/z22-3110u10-1a-mlp-a4-24.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · Geography Unit 1:Changing Physical and Human Landscapes [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/z22-3110u10-1a.pdf"
+    },
+    {
+      "label": "June 2022 · Mark Scheme · Geography Unit 1:Changing Physical and Human Landscapes",
+      "href": "https://pastpapers.download.wjec.co.uk/S22/s22-3110U10-1-ms.pdf"
+    },
+    {
+      "label": "2019 paper insert or companion · June 2019 · Past Paper · Geography Unit 1:Changing Physical and Human Landscapes [RESOURCE]",
+      "href": "https://pastpapers.download.wjec.co.uk/s19-3110u10-1a.pdf"
+    },
+    {
+      "label": "June 2019 · Mark Scheme · Geography Unit 1:Changing Physical and Human Landscapes",
+      "href": "https://pastpapers.download.wjec.co.uk/s19-3110u10-1%20wjec%20gcse%20geography%20-%20unit%201%20ms%20s-ms.pdf"
+    }
+  ],
+  "legacy-wjec-gcse-2015-2021-specifications/history": [
+    {
+      "label": "GCSE History Examiners' Report Summer 2026",
+      "href": "https://www.wjec.co.uk/media/kl5fhmat/wjec-gcse-history-report-s26-e.pdf"
+    },
+    {
+      "label": "GCSE History (From 2017) Examiners' Report Summer 2018",
+      "href": "https://www.wjec.co.uk/media/4wclufsb/gcse-history-from-2017-examiners-report-summer-2018.pdf"
+    }
+  ],
+  "legacy-wjec-gcse-2015-2021-specifications/mathematics": [
+    {
+      "label": "GCSE Mathematics Examiners' Report Summer 2026 (Legacy)",
+      "href": "https://www.wjec.co.uk/media/kjtj41dd/wjec-gcse-mathematics-legacy-report-s26-e.pdf"
+    },
+    {
+      "label": "GCSE Mathematics Examiners' Report November 2025",
+      "href": "https://www.wjec.co.uk/media/qhbab0dq/wjec-gcse-maths-report-n25-e-210726.pdf"
+    },
+    {
+      "label": "GCSE Mathematics Examiners' Report Summer 2025",
+      "href": "https://www.wjec.co.uk/media/44nfkpfj/gcse-mathematics-examiners-report-summer-2025.pdf"
+    },
+    {
+      "label": "GCSE Mathematics Examiners' Report November 2024",
+      "href": "https://www.wjec.co.uk/media/zcdjfkbs/gcse-mathematics-examiners-report-november-2024.pdf"
+    },
+    {
+      "label": "GCSE Mathematics Examiners' Report November 2023",
+      "href": "https://www.wjec.co.uk/media/4fhalski/wjec-gcse-mathematics-report-n23-e.pdf"
+    },
+    {
+      "label": "GCSE Mathematics Examiners' Report November 2022",
+      "href": "https://www.wjec.co.uk/media/bzzdbixb/wjec-gcse-mathematics-examiners-report-n22-e.pdf"
+    },
+    {
+      "label": "GCSE Mathematics Examiners' Report November 2021",
+      "href": "https://www.wjec.co.uk/media/t2ufbp2j/wjec-gcse-mathematics-examiner-report-november-2021-e.pdf"
+    },
+    {
+      "label": "GCSE Mathematics Examiners' Report November 2020",
+      "href": "https://www.wjec.co.uk/media/zbznsozj/wjec-gcse-maths-examiner-report-november-2020.pdf"
+    },
+    {
+      "label": "GCSE Mathematics Examiners' Report Summer 2019",
+      "href": "https://www.wjec.co.uk/media/pzfnbhsy/gcse-mathematics-examiners-report-summer-2019.pdf"
+    },
+    {
+      "label": "GCSE Maths Examiners' Report (New) November 2019",
+      "href": "https://www.wjec.co.uk/media/2b4dz4n2/gcse-maths-examiners-report-new-november-2019.pdf"
+    },
+    {
+      "label": "GCSE Mathematics Examiners' Report November 2017",
+      "href": "https://www.wjec.co.uk/media/htylpt0l/gcse-mathematics-examiners-report-november-2017.pdf"
+    }
+  ],
+  "legacy-wjec-gcse-2015-2021-specifications/mathematics-numeracy": [
+    {
+      "label": "GCSE Mathematics Numeracy Examiners' Report Summer 2026 (Legacy)",
+      "href": "https://www.wjec.co.uk/media/2qeas2is/wjec-gcse-mathematics-numeracy-legacy-report-s26-e.pdf"
+    },
+    {
+      "label": "GCSE Mathematics Numeracy Examiners' Report November 2025",
+      "href": "https://www.wjec.co.uk/media/gxcific0/wjec-gcse-mathematics-numeracy-report-n25-e.pdf"
+    },
+    {
+      "label": "GCSE Mathematics Numeracy Examiners' Report Summer 2024",
+      "href": "https://www.wjec.co.uk/media/rzuhtddx/wjec-gcse-maths-numeracy-final-report-s24-e.pdf"
+    },
+    {
+      "label": "GCSE Mathematics Numeracy Examiners' Report Summer 2023",
+      "href": "https://www.wjec.co.uk/media/wgik3qpi/wjec-gcse-mathematics-numeracy-report-s23-e.pdf"
+    },
+    {
+      "label": "GCSE Mathematics Numeracy Examiners' Report November 2022",
+      "href": "https://www.wjec.co.uk/media/wv2jfmtd/wjec-gcse-mathematics-numeracy-report-n22-e.pdf"
+    },
+    {
+      "label": "GCSE Mathematics Numeracy Examiners' Report November 2021",
+      "href": "https://www.wjec.co.uk/media/ieil53q5/wjec-gcse-mathematics-numeracy-examiner-report-november-2021-e.pdf"
+    },
+    {
+      "label": "GCSE Maths Numeracy Examiners' Report (New) November 2019",
+      "href": "https://www.wjec.co.uk/media/22bjhr40/gcse-maths-numeracy-examiners-report-new-november-2019.pdf"
+    }
+  ],
+  "legacy-wjec-gcse-2015-2021-specifications/music": [
+    {
+      "label": "GCSE Music (Legacy) Examiners' Report Summer 2026",
+      "href": "https://www.wjec.co.uk/media/2uupqy5l/wjec-gcse-music-legacy-report-s26-e.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · Music Unit 3 Appraising:Appraising [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/z22-3660u30-1d.pdf"
+    },
+    {
+      "label": "June 2022 · Mark Scheme · Music Unit 3 Appraising:Appraising",
+      "href": "https://pastpapers.download.wjec.co.uk/S22/s22-3660U30-1-ms.pdf"
+    },
+    {
+      "label": "GCSE Music Appraising– extra information for students",
+      "href": "https://www.wjec.co.uk/media/feifd2ks/wjec-appraising-extra-info.pdf"
+    },
+    {
+      "label": "GCSE Music Composing – extra information for students",
+      "href": "https://www.wjec.co.uk/media/csgd1uxt/wjec-composing-extra-info.pdf"
+    },
+    {
+      "label": "GCSE Music Performing – extra information for students",
+      "href": "https://www.wjec.co.uk/media/q1gkgarh/wjec-performing-extra-info.pdf"
+    },
+    {
+      "label": "SAMs Track List",
+      "href": "https://www.wjec.co.uk/media/cs1lvnl5/list-of-tracks-for-the-wjec-sams.pdf"
+    },
+    {
+      "label": "Summary For Students",
+      "href": "https://www.wjec.co.uk/media/i4hjvie3/summary-for-students.pdf"
+    }
+  ],
+  "legacy-wjec-gcse-2015-2021-specifications/religious-studies": [
+    {
+      "label": "Religious Studies Examiners' Report Summer 2026",
+      "href": "https://www.wjec.co.uk/media/jpdbw0f3/wjec-gcse-religious-studies-legacy-report-s26-e.pdf"
+    },
+    {
+      "label": "June 2023 · Mark Scheme · Religious Studies Unit 1D: Written:Religion and Philosophical Themes - Christianity and Sikhism",
+      "href": "https://pastpapers.download.wjec.co.uk/S23/s23-3120ud0-1-ms.pdf"
+    },
+    {
+      "label": "June 2023 · Mark Scheme · Religious Studies Unit 2D: Written:Religion and Ethical Themes - Christianity and Sikhism",
+      "href": "https://pastpapers.download.wjec.co.uk/S23/s23-3120u40-1-ms.pdf"
+    },
+    {
+      "label": "Religious Studies U1 Catholic Christianity Examiners' Report Summer 2023",
+      "href": "https://www.wjec.co.uk/media/sgdjbihg/wjec-gcse-u1-catholic-christianity-report-s23-e.pdf"
+    },
+    {
+      "label": "Religious Studies U2 Christianity and Islam Examiners' Report Summer 2023",
+      "href": "https://www.wjec.co.uk/media/abeltrr4/wjec-gcse-rs-christianity-islam-u2-report-s23-e.pdf"
+    },
+    {
+      "label": "Religious Studies U2 Christianity and Judaism Examiners' Report Summer 2023",
+      "href": "https://www.wjec.co.uk/media/00anra55/wjec-gcse-rs-christianity-judaism-u2-report-s23-e.pdf"
+    },
+    {
+      "label": "Religious Studies U3 Catholic Christianity and Ethical Themes Examiners' Report Summer 2023",
+      "href": "https://www.wjec.co.uk/media/ia0cekzi/wjec-gcse-u3-catholic-christianity-ethical-themes-report-s23-e.pdf"
+    },
+    {
+      "label": "Religious Studies U1 Christianity and Hinduism Examiners' Report Summer 2022",
+      "href": "https://www.wjec.co.uk/media/vtzdnhev/wjec-gcse-rs-u1-christianity-hinduism-report-s22-e.pdf"
+    },
+    {
+      "label": "Religious Studies U1 Christianity and Islam Examiners' Report Summer 2022",
+      "href": "https://www.wjec.co.uk/media/kcqlnwwo/wjec-gcse-rs-u1-christianity-islam-report-s22-e.pdf"
+    },
+    {
+      "label": "Religious Studies U1 Christianity and Judaism Examiners' Report Summer 2022",
+      "href": "https://www.wjec.co.uk/media/btdm2q1s/wjec-gcse-rs-u1-christianity-judaism-report-s22-e.pdf"
+    },
+    {
+      "label": "Religious Studies U2 Christianity and Buddhism Examiners' Report Summer 2022",
+      "href": "https://www.wjec.co.uk/media/rsgplpl0/wjec-gcse-rs-u2-christianity-buddhism-report-s22-e.pdf"
+    },
+    {
+      "label": "Religious Studies U2 Christianity and Hinduism Examiners' Report Summer 2022",
+      "href": "https://www.wjec.co.uk/media/yyzp2kte/wjec-gcse-rs-u2-christianity-hinduism-report-s22-e.pdf"
+    },
+    {
+      "label": "Religious Studies U3 Examiners' Report Summer 2022",
+      "href": "https://www.wjec.co.uk/media/syuhfwbf/wjec-gcse-rs-u3-report-s22-e.pdf"
+    },
+    {
+      "label": "2019 Summer Examination Summary Report GCSE Religious Studies",
+      "href": "https://www.wjec.co.uk/media/vc2lpuxh/2019-summer-examination-summary-report-gcse-religious-studies.pdf"
+    },
+    {
+      "label": "Religious Studies Unit 1 Christianity And Buddhism Examiners' Report Summer 2019",
+      "href": "https://www.wjec.co.uk/media/tb1hgnvm/wjec-gcse-religious-studies-unit-1-christianity-and-buddhism-examiners-report-summer-2019.pdf"
+    },
+    {
+      "label": "Religious Studies Unit 1 Christianity And Hinduism Examiners' Report Summer 2019",
+      "href": "https://www.wjec.co.uk/media/450ogubv/wjec-gcse-religious-studies-unit-1-christianity-and-hinduism-examiners-report-summer-2019.pdf"
+    },
+    {
+      "label": "Religious Studies Unit 1 Christianity And Sikhism Examiners' Report Summer 2019",
+      "href": "https://www.wjec.co.uk/media/pqobjiq3/wjec-gcse-religious-studies-unit-1-christianity-and-sikhism-examiners-report-summer-2019.pdf"
+    },
+    {
+      "label": "Religious Studies Unit 2 Christianity And Buddhism Examiners' Report Summer 2019",
+      "href": "https://www.wjec.co.uk/media/mhdb120i/wjec-gcse-religious-studies-unit-2-christianity-and-buddhism-examiners-report-summer-2019.pdf"
+    },
+    {
+      "label": "Religious Studies Unit 2 Christianity And Hinduism Examiners' Report Summer 2019",
+      "href": "https://www.wjec.co.uk/media/h5tj34jv/wjec-gcse-religious-studies-unit-2-christianity-and-hinduism-examiners-report-summer-2019.pdf"
+    },
+    {
+      "label": "Religious Studies Unit 3 Catholic Christianity And Ethical Themes Report Summer 2019",
+      "href": "https://www.wjec.co.uk/media/xo5baq5h/wjec-gcse-religious-studies-unit-3-catholic-christianity-and-ethical-themes-report-summer-2019.pdf"
+    },
+    {
+      "label": "Religious Studies Unit 1 Christianity And Hinduism Examiners' Report Summer 2018",
+      "href": "https://www.wjec.co.uk/media/qtxp1a0n/gcse-religious-studies-christianity-and-hinduism-from-2017-examiners-report-summer-2018.pdf"
+    },
+    {
+      "label": "Religious Studies Unit 1 Christianity And Islam Examiners' Report Summer 2018",
+      "href": "https://www.wjec.co.uk/media/zgwmgtpe/gcse-religious-studies-christianity-and-islam-from-2017-examiners-report-summer-2018.pdf"
+    }
+  ],
+  "legacy-wjec-gcse-2015-2021-specifications/spanish": [
+    {
+      "label": "GCSE Spanish Examiners' Report Summer 2026",
+      "href": "https://www.wjec.co.uk/media/j24jbens/wjec-gcse-spanish-legacy-report-s26-e.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Modified Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Paper size: A3 Font size: 36] [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3810U10-1C-MLP-A3-36.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Modified Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Paper size: A4 Font size: 18] [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3810U10-1C-MLP-A4-18.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Modified Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Paper size: A3 Font size: 36] [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3810UA0-1D-MLP-A3-36.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S25-3810U10-1A",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3810U10-1A.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S25-3810U10-1B",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3810U10-1B.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S25-3810U10-1C",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3810U10-1C.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S25-3810U10-1D",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3810U10-1D.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S25-3810U10-1E",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3810U10-1E.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S25-3810U10-1F",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3810U10-1F.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S25-3810UA0-1A",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3810UA0-1A.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S25-3810UA0-1B",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3810UA0-1B.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S25-3810UA0-1C",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3810UA0-1C.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S25-3810UA0-1D",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3810UA0-1D.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S25-3810UA0-1E",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3810UA0-1E.pdf"
+    },
+    {
+      "label": "2025 paper insert or companion · June 2025 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S25-3810UA0-1F",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3810UA0-1F.pdf"
+    },
+    {
+      "label": "June 2025 · Mark Scheme · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3810U10-1-ms.pdf"
+    },
+    {
+      "label": "June 2025 · Mark Scheme · Spanish Unit 1 Higher: Speaking:Speaking - Higher",
+      "href": "https://pastpapers.download.wjec.co.uk/S25/S25-3810UA0-1-ms.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Modified Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Paper size: A4 Font size: 18] [Resource]",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3810U10-1A-MLP-A4-18.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S24-3810U10-1A",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3810U10-1A.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S24-3810U10-1B",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3810U10-1B.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S24-3810U10-1C",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3810U10-1C.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S24-3810U10-1D",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3810U10-1D.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S24-3810U10-1E",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3810U10-1E.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · S24-3810U10-1F",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3810U10-1F.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S24-3810UA0-1A",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3810UA0-1A.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S24-3810UA0-1B",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3810UA0-1B.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S24-3810UA0-1C",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3810UA0-1C.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S24-3810UA0-1D",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3810UA0-1D.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S24-3810UA0-1E",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3810UA0-1E.pdf"
+    },
+    {
+      "label": "2024 paper insert or companion · June 2024 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Resource] · S24-3810UA0-1F",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3810UA0-1F.pdf"
+    },
+    {
+      "label": "June 2024 · Mark Scheme · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3810U10-1-ms.pdf"
+    },
+    {
+      "label": "June 2024 · Mark Scheme · Spanish Unit 1 Higher: Speaking:Speaking - Higher",
+      "href": "https://pastpapers.download.wjec.co.uk/S24/S24-3810UA0-1-ms.pdf"
+    },
+    {
+      "label": "June 2023 · Mark Scheme · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation",
+      "href": "https://pastpapers.download.wjec.co.uk/S23/s23-3810u10-1-ms.pdf"
+    },
+    {
+      "label": "June 2023 · Mark Scheme · Spanish Unit 1 Higher: Speaking:Speaking - Higher",
+      "href": "https://pastpapers.download.wjec.co.uk/S23/s23-3810ua0-1-ms.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · Z22-3810U10-1A",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3810U10-1A.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · Z22-3810U10-1B",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3810U10-1B.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · Z22-3810U10-1C",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3810U10-1C.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · Z22-3810U10-1D",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3810U10-1D.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · Z22-3810U10-1E",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3810U10-1E.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · Z22-3810U10-1F",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3810U10-1F.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [Resource] · Z22-3810U10-1T",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3810U10-1T.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Resource] · Z22-3810UA0-1B",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3810UA0-1B.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Resource] · Z22-3810UA0-1C",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3810UA0-1C.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Resource] · Z22-3810UA0-1D",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3810UA0-1D.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Resource] · Z22-3810UA0-1E",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3810UA0-1E.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Resource] · Z22-3810UA0-1F",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3810UA0-1F.pdf"
+    },
+    {
+      "label": "2022 paper insert or companion · June 2022 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [Resource] · Z22-3810UA0-1T",
+      "href": "https://pastpapers.download.wjec.co.uk/Z22/Z22-3810UA0-1T.pdf"
+    },
+    {
+      "label": "June 2022 · Mark Scheme · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation",
+      "href": "https://pastpapers.download.wjec.co.uk/S22/s22-3810U10-1-ms.pdf"
+    },
+    {
+      "label": "June 2022 · Mark Scheme · Spanish Unit 1 Higher: Speaking:Speaking - Higher",
+      "href": "https://pastpapers.download.wjec.co.uk/S22/s22-3810UA0-1-ms.pdf"
+    },
+    {
+      "label": "GCSE Spanish Unit 2 Foundation Tier 2019",
+      "href": "https://www.wjec.co.uk/media/s2qgcxvl/3810u20-1-220519.mp3"
+    },
+    {
+      "label": "GCSE Spanish Unit 2 Higher Tier 2019",
+      "href": "https://www.wjec.co.uk/media/1h3eiywh/3810ub0-1-220519.mp3"
+    },
+    {
+      "label": "June 2019 · Mark Scheme · Spanish Unit 2 Foundation: Listening:Listening - Foundation · s19-3810u20-1 wjec gcse spanish - unit 2 ft ms -ms",
+      "href": "https://pastpapers.download.wjec.co.uk/s19-3810u20-1%20wjec%20gcse%20spanish%20-%20unit%202%20ft%20ms%20-ms.pdf"
+    },
+    {
+      "label": "June 2019 · Mark Scheme · Spanish Unit 2 Foundation: Listening:Listening - Foundation · s19-3810u20-1 wjec gcse spanish - unit 2 ft tap-ms",
+      "href": "https://pastpapers.download.wjec.co.uk/s19-3810u20-1%20wjec%20gcse%20spanish%20-%20unit%202%20ft%20tap-ms.pdf"
+    },
+    {
+      "label": "June 2019 · Mark Scheme · Spanish Unit 2 Higher: Listening:Listening - Higher · s19-3810ub0-1 wjec gcse spanish - unit 2 ht ms -ms",
+      "href": "https://pastpapers.download.wjec.co.uk/s19-3810ub0-1%20wjec%20gcse%20spanish%20-%20unit%202%20ht%20ms%20-ms.pdf"
+    },
+    {
+      "label": "June 2019 · Mark Scheme · Spanish Unit 2 Higher: Listening:Listening - Higher · s19-3810ub0-1 wjec gcse spanish - unit 2 ht tap-ms",
+      "href": "https://pastpapers.download.wjec.co.uk/s19-3810ub0-1%20wjec%20gcse%20spanish%20-%20unit%202%20ht%20tap-ms.pdf"
+    },
+    {
+      "label": "2018 paper insert or companion · June 2018 · Past Paper · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation [RESOURCE]",
+      "href": "https://pastpapers.download.wjec.co.uk/s18-3810u10-1-spanish-u1-ft-resources.zip"
+    },
+    {
+      "label": "2018 paper insert or companion · June 2018 · Past Paper · Spanish Unit 1 Higher: Speaking:Speaking - Higher [RESOURCE]",
+      "href": "https://pastpapers.download.wjec.co.uk/s18-3810ua0-1-spanish-u1-ht-resources.zip"
+    },
+    {
+      "label": "GCSE Spanish Listening Paper Recording U2 FT 2018",
+      "href": "https://www.wjec.co.uk/media/asjeoamr/wjec-gcse-spanish-u2-ft-2018.mp3"
+    },
+    {
+      "label": "GCSE Spanish Listening Paper Recording U2 HT 2018",
+      "href": "https://www.wjec.co.uk/media/olfbqxdp/wjec-gcse-spanish-ht-u2-2018.mp3"
+    },
+    {
+      "label": "June 2018 · Mark Scheme · Spanish Unit 1 Foundation: Speaking:Speaking - Foundation",
+      "href": "https://pastpapers.download.wjec.co.uk/s18-3810u10-1-spanish-u1-ft-ms.pdf"
+    },
+    {
+      "label": "June 2018 · Mark Scheme · Spanish Unit 1 Higher: Speaking:Speaking - Higher",
+      "href": "https://pastpapers.download.wjec.co.uk/s18-3810ua0-1-spanish-u1-ht-ms.pdf"
+    },
+    {
+      "label": "June 2018 · Mark Scheme · Spanish Unit 2 Foundation: Listening:Listening - Foundation · s18-spanish9-ms",
+      "href": "https://pastpapers.download.wjec.co.uk/s18-spanish9-ms.pdf"
+    },
+    {
+      "label": "June 2018 · Mark Scheme · Spanish Unit 2 Foundation: Listening:Listening - Foundation · s18-spanish8-ms",
+      "href": "https://pastpapers.download.wjec.co.uk/s18-spanish8-ms.pdf"
+    },
+    {
+      "label": "June 2018 · Mark Scheme · Spanish Unit 2 Higher: Listening:Listening - Higher · s18-spanish3-ms",
+      "href": "https://pastpapers.download.wjec.co.uk/s18-spanish3-ms.pdf"
+    },
+    {
+      "label": "June 2018 · Mark Scheme · Spanish Unit 2 Higher: Listening:Listening - Higher · s18-spanish4-ms",
+      "href": "https://pastpapers.download.wjec.co.uk/s18-spanish4-ms.pdf"
+    },
+    {
+      "label": "GCSE Spanish Listening Paper Recording (FT) 2017",
+      "href": "https://www.wjec.co.uk/media/znfdec1g/2017-spanish-gcse-ft.mp3"
+    },
+    {
+      "label": "GCSE Spanish Listening Paper Recording (HT) 2017",
+      "href": "https://www.wjec.co.uk/media/v5bf3gc0/2017-spanish-gcse-ht.mp3"
+    }
+  ]
+}

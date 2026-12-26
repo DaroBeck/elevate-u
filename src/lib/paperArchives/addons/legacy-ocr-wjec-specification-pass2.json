@@ -66,6 +66,316 @@
             "href": "https://www.ocr.org.uk/Images/71427-specification.pdf"
           }
         ]
+      },
+      {
+        "title": "Business and Communication Systems",
+        "code": "J230",
+        "source": "https://www.ocr.org.uk/images/69928-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J230 specification (April 2012, version 1)",
+            "href": "https://www.ocr.org.uk/images/69928-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Business Studies",
+        "code": "J253",
+        "source": "https://www.ocr.org.uk/Images/71415-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J253 specification (April 2012, version 1)",
+            "href": "https://www.ocr.org.uk/Images/71415-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Ancient History",
+        "code": "J151 / J051",
+        "source": "https://www.ocr.org.uk/images/68476-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J151 / J051 specification (April 2012, full and short course)",
+            "href": "https://www.ocr.org.uk/images/68476-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Citizenship Studies",
+        "code": "J269 / J029",
+        "source": "https://www.ocr.org.uk/images/82006-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J269 / J029 specification (August 2013, version 2)",
+            "href": "https://www.ocr.org.uk/images/82006-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Applied Business",
+        "code": "J213 / J226",
+        "source": "https://www.ocr.org.uk/images/81920-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J213 / J226 specification (April 2012, single and double award)",
+            "href": "https://www.ocr.org.uk/images/81920-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Classical Civilisation",
+        "code": "J280 / J080",
+        "source": "https://www.ocr.org.uk/images/82563-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J280 / J080 specification (April 2012, full and short course)",
+            "href": "https://www.ocr.org.uk/images/82563-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Biblical Hebrew",
+        "code": "J196",
+        "source": "https://www.ocr.org.uk/Images/82543-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J196 specification (April 2012, version 1)",
+            "href": "https://www.ocr.org.uk/Images/82543-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Design and Technology: Electronics and Control Systems",
+        "code": "J301",
+        "source": "https://www.ocr.org.uk/images/82551-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J301 specification (April 2012, version 1)",
+            "href": "https://www.ocr.org.uk/images/82551-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Design and Technology: Textile Technology",
+        "code": "J307",
+        "source": "https://www.ocr.org.uk/images/82556-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J307 specification (April 2012, version 1)",
+            "href": "https://www.ocr.org.uk/images/82556-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Drama",
+        "code": "J315",
+        "source": "https://www.ocr.org.uk/images/82574-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J315 specification (April 2012, version 1)",
+            "href": "https://www.ocr.org.uk/images/82574-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Economics",
+        "code": "J320",
+        "source": "https://www.ocr.org.uk/Images/82577-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J320 specification (April 2012, version 1)",
+            "href": "https://www.ocr.org.uk/Images/82577-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Geography B",
+        "code": "J385",
+        "source": "https://www.ocr.org.uk/images/82581-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J385 specification (2012 qualification, updated edition)",
+            "href": "https://www.ocr.org.uk/images/82581-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Health and Social Care",
+        "code": "J406 / J412",
+        "source": "https://www.ocr.org.uk/images/68454-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J406 / J412 specification (April 2012, single and double award)",
+            "href": "https://www.ocr.org.uk/images/68454-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Geography B (Short Course)",
+        "code": "J085",
+        "source": "https://www.ocr.org.uk/Images/82547-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J085 specification (July 2012, version 1)",
+            "href": "https://www.ocr.org.uk/Images/82547-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Geography A",
+        "code": "J382",
+        "source": "https://www.ocr.org.uk/Images/82576-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J382 specification (August 2012, version 1)",
+            "href": "https://www.ocr.org.uk/Images/82576-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Latin",
+        "code": "J281 / J081",
+        "source": "https://www.ocr.org.uk/images/71418-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J281 / J081 specification (April 2012, full and short course)",
+            "href": "https://www.ocr.org.uk/images/71418-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Law",
+        "code": "J485",
+        "source": "https://www.ocr.org.uk/images/69931-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J485 specification (2012 qualification, updated edition)",
+            "href": "https://www.ocr.org.uk/images/69931-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Information and Communication Technology",
+        "code": "J461 / J061",
+        "source": "https://www.ocr.org.uk/Images/74376-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J461 / J061 specification (August 2013, version 2)",
+            "href": "https://www.ocr.org.uk/Images/74376-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Methods in Mathematics (Pilot)",
+        "code": "J926",
+        "source": "https://www.ocr.org.uk/images/82575-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J926 specification (July 2013, version 2)",
+            "href": "https://www.ocr.org.uk/images/82575-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Mathematics A",
+        "code": "J562",
+        "source": "https://www.ocr.org.uk/Images/83249-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J562 specification (July 2013, version 2)",
+            "href": "https://www.ocr.org.uk/Images/83249-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Media Studies",
+        "code": "J526",
+        "source": "https://www.ocr.org.uk/Images/82322-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J526 specification (April 2012, version 1)",
+            "href": "https://www.ocr.org.uk/Images/82322-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Leisure and Tourism",
+        "code": "J444 / J488",
+        "source": "https://www.ocr.org.uk/images/71426-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J444 / J488 specification (April 2012, single and double award)",
+            "href": "https://www.ocr.org.uk/images/71426-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Psychology",
+        "code": "J611",
+        "source": "https://www.ocr.org.uk/images/82550-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J611 specification (April 2012, version 1)",
+            "href": "https://www.ocr.org.uk/images/82550-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Religious Studies A (World Religions)",
+        "code": "J620 / J120",
+        "source": "https://www.ocr.org.uk/Images/82570-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J620 / J120 specification (April 2012, full and short course)",
+            "href": "https://www.ocr.org.uk/Images/82570-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Religious Studies B (Philosophy and Applied Ethics)",
+        "code": "J621 / J121",
+        "source": "https://www.ocr.org.uk/Images/82571-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J621 / J121 specification (April 2012, full and short course)",
+            "href": "https://www.ocr.org.uk/Images/82571-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Home Economics: Food and Nutrition",
+        "code": "J431",
+        "source": "https://www.ocr.org.uk/images/75824-specification.pdf",
+        "resources": [
+          {
+            "label": "OCR · J431 specification (April 2012, version 1)",
+            "href": "https://www.ocr.org.uk/images/75824-specification.pdf"
+          }
+        ]
+      },
+      {
+        "title": "Mathematics B",
+        "code": "J567",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/resits-for-legacy-quals-300816/",
+        "resources": [
+          {
+            "label": "OCR · J567 specification (July 2013, version 2)",
+            "href": "https://www.ocr.org.uk/images/82549-specification.pdf"
+          }
+        ]
+      }
+    ],
+    "legacy-ocr-gce-sciences": [
+      {
+        "title": "Physics A",
+        "code": "H158 / H558",
+        "source": "https://www.ocr.org.uk/administration/support-and-tools/subject-updates/resits-for-legacy-quals-300816/",
+        "resources": [
+          {
+            "label": "OCR · H158 / H558 specification (September 2013, version 4)",
+            "href": "https://www.ocr.org.uk/Images/81024-specification.pdf"
+          }
+        ]
       }
     ]
   },
@@ -201,6 +511,226 @@
             {
               "label": "OCR · H181 / H581 specification (2013 edition, version 3)",
               "href": "https://www.ocr.org.uk/Images/67183-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Applied Business",
+          "code": "H026 / H226 / H426 / H626",
+          "source": "https://www.ocr.org.uk/images/81705-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H026 / H226 / H426 / H626 specification (September 2013, single and double award)",
+              "href": "https://www.ocr.org.uk/images/81705-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Applied Art and Design",
+          "code": "H013 / H213 / H413 / H613",
+          "source": "https://www.ocr.org.uk/images/71983-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H013 / H213 / H413 / H613 specification (September 2013, single and double award)",
+              "href": "https://www.ocr.org.uk/images/71983-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "French",
+          "code": "H075 / H475",
+          "source": "https://www.ocr.org.uk/images/82314-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H075 / H475 specification (September 2013, version 4)",
+              "href": "https://www.ocr.org.uk/images/82314-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "German",
+          "code": "H076 / H476",
+          "source": "https://www.ocr.org.uk/images/82314-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H076 / H476 specification (September 2013, version 4)",
+              "href": "https://www.ocr.org.uk/images/82314-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Spanish",
+          "code": "H077 / H477",
+          "source": "https://www.ocr.org.uk/images/82314-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H077 / H477 specification (September 2013, version 4)",
+              "href": "https://www.ocr.org.uk/images/82314-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Geology",
+          "code": "H087 / H487",
+          "source": "https://www.ocr.org.uk/images/77538-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H087 / H487 specification (September 2013, version 3)",
+              "href": "https://www.ocr.org.uk/images/77538-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Law",
+          "code": "H134 / H534",
+          "source": "https://www.ocr.org.uk/images/68942-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H134 / H534 specification (September 2013, version 4)",
+              "href": "https://www.ocr.org.uk/images/68942-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Applied ICT",
+          "code": "H115 / H315 / H515 / H715",
+          "source": "https://www.ocr.org.uk/images/69038-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H115 / H315 / H515 / H715 specification (September 2013, single and double award)",
+              "href": "https://www.ocr.org.uk/images/69038-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Humanities",
+          "code": "H113 / H513",
+          "source": "https://www.ocr.org.uk/images/81878-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H113 / H513 specification (pre-reform accredited specification)",
+              "href": "https://www.ocr.org.uk/images/81878-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "ICT",
+          "code": "H117 / H517",
+          "source": "https://www.ocr.org.uk/images/81815-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H117 / H517 specification (September 2013, version 5)",
+              "href": "https://www.ocr.org.uk/images/81815-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Leisure Studies",
+          "code": "H128 / H528",
+          "source": "https://www.ocr.org.uk/images/71987-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H128 / H528 specification (September 2013)",
+              "href": "https://www.ocr.org.uk/images/71987-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Travel and Tourism",
+          "code": "H189 / H389 / H589 / H789",
+          "source": "https://www.ocr.org.uk/images/81175-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H189 / H389 / H589 / H789 specification (September 2013, single and double award)",
+              "href": "https://www.ocr.org.uk/images/81175-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Mathematics, Pure Mathematics and Further Mathematics",
+          "code": "3890 / 3891 / 3892 / 7890 / 7891 / 7892",
+          "source": "https://www.ocr.org.uk/images/67746-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · 3890 / 3891 / 3892 / 7890 / 7891 / 7892 specification (2014 assessment edition)",
+              "href": "https://www.ocr.org.uk/images/67746-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Media Studies",
+          "code": "H140 / H540",
+          "source": "https://www.ocr.org.uk/images/81037-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H140 / H540 specification (September 2013, version 6)",
+              "href": "https://www.ocr.org.uk/images/81037-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Critical Thinking",
+          "code": "H052 / H452",
+          "source": "https://www.ocr.org.uk/images/73470-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H052 / H452 specification (September 2013, version 3)",
+              "href": "https://www.ocr.org.uk/images/73470-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Government and Politics",
+          "code": "H095 / H495",
+          "source": "https://www.ocr.org.uk/images/74598-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H095 / H495 specification (September 2013, version 3)",
+              "href": "https://www.ocr.org.uk/images/74598-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Science (AS only)",
+          "code": "H178",
+          "source": "https://www.ocr.org.uk/Images/73109-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H178 specification (September 2013, version 3)",
+              "href": "https://www.ocr.org.uk/Images/73109-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Applied Science",
+          "code": "H175 / H375 / H575 / H775",
+          "source": "https://www.ocr.org.uk/images/69271-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H175 / H375 / H575 / H775 specification (September 2013, single and double award)",
+              "href": "https://www.ocr.org.uk/images/69271-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Performance Studies",
+          "code": "H148 / H548",
+          "source": "https://www.ocr.org.uk/images/68951-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H148 / H548 specification (September 2013, version 3)",
+              "href": "https://www.ocr.org.uk/images/68951-specification.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Home Economics (Food, Nutrition and Health)",
+          "code": "H111 / H511",
+          "source": "https://www.ocr.org.uk/images/70164-specification.pdf",
+          "resources": [
+            {
+              "label": "OCR · H111 / H511 specification (September 2013, version 3)",
+              "href": "https://www.ocr.org.uk/images/70164-specification.pdf"
             }
           ]
         }
@@ -405,6 +935,68 @@
               "href": "https://www.wjec.co.uk/media/b53fzubj/wjec-gcse-spanish-spec-from-2016-e-19-11-21.pdf"
             }
           ]
+        },
+        {
+          "title": "German",
+          "code": "3820QS",
+          "source": "https://www.wjec.co.uk/qualifications/german-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3820QS specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/eniouj5u/wjec-gcse-german-spec-from-2016-e-19-11-21.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Physical Education",
+          "code": "3550QS",
+          "source": "https://www.wjec.co.uk/qualifications/physical-education-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3550QS specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/0p0o3nqu/wjec-gcse-physical-education-spec-from-2016-e.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Physical Education (Short Course)",
+          "code": "3555QT",
+          "source": "https://www.wjec.co.uk/qualifications/physical-education-short-course-gcse-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3555QT specification (teaching from 2017)",
+              "href": "https://www.wjec.co.uk/media/xhwofvuj/wjec-gcse-pe-spec-from-2017-short-e.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Applied Science (Single Award)",
+          "code": "3440QS",
+          "source": "https://www.wjec.co.uk/qualifications/applied-science-gcse-single-award-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3440QS specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/a4ebfry4/wjec-gcse-applied-science-single-spec-from-2016.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Applied Science (Double Award)",
+          "code": "3445QD",
+          "source": "https://www.wjec.co.uk/qualifications/applied-science-gcse-double-award-legacy/",
+          "resources": [
+            {
+              "label": "WJEC · 3445QD specification (teaching from 2016)",
+              "href": "https://www.wjec.co.uk/media/uy1haob5/wjec-gcse-applied-science-double-spec-from-2016.pdf"
+            }
+          ]
+        },
+        {
+          "title": "Science (Double Award)",
+          "code": "3430QD",
+          "date": "Summer 2027 final full assessment; possible January 2028 resit",
+          "detail": "Teaching from 2016, awarding from 2018. The newer Made-for-Wales science specification is separate.",
+          "source": "https://www.wjec.co.uk/qualifications/science-double-gcse-award-legacy/"
         }
       ]
     }

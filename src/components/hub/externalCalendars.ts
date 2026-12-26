@@ -24,7 +24,7 @@ const colours: PlannerColor[] = ["slate", "lavender", "peach", "mint", "rose", "
 const day = 86_400_000;
 export const maxCalendars = 6;
 
-function read(owner: string): ExternalCalendar[] {
+export function readExternalCalendars(owner: string): ExternalCalendar[] {
   let raw: string | null = null;
   try { raw = localStorage.getItem(key(owner)); } catch { return empty; }
   const hit = cache.get(owner);
@@ -54,7 +54,7 @@ function subscribe(listener: () => void) {
 }
 
 export function useExternalCalendars(owner: string) {
-  const snapshot = useCallback(() => read(owner), [owner]);
+  const snapshot = useCallback(() => readExternalCalendars(owner), [owner]);
   return useSyncExternalStore(subscribe, snapshot, () => empty);
 }
 
@@ -67,7 +67,7 @@ export function eventsFromIcs(text: string) {
 }
 
 export function addCalendar(owner: string, input: { name?: string; fallbackName?: string; source: "url" | "file"; url?: string; text: string }) {
-  const list = read(owner);
+  const list = readExternalCalendars(owner);
   if (list.length >= maxCalendars) return { ok: false as const, reason: "full" };
   const events = eventsFromIcs(input.text);
   const used = new Set(list.map(c => c.color));
@@ -79,11 +79,11 @@ export function addCalendar(owner: string, input: { name?: string; fallbackName?
 }
 
 export function updateCalendar(owner: string, id: string, patch: Partial<ExternalCalendar>) {
-  return write(owner, read(owner).map(c => c.id === id ? { ...c, ...patch } : c));
+  return write(owner, readExternalCalendars(owner).map(c => c.id === id ? { ...c, ...patch } : c));
 }
 
 export function removeCalendar(owner: string, id: string) {
-  return write(owner, read(owner).filter(c => c.id !== id));
+  return write(owner, readExternalCalendars(owner).filter(c => c.id !== id));
 }
 
 export async function fetchCalendarText(url: string) {
@@ -97,7 +97,7 @@ export async function fetchCalendarText(url: string) {
 
 /** Re-reads linked calendars that are more than half an hour old. */
 export async function refreshCalendars(owner: string, force = false) {
-  for (const calendar of read(owner)) {
+  for (const calendar of readExternalCalendars(owner)) {
     if (calendar.source !== "url" || !calendar.url || (!force && Date.now() - calendar.fetchedAt < 30 * 60_000)) continue;
     try {
       const text = await fetchCalendarText(calendar.url);

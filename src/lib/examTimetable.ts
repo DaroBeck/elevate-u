@@ -8,7 +8,7 @@ export function formatStamp(date: Date) {
 
 export function timetableStart({ exam, official }: TimetableEntry) {
   if (exam.time) return { time: exam.time, published: false };
-  if (official && exam.date === official.date) return { time: nominalBoardTime(official), published: true };
+  if (official && exam.date === official.date && !official.sessionLabel) return { time: nominalBoardTime(official), published: true };
   return { time: undefined, published: false };
 }
 

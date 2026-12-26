@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { useAccountOwner } from "@/components/auth/AccountStatus";
 import {
   defaultTimer, defaultTimerUi, parseTimer, parseTimerUi, sampleGroups,
   type SessionSummary, type StudyGroup, type TimerState, type TimerUi,
@@ -37,12 +38,20 @@ function save(key: string, value: unknown) {
   window.dispatchEvent(new Event(changed));
 }
 
-const readTimer = cached(timerKey, parseTimer, defaultTimer);
+const timerReaders = new Map<string, ReturnType<typeof cached<TimerState>>>();
+const timerKeyFor = (owner: string) => owner === "visitor" ? timerKey : timerKey + ":" + encodeURIComponent(owner);
+function readTimer(owner: string | null) {
+  if (!owner) return defaultTimer;
+  const key = timerKeyFor(owner);
+  let reader = timerReaders.get(key);
+  if (!reader) { reader = cached(key, parseTimer, defaultTimer); timerReaders.set(key, reader); }
+  return reader();
+}
 const readUi = cached(uiKey, parseTimerUi, defaultTimerUi);
 
-export function useTimer() { return useSyncExternalStore(subscribe, readTimer, () => defaultTimer); }
-export function getTimer() { return readTimer(); }
-export function setTimer(next: TimerState) { save(timerKey, next); }
+export function useTimer() { const owner = useAccountOwner(); return useSyncExternalStore(subscribe, () => readTimer(owner), () => defaultTimer); }
+export function getTimer(owner: string | null) { return readTimer(owner); }
+export function setTimer(next: TimerState, owner: string | null) { if (owner) save(timerKeyFor(owner), next); }
 
 export function useTimerUi() { return useSyncExternalStore(subscribe, readUi, () => defaultTimerUi); }
 export function setTimerUi(patch: Partial<TimerUi>) { save(uiKey, { ...readUi(), ...patch }); }
@@ -79,8 +88,10 @@ export function setSampleInsights(on: boolean) { save(sampleKey, on); }
 // --- Session summary (this tab only) ----------------------------------------
 
 let summary: SessionSummary | undefined;
+let summaryOwner: string | null = null;
 const summaryListeners = new Set<() => void>();
-export function showSummary(next: SessionSummary | undefined) { summary = next; summaryListeners.forEach(fn => fn()); }
+export function showSummary(next: SessionSummary | undefined, owner: string | null = null) { summary = next; summaryOwner = next ? owner : null; summaryListeners.forEach(fn => fn()); }
 export function useSummary() {
-  return useSyncExternalStore(fn => { summaryListeners.add(fn); return () => summaryListeners.delete(fn); }, () => summary, () => undefined);
+  const owner = useAccountOwner();
+  return useSyncExternalStore(fn => { summaryListeners.add(fn); return () => summaryListeners.delete(fn); }, () => owner && summaryOwner === owner ? summary : undefined, () => undefined);
 }

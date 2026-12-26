@@ -1,4 +1,5 @@
 "use client";
+import { recordReadinessTimedStart,recordReadinessTimedFinish,ownsReadinessTimedStart } from "@/lib/examReadiness";
 
 import { legacyFsmqPdfPath } from "@/lib/legacyFsmqPdf";
 
@@ -250,6 +251,7 @@ export function TimedPaperSession({
 
   useEffect(() => {
     if (expired && attempt.endsAt !== null && attempt.totalSeconds) {
+      if(attempt.mode==="timed")recordReadinessTimedFinish(localStorage,notebookScope,storageKey,paperKey,attempt.startedAt,attempt.endsAt);
       if (planned) {
         // Same browser-local transaction ID is reused if both a timeout and
         // a Finish click happen as the countdown reaches zero.
@@ -257,10 +259,10 @@ export function TimedPaperSession({
         return ()=>cancelAnimationFrame(frame);
       }
       if (freshRetry) storeAutomaticCompletions(storageKey, { [paperKey]: attempt.endsAt });
-      saveHubActivity({ id: `paper:${storageKey}:${paperKey}:${attempt.endsAt}`.slice(0, 300),
-        kind: "paper", endedAt: attempt.endsAt, seconds: attempt.totalSeconds, paperDetails: { subject: activitySubjectName, subjectKey: activitySubjectKey, activity: "Past paper" } });
+      if (ownsReadinessTimedStart(localStorage,notebookScope,storageKey,paperKey,attempt.startedAt)) saveHubActivity({ id: `paper:${storageKey}:${paperKey}:${attempt.endsAt}`.slice(0, 300),
+        kind: "paper", endedAt: attempt.endsAt, seconds: attempt.totalSeconds, paperDetails: { subject: activitySubjectName, subjectKey: activitySubjectKey, activity: "Past paper" } }, notebookScope);
     }
-  }, [expired, attempt.endsAt, attempt.totalSeconds, storageKey, paperKey, freshRetry, activitySubjectName, activitySubjectKey, planned, savePlanResult]);
+  }, [expired, attempt.endsAt, attempt.totalSeconds, attempt.mode, attempt.startedAt, notebookScope, storageKey, paperKey, freshRetry, activitySubjectName, activitySubjectKey, planned, savePlanResult]);
 
   const commitPlannedFinish = useCallback((endedAt: number) => {
     if (!planned) return;
@@ -326,9 +328,10 @@ export function TimedPaperSession({
       if (!planned && next.finishedAt && !attempt.finishedAt && attempt.endsAt !== null && attempt.totalSeconds) {
         const endedAt = Math.min(next.finishedAt, attempt.pausedMs === undefined ? attempt.endsAt : next.finishedAt);
         const left = attempt.pausedMs !== undefined ? Math.ceil(attempt.pausedMs / 1000) : secondsRemaining(attempt.endsAt, endedAt);
-        saveHubActivity({ id: `paper:${storageKey}:${paperKey}:${endedAt}`.slice(0, 300),
-          kind: "paper", endedAt, seconds: examActiveSeconds(attempt.totalSeconds, left), paperDetails: { subject: activitySubjectName, subjectKey: activitySubjectKey, activity: "Past paper" } });
+        if (ownsReadinessTimedStart(localStorage,notebookScope,storageKey,paperKey,attempt.startedAt)) saveHubActivity({ id: `paper:${storageKey}:${paperKey}:${endedAt}`.slice(0, 300),
+          kind: "paper", endedAt, seconds: examActiveSeconds(attempt.totalSeconds, left), paperDetails: { subject: activitySubjectName, subjectKey: activitySubjectKey, activity: "Past paper" } }, notebookScope);
       }
+      if(next.finishedAt && next.mode==="timed")recordReadinessTimedFinish(localStorage,notebookScope,storageKey,paperKey,next.startedAt,next.finishedAt);
       if (next.finishedAt !== attempt.finishedAt || next.endsAt !== attempt.endsAt || next.pausedMs !== attempt.pausedMs) notifyChecklistChanged();
       onRemember?.((next.endsAt !== null || next.startedAt !== undefined) && next.finishedAt === null);
     } catch {
@@ -346,6 +349,7 @@ export function TimedPaperSession({
       saveAttempt({ ...attempt, mode: activeMode, noSpoilers: sessionNoSpoilers, startedAt: time, endsAt: null, finishedAt: null });
       return;
     }
+    recordReadinessTimedStart(localStorage,notebookScope,storageKey,paperKey,time);
     saveAttempt({ ...attempt, mode: "timed", noSpoilers: sessionNoSpoilers, startedAt: time, extraPercent: extraPercent ?? 0, totalSeconds: duration, endsAt: time + duration * 1000, finishedAt: null, pausedMs: undefined });
   }
 

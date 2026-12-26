@@ -2,12 +2,18 @@ import type { GradeBoundaryScale, GradeBoundarySeries } from "./gradeBoundaryMod
 import type { SavedPaperScore } from "./paperChecklist";
 import { attainedVerifiedBoundary } from "./paperScoreTrends";
 import type { StudySubject } from "./studyWorkspace";
+import { completeGradeRecipes } from "./deskGradeRecipes";
+import { pastPaperKey, type PastPaper } from "./pastPapers";
+type BoundCompleteSet = {
+  path: string; qualificationCode: string; source: string; format?: "linear";
+  components: { key: string; code: string; max: number; factor: number }[];
+};
 
 export type GradeRow = {
   id: string; sitting: string; code: string; tier?: string; option?: string; entryCode?: string;
-  max: number; scale: GradeBoundaryScale; source: string; thresholds: [string, number][];
+  max: number; scale: GradeBoundaryScale; source: string; thresholds: [string, number][]; completeSet?: BoundCompleteSet;
 };
-export type GradeEvidence = { grade: string; kind: "component" | "qualification"; label: string; source: string; mark: number; max: number; scale: GradeBoundaryScale };
+export type GradeEvidence = { grade: string; kind: "component" | "qualification"; label: string; source: string; mark: number; max: number; scale: GradeBoundaryScale; aggregationSource?: string };
 export type DeskGrades = { target?: string; current?: { kind: "school"; grade: string } | { kind: "paper" } | { kind: "total"; result: GradeEvidence } };
 export const gradeScales: Record<GradeBoundaryScale,string> = {raw:"raw marks",ums:"UMS",scaled:"scaled marks",points:"points"};
 
@@ -75,35 +81,63 @@ export function gradeFromPaper(subject: StudySubject, score: SavedPaperScore): G
 }
 
 export const supportsCompletePracticeSets = (path: string) =>
-  path === "/gcse/biology/aqa" || path === "/gcse/mathematics/edexcel";
+  completeGradeRecipes.some(recipe=>recipe.path===path);
+
+// Bind only a unique, complete published exam set to the actual catalogue keys.
+// A code on its own could also identify an answer booklet or a modified edition.
+const canonicalCode = (code?: string) => code?.toUpperCase().replace(/\s/g,"").replace(/\/0([1-9])(?=[A-Z]*$)/,"/$1");
+export function gradeRowsForCourse(path: string, series: GradeBoundarySeries | undefined, papers: readonly PastPaper[] = []): GradeRow[] {
+  return gradeRows(series).map(row=>{
+    const year = Number(row.sitting.match(/\b(20\d{2})$/)?.[1]);
+    if (!year || (year===2022 && path.endsWith("/english-literature/aqa")) || row.entryCode || (row.scale!=="raw" && row.scale!=="scaled")) return row;
+    const matching = completeGradeRecipes.filter(recipe=>recipe.path===path && recipe.seriesCode===row.code &&
+      recipe.tier===row.tier && recipe.option===row.option && year>=recipe.firstYear &&
+      Math.floor((recipe.components.reduce((sum,c)=>sum+c.max*c.factor,0)+5000)/10000)===row.max);
+    if (matching.length!==1) return row;
+    const recipe=matching[0], source=officialGradeSource(recipe.source);
+    if (!source) return row;
+    const weighted=recipe.components.some(c=>c.factor!==10000);
+    if (row.scale==="scaled" && !weighted) return row;
+    const publishedRow: GradeRow = weighted ? {...row,scale:"scaled",id:JSON.stringify([row.sitting,row.tier??"",row.option??"",row.entryCode??"","scaled",row.max])} : row;
+    const components: BoundCompleteSet["components"] = [];
+    for (const c of recipe.components) {
+      const candidates = papers.filter(p=>p.year===year && p.session===row.sitting && canonicalCode(p.code)===canonicalCode(c.code) &&
+        (!p.kind || p.kind==="past") && !p.legacy && !p.modified && !p.modificationLabel && !p.assessmentType &&
+        p.questionPaper && p.markScheme && (p.maxMarks===undefined || p.maxMarks===c.max) &&
+        // H640/03 can be offered as the pure-only 60-mark section. A complete 75-mark
+        // component requires the comprehension section too, even when a catalogue
+        // entry has omitted the raw maximum.
+        (c.code!=="H640/03" || /\bcomprehension\b/i.test(p.title) && !/\b(?:pure only|comprehension only|section [ab])\b/i.test(p.title)) &&
+        !/\b(?:answer book|answer booklet|insert|formulae? (?:sheet|booklet)|data (?:sheet|booklet)|specimen|sample|practice|modified|legacy)\b/i.test(p.title));
+      if (candidates.length!==1) return publishedRow;
+      const key=pastPaperKey(candidates[0]);
+      if (components.some(other=>other.key===key)) return publishedRow;
+      components.push({...c,key});
+    }
+    return {...publishedRow,completeSet:{path,qualificationCode:recipe.code,source,format:recipe.format,components}};
+  });
+}
 
 function completeSetEvidence(subject: StudySubject, row: GradeRow, scores: readonly SavedPaperScore[]) {
-  // These published qualifications use the unweighted sum of these exact raw papers.
-  // Other subjects must provide a qualification total in the scale the board published.
-  const syllabus = subject.path === "/gcse/biology/aqa" && row.code === "8461" ? ["8461",2,100] as const
-    : subject.path === "/gcse/mathematics/edexcel" && row.code === "1MA1" ? ["1MA1",3,80] as const : undefined;
-  if (!syllabus || row.scale !== "raw" || row.option || row.entryCode || subject.defaults?.format
-      || (subject.defaults?.specCode && subject.defaults.specCode !== syllabus[0]) || (row.tier !== "Higher" && row.tier !== "Foundation")
-      || (subject.defaults?.tier && subject.defaults.tier !== row.tier) || row.max !== syllabus[1]*syllabus[2]) return;
-  const year = row.sitting.match(/\b(20\d{2})$/)?.[1];
-  if (!year) return;
-  const letter = row.tier === "Higher" ? "H" : "F";
-  let total = 0, at = 0;
-  for (let i=1;i<=syllabus[1];i++) {
-    const candidates = scores.filter(score=>{
-      const [y,sitting,group,title,code,variant,modified,...edition] = score.key.split("|");
-      return score.mode==="timed" && score.max===syllabus[2] && y===year && sitting===row.sitting && group===`Paper ${i}` &&
-        code===`${syllabus[0]}/${i}${letter}` && variant===row.tier && !modified && edition.length===0 &&
-        !/\b(?:legacy|specimen|sample|practice|modified)\b/i.test(title??"");
-    });
-    if (candidates.length !== 1 || !/^\d{1,3}$/.test(candidates[0].value.trim())) return;
-    const mark = Number(candidates[0].value);
-    if (mark>syllabus[2]) return;
-    total += mark;
-    at = Math.max(at,candidates[0].at ?? 0);
+  const set=row.completeSet;
+  if (!set || set.path!==subject.path || (subject.defaults?.tier && subject.defaults.tier!==row.tier)
+      || (subject.defaults?.format && subject.defaults.format!==set.format)
+      || (subject.defaults?.specCode && subject.defaults.specCode!==set.qualificationCode)
+      || row.scale!==(set.components.some(c=>c.factor!==10000)?"scaled":"raw")) return;
+  let weighted=0, at=0;
+  for (const component of set.components) {
+    const candidates=scores.filter(score=>score.key===component.key && score.mode==="timed");
+    if (candidates.length!==1) return;
+    const score=candidates[0];
+    if ((score.max!==undefined && score.max!==component.max) || !/^\d{1,3}$/.test(score.value.trim())) return;
+    const mark=Number(score.value);
+    if (mark>component.max) return;
+    weighted+=mark*component.factor;
+    at=Math.max(at,score.at??0);
   }
-  const result = gradeFromTotal(row,String(total));
-  if (result) return {result,at};
+  const total=Math.floor((weighted+5000)/10000);
+  const result=gradeFromTotal(row,String(total));
+  if (result) return {result:{...result,aggregationSource:set.source},at};
 }
 
 export function gradeFromCompleteSet(subject: StudySubject, row: GradeRow, scores: readonly SavedPaperScore[]) {

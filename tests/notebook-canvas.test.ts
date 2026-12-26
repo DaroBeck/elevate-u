@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  addCanvasArrow, canvasArrowPath, canvasHome, emptyCanvas, fitNotebookCanvas, moveCanvasCard,
+  addCanvasArrow, canvasArrowPath, canvasHome, emptyCanvas, fitNotebookCanvas, moveCanvasCard, arrangeCanvasCards, resizeCanvasCard, canvasGroupBounds, moveCanvasGroup, removeCanvasGroup,
   parseNotebookCanvas, positionCanvasCard, removeCanvasCard, screenToCanvas, zoomCanvas, type NotebookCanvasData,
 } from "../src/lib/notebookCanvas";
 
@@ -64,4 +64,22 @@ test("new cards can be positioned without stacking, and arrow paths remain finit
     assert.doesNotMatch(path.d,/NaN|Infinity/);
     assert.ok(Number.isFinite(path.label.x)&&Number.isFinite(path.label.y));
   }
+});
+
+
+test("larger grouped cards and styled edges survive import, move, and arrange",()=>{
+  const input:NotebookCanvasData={...fixture,groups:[{id:"cluster",title:"Mechanisms",color:"mint"}],cards:fixture.cards.map(c=>({...c,groupId:"cluster"}))};
+  const enlarged=resizeCanvasCard(input,"second",400,360);
+  enlarged.arrows=[{id:"link",from:"first",to:"second",label:"depends on",line:"dashed",direction:"both",color:"rose"}];
+  assert.deepEqual(parseNotebookCanvas(JSON.stringify(enlarged)),enlarged);
+  const bounds=canvasGroupBounds(enlarged.cards,"cluster")!;
+  assert.ok(bounds.width>600&&bounds.height>360);
+  const moved=moveCanvasGroup(enlarged,"cluster",40,80);
+  assert.equal(moved.cards[0].x-enlarged.cards[0].x,40);
+  assert.equal(moved.cards[1].y-enlarged.cards[1].y,80);
+  const arranged=arrangeCanvasCards(moved);
+  assert.equal(arranged.arrows[0].id,"link");assert.equal(arranged.cards[1].width,400);
+  const ungrouped=removeCanvasGroup(arranged,"cluster");
+  assert.equal(ungrouped.cards.length,2);assert.ok(ungrouped.cards.every(c=>!c.groupId));
+  assert.equal(ungrouped.arrows.length,1);
 });

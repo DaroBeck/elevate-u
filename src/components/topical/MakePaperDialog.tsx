@@ -3,13 +3,14 @@
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import { ChevronDown, Download, FileText, Loader2, Minus, Plus, RefreshCw, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { groupBankQuestionRefs, type BankQuestionRef } from "@/lib/questionBankIndex";
+import type { BankQuestionRef } from "@/lib/questionBankIndex";
 import {
   byMarks, byTime, byType, componentTopics, countTypes, duration, emptyTypeCounts, marksOf, mcqMarksFor, minutesForMarks, newMix,
-  onTopics, paperComponents, topicsOf, topicsPhrase, yearsPhrase,
-  type PaperQuestions, type PaperTopic, type PaperTypeCounts,
+  onTopics, paperComponents, topicsOf, topicsPhrase, yearsPhrase, scopePaperRows, paperScopes, paperScopeKey,
+  groupPaperParts, limitPaperParts, completeEligiblePaperGroups, hasPartialSourceQuestions, MINUTES_PER_MARK,
+  type PaperScope, type PaperQuestions, type PaperTopic, type PaperTypeCounts,
 } from "@/lib/questionBankPaper";
-import { buildPaperPdf, copyrightHolder, type PaperStyle } from "@/lib/paperPdf";
+import { buildPaperPdf, copyrightHolder, paperDocumentLabels, type PaperDocumentKind, type PaperStyle } from "@/lib/paperPdf";
 
 const times = [15, 30, 45, 60, 90];
 const markSizes = [10, 20, 30, 50, 70];
@@ -44,7 +45,7 @@ const list = (words: string[]) => words.length > 1 ? `${words.slice(0, -1).join(
 const FILTERED_LIMIT = 150;
 
 /** The page's filters in words: its topics, and everything else ("Only 6–9 mark questions"). */
-export type PaperFilterInfo = { topics: { number: string; title: string }[]; others: string[] };
+export type PaperFilterInfo = { topics: { number: string; title: string }[]; others: string[]; scope?: PaperScope; asLevelTopics?: PaperTopic[] };
 
 type Mode = "filtered" | "full" | "custom";
 type Size = "time" | "marks" | "types";
@@ -63,7 +64,7 @@ type Props = {
   practise: (rows: BankQuestionRef[], minutes?: number) => void;
 };
 
-export function MakePaperDialog({ open, close, subject, pool, rows, whole, filterInfo, topics, fixed, practise }: Props) {
+export function MakePaperDialog({ open, close, subject, pool, rows, whole, filterInfo, topics: pageOutlineTopics, fixed, practise }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [mode, setMode] = useState<Mode>("filtered");
   // OCR's science specs are built from modules; Maths and Edexcel name topics, MEI Further Maths components.
@@ -71,6 +72,7 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
   const unit = subjectName.startsWith("Further Mathematics") ? "Component"
     : pool[0]?.boardName === "OCR" && !subjectName.startsWith("Mathematics") ? "Module" : "Topic";
   const [component, setComponent] = useState("");
+  const [scopeChoice, setScopeChoice] = useState("");
   const [fullTopics, setFullTopics] = useState<string[]>();
   const [customTopics, setCustomTopics] = useState<string[]>();
   const [questions, setQuestions] = useState<PaperQuestions>("both");
@@ -80,7 +82,7 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
   const [counts, setCounts] = useState<PaperTypeCounts>({ ...emptyTypeCounts, mcq: 5, short: 3, medium: 2 });
   const [seed, setSeed] = useState(1);
   const [ownMinutes, setOwnMinutes] = useState<number>();
-  const [scheme, setScheme] = useState(true);
+  const [documentKind, setDocumentKind] = useState<PaperDocumentKind>("combined");
   const [style, setStyle] = useState<PaperStyle>("standard");
   const [pdf, setPdf] = useState<{ url: string; key: string; pages: number }>();
   const [building, setBuilding] = useState<{ key: string; done: number }>();
@@ -93,51 +95,87 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
     if (!open && d.open) d.close();
   }, [open]);
 
-  const components = useMemo(() => paperComponents(rows), [rows]);
+  const pageScope = filterInfo?.scope;
+  const scopePath = pageScope?.subjectPath ?? "";
+  // The filtered worksheet retains every page filter. Full/custom modes can
+  // choose different topics or marks, but never silently relax course, tier,
+  // specification, paper, sitting or school year.
+  const structurallyEligible = useMemo(() => scopePaperRows(rows, pageScope), [rows, pageScope]);
+  const eligible = fixed ?? (mode === "filtered" ? scopePaperRows(pool, pageScope) : structurallyEligible);
+  const scopes = paperScopes(eligible, scopePath);
+  const selectedScope = scopes.find(option => option.key === scopeChoice) ?? (scopes.length === 1 ? scopes[0] : undefined);
+  const selectedRows = selectedScope ? eligible.filter(q => paperScopeKey(q, scopePath) === selectedScope.key) : [];
+  // The combined AS/A view displays the A Level outline. Once an AS paper
+  // is explicitly chosen, show the AS outline, never infer its topics merely
+  // because a number also exists in the A Level specification.
+  const useAsOutline = selectedRows[0]?.qualLevel === "as-level" && filterInfo?.asLevelTopics !== undefined;
+  const topics = useAsOutline ? filterInfo?.asLevelTopics ?? [] : pageOutlineTopics;
+  const components = paperComponents(selectedRows);
   const comp = components.find(c => c.code === component) ?? components[0];
-  const compTopics = useMemo(() => comp ? componentTopics(rows, comp.code, topics) : [], [rows, comp, topics]);
+  const componentRows = comp ? selectedRows.filter(q => q.paperCode === comp.code) : [];
+  const compTopics = comp ? componentTopics(componentRows, comp.code, topics) : [];
+  const selectableTopics = mode === "full" ? compTopics : topics;
   // The page's topic filter, as whole topics, starts the custom paper's topics.
-  const pageTopics = useMemo(() => {
-    const numbers = filterInfo?.topics.map(t => t.number) ?? [];
-    return topics.filter(t => numbers.some(n => n === t.number || n.startsWith(`${t.number}.`))).map(t => t.key);
-  }, [filterInfo, topics]);
+  const numbers = useAsOutline ? [] : filterInfo?.topics.map(t => t.number) ?? [];
+  const pageTopics = topics.filter(t => numbers.some(n => n === t.number || n.startsWith(`${t.number}.`))).map(t => t.key);
   const pickedFull = fullTopics ?? compTopics.map(t => t.key);
   const pickedCustom = customTopics ?? (pageTopics.length ? pageTopics : topics.map(t => t.key));
-  const picked = mode === "full" ? pickedFull : pickedCustom;
-  const pickedRows = useMemo(() => topics.filter(t => picked.includes(t.key)), [topics, picked]);
-  const topicPool = useMemo(() => onTopics(rows, pickedRows), [rows, pickedRows]);
-  const available = countTypes(topicPool);
-
-  const chosen = useMemo(() => {
-    if (fixed) return fixed;
-    if (mode === "filtered") return pool.slice(0, FILTERED_LIMIT);
-    if (mode === "full") return comp ? newMix(topicPool, comp.marks, questions, seed, mcqMarksFor(rows, comp.code)) : [];
-    if (size === "types") return byType(topicPool, counts, seed);
-    return size === "time" ? byTime(topicPool, minutes, questions, seed) : byMarks(topicPool, marksWanted, questions, seed);
-  }, [fixed, mode, pool, comp, topicPool, questions, seed, rows, size, counts, minutes, marksWanted]);
+  const picked = (mode === "full" ? pickedFull : pickedCustom).filter(key => selectableTopics.some(t => t.key === key));
+  const pickedRows = selectableTopics.filter(t => picked.includes(t.key));
+  const sameAsComponent = pickedRows.length === compTopics.length && compTopics.every(t => picked.includes(t.key));
+  const wholePaper = mode === "full" || whole;
+  const topicSource = mode === "full" ? componentRows : selectedRows;
+  // Whole mode keeps complete eligible source groups. If a structural filter
+  // excludes a sibling part, omit that group rather than relaxing the filter.
+  const eligibleTopics = wholePaper ? completeEligiblePaperGroups(topicSource, rows) : topicSource;
+  // A topic can select an eligible whole source question (including sibling
+  // parts tagged to another topic); parts mode keeps the exact topic matches.
+  const topicPool = mode === "full" && sameAsComponent ? eligibleTopics : onTopics(eligibleTopics, pickedRows, wholePaper);
+  const available = countTypes(topicPool, wholePaper);
+  // A component indexed only in part (e.g. MEI pure-only Paper 3) must not be
+  // made to look full length by drawing the same section from other years.
+  const componentTarget = comp ? Math.min(comp.marks, comp.indexedMarks) : 0;
+  const chosen = (() => {
+    if (!selectedScope) return [];
+    if (fixed) return selectedRows;
+    if (mode === "filtered") return limitPaperParts(selectedRows, FILTERED_LIMIT, whole);
+    if (mode === "full") return comp ? newMix(topicPool, componentTarget, questions, seed, mcqMarksFor(componentRows, comp.code), true) : [];
+    if (size === "types") return byType(topicPool, counts, seed, wholePaper);
+    return size === "time" ? byTime(topicPool, minutes, questions, seed, wholePaper) : byMarks(topicPool, marksWanted, questions, seed, wholePaper);
+  })();
   const filtered = !fixed && mode === "filtered";
-  const groups = useMemo(() => groupBankQuestionRefs(chosen, filtered ? whole : true), [chosen, filtered, whole]);
+  const groups = groupPaperParts(chosen, fixed || filtered ? whole : wholePaper);
+  const selectedPartsOutput = Boolean(fixed || filtered) && (!whole || hasPartialSourceQuestions(chosen, rows));
   const marks = marksOf(chosen);
   const suggested = fixed || filtered ? minutesForMarks(marks)
-    : mode === "full" && comp ? (marks < comp.marks ? Math.round(comp.minutes * marks / comp.marks) : comp.minutes)
+    : mode === "full" && comp ? Math.max(1, Math.round(comp.minutes * marks / Math.max(1, comp.marks)))
     : size === "time" ? minutes : minutesForMarks(marks);
   const timeLimit = ownMinutes ?? suggested;
+  const timingLabel = ownMinutes !== undefined ? "Custom time"
+    : !fixed && mode === "full" && comp?.minutesSource === "official" && marks === comp.marks ? "Published component time"
+    : size === "time" && mode === "custom" && !fixed ? "Requested time"
+    : "Estimated practice time";
+  const scopedSubject = selectedRows[0]?.qualLevel && selectedRows[0].subjectName
+    ? [selectedRows[0].boardName, selectedRows[0].qualLevel === "as-level" ? "AS Level" : "A Level", selectedRows[0].subjectName].filter(Boolean).join(" ")
+    : subject;
+  const requestedMarks = mode === "full" ? comp?.marks : mode === "custom" && size === "time" ? Math.max(1, Math.floor(minutes / MINUTES_PER_MARK))
+    : mode === "custom" && size === "marks" ? marksWanted : undefined;
+  const requestedCount = Object.values(counts).reduce((n, count) => n + count, 0);
 
   // Name the paper after what is in it.
   const kindsOnly = questions === "mcq" ? "Multiple choice only" : questions === "written" ? "Written questions only" : "";
   const allTopics = pickedRows.length === topics.length;
-  const sameAsComponent = pickedRows.length === compTopics.length && compTopics.every(t => picked.includes(t.key));
   const topicNames = (ts: { number: string; title: string }[]) => ts.length && ts.length <= 8 ? ts.map(t => `${t.number} ${t.title}`).join(", ") : "";
   let title: string, details: string[];
   if (fixed) {
-    title = ["Practice set", topicsPhrase(topicsOf(fixed, topics).map(t => t.number))].filter(Boolean).join(" · ");
-    details = [yearsPhrase(chosen)];
+    title = [selectedPartsOutput ? "Practice set · selected question parts" : "Practice set", topicsPhrase(topicsOf(chosen, topics).map(t => t.number))].filter(Boolean).join(" · ");
+    details = [yearsPhrase(chosen), "Only the selected parts are included; other parts of source questions are not added."];
   } else if (filtered) {
     const info = filterInfo ?? { topics: [], others: [] };
-    title = [topicsPhrase(info.topics.map(t => t.number)) || "All topics", ...info.others].join(" · ");
-    details = [topicNames(info.topics), yearsPhrase(chosen), pool.length > FILTERED_LIMIT ? `The first ${FILTERED_LIMIT} of ${pool.length} question parts` : ""];
+    title = [selectedPartsOutput ? "Filtered question parts" : "Filtered questions", useAsOutline ? "AS" : topicsPhrase(info.topics.map(t => t.number)) || "All topics", ...info.others].join(" · ");
+    details = [useAsOutline ? "" : topicNames(info.topics), yearsPhrase(chosen), "Only parts matching the page filters are included", selectedRows.length > chosen.length ? `First ${chosen.length} of ${selectedRows.length} eligible question parts` : ""];
   } else if (mode === "full" && comp) {
-    title = [`${comp.label}-style paper`, sameAsComponent ? `All ${comp.label} topics` : topicsName(pickedRows, topics, unit), kindsOnly].filter(Boolean).join(" · ");
+    title = [`${comp.label} (${comp.code}) practice paper`, sameAsComponent ? "" : topicsName(pickedRows, topics, unit), kindsOnly].filter(Boolean).join(" · ");
     details = [sameAsComponent ? "" : topicNames(pickedRows), `${marks} marks in ${duration(timeLimit)}`, yearsPhrase(chosen)];
   } else {
     const lead = size === "types"
@@ -146,7 +184,7 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
     title = [lead, allTopics ? "All topics" : topicsName(pickedRows, topics, unit), size === "types" ? "" : kindsOnly].filter(Boolean).join(" · ");
     details = [allTopics ? "" : topicNames(pickedRows), yearsPhrase(chosen)];
   }
-  const options = { title, details: details.filter(Boolean).join(". "), subject, copyright: copyrightHolder(pool[0]?.boardName), style, scheme, minutes: timeLimit };
+  const options = { title, details: [selectedScope?.label, ...details, !fixed && !filtered && wholePaper ? "Whole eligible questions; a selected topic may include sibling parts on other topics in this scope" : "", timingLabel].filter(Boolean).join(". "), subject: scopedSubject, copyright: copyrightHolder(chosen[0]?.boardName), style, scheme: documentKind === "combined", documentKind, minutes: timeLimit };
   const key = JSON.stringify([chosen.map(q => q.id), options]);
 
   // Rebuild the preview shortly after the choices settle.
@@ -176,7 +214,7 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
     if (!pdf || !ready) return;
     const a = document.createElement("a");
     a.href = pdf.url;
-    a.download = fileName(`${subject} ${title}`);
+    a.download = fileName(`${paperDocumentLabels[documentKind]} ${scopedSubject} ${title}`);
     a.click();
   }
   const setPicked = (keys: string[]) => (mode === "full" ? setFullTopics : setCustomTopics)(keys);
@@ -189,12 +227,25 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
         <span className="grid size-10 place-items-center rounded-xl bg-[var(--bank-selected-border)]/25"><FileText className="size-5" aria-hidden="true" /></span>
         <div className="min-w-0">
           <h2 id="make-paper-title" className="text-xl font-semibold">Make a paper</h2>
-          <p className="truncate text-xs text-secondary">{subject} · {title}</p>
+          <p className="truncate text-xs text-secondary">{scopedSubject} · {title}</p>
         </div>
         <button type="button" onClick={close} aria-label="Close" className="ml-auto grid size-10 place-items-center rounded-xl border border-[var(--bank-border)] hover:bg-[var(--bank-module)] focus-visible:outline-2 focus-visible:outline-accent"><X className="size-5" aria-hidden="true" /></button>
       </div>
       <div className="grid min-h-0 flex-1 overflow-y-auto lg:grid-cols-[27rem_minmax(0,1fr)] lg:overflow-hidden">
         <div className="space-y-5 border-[var(--bank-border)] p-5 lg:overflow-y-auto lg:border-r">
+          {(scopes.length !== 1 || fixed) && <section className="space-y-2 rounded-xl border border-[var(--bank-border)] p-3">
+            <label className="grid gap-1 text-sm font-semibold">Paper qualification and specification
+              <select aria-label="Paper qualification and specification" className={field} value={selectedScope?.key ?? ""}
+                onChange={event => { setScopeChoice(event.target.value); setComponent(""); setFullTopics(undefined); setCustomTopics(undefined); changed(); }}>
+                <option value="">Choose one scope</option>
+                {scopes.map(option => <option key={option.key} value={option.key}>{option.label} · {plural(option.parts, "part")}</option>)}
+              </select>
+            </label>
+            {scopes.length > 1 && <p className="text-xs text-secondary">Choose one qualification, tier and specification. Questions from the other scopes won’t be added to this paper.</p>}
+            {fixed && selectedScope && selectedRows.length < fixed.length && <p className="text-xs text-secondary">{selectedRows.length} of {fixed.length} selected parts are in this scope. Your original practice set is unchanged.</p>}
+            {!scopes.length && <p role="status" className="text-sm text-secondary">No indexed questions match this qualification and specification.</p>}
+          </section>}
+          {scopes.length === 1 && !fixed && <p className="rounded-xl border border-[var(--bank-border)] p-3 text-sm font-semibold">{selectedScope?.label}</p>}
           {!fixed && <section className="space-y-3">
             <h3 className={heading}>1 · Questions</h3>
             <div role="tablist" aria-label="What to put in the paper" className="grid grid-cols-3 rounded-xl border border-[var(--bank-border)] p-1">
@@ -206,17 +257,17 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
             {mode === "filtered" && <div className="space-y-2 rounded-xl border border-[var(--bank-border)] p-3 text-sm">
               <p className="font-semibold">Every question that matches your filters on the page</p>
               <p className="text-secondary">{[filterInfo?.topics.length ? filterInfo.topics.map(t => `${t.number} ${t.title}`).join(", ") : "All topics", ...(filterInfo?.others ?? [])].join(" · ")}</p>
-              <p className="text-secondary">{plural(pool.length, "question part")}, in the order shown on the page{whole ? ", grouped into whole questions" : ""}.</p>
-              {pool.length > FILTERED_LIMIT && <p className="text-[color:var(--color-diploma)]">Only the first {FILTERED_LIMIT} parts go in the PDF. Narrow the filters to get the rest.</p>}
-              <p className="text-xs text-secondary">To change these, close this and use the filters on the page.</p>
+              <p className="text-secondary">{plural(selectedRows.length, "question part")} in the chosen scope, in page order{whole ? ", grouped by original question" : ""}.</p>
+              {selectedRows.length > chosen.length && <p className="text-[color:var(--color-diploma)]">The first {chosen.length} parts go in the PDF without splitting a selected question group. Narrow the filters to get the rest.</p>}
+              <p className="text-xs text-secondary">Only the matching parts are included. Other parts of a source question are never added to your filtered paper. To change these, close this and use the filters on the page.</p>
             </div>}
 
             {mode === "full" && <>
-              <p className="text-sm text-secondary">A new paper of real questions, with the marks and time of the real one.</p>
+              <p className="text-sm text-secondary">Use questions from one exact component. Marks and duration use verified source metadata where available, otherwise an index estimate.</p>
               <div className="flex flex-wrap gap-2" role="group" aria-label="Paper">
                 {components.map(c => <button key={c.code} type="button" aria-pressed={comp?.code === c.code} className={`${chip} text-left`}
                   onClick={() => { setComponent(c.code); setFullTopics(undefined); changed(); }}>
-                  {c.label} <span className="text-xs text-secondary">{c.marks} marks · {duration(c.minutes)}</span></button>)}
+                  {c.label} ({c.code}) <span className="text-xs text-secondary">{c.marks} {c.marksSource === "official" ? "published" : "indexed"} marks · {duration(c.minutes)} {c.minutesSource === "estimated" ? "estimated" : "published"}</span></button>)}
               </div>
             </>}
 
@@ -238,7 +289,7 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
                   onChange={e => { setMarksWanted(Math.max(1, Math.min(200, Number(e.target.value) || 1))); changed(); }} className={`${field} w-20`} /> marks</label>
               </div>}
               {size === "types" && <div className="divide-y divide-[var(--bank-border)] rounded-xl border border-[var(--bank-border)]">
-                {kinds.map(k => <Stepper key={k.id} title={k.title} detail={`${available[k.id]} on these topics`} value={Math.min(counts[k.id], available[k.id])} max={available[k.id]}
+                {kinds.map(k => <Stepper key={k.id} title={k.title} detail={`${available[k.id]} on these topics`} value={counts[k.id]} max={available[k.id]}
                   set={v => { setCounts({ ...counts, [k.id]: v }); changed(); }} />)}
               </div>}
             </>}
@@ -249,10 +300,12 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
               </select>
             </label>}
 
-            {mode !== "filtered" && <TopicPicker unit={unit} topics={topics} rows={rows} picked={picked} set={keys => { setPicked(keys); changed(); }}
-              note={mode === "full" && comp ? `${comp.label} covers the ticked topics. Untick any you haven’t learnt yet, or add others.` : "Questions come from the ticked topics."}
+            {mode !== "filtered" && useAsOutline && <p className="text-xs text-secondary">AS topics are shown from the AS outline. Choose the AS topics you want here.</p>}
+            {mode !== "filtered" && <TopicPicker unit={unit} topics={selectableTopics} rows={eligibleTopics} whole={wholePaper} picked={picked} set={keys => { setPicked(keys); changed(); }}
+              note={mode === "full" && comp ? `${comp.label} only. Untick topics you haven’t learnt yet. With all component topics selected, untagged parts may be included.` : "Questions come from the ticked topics in your selected qualification and specification."}
               reset={mode === "full" && comp ? { label: `${comp.label}’s topics`, keys: compTopics.map(t => t.key) } : undefined} />}
 
+            {mode !== "filtered" && wholePaper && <p className="text-xs text-secondary">Whole-question mode includes all eligible sibling parts of a selected topic question, even if they have other topic tags. If any indexed sibling lies outside the selected tier, specification, component, sitting or school year, that question is omitted instead of widening your scope.</p>}
             {mode !== "filtered" && <button type="button" className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline" onClick={() => setSeed(newSeed())}>
               <RefreshCw className="size-3.5" aria-hidden="true" /> Pick different questions</button>}
           </section>}
@@ -265,27 +318,40 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
                   className="rounded-xl border border-[var(--bank-border)] p-3 text-left text-sm aria-checked:border-[var(--bank-selected-border)] aria-checked:bg-[var(--bank-selected-border)]/20">
                   <span className="block font-semibold">{name}</span><span className="text-xs text-secondary">{detail}</span></button>)}
             </div>
-            <label className="flex cursor-pointer items-center justify-between gap-3 text-sm font-medium">Mark scheme at the end
-              <input type="checkbox" className="size-5" checked={scheme} onChange={e => setScheme(e.target.checked)} /></label>
+            <label className="grid gap-1 text-sm font-semibold">Document to preview and download
+              <select className={field} value={documentKind} onChange={e=>setDocumentKind(e.target.value as PaperDocumentKind)}>
+                <option value="combined">Question paper and mark scheme (combined)</option>
+                <option value="all">Question paper, answer booklet and mark scheme (combined)</option>
+                <option value="questions">Question paper only</option>
+                <option value="booklet">Blank answer booklet only</option>
+                <option value="scheme">Mark scheme only</option>
+              </select>
+            </label>
+            <p className="text-xs text-secondary">Download each separately by changing this option. Questions keep the same numbering and original source references.</p>
             <label className="flex items-center justify-between gap-3 text-sm font-medium">Time allowed
               <span className="flex items-center gap-2"><input type="number" min={1} max={300} value={timeLimit} aria-label="Time allowed in minutes"
                 onChange={e => setOwnMinutes(Math.max(1, Math.min(300, Number(e.target.value) || 1)))} className={`${field} w-20`} /> min</span></label>
+            <p className="text-xs text-secondary">{timingLabel}</p>
           </section>
           <section className="rounded-2xl bg-[var(--bank-selected-border)]/15 p-4">
             <p className="mb-3 text-sm font-semibold">{title}</p>
             <dl className="grid grid-cols-3 text-center">
-              {[[groups.length, "questions"], [marks, "marks"], [duration(timeLimit), "time"]].map(([n, w]) =>
+              {[[selectedPartsOutput ? chosen.length : groups.length, selectedPartsOutput ? "selected parts" : "questions"], [marks, "marks"], [duration(timeLimit), "time"]].map(([n, w]) =>
                 <div key={w}><dt className="sr-only">{w}</dt><dd className="text-2xl font-semibold tabular-nums">{n}</dd><dd className="text-xs text-secondary">{w}</dd></div>)}
             </dl>
-            {mode === "full" && comp && !fixed && marks < comp.marks && chosen.length > 0 &&
-              <p className="mt-3 text-xs text-[color:var(--color-diploma)]">These topics have {marks} of the {comp.marks} marks a full paper needs. Add topics for a full-length paper.</p>}
+            {!fixed && comp && mode === "full" && comp.indexedMarks < comp.marks &&
+              <p className="mt-3 text-xs text-[color:var(--color-diploma)]">This component has only {comp.indexedMarks} of {comp.marks} published marks indexed per paper in this scope. This is a shorter practice paper, not a complete mock.</p>}
+            {!fixed && requestedMarks !== undefined && marks < requestedMarks &&
+              <p role="status" className="mt-3 text-xs text-[color:var(--color-diploma)]">{marks} of {requestedMarks} requested marks fit this selection. No questions from other qualifications or components have been substituted. Widen the selected topics or choose a smaller paper.</p>}
+            {!fixed && mode === "custom" && size === "types" && groups.length < requestedCount &&
+              <p role="status" className="mt-3 text-xs text-[color:var(--color-diploma)]">{groups.length} of {requestedCount} requested questions are available in the selected scope.</p>}
             <div className="mt-4 grid gap-2">
               <button type="button" disabled={!ready} onClick={download}
                 className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--bank-selected-border)] font-semibold text-white disabled:opacity-40">
-                <Download className="size-4" aria-hidden="true" /> Download PDF</button>
+                <Download className="size-4" aria-hidden="true" /> Download {documentKind==="combined" || documentKind==="all"?"combined PDF":paperDocumentLabels[documentKind].toLowerCase()}</button>
               <button type="button" disabled={!chosen.length} onClick={() => { practise(chosen, timeLimit); close(); }}
                 className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--bank-border)] font-semibold hover:bg-[var(--bank-module)] disabled:opacity-40">
-                Do it here, timed <span aria-hidden="true">→</span></button>
+                Do it here, timed exam <span aria-hidden="true">→</span></button>
             </div>
           </section>
         </div>
@@ -297,9 +363,9 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
           </div>
           <div className="relative min-h-0 flex-1">
             {!chosen.length ? <p className="grid h-full place-items-center p-6 text-center text-sm text-secondary">
-              {filtered ? "No questions match. Try changing the filters on the page." : "No questions yet. Tick some topics or add some questions."}</p>
+              {!selectedScope && scopes.length > 1 ? "Choose one qualification and specification to make a paper." : filtered ? "No questions match. Try changing the filters on the page." : "No questions in this scope fit the selected topics or size."}</p>
               : error ? <p className="grid h-full place-items-center p-6 text-center text-sm text-secondary">{error}</p>
-              : pdf ? <iframe key={pdf.url} title="Preview of your paper" src={`${pdf.url}#view=FitH`} className="size-full bg-white" />
+              : ready && pdf ? <iframe key={pdf.url} title="Preview of your paper" src={`${pdf.url}#view=FitH`} className="size-full bg-white" />
               : <p className="grid h-full place-items-center text-sm text-secondary"><Loader2 className="size-6 animate-spin" aria-hidden="true" /></p>}
             {building && pdf && <div className="absolute inset-x-0 top-0 h-1 bg-[var(--bank-selected-border)]/30">
               <div className="h-full bg-[var(--bank-selected-border)] transition-[width]" style={{ width: `${Math.round(building.done * 100)}%` }} /></div>}
@@ -311,12 +377,18 @@ export function MakePaperDialog({ open, close, subject, pool, rows, whole, filte
 }
 
 /** Spec topics grouped by module, each with a tick box and how many questions it has. */
-function TopicPicker({ unit, topics, rows, picked, set, note, reset }: {
+function TopicPicker({ unit, topics, rows, whole, picked, set, note, reset }: {
   unit: string;
-  topics: PaperTopic[]; rows: BankQuestionRef[]; picked: string[]; set: (keys: string[]) => void; note: string;
+  topics: PaperTopic[]; rows: BankQuestionRef[]; whole: boolean; picked: string[]; set: (keys: string[]) => void; note: string;
   reset?: { label: string; keys: string[] };
 }) {
-  const counts = useMemo(() => new Map(topics.map(t => [t.key, onTopics(rows, [t]).length])), [topics, rows]);
+  const counts = useMemo(() => {
+    const groups = groupPaperParts(rows, whole);
+    return new Map(topics.map(t => {
+      const codes = new Set(t.codes);
+      return [t.key, groups.filter(group => group.some(q => q.codes.some(c => codes.has(c)))).length];
+    }));
+  }, [topics, rows, whole]);
   const modules = [...new Map(topics.map(t => [t.moduleTitle, topics.filter(o => o.moduleTitle === t.moduleTitle)])).entries()];
   const has = new Set(picked);
   const toggle = (keys: string[], on: boolean) => set(on ? [...new Set([...picked, ...keys])] : picked.filter(k => !keys.includes(k)));

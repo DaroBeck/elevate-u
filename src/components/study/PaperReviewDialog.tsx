@@ -15,7 +15,8 @@ import type { SavedPaperScore } from "@/lib/paperChecklist";
 
 export type PaperReviewAction = "mistake" | "retry";
 type Scheme = { url?: string; label?: string };
-const reasons = ["Knowledge gap", "Ran out of time", "Misread the question", "Other"] as const;
+import { mistakeReasons } from "@/lib/mistakePatterns";
+const reasons = [...mistakeReasons,"Other"] as const;
 const actionClass = "flex min-h-11 w-full items-center gap-2 rounded-xl border border-[var(--surface-border)] bg-primary px-3 py-2 text-left text-sm font-semibold hover:border-accent/60 hover:text-accent";
 
 export function PaperReviewActions({ scheme, choose }: { scheme?: Scheme; choose?: (action: PaperReviewAction) => void }) {
@@ -63,7 +64,7 @@ export function PaperReviewDialog({ source, scheme, close, initialAction, scoreS
     const due = scheduled ? parsePaperRetryDate(String(fields.get("retry") ?? ""), new Date()) : undefined;
     if (action === "mistake" && !question) { setError("Enter the question number you want to save."); return; }
     if (scheduled && due === undefined) { setError("Choose today or a future retry date."); return; }
-    const notes = [reason, note].filter(Boolean).join(": ") || (action === "retry" ? (question ? "Retry this question." : "Retry this paper.") : "");
+    const notes = [reason, note].filter(Boolean).join("\n") || (action === "retry" ? (question ? "Retry this question." : "Retry this paper.") : "");
     const item = { ...source, question, notes, paperRetry: scheduled };
     if (!addStudyMistake(item, due)) {
       setError("Couldn’t save this in your browser. Check browser storage or remove an old Mistake Bank entry.");

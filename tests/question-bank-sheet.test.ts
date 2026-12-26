@@ -68,26 +68,31 @@ test("a multiple-choice key lines up with option boxes or a single answer box", 
 test("starting again keeps the last answer, with its mark, as a previous attempt", async () => {
   const store = new Map<string, string>();
   Object.assign(globalThis, {
-    localStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) },
+    localStorage: { get length() { return store.size; }, key: (i: number) => [...store.keys()][i] ?? null, getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) },
     window: { dispatchEvent: () => true, addEventListener: () => {}, removeEventListener: () => {} },
   });
-  const { answerShard, removeAttempt, startNewAttempt, writePaperAnswer } = await import("../src/components/topical/paperAnswers");
+  const { answerShard, paperAnswerStorageKey, removeAttempt, startNewAttempt, writePaperAnswer } = await import("../src/components/topical/paperAnswers");
+  const { fingerprint } = await import("../src/lib/accountSync");
   const id = "gcse-chemistry-aqa-2025-june-2025-8462-1f-01-1";
+  const owner = "user_sheet_test";
   assert.equal(answerShard(id), "gcse-chemistry-aqa");
-  // Answers saved before they were kept per course move to their course's key.
-  store.set("elevateu:qbank-answers:v1", JSON.stringify({ [id]: { text: "zinc bromide", at: 1 } }));
-  assert.ok(writePaperAnswer(id, { boxes: { "0": "✓" } }));
-  assert.equal(store.has("elevateu:qbank-answers:v1"), false);
-  assert.ok(startNewAttempt(id, { awarded: 1, max: 1 }, 1000));
-  let saved = JSON.parse(store.get("elevateu:qbank-answers:v2:gcse-chemistry-aqa")!)[id];
+  // Verified unchanged legacy values can migrate into their owner's private key.
+  const legacy = JSON.stringify({ [id]: { text: "zinc bromide", at: 1 } });
+  store.set("elevateu:qbank-answers:v1", legacy);
+  store.set("elevateu-account-sync", JSON.stringify({ account: owner, synced: { "elevateu:qbank-answers:v1": { h: fingerprint(legacy), t: 1 } } }));
+  assert.ok(writePaperAnswer(id, { boxes: { "0": "✓" } }, owner));
+  assert.equal(store.get("elevateu:qbank-answers:v1"), legacy); // retained, never overwritten
+  assert.ok(startNewAttempt(id, { awarded: 1, max: 1 }, 1000, owner));
+  const key = paperAnswerStorageKey(owner, id);
+  let saved = JSON.parse(store.get(key)!);
   assert.equal(saved.text, undefined);
   assert.deepEqual(saved.attempts, [{ at: 1000, text: "zinc bromide", boxes: { "0": "✓" }, score: { awarded: 1, max: 1 } }]);
-  writePaperAnswer(id, { text: "zinc chloride" });
-  startNewAttempt(id, { awarded: 0, max: 1 }, 2000);
-  saved = JSON.parse(store.get("elevateu:qbank-answers:v2:gcse-chemistry-aqa")!)[id];
+  writePaperAnswer(id, { text: "zinc chloride" }, owner);
+  startNewAttempt(id, { awarded: 0, max: 1 }, 2000, owner);
+  saved = JSON.parse(store.get(key)!);
   assert.deepEqual(saved.attempts.map((a: { at: number }) => a.at), [2000, 1000]);
-  removeAttempt(id, 1000);
-  saved = JSON.parse(store.get("elevateu:qbank-answers:v2:gcse-chemistry-aqa")!)[id];
+  removeAttempt(id, 1000, owner);
+  saved = JSON.parse(store.get(key)!);
   assert.deepEqual(saved.attempts.map((a: { at: number }) => a.at), [2000]);
 });
 

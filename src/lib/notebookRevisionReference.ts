@@ -3,7 +3,7 @@ import type { NoteVariant } from "./noteVariants";
 import { noteUploadMaxPages } from "./revisionNoteAssets";
 import { studyFormats, studyTiers } from "./studySubjectDefaults";
 
-const courseShape = /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3)\/[a-z0-9][a-z0-9-]{0,159}\/[a-z0-9][a-z0-9-]{0,47}$/;
+const courseShape = /^\/(?:gcse|igcse|o-level|as-level|a-level|ib|ap|level-2|level-3|national-5|higher|advanced-higher)\/[a-z0-9][a-z0-9-]{0,159}\/[a-z0-9][a-z0-9-]{0,47}$/;
 const itemShape = /^[a-zA-Z0-9_-]{1,88}\/[a-zA-Z0-9_-]{1,88}$/;
 
 export function notebookRevisionCoursePath(value: unknown): string | undefined {

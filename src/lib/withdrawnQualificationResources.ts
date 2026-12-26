@@ -1,3 +1,38 @@
+import aqaCertificatesDec24 from "./paperArchives/addons/aqa-certificates-dec24.json";
+import pearsonEdexcelCertificatesDec24 from "./paperArchives/addons/pearson-edexcel-certificates-dec24.json";
+import pearsonElcDigitalPlscDec24 from "./paperArchives/addons/pearson-elc-digital-plsc-dec24.json";
+import functionalSkillsLegacyDec24 from "./paperArchives/addons/functional-skills-legacy-dec24.json";
+import ocrCambridgeNationalsLegacyDec24 from "./paperArchives/addons/ocr-cambridge-nationals-legacy-dec24.json";
+import cambridgeLegacyThresholdsDec24 from "./paperArchives/addons/cambridge-legacy-thresholds-dec24.json";
+import wjecScienceModularDec24 from "./paperArchives/addons/wjec-science-and-modular-dec24.json";
+import wjecAppliedDec24 from "./paperArchives/addons/wjec-withdrawn-applied-dec24.json";
+import pearsonDeeperGceDec24_6 from "./paperArchives/addons/pearson-deeper-gce-dec24-6.json";
+import pearsonOfficialCompanionsDec24_2 from "./paperArchives/addons/pearson-official-companions-dec24-2.json";
+import pearsonInternationalSupplementDec24_2 from "./paperArchives/addons/pearson-international-supplement-dec24-2.json";
+import pearsonDeeperGceDec24_5 from "./paperArchives/addons/pearson-deeper-gce-dec24-5.json";
+import ocrWithdrawnAssessmentsDec24_2 from "./paperArchives/addons/ocr-withdrawn-assessments-dec24-2.json";
+import ocrWithdrawnAssessmentsDec24_1 from "./paperArchives/addons/ocr-withdrawn-assessments-dec24-1.json";
+import pearsonDeeperIalDec24_2 from "./paperArchives/addons/pearson-deeper-ial-dec24-2.json";
+import pearsonOfficialCompanionsDec24_1 from "./paperArchives/addons/pearson-official-companions-dec24-1.json";
+import pearsonInternationalSupplementDec24_1 from "./paperArchives/addons/pearson-international-supplement-dec24-1.json";
+import pearsonDeeperGceDec24_4 from "./paperArchives/addons/pearson-deeper-gce-dec24-4.json";
+import pearsonDeeperGceDec24_3 from "./paperArchives/addons/pearson-deeper-gce-dec24-3.json";
+import pearsonBtecQcfSpecsDec24 from "./paperArchives/addons/pearson-btec-qcf-specs-dec24.json";
+import ncfeTLevelLegacyDec24 from "./paperArchives/addons/ncfe-tlevel-legacy-dec24.json";
+import pearsonDeeperGceDec24_2 from "./paperArchives/addons/pearson-deeper-gce-dec24-2.json";
+import pearsonEarlyIgcseResourcesDec24 from "./paperArchives/addons/pearson-early-igcse-resources-dec24.json";
+import pearsonGcseArchiveDec24_3 from "./paperArchives/addons/pearson-gcse-archive-dec24-3.json";
+import pearsonGceArchiveDec24_2 from "./paperArchives/addons/pearson-gce-archive-dec24-2.json";
+import pearsonDeeperIgcseDec24_1 from "./paperArchives/addons/pearson-deeper-igcse-dec24-1.json";
+import pearsonDeeperIalDec24_1 from "./paperArchives/addons/pearson-deeper-ial-dec24-1.json";
+import pearsonDeeperGcseDec24_1 from "./paperArchives/addons/pearson-deeper-gcse-dec24-1.json";
+import pearsonDeeperGceDec24_1 from "./paperArchives/addons/pearson-deeper-gce-dec24-1.json";
+import pearsonLinkedPairDec24 from "./paperArchives/addons/pearson-gcse-linked-pair-dec24.json";
+import pearsonGcseArchiveDec24_2 from "./paperArchives/addons/pearson-gcse-archive-dec24-2.json";
+import pearsonGceArchiveDec24_1 from "./paperArchives/addons/pearson-gce-archive-dec24-1.json";
+import pearsonGcseArchiveDec24_1 from "./paperArchives/addons/pearson-gcse-archive-dec24-1.json";
+import wjecLegacyOfficialDec24Extra from "./paperArchives/addons/wjec-legacy-official-dec24-extra.json";
+import wjecLegacyOfficialDec24 from "./paperArchives/addons/wjec-legacy-official-dec24.json";
 import cambridgeOfficialLegacyDec21 from "./paperArchives/addons/cambridge-official-legacy-dec21.json";
 import tLevelLegacyArchive from "./paperArchives/addons/t-levels-legacy-archive-20261220.json";
 import cambridgeArchiveDec20 from "./paperArchives/addons/verified-cambridge-withdrawn-0610-20261220.json";
@@ -29,6 +64,8 @@ import { scottishHistoricalExamPapers } from "./scottishHistoricalExamPapers";
 import { scottishLegacyHigherPapers } from "./scottishLegacyHigherPapers";
 import btecQcfUnitSpecifications from "./paperArchives/addons/btec-qcf-2010-retired-unit-specs-dec20.json";
 import btecLegacyCollections from "./paperArchives/addons/btec-legacy-collections-dec20.json";
+import btecClosedNqfDec24 from "./paperArchives/addons/pearson-btec-closed-nqf-dec24.json";
+import btecLegacySupplementDec24 from "./paperArchives/addons/pearson-btec-legacy-supplement-dec24.json";
 import { historicalArchiveSubjects, historicalPlaceholderTitles } from "./withdrawnQualificationHistorical";
 import { recoveredWithdrawnDocuments, withdrawnDiscoveryFolders } from "./paperArchives/freeExamPapersArchive";
 import { additionalArchiveResources, archivedExamCodes } from "./withdrawnQualificationDocuments";
@@ -61,9 +98,24 @@ export const archiveResourceCollections: readonly WithdrawalCollection[] = [
   } : section),
   ...historicalArchiveSubjects,
   ...(btecLegacyCollections as readonly WithdrawalCollection[]),
+  {
+    id: "pearson-btec-nationals-qcf-closed-cohorts",
+    title: "Pearson BTEC Nationals QCF (closed to new enrolments)",
+    scope: "Level 3 · Pearson",
+    classification: "closed-to-new-enrolments",
+    summary: "Only the named QCF qualification sizes and territories whose operational end date has passed. Certification can continue through the separately stated end date; this is not a claim that all qualifications in a combined specification are fully withdrawn. These courses were internally assessed.",
+    sources: [
+      { label: "Pearson final registration and certification dates", href: "https://qualifications.pearson.com/en/qualifications/btec-nationals/btec-nationals-2010-registration-and-certification-dates.html" },
+      { label: "Official named QCF closure schedule", href: "https://qualifications.pearson.com/content/dam/pdf/BTEC-Nationals/btec-nationals-level3-qcf-withdrawal.pdf" },
+    ],
+    records: pearsonBtecQcfSpecsDec24 as readonly WithdrawalRecord[],
+  },
+  ...(btecClosedNqfDec24 as readonly WithdrawalCollection[]),
   ...scottishHistoricalExamPapers,
   ...scottishLegacyHigherPapers,
-  ...(tLevelLegacyArchive as readonly WithdrawalCollection[]),
+  ...(tLevelLegacyArchive as readonly WithdrawalCollection[]).map(group => group.id === "t-level-legacy-specifications"
+    ? { ...group, records: [...group.records, ...(ncfeTLevelLegacyDec24 as readonly WithdrawalRecord[])] }
+    : group),
 ];
 
 const index = new Map(archiveResourceCollections.map(group => [
@@ -98,6 +150,34 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...((verifiedPaperCompanions as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...(newlyVerifiedPublisherResources[key] ?? []),
     ...((btecQcfUnitSpecifications as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((btecLegacySupplementDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperGceDec24_6 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonOfficialCompanionsDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonInternationalSupplementDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperGceDec24_5 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperIalDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonOfficialCompanionsDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonInternationalSupplementDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperGceDec24_4 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperGceDec24_3 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperGceDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonEarlyIgcseResourcesDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonGcseArchiveDec24_3 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonGceArchiveDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperIgcseDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperIalDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperGcseDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonDeeperGceDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonLinkedPairDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonGcseArchiveDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonGceArchiveDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonGcseArchiveDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((aqaCertificatesDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonEdexcelCertificatesDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((pearsonElcDigitalPlscDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((functionalSkillsLegacyDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((ocrCambridgeNationalsLegacyDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((cambridgeLegacyThresholdsDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((cambridgeArchiveDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((cambridgeDomesticLegacy as Readonly<Record<string, {resources: readonly ArchiveResource[]}>>)[key]?.resources ?? []),
     ...((preUJune2012 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
@@ -106,7 +186,13 @@ export function getArchiveResourceEntry(category: string, subject: string) {
     ...(scottishStandardGradeAdditions[key] ?? []),
     ...(scottishModernAdditions[key] ?? []),
     ...((ocrWithdrawnDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((ocrWithdrawnAssessmentsDec24_2 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((ocrWithdrawnAssessmentsDec24_1 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ocrEarlyGceDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((wjecScienceModularDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((wjecAppliedDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((wjecLegacyOfficialDec24Extra as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
+    ...((wjecLegacyOfficialDec24 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((wjecArchiveDec20 as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ukWithdrawnLegacy as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
     ...((ukWithdrawnLegacyFollowup as Readonly<Record<string, readonly ArchiveResource[]>>)[key] ?? []),
@@ -162,14 +248,15 @@ export type ArchiveDirectory = ReturnType<typeof archiveDirectoryEntries>;
 export type ArchiveResourceEntry = NonNullable<ReturnType<typeof getArchiveResourceEntry>>;
 
 export function isExamMaterial(resource: ArchiveResource) {
-  return /(?:\bpast (?:exam |question )?papers?\b|\bpapers?\b|\bmark(?:ing)? (?:schemes?|instructions)\b|examiner.?s? reports?|exam commentary|free.response questions|scoring guidelines|data and formulae booklet|moderator.?s? reports?|assessment materials|sample assessment booklet|assessment instructions|paper insert)/i.test(resource.label)
+  return /(?:\bpast (?:exam |question )?papers?\b|\bpapers?\b|\bmark(?:ing)? (?:schemes?|instructions)\b|examiner.?s? reports?|exam commentary|free.response questions|scoring guidelines|data and formulae booklet|moderator.?s? reports?|assessment materials|sample assessment booklet|assessment instructions|paper insert|listening audio companion|exam data file companion)/i.test(resource.label)
     && !/past-paper finder/i.test(resource.label);
 }
 
 
 export function isArchiveQuestionPaper(resource: ArchiveResource) {
   const { href, label } = resource;
-  if (/^\d{4} paper insert or companion\b/i.test(label)) return false;
+  if (/(?:^|\s·\s)(?:(?:\d{4}|Official)\s+)?paper (?:insert or )?companion\b/i.test(label)) return false;
+  if (/(?:^|\s·\s)(?:listening audio companion|exam data file companion|marked exemplar|coursework exemplar|exam exemplar|student work and commentary|raw marks to UMS conversion|grade boundaries|examiner feedback)\b/i.test(label)) return false;
   if (href.startsWith("/archive/") && /browse all available .*past papers/i.test(label)) return true;
   if (!/\.(?:pdf|ashx|jpe?g|png)(?:[?#]|$)/i.test(href)) return false;
   if (/mark(?:ing)? (?:scheme|instructions)|scoring|report|commentary|formula/i.test(label)

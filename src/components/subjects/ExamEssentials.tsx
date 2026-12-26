@@ -1,6 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import { DocumentLink } from "@/components/shared/DocumentLink";
 import type { examEssentials } from "@/lib/examEssentials";
+import {publishedSessionLabel} from "@/lib/examTimetableSources";
 
 const date = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const external = "font-semibold text-accent underline underline-offset-2";
@@ -9,7 +10,8 @@ const card = "min-w-0 rounded-xl border border-[var(--surface-border)] bg-[var(-
 export function ExamEssentials({ data }: { data: ReturnType<typeof examEssentials> }) {
   const { officialExams, briefs, materials, currentMaterials } = data;
   if (!officialExams.length && !briefs.length && !materials.length && !currentMaterials.length) return null;
-  const timetables = [...new Set(officialExams.map(row => row.sourceUrl))];
+  const timetables = [...new Set(officialExams.map(row => row.sourceUrl.split("#")[0]))];
+  const checks = [...new Map(officialExams.flatMap(row=>row.sourceVerification?[[row.source,row.sourceVerification] as const]:[])).values()];
   return <section className="mt-6 rounded-xl border border-[var(--surface-border)] px-3 sm:px-4" aria-labelledby="exam-essentials-heading">
     <details className="group">
     <summary id="exam-essentials-heading" className="flex min-h-11 cursor-pointer list-none items-center gap-2 py-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">Exam Essentials <span className="hidden font-normal text-secondary sm:inline">· timetable, formula sheets and requirements</span><ChevronDown className="ml-auto size-4 shrink-0 text-secondary transition-transform group-open:rotate-180" aria-hidden="true" /></summary>
@@ -20,9 +22,10 @@ export function ExamEssentials({ data }: { data: ReturnType<typeof examEssential
         <ul className="mt-2 space-y-2 text-sm">
           {officialExams.map(row => <li key={row.id}>
             <p className="font-semibold">{row.title}{row.optional && <span className="font-normal text-secondary"> (option)</span>}</p>
-            <p className="text-secondary"><time dateTime={row.date}>{date.format(new Date(row.date + "T12:00:00Z"))}</time> · {row.session === "AM" ? "Morning" : "Afternoon"} · {row.codes.join(" / ")}</p>
+            <p className="text-secondary"><time dateTime={row.date}>{date.format(new Date(row.date + "T12:00:00Z"))}</time> · {publishedSessionLabel(row)}{row.codes.length ? " · "+row.codes.join(" / ") : ""}{row.sourcePage&&<> · <DocumentLink className={external} href={row.sourceUrl}>Page {row.sourcePage}</DocumentLink></>}</p>
           </li>)}
         </ul>
+        {checks.map(check=><p key={check.sha256} className="mt-2 text-xs text-secondary">Source checked <time dateTime={check.verifiedOn}>{date.format(new Date(check.verifiedOn+"T12:00:00Z"))}</time> · {check.revision}</p>)}
         <div className="mt-3 space-y-1 text-sm">{timetables.map((url, i) => <p key={url}><DocumentLink className={external} href={url}>Official timetable{timetables.length > 1 ? " " + (i + 1) : ""}</DocumentLink></p>)}</div>
       </div>}
       {currentMaterials.length > 0 && <div className={card}>

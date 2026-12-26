@@ -9,6 +9,9 @@ import {
 } from "@/lib/deskGrades";
 import type { SavedPaperScore } from "@/lib/paperChecklist";
 import type { StudySubject } from "@/lib/studyWorkspace";
+import { useAccountOwner } from "@/components/auth/AccountStatus";
+import { reachedStudyTarget } from "@/lib/studyRewards";
+import { recordTargetMedal } from "./studyRewardsStorage";
 
 const browserEvent = "elevateu:desk-grades-changed";
 const storageKey = (user: string, path: string) => `elevateu:desk-grades:v1:${user}:${path}`;
@@ -22,6 +25,7 @@ const control = "min-h-11 w-full min-w-0 rounded-lg border border-[var(--surface
 const label = "grid min-w-0 gap-1 text-sm font-semibold";
 
 export function DeskGradeBadges({ subject, userId, scores }: { subject: StudySubject; userId: string; scores: readonly SavedPaperScore[] }) {
+  const owner=useAccountOwner();
   const key=storageKey(userId,subject.path);
   const raw=useSyncExternalStore(subscribe,()=>{try{return localStorage.getItem(key);}catch{return null;}},getServerSnapshot);
   const values=decodeDeskGrades(raw);
@@ -43,6 +47,19 @@ export function DeskGradeBadges({ subject, userId, scores }: { subject: StudySub
   },[subject.path,shouldLoad,options]);
   const practice=(current?.kind==="paper" || open) ? rollingPracticeGrade(subject,scores,options?.rows) : undefined;
   const evidence = current?.kind==="total" ? current.result : current?.kind==="paper" ? practice : undefined;
+  // Only use one official, exact row's descending grades to compare above-target
+  // results. If several comparable labels exist, an exact match still counts.
+  const evidenceLabels=current?.kind==="total"?[current.result.label]:practice?.entries.map(entry=>entry.label)??[];
+  const matchingRows=options?.rows.filter(row=>evidenceLabels.includes(gradeRowLabel(row)))??[];
+  const order=matchingRows[0]?.thresholds.map(([label])=>label)??[];
+  const comparableOrder=matchingRows.length>0&&matchingRows.every(row=>JSON.stringify(row.thresholds.map(([label])=>label))===JSON.stringify(order))?order:[];
+  // Saved paper score history was originally device-wide. Never award a signed-in
+  // account from that unowned history; a manually saved whole-qualification result
+  // is explicitly scoped to the account.
+  const targetHit=(owner === "visitor" || current?.kind === "total") && reachedStudyTarget(values.target,evidence,comparableOrder);
+  useEffect(()=>{
+    if(owner && owner===userId && targetHit) recordTargetMedal(owner,Date.now());
+  },[owner,userId,targetHit]);
   const grade = current?.kind==="school" ? current.grade : evidence?.grade;
   const basis = current?.kind==="school" ? "School prediction" : evidence?.kind==="component" ? "Paper indication"
     : current?.kind==="paper" || evidence?.kind==="qualification" ? "Practice grade" : "Current";
@@ -133,7 +150,7 @@ function GradeEditor({subject,values,practice,options,fetchError,onSave,onClose}
           <p className="mt-1 text-xs text-secondary">{practice.entries.length===1 ? "Based on one verified timed result." : `Average of ${practice.entries.length} grades, rounded down to the lower grade if between two.`} {practice.kind==="component" ? "This is for one component, not your overall grade." : "This is not a school prediction or an awarded grade."}</p>
           <details className="mt-2"><summary className="min-h-11 cursor-pointer font-semibold">Results used</summary>
             <ul className="space-y-2">{practice.entries.map((entry,index)=><li key={index} className="break-words">
-              {entry.label} · {entry.mark}/{entry.max} · {entry.grade} · <a href={entry.source} className="text-accent underline">Official boundaries</a>
+              {entry.label} · {entry.mark}/{entry.max} · {entry.grade} · <a href={entry.source} className="text-accent underline">Official boundaries</a>{entry.aggregationSource && <> · <a href={entry.aggregationSource} className="text-accent underline">Assessment weighting</a></>}
             </li>)}</ul>
           </details>
         </div> : <p className="text-sm text-secondary">{!options&&!fetchError&&supportsCompletePracticeSets(subject.path) ? "Checking official boundaries. You can save this setting now." : "No eligible scores yet. You can save this setting now."} <Link href={subject.path+"/past-papers"} className="font-semibold text-accent underline">Save a timed score on Past Papers</Link>.</p>}

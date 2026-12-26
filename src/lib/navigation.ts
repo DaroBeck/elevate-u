@@ -25,8 +25,8 @@ export const levelNav: NavItem[] = [
 ];
 
 // The desktop header's level menus. Related levels share one menu, so its
-// name says plainly that both are offered (GCSE & IGCSE, AS & A Level); the
-// menu opens with a switch between them above that level's subjects.
+// name says plainly that both are offered. GCSE & IGCSE share subject
+// flyouts; AS & A Level and Scottish levels retain the qualification switch.
 export type HeaderLevelMenu = { label: string; levels: NavItem[] };
 
 const navItem = (href: string) => levelNav.find((item) => item.href === href)!;
@@ -63,6 +63,9 @@ export const otherDropdown: NavItem[] = [
 // Contents of the hamburger (utility) menu, present at every breakpoint.
 export const studyMenu: NavItem[] = [
   { label: "My Desk", href: deskHref },
+  { label: "Start studying", href: "/hub?view=focus" },
+  { label: "Assignments", href: "/hub?view=assignments" },
+  { label: "Revision Arcade", href: "/arcade" },
   { label: "Library", href: libraryHref },
   { label: "Subjects on my desk", href: deskSubjectsHref },
   { label: "Bookmarks", href: bookmarksHref },
