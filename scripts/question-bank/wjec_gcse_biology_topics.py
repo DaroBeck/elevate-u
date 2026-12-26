@@ -118,3 +118,12 @@ REPLACE = [key(t) for t in UNITS.values()]
 
 if __name__ == "__main__":
     json.dump(spec_nodes(), sys.stdout, indent=1, ensure_ascii=False)
+
+# Mark-scheme rows whose label shares a span with its answer ("II 10000", "II Benedict's")
+SCHEME_REGIONS = {
+    ("3400U20", "June 2025", "6(d)(ii)(I)"): [(9, 346.1, 374.5)],
+    ("3400U20", "June 2025", "6(d)(ii)(II)"): [(9, 374.5, 402.5)],
+    ("3400U20", "June 2025", "6(d)(ii)(III)"): [(9, 402.5, 443.2)],
+    ("3400U20", "June 2018", "5(b)(iii)(I)"): [(8, 179.1, 217.0)],
+    ("3400U20", "June 2018", "5(b)(iii)(II)"): [(8, 217.0, 247.2)],
+}

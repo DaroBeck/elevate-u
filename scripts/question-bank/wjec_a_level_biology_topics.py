@@ -183,3 +183,24 @@ def spec_nodes():
 
 if __name__ == "__main__":
     json.dump(spec_nodes(), sys.stdout, indent=1, ensure_ascii=False)
+
+# Mark-scheme rows the schemes label wrongly or not at all
+_A20_N20_GRAPH = (14, 284.0, 457.0)          # the plotted graph that 6(b)(ii) I-III mark
+SCHEME_REGIONS = {
+    # November 2021 A400U30 prints 9(a)(ii)(II) as "(iii) II" and 9(a)(iii) as a second "(i)"
+    ("A400U30", "November 2021", "9(a)(i)"): [(20, 104.0, 135.0)],
+    ("A400U30", "November 2021", "9(a)(ii)(II)"): [(20, 167.0, 224.0)],
+    ("A400U30", "November 2021", "9(a)(iii)"): [(20, 224.0, 268.0)],
+    # November 2020 A400U20 numbers 6(b)(iv) and (v) as "(v)" and "(vi)", and its question 7 has no number
+    ("A400U20", "November 2020", "6(b)(ii)(I)"): [_A20_N20_GRAPH, (14, 457.0, 474.0)],
+    ("A400U20", "November 2020", "6(b)(ii)(II)"): [_A20_N20_GRAPH, (14, 474.0, 492.0)],
+    ("A400U20", "November 2020", "6(b)(ii)(III)"): [_A20_N20_GRAPH, (14, 492.0, 537.0)],
+    ("A400U20", "November 2020", "6(b)(iv)"): [(15, 214.0, 257.0)],
+    ("A400U20", "November 2020", "6(b)(v)"): [(15, 257.0, 333.0)],
+    ("A400U20", "November 2020", "7"): [(16, 89.0, 537.0), (17, 89.0, 537.0)],
+    # June 2017 A400U10 prints 3(e)'s label halfway down its cell, below the start of its answer
+    ("A400U10", "June 2017", "3(d)"): [(5, 404.0, 531.0)],
+    ("A400U10", "June 2017", "3(e)"): [(6, 97.0, 531.0)],
+    # June 2025 B400U10's question 6 (extended response) has no number
+    ("B400U10", "June 2025", "6"): [(13, 96.0, 531.0), (14, 96.0, 531.0)],
+}

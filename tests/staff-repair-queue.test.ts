@@ -100,10 +100,10 @@ test("reviewed Biology prompt repairs correspond to real outline codes and unres
   }
   assert.equal(repaired, 36);
   assert.equal(untagged, 57); // 18 further Cambridge gaps resolved by the new source patch.
-  assert.equal(missingSchemes, 7);
+  assert.equal(missingSchemes, 0); // the seven WJEC/Eduqas gaps now have their own scheme crops
 });
 
-test("all seven unavailable Biology scheme crops have exact verified PDF page fallbacks", () => {
+test("the seven formerly missing Biology scheme crops keep exact verified PDF pages and now have crops", () => {
   const repairs = JSON.parse(readFileSync(new URL("../src/lib/questionBankData/biology-scheme-pages.json", import.meta.url), "utf8")) as Record<string, { code: string; sitting: string; ref: string; url: string; page: number }[]>;
   let checked = 0;
   for (const [route, entries] of Object.entries(repairs)) {
@@ -114,8 +114,8 @@ test("all seven unavailable Biology scheme crops have exact verified PDF page fa
       assert.ok(question);
       assert.equal(question.schemePdf, expected.url);
       assert.equal(question.schemePage, expected.page);
-      assert.equal(question.images?.scheme.length, 0);
-      assert.match(indexedRepairs(`/${route}/question-bank`, [question]).find(f => f.category === "scheme")!.evidence, /verified PDF page/);
+      assert.ok(question.images?.scheme.length);
+      assert.equal(indexedRepairs(`/${route}/question-bank`, [question]).find(f => f.category === "scheme"), undefined);
       checked++;
     }
   }

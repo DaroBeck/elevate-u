@@ -34,6 +34,7 @@ TOPIC_OVERRIDES = getattr(spec, "TOPIC_OVERRIDES", {})
 
 # Marks tokens the print does not give as text: (paper, session) -> [(page, y, marks)].
 EXTRA_MARKS = getattr(spec, "EXTRA_MARKS", {})
+SCHEME_REGIONS = getattr(spec, "SCHEME_REGIONS", {})   # {(code, session, ref): [(page, top, bottom)]}: a scheme's misprinted or missing labels
 
 
 def topic_scores(text, allowed):
@@ -75,14 +76,14 @@ def build(papers):
             q_parts = [x for x in parts if x["q"] == q]
             qtexts[q] = wjec_split.part_text(doc, wjec_split.regions(doc, q_parts[0]["qStart"], q_parts[-1]["end"]))
         for x in parts:
-            rows = wjec_split.rows_for(ms, x["ref"])
+            rows = SCHEME_REGIONS.get((p["code"], p["session"], x["ref"])) or wjec_split.rows_for(ms, x["ref"])
             q_ms[x["q"]] = q_ms.get(x["q"], "") + (" " + wjec_split.part_text(md, rows) if rows else "")
         for x in parts:
             own = wjec_split.regions(doc, x["start"], x["end"])
             stems = wjec_split.join_strips([r for a, b in x["stems"] for r in wjec_split.regions(doc, a, b, pad_bottom=-2)])
             own_text = wjec_split.part_text(doc, own)
             stem_text = wjec_split.part_text(doc, stems)
-            rows = wjec_split.rows_for(ms, x["ref"])
+            rows = SCHEME_REGIONS.get((p["code"], p["session"], x["ref"])) or wjec_split.rows_for(ms, x["ref"])
             if not rows:
                 print("  no scheme rows:", p["code"], p["session"], x["ref"], file=sys.stderr)
             ms_text = wjec_split.part_text(md, rows) if rows else ""
