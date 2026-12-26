@@ -239,7 +239,7 @@ TOTAL_LINE = re.compile(r"(?:Total mark for question|Question)\s*(\d{1,2})\s*(?:
 
 
 # a part label, then the start of its answer in the same span (not another label)
-LABEL_THEN_ANSWER = re.compile(r"\s*(\([a-h]\)|\([ivx]+\)|I{1,3}|IV|VI?)\s+(?!\(|(?:I{1,3}|IV|VI?)\b|\d)\S")
+LABEL_THEN_ANSWER = re.compile(r"\s*(\([a-h]\)|\([ivx]+\)|IV|VI?|I{1,3})\s+(?!\((?:[a-h]|[ivx]+)\)|(?:IV|VI?|I{1,3})\b|\d)\S")
 
 
 def split_scheme(path, tier, combined=None):
@@ -333,7 +333,7 @@ def split_scheme(path, tier, combined=None):
             if (pymupdf.Rect(b) * M).y0 < 0.25 * H and (m := re.fullmatch(r"(FOUNDATION|HIGHER) TIER", t.strip())):
                 heading[pno] = "F" if m.group(1) == "FOUNDATION" else "H"
     want = "F" if tier == "Foundation" else "H"
-    CELL = re.compile(r"(\d{1,2}(?:\s*/\s*\d{1,2})?)?((?:\s*(?:\([a-h]\)|\([ivx]+\)|(?<![A-Za-z])(?:I{1,3}|IV|VI?)(?![A-Za-z])))*)\s*")
+    CELL = re.compile(r"(\d{1,2}(?:\s*/\s*\d{1,2})?)?((?:\s*(?:\([a-h]\)|\([ivx]+\)|(?<![A-Za-z])(?:IV|VI?|I{1,3})(?![A-Za-z])))*)\s*")
     cells = []
     for pno, y, x, t in items:
         t = re.sub(r"\(\s*([a-z]+)\s*\)", r"(\1)", t)        # "(c )"
@@ -376,11 +376,14 @@ def split_scheme(path, tier, combined=None):
                     section = "H"
                 prev_plain = f
                 num = f if section == want else None
+            if num and str(num) == q and not rest.strip():
+                continue          # "4" again heading a run-on page: what follows it ("(iv)") is still 4(b)'s, or a new "(d)"
+            if not (num and str(num) == q):
+                cur = {"a": None, "i": None, "c": None}
             q = str(num) if num else None
-            cur = {"a": None, "i": None, "c": None}
         elif qn:
             continue
-        for a_, i_, c_ in re.findall(r"\(([a-h])\)|\(([ivx]+)\)|(I{1,3}|IV|VI?)", rest):
+        for a_, i_, c_ in re.findall(r"\(([a-h])\)|\(([ivx]+)\)|(IV|VI?|I{1,3})", rest):
             if a_:
                 cur = {"a": a_, "i": None, "c": None}
             elif i_ in NUMERALS:
@@ -399,7 +402,7 @@ def split_scheme(path, tier, combined=None):
     dedup = []
     for l in labs:
         if dedup and dedup[-1][0] == l[0] and abs(dedup[-1][1] - l[1]) < 4:
-            if l[2] is None or (dedup[-1][2] and len(dedup[-1][2]) > len(l[2])):
+            if l[2] is None or (dedup[-1][2] and dedup[-1][2].count("(") > l[2].count("(")):   # depth, not length: "(iii)" vs "(iv)"
                 continue
             dedup[-1] = l
         else:
@@ -410,6 +413,9 @@ def split_scheme(path, tier, combined=None):
         if not ref:
             continue
         nxt = dedup[k + 1][:2] if k + 1 < len(dedup) else last
+        ends = [(tp, ty + 15) for tp, ty, *_ in totals if (tp, ty) > (pno, y) and tp < nxt[0]]
+        if ends:
+            nxt = min(ends)           # "Question 5 total": what follows is the next question's, labelled or not
         out.setdefault(ref, []).extend(_strips(doc, pages, (pno, y - 3), (nxt[0], nxt[1] - 3)))
     return doc, out
 
