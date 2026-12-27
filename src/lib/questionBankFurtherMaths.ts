@@ -225,6 +225,7 @@ export function gcseMathsQuestionBankDetails(level: string, subject: string, boa
     board === "aqa" ? "https://www.aqa.org.uk/subjects/mathematics/gcse/mathematics-8300/specification/subject-content"
     : board === "edexcel" ? "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf"
     : board === "ocr" ? "https://www.ocr.org.uk/qualifications/gcse/mathematics-j560-from-2015/specification-at-a-glance/"
+    : board === "ccea" ? "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Mathematics%20%282017%29/GCSE%20Mathematics%20%282017%29-specification-Standard.pdf"
     : undefined;
   if (!source) return {};
   // Each skill has a code ("N1.2": Number, first section, second skill) that
@@ -264,6 +265,18 @@ export function gcseMathsQuestionBankDetails(level: string, subject: string, boa
       branch("Summarising data","Averages and spread|Comparing distributions|Interpreting grouped data", "S2"),
     ],
   };
+  if (board === "ccea") {
+    // CCEA's course overview has four topics, ratio within Number and probability with statistics;
+    // its GCSE examines no vectors (scripts/question-bank/ccea_maths_topics.py).
+    const cceaTopics = {
+      "number": [...number, ...topics["ratio proportion and rates of change"]],
+      "algebra": algebra,
+      "geometry and measures": topics["geometry and measures"].filter(node => node.title !== "Vectors"),
+      "statistics and probability": [...topics.probability, ...topics.statistics],
+    };
+    return Object.fromEntries(["ccea-maths-m1-m5", "ccea-maths-m2-m6", "ccea-maths-m3-m7", "ccea-maths-m4-m8"]
+      .map(id => [id, { source, topics: cceaTopics }]));
+  }
   const ids = board === "aqa" ? ["aqa-8300"] : board === "edexcel" ? ["F", "H"] : ["foundation", "higher"];
   return Object.fromEntries(ids.map(id => [id, { source, topics }]));
 }

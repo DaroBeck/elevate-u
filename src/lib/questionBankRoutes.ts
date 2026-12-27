@@ -28,6 +28,7 @@ export const questionBankRoutes = [
   { path: "/a-level/further-mathematics/ocr-b", name: "Further Mathematics B (MEI)", level: "A Level", board: "OCR" },
   { path: "/as-level/further-mathematics/ocr-b", name: "Further Mathematics B (MEI)", level: "AS Level", board: "OCR" },
   { path: "/gcse/mathematics/aqa", name: "Mathematics", level: "GCSE", board: "AQA" },
+  { path: "/gcse/mathematics/ccea", name: "Mathematics", level: "GCSE", board: "CCEA" },
   { path: "/gcse/biology/aqa", name: "Biology", level: "GCSE", board: "AQA" },
   { path: "/gcse/biology/edexcel", name: "Biology", level: "GCSE", board: "Pearson Edexcel" },
   { path: "/gcse/biology/ocr-a", name: "Biology A (Gateway)", level: "GCSE", board: "OCR" },
