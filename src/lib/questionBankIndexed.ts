@@ -9,6 +9,7 @@ import biologySchemePages from "./questionBankData/biology-scheme-pages.json";
 import biologyTopicRepairs from "./questionBankData/biology-topic-repairs.json";
 import mirrorBase from "./paperArchives/mirror/base.json";
 import aqaGcseMaths from "./questionBankData/aqa-gcse-maths.json";
+import cceaGcseMaths from "./questionBankData/ccea-gcse-maths.json";
 import aqaGcseBiology from "./questionBankData/aqa-gcse-biology.json";
 import aqaGcseGeography from "./questionBankData/aqa-gcse-geography.json";
 import aqaGcseHistory from "./questionBankData/aqa-gcse-history.json";
@@ -78,6 +79,7 @@ const indexed: Record<string, IndexedRoute> = {
   ...(ocrMeiMaths as unknown as Record<string, IndexedRoute>),
   ...(ocrMeiFurtherMaths as unknown as Record<string, IndexedRoute>),
   ...(aqaGcseMaths as unknown as Record<string, IndexedRoute>),
+  ...(cceaGcseMaths as unknown as Record<string, IndexedRoute>),
   ...(aqaGcseBiology as unknown as Record<string, IndexedRoute>),
   ...(aqaGcseChemistry as unknown as Record<string, IndexedRoute>),
   ...(aqaGcsePhysics as unknown as Record<string, IndexedRoute>),
@@ -102,6 +104,7 @@ const boards: Record<string, { board: string; subject: string }> = {
   "mathematics/ocr-b": { board: "OCR", subject: "Mathematics B (MEI)" },
   "further-mathematics/ocr-b": { board: "OCR", subject: "Further Mathematics B (MEI)" },
   "mathematics/aqa": { board: "AQA", subject: "Mathematics" },
+  "mathematics/ccea": { board: "CCEA", subject: "Mathematics" },
   "biology/aqa": { board: "AQA", subject: "Biology" },
   "biology/edexcel-a": { board: "Pearson Edexcel", subject: "Biology A (Salters-Nuffield)" },
   "biology/edexcel-b": { board: "Pearson Edexcel", subject: "Biology B" },

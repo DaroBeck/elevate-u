@@ -21,7 +21,7 @@ NUMERALS = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"]
 CAPS = ["I", "II", "III", "IV", "V", "VI"]
 LABEL = re.compile(r"(?:(\d{1,2})\.)?\s*(?:\(([a-h])\))?\s*(?:\(([ivx]+)\))?\s*(?:(I{1,3}|IV|VI?)\.)?")
 HEAD = re.compile(r"((?:\d{1,2}\.)?\s*(?:\([a-h]\))?\s*(?:\([ivx]+\))?\s*(?:(?:I{1,3}|IV|VI?)\.)?)\s+\S")
-MARKS = re.compile(r"(?:.*?[\s.…\x08])?\[(\d{1,2})(?:\s*QER)?\]")
+MARKS = re.compile(r"(?:.*?[\s.…\x08_])?\[(\d{1,2})(?:\s*QER)?\]_*")      # CCEA can set "[1]_" at the end of an answer line
 END = re.compile(r"END OF (?:THE )?PAPER", re.I)
 
 
